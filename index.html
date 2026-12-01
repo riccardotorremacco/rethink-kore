@@ -260,7 +260,13 @@ pre.file{background:#f7f6f3;border-radius:var(--radius);padding:14px 16px;font:1
   .t-h2 .bt{font-size:20px}
 }
 </style>
-<link rel="stylesheet" href="chat.css?v=7">
+<link rel="stylesheet" href="chat.css?v=8">
+<script>
+/* aggiornamento automatico: se è uscita una versione nuova, il browser la carica invece di usare quella in memoria */
+const APP_V='8';
+fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();const u=new URL(location.href);
+  if(v&&v!==APP_V&&u.searchParams.get('v')!==v){u.searchParams.set('v',v);location.replace(u.toString())}}).catch(()=>{});
+</script>
 </head>
 <body>
 
@@ -917,6 +923,6 @@ addEventListener('hashchange',()=>{closeSide();closeModal();render()});
 render(true);
 openTour(0);
 </script>
-<script src="chat.js?v=7"></script>
+<script src="chat.js?v=8"></script>
 </body>
 </html>

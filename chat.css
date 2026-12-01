@@ -52,6 +52,5 @@ body.chat-open .fab{display:none}
 .coach p{margin:0 0 12px;font-size:13.5px;color:#55534e;line-height:1.5}
 .coach .bar{height:3px;background:var(--line);border-radius:2px;margin-bottom:12px;overflow:hidden}
 .coach .bar i{display:block;height:100%;background:#d97757;transition:width .3s}
-@media (max-width:640px){
-  .coach{left:12px!important;right:12px;width:auto;top:auto!important;bottom:calc(12px + env(safe-area-inset-bottom))}
-}
+@media (max-width:640px){.coach{width:calc(100vw - 24px)}}
+.coach .btn:disabled{opacity:.4;cursor:default}

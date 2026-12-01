@@ -211,7 +211,7 @@ const GUIDE=[
  {target:()=>$(`[data-mem="${guide.ctx.memId}"]`),h:'Confermate la decisione',
   p:'Viene dalla pagina della call: il link è sotto. È arancione perché l\'ha estratta Neo. Toccate «Conferma»: diventa un fatto, con il vostro nome.',
   done:()=>S.memory.find(m=>m.id===guide.ctx.memId)?.o!=='ded',auto:()=>confirmMem(guide.ctx.memId)},
- {target:()=>navTarget('home'),h:'Tornate alla Home',p:navText('Home'),done:()=>location.hash==='#/home'||location.hash==='',auto:()=>{location.hash='#/home'}},
+ {target:()=>navTarget('home'),h:'Tornate alla Home',p:navText('Home'),done:()=>location.hash==='#/home',auto:()=>{location.hash='#/home'}},
  {target:'.cards .fcard',h:'Fine del giro',p:'In Home ritrovate tutto: la pagina che avete scritto con Neo, le scadenze, le cose da controllare. Adesso provate voi: scrivete a Neo quello che volete.',next:'Chiudi la demo'},
 ];
 function guideStart(){closeModal();closeSide();hidePops();guide.on=true;guide.i=-1;guide.ctx={};guide.busy=false;guideNext()}

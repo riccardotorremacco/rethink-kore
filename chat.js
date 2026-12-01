@@ -205,7 +205,7 @@ const GUIDE=[
   p:'Viene dalla pagina della call: il link è sotto. È arancione perché l\'ha estratta Claude. Toccate «Conferma»: diventa un fatto, con il vostro nome.',
   done:()=>S.memory.find(m=>m.id===guide.ctx.memId)?.o!=='ded',auto:()=>confirmMem(guide.ctx.memId)},
  {target:()=>navTarget('home'),h:'Tornate alla Home',p:navText('Home'),done:()=>location.hash==='#/home'||location.hash==='',auto:()=>{location.hash='#/home'}},
- {target:'.cards .fcard',h:'Fine del giro',p:'In Home ritrovate tutto: l\'estratto della pagina che avete scritto con Claude, le scadenze, le cose da confermare. Adesso provate voi: scrivete a Claude quello che volete.',next:'Chiudi la demo'},
+ {target:'.cards .fcard',h:'Fine del giro',p:'In Home ritrovate tutto: la pagina che avete scritto con Claude, le scadenze, le cose da controllare. Adesso provate voi: scrivete a Claude quello che volete.',next:'Chiudi la demo'},
 ];
 function guideStart(){closeModal();closeSide();hidePops();guide.on=true;guide.i=-1;guide.ctx={};guide.busy=false;guideNext()}
 function guideEnd(){guide.on=false;guide.autoplay=false;clearTimeout(guide.autoT);clearInterval(gTimer);hideCoach();$('#spot').style.display='none'}
@@ -233,10 +233,14 @@ function showCoach(s){
   const n=GUIDE.length;const co=$('#coach');const p=typeof s.p==='function'?s.p():s.p;
   const main=s.done?'':`<button class="btn primary" id="gNext">${s.next||'Continua'} →</button>`;
   co.innerHTML=`<div class="bar"><i style="width:${Math.round((guide.i+1)/n*100)}%"></i></div><div class="cstep">${stepLabel()}</div><h4>${s.h}</h4><p id="gText">${p}</p>
-   <div class="mfoot"><button class="btn sm" id="gExit">Esci dalla demo</button><div class="row"><button class="btn sm" id="gPlay"></button>${main}</div></div>`;
+   <div class="mfoot"><button class="btn sm ghost" id="gExit">Esci</button><div class="row"><button class="btn sm" id="gPlay"></button>${main}</div></div>`;
   $('#gExit').onclick=guideEnd;$('#gNext')&&($('#gNext').onclick=guideNext);$('#gPlay').onclick=toggleAuto;drawAutoBtn();scheduleAuto();
-  const t=coachTarget(s);if(t){const r=t.getBoundingClientRect();if(r.top<56||r.bottom>innerHeight-20)t.scrollIntoView({block:'center',behavior:'smooth'})}
-  co.classList.add('on');placeCoach();
+  co.classList.add('on');
+  /* sul telefono la finestra sta in basso: il punto da toccare si porta in alto, sopra di lei */
+  const t=coachTarget(s);if(t){const r=t.getBoundingClientRect();
+    if(innerWidth<=640){const room=innerHeight-co.offsetHeight-24;if(r.top<56||r.bottom>room)scrollBy({top:r.top-64,behavior:'smooth'})}
+    else if(r.top<56||r.bottom>innerHeight-20)t.scrollIntoView({block:'center',behavior:'smooth'})}
+  placeCoach();
   gTimer=setInterval(()=>{
     if(!guide.on||GUIDE[guide.i]!==s){clearInterval(gTimer);return}
     placeCoach();
@@ -255,12 +259,15 @@ function placeCoach(){
   const ch=$('#chat');const chatOn=chatIsOpen();const cr=ch.getBoundingClientRect();const inChat=chatOn&&ch.contains(t);
   if(chatOn&&!inChat&&cr.left>0)avoid.push({l:cr.left,t:0,r:W,b:H});
   const cy=clamp(r.top,12,H-h-12),cx=clamp(r.left,12,W-w-12);const c=[];
-  if(W<=640){c.push([12,52],[12,H-h-12])}
+  if(W<=640){c.push([12,H-h-12],[12,52])}
   else{if(inChat&&cr.left>w+28)c.push([cr.left-w-20,clamp(r.top+r.height/2-h/2,12,H-h-12)]);
     c.push([cx,r.bottom+16],[cx,r.top-h-16],[r.left-w-20,cy],[r.right+20,cy],[12,56],[W-w-12,56],[12,H-h-12],[W-w-12,H-h-12])}
   const fits=([x,y])=>x>=8&&y>=8&&x+w<=W-8&&y+h<=H-8;
   const hit=([x,y])=>avoid.some(a=>x<a.r&&x+w>a.l&&y<a.b&&y+h>a.t);
-  const best=c.find(k=>fits(k)&&!hit(k))||c.find(k=>!hit(k))||c[0];
+  /* la finestra resta dov'è finché può: si sposta solo se smette di starci o copre il punto da toccare */
+  const cur=guide.pos&&guide.pos.i===guide.i&&guide.pos.W===W&&guide.pos.h===h?[guide.pos.x,guide.pos.y]:null;
+  const best=cur&&fits(cur)&&!hit(cur)?cur:(c.find(k=>fits(k)&&!hit(k))||c.find(k=>!hit(k))||c[0]);
+  guide.pos={i:guide.i,x:best[0],y:best[1],W,h};
   co.style.left=best[0]+'px';co.style.top=best[1]+'px';
 }
 function hideCoach(){$('#coach').classList.remove('on')}

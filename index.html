@@ -260,7 +260,7 @@ pre.file{background:#f7f6f3;border-radius:var(--radius);padding:14px 16px;font:1
   .t-h2 .bt{font-size:20px}
 }
 </style>
-<link rel="stylesheet" href="chat.css?v=6">
+<link rel="stylesheet" href="chat.css?v=7">
 </head>
 <body>
 
@@ -274,9 +274,9 @@ pre.file{background:#f7f6f3;border-radius:var(--radius);padding:14px 16px;font:1
     <nav class="nav" id="nav" style="margin-top:6px"></nav>
   </div>
   <div class="foot nav">
-    <button onclick="guideStart()"><span class="ic">▶</span><span class="lbl">Prova guidata</span></button>
-    <button onclick="openTour(0)"><span class="ic">？</span><span class="lbl">Cos'è questa piattaforma</span></button>
-    <button onclick="resetDemo()"><span class="ic">↺</span><span class="lbl">Ricomincia da capo</span></button>
+    <button onclick="guideStart()"><span class="ic">▶</span><span class="lbl">Demo guidata</span></button>
+    <button onclick="openTour(0)"><span class="ic">？</span><span class="lbl">Introduzione alla piattaforma</span></button>
+    <button onclick="resetDemo()"><span class="ic">↺</span><span class="lbl">Ripristina i dati iniziali</span></button>
     <div class="powered">
       <svg width="44" height="22" viewBox="0 0 44 22" aria-hidden="true">
         <ellipse cx="22" cy="11" rx="20" ry="6" fill="none" stroke="#37352f" stroke-width="1" transform="rotate(-18 22 11)"/>
@@ -294,7 +294,7 @@ pre.file{background:#f7f6f3;border-radius:var(--radius);padding:14px 16px;font:1
     <button class="menu" id="menuBtn" aria-label="Menu">☰</button>
     <span class="crumbs" id="crumbs"></span>
     <span class="sp"></span>
-    <span class="demo" title="Dati finti. Le modifiche si perdono quando chiudi o ricarichi la pagina.">PROTOTIPO</span>
+    <span class="demo" title="Dati finti. Le modifiche si perdono quando chiudi o ricarichi la pagina.">DEMO · dati di esempio</span>
   </div>
   <div id="view"></div>
 </div>
@@ -554,18 +554,18 @@ function setCaret(el,off){if(!el)return;el.focus({preventScroll:true});const r=d
   const rc=el.getBoundingClientRect();if(rc.bottom>innerHeight-40||rc.top<60)el.scrollIntoView({block:'nearest'})}
 const extractStale=doc=>!!(doc.extract&&doc.updated>doc.extract.d);
 function extractHTML(doc){
-  if(!doc.extract)return `<div class="extract stale" id="extract"><div class="eh">✦ Estratto ${help('extract')}<span class="sp"></span><button class="btn sm claude" onclick="claudeExtract('${doc.id}')">Fallo scrivere a Claude</button></div><div class="et">Questa pagina non ha ancora un estratto.</div></div>`;
+  if(!doc.extract)return `<div class="extract stale" id="extract"><div class="eh">✦ Estratto ${help('extract')}<span class="sp"></span><button class="btn sm claude" onclick="claudeExtract('${doc.id}')">Genera l\'estratto</button></div><div class="et">Questa pagina non ha ancora un estratto.</div></div>`;
   const st=extractStale(doc);
-  return `<div class="extract ${st?'stale':''}" id="extract"><div class="eh">✦ Estratto · Claude, ${fd(doc.extract.d)} ${help('extract')}<span class="sp"></span>${st?`<button class="btn sm claude" onclick="claudeExtract('${doc.id}')">La pagina è cambiata · Aggiorna</button>`:''}</div><div class="et">${esc(doc.extract.t)}</div></div>`;
+  return `<div class="extract ${st?'stale':''}" id="extract"><div class="eh">✦ Estratto · Claude, ${fd(doc.extract.d)} ${help('extract')}<span class="sp"></span>${st?`<button class="btn sm claude" onclick="claudeExtract('${doc.id}')">Pagina modificata · Aggiorna l\'estratto</button>`:''}</div><div class="et">${esc(doc.extract.t)}</div></div>`;
 }
 function editorHTML(doc,withTitle=true){
   return `${withTitle?`<div class="doc-icon">${doc.icon}</div><div class="dtitle" contenteditable="true" spellcheck="false" id="dtitle">${esc(doc.title)}</div>`:''}
    <div class="docmeta" id="docmeta"><span id="docby">Modificata da ${who(doc.by)} · ${fd(doc.updated)}</span><span class="sp"></span>
-   <button class="btn sm claude" id="askClaude">✦ Chiedi a Claude</button>${help('claude')}
-   <button class="btn sm" id="viewFile">📄 Vedi il file</button>${help('editor')}</div>
+   <button class="btn sm claude" id="askClaude">✦ Azioni di Claude</button>${help('claude')}
+   <button class="btn sm" id="viewFile">📄 Mostra il file</button>${help('editor')}</div>
    ${extractHTML(doc)}
    <div class="blocks" id="blocks">${doc.blocks.map(blockHTML).join('')}</div>
-   <div class="addline" id="addline">Clicca per scrivere…</div>
+   <div class="addline" id="addline">Clicca qui per aggiungere una riga…</div>
    <div id="srcbox"></div>`;
 }
 function touch(doc){doc.updated=TODAY_S;doc.by=S.me;save();
@@ -637,10 +637,10 @@ function place(el,r){const w=el.offsetWidth,h=el.offsetHeight;const x=Math.max(1
 /* Claude che scrive (simulato) */
 function openAsk(btn,doc){
   const m=$('#menuPop');const opts=[
-   ['extract','✦','Scrivi l\'estratto','Il riassunto della pagina in poche righe'],
+   ['extract','✦','Genera l\'estratto','Il riassunto della pagina in poche righe'],
    ['decisions','🧭','Estrai le decisioni','Le porta nella Memoria, da confermare'],
    ['next','☐','Proponi le prossime azioni','Le aggiunge in fondo alla pagina'],
-   ['chat','💬','Parliamone in chat','Apre la chat su questa pagina']];
+   ['chat','💬','Apri la chat su questa pagina','Apre la chat su questa pagina']];
   m.innerHTML=opts.map(([k,ic,n,d])=>`<button class="mi" data-k="${k}"><span class="mic">${ic}</span><span>${n}<small>${d}</small></span></button>`).join('');
   m.style.display='block';place(m,btn.getBoundingClientRect());
   $$('#menuPop .mi').forEach(x=>x.onclick=e=>{e.stopPropagation();m.style.display='none';({extract:claudeExtract,decisions:claudeDecisions,next:claudeNext,chat:()=>chatOpen()})[x.dataset.k](doc.id)});
@@ -699,7 +699,7 @@ home(){
     <div class="stat"><div class="n">${S.posts.filter(p=>p.s==='approva').length}</div><div class="l">contenuti da approvare</div></div>
     <div class="stat"><div class="n" style="color:var(--orange-t)">${pendingN()}</div><div class="l">righe da confermare</div></div>
   </div>
-  <div class="callout"><span class="e">💬</span><div><b>Il modo più veloce di aggiornare tutto: raccontalo a Claude.</b> «Ho sentito Giulia, lo shooting resta giovedì e vuole più foto dello chef.» Claude scrive la pagina della call, aggiorna il cliente e annota la decisione. ${help('claude')}<div class="row" style="margin-top:8px"><button class="btn sm primary" onclick="guideStart()">▶ Prova guidata · 2 minuti</button><button class="btn sm" onclick="chatOpen()">💬 Apri la chat</button></div></div></div>
+  <div class="callout"><span class="e">💬</span><div><b>Il modo più veloce di aggiornare tutto: raccontalo a Claude.</b> «Ho sentito Giulia, lo shooting resta giovedì e vuole più foto dello chef.» Claude scrive la pagina della call, aggiorna il cliente e annota la decisione. ${help('claude')}<div class="row" style="margin-top:8px"><button class="btn sm primary" onclick="guideStart()">▶ Avvia la demo guidata · 2 min</button><button class="btn sm" onclick="chatOpen()">💬 Apri la chat con Claude</button></div></div></div>
   <h2>✦ Estratti delle ultime pagine ${help('extract')}</h2>
   <div class="cards">${recent.map(fileCard).join('')}</div>
   <div class="grid2">
@@ -817,7 +817,7 @@ conferma(){
   return {crumbs:'Da confermare',html:`
   <h1>✋ Da confermare ${help('conferma')}</h1><p class="sub">Claude le ha dedotte, nessuno le ha dette. Finché non le confermate restano ipotesi.</p>
   ${l.length?`<h2>🧠 Nella memoria</h2>${l.map(m=>memLine(m,true)).join('')}`:''}
-  ${inDocs.length?`<h2>📄 Nelle pagine</h2><div class="list">${inDocs.map(({d,b})=>`<a class="li click" href="${d.folder==='clienti'?'#/cliente/'+d.c:'#/doc/'+d.id}"><div class="t">${esc(b.text)}<small>${d.icon} ${esc(d.title)}</small></div><span class="origin ded">apri e conferma →</span></a>`).join('')}</div>`:''}
+  ${inDocs.length?`<h2>📄 Nelle pagine</h2><div class="list">${inDocs.map(({d,b})=>`<a class="li click" href="${d.folder==='clienti'?'#/cliente/'+d.c:'#/doc/'+d.id}"><div class="t">${esc(b.text)}<small>${d.icon} ${esc(d.title)}</small></div><span class="origin ded">Apri per verificare →</span></a>`).join('')}</div>`:''}
   ${!l.length&&!inDocs.length?'<div class="callout"><span class="e">✅</span><div>Tutto confermato. Ogni riga ha una persona dietro.</div></div>':''}`};
 },
 registro(){
@@ -867,7 +867,7 @@ function openSearch(){closeSide();
 const TOUR=[
  {e:'orbit',h:'Il CRM–second brain di Kore',p:'Clienti, scadenze e piano editoriale in un posto solo, come in un CRM. In più c\'è la <b>memoria dell\'agenzia</b>: le decisioni prese, cosa ha funzionato con ogni cliente, e perché. Le pagine si scrivono come in Notion.'},
  {e:'💬',h:'Voi raccontate, Claude scrive',p:'Raccontate a Claude una call o un\'idea, dalla chat in basso a destra. Lui scrive la pagina, crea la scadenza, annota la decisione. Ogni riga porta il nome di chi l\'ha scritta, e quello che Claude <b>deduce</b> resta arancione finché uno di voi non lo conferma.'},
- {e:'▶',h:'Provatelo: 2 minuti',p:'Vi guidiamo passo passo: aprite la chat, mandate il racconto di una call e guardate Claude scrivere la pagina. Poi la correggete voi. Toccate voi, noi vi diciamo dove.<br><br><span class="pill c-yellow">Prototipo con dati finti: ricaricando la pagina si riparte da zero.</span>'},
+ {e:'▶',h:'Demo guidata · 2 minuti',p:'Vi guidiamo passo passo: aprite la chat, mandate il racconto di una call e guardate Claude scrivere la pagina. Poi la correggete voi. Toccate voi, noi vi diciamo dove. Se preferite guardare, attivate la <b>modalità auto</b>: la demo va avanti da sola e potete metterla in pausa.<br><br><span class="pill c-yellow">Prototipo con dati finti: ricaricando la pagina si riparte da zero.</span>'},
 ];
 const ORBIT=`<svg width="150" height="84" viewBox="0 0 150 84" aria-hidden="true"><circle cx="75" cy="42" r="26" fill="#f1f1ef"/>
  <ellipse cx="75" cy="42" rx="68" ry="18" fill="none" stroke="#37352f" stroke-width="1.2" transform="rotate(-16 75 42)"/>
@@ -877,8 +877,8 @@ const ORBIT=`<svg width="150" height="84" viewBox="0 0 150 84" aria-hidden="true
 function openTour(i){closeSide();const s=TOUR[i];const last=i===TOUR.length-1;const html=`<div class="hero">${s.e==='orbit'?ORBIT:`<div style="font-size:52px">${s.e}</div>`}</div>
   <div class="inner"><div class="tourbody"><h3>${s.h}</h3><p>${s.p}</p></div>
   <div class="steps">${TOUR.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div>
-  <div class="mfoot"><button class="btn" onclick="closeTour()">Salta</button><div class="row">${i?`<button class="btn" onclick="openTour(${i-1})">Indietro</button>`:''}
-  <button class="btn primary" onclick="${last?'guideStart()':`openTour(${i+1})`}">${last?'▶ Inizia la prova':'Avanti'}</button></div></div></div>`;
+  <div class="mfoot"><button class="btn" onclick="closeTour()">Salta l'introduzione</button><div class="row">${i?`<button class="btn" onclick="openTour(${i-1})">Indietro</button>`:''}
+  <button class="btn primary" onclick="${last?'guideStart()':`openTour(${i+1})`}">${last?'▶ Avvia la demo':'Continua'}</button></div></div></div>`;
   if($('#scrim').classList.contains('on')&&$('#scrim').dataset.tour){$('#modal').innerHTML=html}else openModal(html,true)}
 function closeTour(){closeModal()}
 
@@ -917,6 +917,6 @@ addEventListener('hashchange',()=>{closeSide();closeModal();render()});
 render(true);
 openTour(0);
 </script>
-<script src="chat.js?v=6"></script>
+<script src="chat.js?v=7"></script>
 </body>
 </html>

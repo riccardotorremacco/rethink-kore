@@ -1,5 +1,5 @@
 /* =====================================================================
-   CHAT CON CLAUDE + PROVA GUIDATA
+   CHAT CON CLAUDE + DEMO GUIDATA
    Nel prototipo Claude è simulato: riconosce poche richieste e risponde
    con testi preparati. Nel prodotto finale (fase 4) qui c'è Claude vero,
    via API, collegato agli stessi file.
@@ -183,57 +183,66 @@ const GUIDE=[
   h:'Claude ha fatto tre cose',p:'Ha scritto la pagina della call, creato la scadenza e portato la decisione in memoria. Ogni azione è un link: toccate la prima, la pagina.',
   done:()=>location.hash==='#/doc/'+guide.ctx.docId,auto:()=>{if(!WIDE())chatClose();location.hash='#/doc/'+guide.ctx.docId}},
  {target:'#blocks',before:async()=>{await sleep(60);await animP},h:'La pagina si è scritta da sola',
-  p:'È un file nel vostro Drive. Le righe grigie sono le parole di Domenico, messe in ordine: la decisione inizia con "Decisione:", la cosa da fare ha la casella.',next:'Avanti'},
+  p:'È un file nel vostro Drive. Le righe grigie sono le parole di Domenico, messe in ordine: la decisione inizia con "Decisione:", la cosa da fare ha la casella.',next:'Continua'},
  {target:'#blocks .o-ded',h:'Confermate o correggete l\'ipotesi',p:'Questa riga l\'ha dedotta Claude: nessuno l\'ha detta. Toccate ✓ se vi torna, oppure cliccateci sopra e cambiatela: diventa vostra.',
   done:()=>!!tourDoc()&&!tourDoc().blocks.some(b=>b.o==='ded'),auto:()=>$('#blocks .o-ded [data-ok]')?.click()},
  {target:'#addline',before:()=>{guide.ctx.n=tourDoc().blocks.filter(b=>b.text.trim()).length},h:'Ora scrivete voi una riga',
-  p:'Toccate qui e scrivete, per esempio cosa portare allo shooting. Voi e Claude scrivete sullo stesso file. Quando avete finito, «Fatto».',
-  next:'Fatto',ready:()=>tourDoc().blocks.filter(b=>b.text.trim().length>2).length>guide.ctx.n,
+  p:'Toccate qui e scrivete, per esempio cosa portare allo shooting. Voi e Claude scrivete sullo stesso file. Quando avete finito, «Ho finito, continua».',
+  next:'Ho finito, continua',ready:()=>tourDoc().blocks.filter(b=>b.text.trim().length>2).length>guide.ctx.n,
   auto:async()=>{const d=tourDoc();const last=d.blocks[d.blocks.length-1];if(last&&!last.text&&last.type==='p'){d.blocks.pop();$('#blocks').lastElementChild?.remove()}
     const b=B('li','Portare due luci in più: all\'alba nel forno è buio.',S.me);d.blocks.push(b);touch(d);
     $('#blocks').insertAdjacentHTML('beforeend',blockHTML({...b,text:''}));const bl=$('#blocks').lastElementChild;bl.scrollIntoView({block:'center',behavior:'smooth'});
     await new Promise(r=>typeInto(bl.querySelector('.bt'),b.text,r));bl.outerHTML=blockHTML(b);await sleep(250)}},
  {target:()=>$('#extract .btn.claude')||$('#extract'),before:()=>{document.activeElement?.blur?.();const d=tourDoc();const ex=$('#extract');if(ex){ex.outerHTML=extractHTML(d);bindHelp()}},
-  h:'Fate scrivere l\'estratto',p:'In cima alla pagina, toccate il pulsante arancione: Claude rilegge tutto, anche la vostra riga, e lo riassume in poche righe.',
+  h:'Generate l\'estratto',p:'In cima alla pagina, toccate il pulsante arancione: Claude rilegge tutto, anche la vostra riga, e lo riassume in poche righe.',
   done:()=>{const d=tourDoc(),ex=$('#extract');return !!d.extract&&!extractStale(d)&&!!ex&&!ex.classList.contains('typing')},auto:()=>claudeExtract(guide.ctx.docId)},
  {target:()=>navTarget('scadenze'),h:'Aprite le Scadenze',p:navText('Scadenze'),done:()=>location.hash==='#/scadenze',auto:()=>{location.hash='#/scadenze'}},
  {target:()=>$(`[data-task="${guide.ctx.taskId}"] input`)||$(`[data-task="${guide.ctx.taskId}"]`),h:'Ecco la scadenza di lunedì',
   p:'Claude l\'ha creata dalla frase «ricordami… lunedì», sul cliente giusto. Facciamo finta che sia fatta: spuntatela.',
   done:()=>!!S.tasks.find(x=>x.id===guide.ctx.taskId)?.done,auto:()=>toggleTask(guide.ctx.taskId)},
  {target:()=>navTarget('memoria'),h:'Aprite la Memoria',p:navText('Memoria'),done:()=>location.hash==='#/memoria',auto:()=>{location.hash='#/memoria'}},
- {target:()=>$(`[data-mem="${guide.ctx.memId}"]`),h:'La decisione, con la sua fonte',
+ {target:()=>$(`[data-mem="${guide.ctx.memId}"]`),h:'Confermate la decisione',
   p:'Viene dalla pagina della call: il link è sotto. È arancione perché l\'ha estratta Claude. Toccate «Conferma»: diventa un fatto, con il vostro nome.',
   done:()=>S.memory.find(m=>m.id===guide.ctx.memId)?.o!=='ded',auto:()=>confirmMem(guide.ctx.memId)},
  {target:()=>navTarget('home'),h:'Tornate alla Home',p:navText('Home'),done:()=>location.hash==='#/home'||location.hash==='',auto:()=>{location.hash='#/home'}},
- {target:'.cards .fcard',h:'Fine del giro',p:'In Home ritrovate tutto: l\'estratto della pagina che avete scritto con Claude, le scadenze, le cose da confermare. Adesso provate voi: scrivete a Claude quello che volete.',next:'Fine'},
+ {target:'.cards .fcard',h:'Fine del giro',p:'In Home ritrovate tutto: l\'estratto della pagina che avete scritto con Claude, le scadenze, le cose da confermare. Adesso provate voi: scrivete a Claude quello che volete.',next:'Chiudi la demo'},
 ];
 function guideStart(){closeModal();closeSide();hidePops();guide.on=true;guide.i=-1;guide.ctx={};guide.busy=false;guideNext()}
-function guideEnd(){guide.on=false;clearInterval(gTimer);hideCoach();$('#spot').style.display='none'}
+function guideEnd(){guide.on=false;guide.autoplay=false;clearTimeout(guide.autoT);clearInterval(gTimer);hideCoach();$('#spot').style.display='none'}
 async function guideNext(){
-  if(guide.busy||!guide.on)return;guide.busy=true;clearInterval(gTimer);
+  if(guide.busy||!guide.on)return;guide.busy=true;clearInterval(gTimer);clearTimeout(guide.autoT);
   guide.i++;if(guide.i>=GUIDE.length){guide.busy=false;return guideEnd()}
   const s=GUIDE[guide.i];hideCoach();$('#spot').style.display='none';
   if(s.go&&location.hash!==s.go){location.hash=s.go;await sleep(150)}
   if(s.before)await s.before();
   await sleep(120);guide.busy=false;if(guide.on)showCoach(s);
 }
-async function guideAuto(){const s=GUIDE[guide.i];if(!s||guide.busy)return;guide.busy=true;setCoachBusy();try{await s.auto()}catch(e){console.error(e)}guide.busy=false;if(!s.done){guideNext()}}
+/* modalità automatica: la demo va avanti da sola, con il tempo di leggere; si mette in pausa quando si vuole */
+async function guideAuto(){const s=GUIDE[guide.i];if(!s||guide.busy||!guide.on)return;
+  if(!s.auto){guideNext();return}
+  guide.busy=true;setCoachBusy();try{await s.auto()}catch(e){console.error(e)}guide.busy=false;if(!s.done&&GUIDE[guide.i]===s)guideNext()}
+function scheduleAuto(ms){clearTimeout(guide.autoT);if(!guide.autoplay||!guide.on)return;const s=GUIDE[guide.i];
+  if(ms==null){const txt=typeof s.p==='function'?s.p():s.p;ms=Math.min(7000,2600+txt.replace(/<[^>]+>/g,'').length*20)}
+  guide.autoT=setTimeout(()=>{if(guide.autoplay&&GUIDE[guide.i]===s)guideAuto()},ms)}
+function toggleAuto(){guide.autoplay=!guide.autoplay;drawAutoBtn();if(guide.autoplay)scheduleAuto(900);else clearTimeout(guide.autoT)}
+function drawAutoBtn(){const b=$('#gPlay');if(!b)return;b.textContent=guide.autoplay?'❚❚ Pausa':'▶ Modalità auto';b.title=guide.autoplay?'Ferma la riproduzione automatica':'La demo va avanti da sola: potete metterla in pausa quando volete';
+  const st=$('#coach .cstep');if(st&&!st.dataset.done)st.innerHTML=stepLabel()}
+const stepLabel=()=>{const s=GUIDE[guide.i];return `DEMO GUIDATA · PASSO ${guide.i+1} DI ${GUIDE.length}`+(guide.autoplay?' · IN AUTOMATICO':s.done?' · AZIONE RICHIESTA':'')}
 function coachTarget(s){if(!s.target)return null;const t=typeof s.target==='function'?s.target():$(s.target);return t&&t.getClientRects().length?t:null}
 function showCoach(s){
   const n=GUIDE.length;const co=$('#coach');const p=typeof s.p==='function'?s.p():s.p;
-  const auto=s.auto?`<button class="btn sm" id="gAuto">${s.done?'Fallo tu ›':'Scrivila tu per me'}</button>`:'';
-  const main=s.done?'':`<button class="btn primary" id="gNext">${s.next||'Avanti'} →</button>`;
-  co.innerHTML=`<div class="bar"><i style="width:${Math.round((guide.i+1)/n*100)}%"></i></div><div class="cstep">PROVA GUIDATA · ${guide.i+1} DI ${n}${s.done?' · TOCCA A VOI':''}</div><h4>${s.h}</h4><p id="gText">${p}</p>
-   <div class="mfoot"><button class="btn sm" id="gExit">Esci</button><div class="row">${auto}${main}</div></div>`;
-  $('#gExit').onclick=guideEnd;$('#gNext')&&($('#gNext').onclick=guideNext);$('#gAuto')&&($('#gAuto').onclick=guideAuto);
+  const main=s.done?'':`<button class="btn primary" id="gNext">${s.next||'Continua'} →</button>`;
+  co.innerHTML=`<div class="bar"><i style="width:${Math.round((guide.i+1)/n*100)}%"></i></div><div class="cstep">${stepLabel()}</div><h4>${s.h}</h4><p id="gText">${p}</p>
+   <div class="mfoot"><button class="btn sm" id="gExit">Esci dalla demo</button><div class="row"><button class="btn sm" id="gPlay"></button>${main}</div></div>`;
+  $('#gExit').onclick=guideEnd;$('#gNext')&&($('#gNext').onclick=guideNext);$('#gPlay').onclick=toggleAuto;drawAutoBtn();scheduleAuto();
   const t=coachTarget(s);if(t){const r=t.getBoundingClientRect();if(r.top<56||r.bottom>innerHeight-20)t.scrollIntoView({block:'center',behavior:'smooth'})}
   co.classList.add('on');placeCoach();
   gTimer=setInterval(()=>{
     if(!guide.on||GUIDE[guide.i]!==s){clearInterval(gTimer);return}
     placeCoach();
     if(typeof s.p==='function'){const nt=s.p();if($('#gText').textContent!==nt)$('#gText').textContent=nt}
-    if(s.ready&&$('#gNext'))$('#gNext').disabled=!s.ready();
-    if(s.done&&!guide.busy&&s.done()){clearInterval(gTimer);guide.busy=true;$('#coach .cstep').textContent='✓ FATTO';setTimeout(()=>{guide.busy=false;guideNext()},500)}
+    if(s.ready&&$('#gNext'))$('#gNext').disabled=!s.ready()&&!guide.autoplay;
+    if(s.done&&!guide.busy&&s.done()){clearInterval(gTimer);guide.busy=true;const st=$('#coach .cstep');st.dataset.done='1';st.textContent='✓ COMPLETATO';setTimeout(()=>{guide.busy=false;guideNext()},500)}
   },200);
 }
 /* la finestra della guida non copre mai quello che va toccato, né la chat */
@@ -255,7 +264,7 @@ function placeCoach(){
   co.style.left=best[0]+'px';co.style.top=best[1]+'px';
 }
 function hideCoach(){$('#coach').classList.remove('on')}
-function setCoachBusy(){$$('#coach .mfoot .row .btn').forEach(b=>{b.disabled=true});const a=$('#gAuto');if(a)a.textContent='…'}
+function setCoachBusy(){const b=$('#gNext');if(b)b.disabled=true}
 addEventListener('scroll',()=>{if(guide.on)placeCoach()},{passive:true});
 addEventListener('resize',()=>{if(guide.on)placeCoach()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&guide.on)guideEnd()});

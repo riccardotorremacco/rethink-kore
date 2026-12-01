@@ -260,6 +260,7 @@ pre.file{background:#f7f6f3;border-radius:var(--radius);padding:14px 16px;font:1
   .t-h2 .bt{font-size:20px}
 }
 </style>
+<link rel="stylesheet" href="chat.css">
 </head>
 <body>
 
@@ -273,6 +274,7 @@ pre.file{background:#f7f6f3;border-radius:var(--radius);padding:14px 16px;font:1
     <nav class="nav" id="nav" style="margin-top:6px"></nav>
   </div>
   <div class="foot nav">
+    <button onclick="guideStart()"><span class="ic">▶</span><span class="lbl">Prova guidata</span></button>
     <button onclick="openTour(0)"><span class="ic">？</span><span class="lbl">Cos'è questa piattaforma</span></button>
     <button onclick="resetDemo()"><span class="ic">↺</span><span class="lbl">Ripristina i dati demo</span></button>
     <div class="powered">
@@ -301,6 +303,18 @@ pre.file{background:#f7f6f3;border-radius:var(--radius);padding:14px 16px;font:1
 <div class="pop menu-pop" id="menuPop"></div>
 <div class="scrim" id="scrim"><div class="modal" id="modal"></div></div>
 <div class="toast" id="toast"></div>
+
+<button class="fab" id="fab" aria-label="Parla con Claude"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg><span class="dot"></span></button>
+<aside class="chat" id="chat" aria-label="Chat con Claude">
+  <div class="chead"><div class="cav">✦</div><div><b>Claude</b><small>Assistente di Kore · metodo ReThink</small></div><button class="x" id="chatX" aria-label="Chiudi la chat">×</button></div>
+  <div class="cctx" id="cctx"></div>
+  <div class="cmsgs" id="cmsgs"></div>
+  <div class="chips" id="chips"></div>
+  <form class="cform" id="cform"><textarea id="cin" rows="1" placeholder="Scrivi a Claude…" aria-label="Messaggio per Claude"></textarea><button class="send" id="csend" aria-label="Invia">↑</button></form>
+  <div class="cnote">Prototipo: qui Claude è simulato, le risposte sono preparate.</div>
+</aside>
+<div class="spot" id="spot"></div>
+<div class="coach" id="coach"></div>
 
 <script>
 /* DATI FINTI — tutto inventato. Le modifiche si salvano solo in questo
@@ -439,7 +453,7 @@ const HELP={
  files:['File','Le pagine dell\'agenzia: come lavorate, riunioni, clienti. Si scrivono come in Notion, e le scrive anche Claude. Ogni scheda mostra l\'estratto: cosa c\'è dentro in tre righe.'],
  editor:['Scrivere in una pagina','Clicca e scrivi. Invio = riga nuova. Scrivi / per scegliere il tipo di blocco, oppure inizia la riga con "# " (titolo), "- " (elenco), "[] " (da fare), "> " (riquadro). Le righe arancioni le ha scritte Claude: ✓ per confermarle, oppure correggile e diventano tue.'],
  extract:['Estratto','Il riassunto della pagina in poche righe, scritto da Claude. Quando la pagina cambia, l\'estratto si segna come vecchio e "Aggiorna" lo riscrive.'],
- claude:['Chiedi a Claude','Nella versione vera parlate con Claude dal telefono o dal computer. Qui lo simuliamo: scrive nella pagina davanti a voi, e quello che deduce resta da confermare.'],
+ claude:['Claude','La chat in basso a destra è sempre disponibile: raccontate, chiedete, fate riassumere. Claude scrive sulle stesse pagine che vedete, e quello che deduce resta da confermare. Nel prototipo le risposte sono simulate.'],
  nuovo:['Nuovo cliente','Crea la pagina del cliente. Si può fare anche a voce con Claude: «abbiamo un nuovo cliente, la Cantina Vigna Alta, referente Fabio».'],
 };
 const help=k=>`<button class="help" data-help="${k}" aria-label="Aiuto">?</button>`;
@@ -508,14 +522,14 @@ function memLine(m,showClient){
   const actions=m.o==='ded'?`<button class="btn sm" onclick="confirmMem(${m.id})">✓ Conferma</button><button class="btn sm" onclick="editMem(${m.id})">Correggi</button>`:'';
   const sd=m.src&&docById(m.src);
   const src=sd?`<div class="src">Estratto da <a href="${sd.folder==='clienti'?'#/cliente/'+sd.c:'#/doc/'+sd.id}">${sd.icon} ${esc(sd.title)}</a></div>`:'';
-  return `<div class="line ${m.o==='ded'?'pending':''}">
+  return `<div class="line ${m.o==='ded'?'pending':''}" data-mem="${m.id}">
     <div class="txt"><span class="pill c-${kindColor(m.kind)}" style="margin-right:6px">${m.kind}</span>${esc(m.t)}
       ${m.from?`<div class="src">${esc(m.from)}</div>`:''}${src}
       ${showClient&&m.c?`<div class="src">${clientLink(m.c)}</div>`:''}</div>
     <div class="meta">${originChip(m)}${actions}</div></div>`;
 }
 function taskRow(t,showClient=true){
-  return `<div class="li ${t.done?'done':''}">
+  return `<div class="li ${t.done?'done':''}" data-task="${t.id}">
     <input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${t.id})" aria-label="Fatto">
     <div class="t">${esc(t.t)}${showClient?`<small>${clientLink(t.c)}</small>`:''}</div>
     <span class="hide-m">${who(t.who)}</span><span class="date ${dateCls(t)}">${rel(t.d)}</span></div>`;
@@ -624,10 +638,11 @@ function openAsk(btn,doc){
   const m=$('#menuPop');const opts=[
    ['extract','✦','Scrivi l\'estratto','Il riassunto della pagina in poche righe'],
    ['decisions','🧭','Estrai le decisioni','Le porta nella Memoria, da confermare'],
-   ['next','☐','Proponi le prossime azioni','Le aggiunge in fondo alla pagina']];
+   ['next','☐','Proponi le prossime azioni','Le aggiunge in fondo alla pagina'],
+   ['chat','💬','Parliamone in chat','Apre la chat su questa pagina']];
   m.innerHTML=opts.map(([k,ic,n,d])=>`<button class="mi" data-k="${k}"><span class="mic">${ic}</span><span>${n}<small>${d}</small></span></button>`).join('');
   m.style.display='block';place(m,btn.getBoundingClientRect());
-  $$('#menuPop .mi').forEach(x=>x.onclick=e=>{e.stopPropagation();m.style.display='none';({extract:claudeExtract,decisions:claudeDecisions,next:claudeNext})[x.dataset.k](doc.id)});
+  $$('#menuPop .mi').forEach(x=>x.onclick=e=>{e.stopPropagation();m.style.display='none';({extract:claudeExtract,decisions:claudeDecisions,next:claudeNext,chat:()=>chatOpen()})[x.dataset.k](doc.id)});
 }
 function typeInto(el,text,done){let i=0;const step=()=>{if(!document.body.contains(el)){done&&done();return}i=Math.min(text.length,i+2);el.textContent=text.slice(0,i);if(i<text.length)setTimeout(step,14);else done&&done()};step()}
 function makeExtract(doc){
@@ -636,7 +651,7 @@ function makeExtract(doc){
   const open=doc.blocks.filter(b=>b.type==='todo'&&!b.checked).length;
   const ded=doc.blocks.filter(b=>b.o==='ded').length;
   const first=(txt[0]||'Pagina ancora vuota.').split(/(?<=\.)\s/)[0];
-  const s=first+(dec.length?` ${dec.length===1?'Una decisione':dec.length+' decisioni'}: ${dec.join('; ')}.`:'')+(open?` ${open} cose da fare aperte.`:'')+(ded?` ${ded} ${ded===1?'riga':'righe'} di Claude da confermare.`:'');
+  const s=first+(dec.length?` ${dec.length===1?'Una decisione':dec.length+' decisioni'}: ${dec.join('; ')}.`:'')+(open?` ${open===1?'Una cosa da fare aperta':open+' cose da fare aperte'}.`:'')+(ded?` ${ded===1?'Una riga':ded+' righe'} di Claude da confermare.`:'');
   return s.length>320?s.slice(0,317)+'…':s;
 }
 function claudeExtract(id){const doc=docById(id);doc.extract={t:makeExtract(doc),d:TODAY_S};save();
@@ -683,7 +698,7 @@ home(){
     <div class="stat"><div class="n">${S.posts.filter(p=>p.s==='approva').length}</div><div class="l">contenuti da approvare</div></div>
     <div class="stat"><div class="n" style="color:var(--orange-t)">${pendingN()}</div><div class="l">righe da confermare</div></div>
   </div>
-  <div class="callout"><span class="e">💬</span><div><b>Il modo più veloce di aggiornare tutto: raccontalo a Claude.</b> «Ho sentito Giulia, lo shooting resta giovedì e vuole più foto dello chef.» Claude scrive la pagina della call, aggiorna il cliente e annota la decisione. ${help('claude')}</div></div>
+  <div class="callout"><span class="e">💬</span><div><b>Il modo più veloce di aggiornare tutto: raccontalo a Claude.</b> «Ho sentito Giulia, lo shooting resta giovedì e vuole più foto dello chef.» Claude scrive la pagina della call, aggiorna il cliente e annota la decisione. ${help('claude')}<div class="row" style="margin-top:8px"><button class="btn sm primary" onclick="guideStart()">▶ Prova guidata · 2 minuti</button><button class="btn sm" onclick="chatOpen()">💬 Apri la chat</button></div></div></div>
   <h2>✦ Estratti delle ultime pagine ${help('extract')}</h2>
   <div class="cards">${recent.map(fileCard).join('')}</div>
   <div class="grid2">
@@ -742,7 +757,7 @@ cliente(id){
 doc(id){
   const doc=docById(id);if(!doc)return VIEWS.file();
   if(doc.folder==='clienti'&&doc.c){setTimeout(()=>location.replace('#/cliente/'+doc.c));return {crumbs:'',html:''}}
-  return {crumbs:crumbsFor(doc),html:editorHTML(doc),after(){bindEditor(doc)}};
+  return {crumbs:crumbsFor(doc),html:editorHTML(doc),after(){bindEditor(doc);if(typeof pendingType!=='undefined'&&pendingType.has(doc.id)){pendingType.delete(doc.id);animateDoc(doc)}}};
 },
 file(){
   const groups=[...FOLDERS,['clienti','Clienti','🗂️']];
@@ -863,8 +878,8 @@ const ORBIT=`<svg width="150" height="84" viewBox="0 0 150 84" aria-hidden="true
 function openTour(i){closeSide();const s=TOUR[i];const html=`<div class="hero">${s.e==='orbit'?ORBIT:`<div style="font-size:52px">${s.e}</div>`}</div>
   <div class="inner"><div class="tourbody"><h3>${s.h}</h3><p>${s.p}</p></div>
   <div class="steps">${TOUR.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div>
-  <div class="mfoot"><button class="btn" onclick="${i?`openTour(${i-1})`:'closeTour()'}">${i?'Indietro':'Salta'}</button>
-  <button class="btn primary" onclick="${i<TOUR.length-1?`openTour(${i+1})`:'closeTour()'}">${i<TOUR.length-1?'Avanti':'Inizia'}</button></div></div>`;
+  <div class="mfoot"><button class="btn" onclick="${i===TOUR.length-1?'closeTour()':i?`openTour(${i-1})`:'closeTour()'}">${i===TOUR.length-1?'Esploro da solo':i?'Indietro':'Salta'}</button>
+  <button class="btn primary" onclick="${i<TOUR.length-1?`openTour(${i+1})`:'guideStart()'}">${i<TOUR.length-1?'Avanti':'▶ Fai la prova guidata'}</button></div></div>`;
   if($('#scrim').classList.contains('on')&&$('#scrim').dataset.tour){$('#modal').innerHTML=html}else openModal(html,true)}
 function closeTour(){try{localStorage.setItem('kore-tour','1')}catch(e){}closeModal()}
 
@@ -904,5 +919,6 @@ render(true);
 let seen=false;try{seen=localStorage.getItem('kore-tour')}catch(e){}
 if(!seen)openTour(0);
 </script>
+<script src="chat.js"></script>
 </body>
 </html>

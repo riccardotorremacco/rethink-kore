@@ -174,8 +174,7 @@ const MOBILE=()=>innerWidth<=900;
 function navTarget(key){if(!MOBILE())return $(`#nav a[data-r="${key}"]`);return $('#side').classList.contains('open')?$(`#nav a[data-r="${key}"]`):$('#menuBtn')}
 const navText=(name)=>()=>MOBILE()?`Toccate ☰ in alto a sinistra, poi «${name}».`:`Toccate «${name}» nel menu a sinistra.`;
 const GUIDE=[
- {go:'#/home',h:'Prova guidata · 2 minuti',p:'Una giornata tipo: Domenico racconta una call a Claude, Claude scrive le pagine, voi controllate e correggete. Questa volta fate voi: vi dico dove toccare.',next:'Iniziamo'},
- {target:'#fab',h:'Aprite la chat',p:'Toccate l\'icona in basso a destra. Claude è sempre lì, in ogni pagina.',
+ {go:'#/home',target:'#fab',h:'Aprite la chat',p:'Toccate l\'icona in basso a destra. Claude è sempre lì, in ogni pagina.',
   done:chatIsOpen,auto:()=>chatOpen()},
  {target:'#csend',before:async()=>{if(!chatIsOpen())chatOpen();await sleep(250);const ta=$('#cin');for(let i=0;i<=TOURMSG.length;i+=5){ta.value=TOURMSG.slice(0,i);autosize();await sleep(8)}ta.value=TOURMSG;autosize()},
   h:'Mandate il racconto della call',p:'Abbiamo scritto noi quello che Domenico direbbe dopo aver sentito Mario del Forno Bellucci. Toccate la freccia per inviarlo.',
@@ -209,7 +208,7 @@ const GUIDE=[
  {target:'.cards .fcard',h:'Fine del giro',p:'In Home ritrovate tutto: l\'estratto della pagina che avete scritto con Claude, le scadenze, le cose da confermare. Adesso provate voi: scrivete a Claude quello che volete.',next:'Fine'},
 ];
 function guideStart(){closeModal();closeSide();hidePops();guide.on=true;guide.i=-1;guide.ctx={};guide.busy=false;guideNext()}
-function guideEnd(){guide.on=false;clearInterval(gTimer);hideCoach();$('#spot').style.display='none';try{localStorage.setItem('kore-tour','1')}catch(e){}}
+function guideEnd(){guide.on=false;clearInterval(gTimer);hideCoach();$('#spot').style.display='none'}
 async function guideNext(){
   if(guide.busy||!guide.on)return;guide.busy=true;clearInterval(gTimer);
   guide.i++;if(guide.i>=GUIDE.length){guide.busy=false;return guideEnd()}

@@ -390,13 +390,99 @@ body.chat-open .dock{display:none}
   .dock{width:calc(100% - 20px)}
 }
 @media (prefers-reduced-motion:reduce){.rocket>span{animation:none;opacity:1;transform:none}}
+
+/* ===== Osservatorio: fuori dal satellite, cielo di notte ===== */
+.brand.oss,.dock2{display:none}
+body.outside .brand.sat,body.outside .dock:not(.dock2){display:none}
+body.outside .brand.oss{display:flex}
+body.outside .dock2{display:flex;width:min(330px,calc(100% - 24px))}
+body.chat-open .dock2{display:none!important}
+@media (min-width:1180px){body.outside.chat-open .dock2{display:flex!important;left:calc((100% - 390px)/2)}}
+.omark{background:linear-gradient(135deg,#2c2a5c,#4b3f8f)}
+body{transition:background-color .4s ease}
+body.outside{background:#13122b;color:#e9e8f5}
+body.outside::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.8;background-image:radial-gradient(1.3px 1.3px at 8% 14%,#fff,transparent 70%),radial-gradient(1px 1px at 22% 62%,#fffa,transparent 70%),radial-gradient(1.2px 1.2px at 37% 28%,#fffc,transparent 70%),radial-gradient(1px 1px at 51% 82%,#fff9,transparent 70%),radial-gradient(1.4px 1.4px at 66% 18%,#fff,transparent 70%),radial-gradient(1px 1px at 79% 48%,#fffa,transparent 70%),radial-gradient(1.2px 1.2px at 91% 76%,#fffc,transparent 70%),radial-gradient(1px 1px at 14% 90%,#fff8,transparent 70%),radial-gradient(1px 1px at 58% 44%,#fff8,transparent 70%),radial-gradient(1.2px 1.2px at 86% 8%,#fffb,transparent 70%);background-size:520px 520px}
+body.outside .app{position:relative;z-index:1}
+body.outside .top{background:rgba(19,18,43,.82);color:#a9a7cc}
+body.outside .brand{color:#fff}
+body.outside .brand small,body.outside .crumbs{color:#a9a7cc;border-color:rgba(255,255,255,.12)}
+body.outside .tbtn{color:#a9a7cc}body.outside .tbtn:hover{background:rgba(255,255,255,.08);color:#fff}
+body.outside #searchBtn,body.outside #meBtn{display:none}
+body.outside h1{color:#fff}
+body.outside .sub{color:#a9a7cc}
+body.outside h1 .help{background:transparent;border-color:rgba(255,255,255,.2);color:#a9a7cc}
+body.outside .dock{background:rgba(33,31,68,.82);box-shadow:0 10px 30px rgba(0,0,0,.4),0 0 0 .5px rgba(255,255,255,.08)}
+body.outside .dock a{color:#a9a7cc}body.outside .dock a:hover{color:#fff}
+body.outside .dock a.on{background:rgba(255,255,255,.1);color:#fff}
+body.outside .dock a.on .di{color:#ffcf8a}
+body.outside .chipsrow button{background:transparent;border-color:rgba(255,255,255,.16);color:#c9c7e6}
+body.outside .chipsrow button.on{background:#fff;border-color:#fff;color:#13122b}
+.ohero{display:flex;align-items:center;gap:18px;margin-bottom:6px}
+.ohero .sub{margin:0;max-width:620px}
+.otele{width:60px;height:60px;border-radius:18px;background:linear-gradient(135deg,#2c2a5c,#4b3f8f);color:#ffcf8a;display:grid;place-items:center;flex:none;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.oexample{display:inline-block;margin:16px 0 20px;font-size:12px;color:#ffcf8a;background:rgba(255,207,138,.1);border-radius:20px;padding:4px 12px}
+.ocard{display:block;background:#1f1d40;border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:20px 22px;color:#e9e8f5;text-decoration:none;transition:transform .15s,background .15s;min-width:0}
+.ocard:hover{background:#26244e;transform:translateY(-2px)}
+.ocard h3{margin:10px 0 6px;font-size:17px;line-height:1.35;color:#fff;letter-spacing:-.01em}
+.ocard p{margin:0;color:#b9b7d8;font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ocard.feat{padding:28px 30px;margin-bottom:16px;background:linear-gradient(135deg,#25225a,#1f1d40 60%);border-color:rgba(255,207,138,.18)}
+.ocard.feat h3{font-size:24px;margin-top:12px}
+.ocard.feat p{font-size:15.5px;-webkit-line-clamp:4}
+.olink{display:inline-block;margin-top:14px;color:#ffcf8a;font-weight:600;font-size:14px}
+.ogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.otype{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:20px;padding:2px 10px}
+.otype.t-n{background:rgba(143,182,255,.15);color:#9fc0ff}.otype.t-c{background:rgba(255,179,138,.15);color:#ffb88f}.otype.t-s{background:rgba(142,227,184,.15);color:#8ee3b8}
+.odate{font-size:12px;color:#8d8bb0}
+.oback{color:#a9a7cc;text-decoration:none;font-size:14px}.oback:hover{color:#fff}
+.otitle{font-size:32px;margin:12px 0 22px;max-width:760px;line-height:1.2}
+.olevels{display:inline-flex;gap:4px;background:rgba(255,255,255,.07);padding:4px;border-radius:14px;margin-bottom:22px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.olevels::-webkit-scrollbar{display:none}
+.olevels button{padding:7px 14px;border-radius:10px;color:#a9a7cc;font-weight:500;font-size:14px;white-space:nowrap;flex:none}
+.olevels button:hover{color:#fff}
+.olevels button.on{background:#fff;color:#13122b}
+.obody{max-width:720px;font-size:16.5px;line-height:1.7;color:#dddbf0}
+.obody p{margin:0 0 14px}
+.obody .obig{font-size:19px;line-height:1.6;color:#fff}
+.oqs{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.oq{text-align:left;background:#1f1d40;border:1px solid rgba(255,207,138,.25);color:#fff;border-radius:14px;padding:14px 16px;font-size:15px;transition:background .15s}
+.oq:hover{background:#2a2752}
+.onums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0;max-width:760px}
+.onums div{background:#1f1d40;border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:16px 18px}
+.onums b{display:block;font-size:26px;color:#ffcf8a;letter-spacing:-.02em;line-height:1.1}
+.onums span{display:block;font-size:13px;color:#b9b7d8;margin-top:6px;line-height:1.4}
+.opunto{max-width:720px;background:rgba(255,207,138,.08);border-left:3px solid #ffcf8a;border-radius:0 14px 14px 0;padding:14px 18px;color:#f3efe6;font-size:15.5px}
+.opunto .ok{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#ffcf8a;margin-bottom:4px}
+.oacts{margin:24px 0 10px}
+body.outside .btn:not(.primary){background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:#fff}
+body.outside .btn:not(.primary):hover{background:rgba(255,255,255,.14)}
+.chat,.modal,.pop{color:var(--text)}
+.onums b{white-space:nowrap}
+.ofonti{font-size:12.5px;color:#8d8bb0;max-width:720px}
+.osstease{display:flex;align-items:center;gap:18px;margin:20px 0 0;padding:20px 22px;border-radius:20px;text-decoration:none;color:#fff;background:#13122b radial-gradient(1px 1px at 20% 30%,#fff9,transparent 70%),radial-gradient(1.2px 1.2px at 70% 20%,#fffb,transparent 70%),radial-gradient(1px 1px at 85% 75%,#fff8,transparent 70%),radial-gradient(1px 1px at 45% 80%,#fff8,transparent 70%);box-shadow:var(--shadow-card);transition:transform .15s}
+.osstease:hover{transform:translateY(-2px)}
+.osstease .otele{width:52px;height:52px;border-radius:15px}
+.osstease .otele svg{width:26px;height:26px}
+.osstease .ot{min-width:0}
+.osstease small{display:block;color:#ffcf8a;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.osstease b{display:block;font-size:16.5px;margin:3px 0;line-height:1.35}
+.osstease .ot>span{display:block;color:#a9a7cc;font-size:13px}
+@media (max-width:640px){
+  .otitle{font-size:25px}
+  .ocard.feat{padding:22px}.ocard.feat h3{font-size:20px}
+  .onums{grid-template-columns:minmax(0,1fr)}
+  .onums div{display:flex;align-items:baseline;gap:12px}
+  .onums span{margin:0}
+  .obody .obig{font-size:17.5px}
+  .otele{width:50px;height:50px;border-radius:15px}
+  .ohero{align-items:flex-start}
+}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="chat.css?v=12">
+<link rel="stylesheet" href="chat.css?v=13">
 <script>
 /* aggiornamento automatico: se è uscita una versione nuova, il browser la carica invece di usare quella in memoria */
-const APP_V='12';
+const APP_V='13';
 fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();const u=new URL(location.href);
   if(v&&v!==APP_V&&u.searchParams.get('v')!==v){u.searchParams.set('v',v);location.replace(u.toString())}}).catch(()=>{});
 </script>
@@ -405,7 +491,8 @@ fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').
 
 <div class="app">
   <div class="top">
-    <a class="brand" href="#/home" aria-label="Home"><span class="mark">K</span><span class="bn"><b id="brandName">Kore</b><small>su Orbita</small></span></a>
+    <a class="brand oss" href="#/oss" aria-label="Osservatorio"><span class="mark omark"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 15.2 16.6 8.8l1.9 3.8-13.1 6.4z"/><path d="m16.6 8.8 3-1.5 1.9 3.8-3 1.5"/><path d="m10.5 15.6-3 5.4M11.6 15.1l3.1 5.9"/></svg></span><span class="bn"><b>Osservatorio</b><small>di ReThink</small></span></a>
+    <a class="brand sat" href="#/home" aria-label="Home"><span class="mark">K</span><span class="bn"><b id="brandName">Kore</b><small>su Orbita</small></span></a>
     <span class="crumbs" id="crumbs"></span>
     <span class="sp"></span>
     <span class="demo" title="Dati finti. Le modifiche si perdono quando chiudi o ricarichi la pagina.">DEMO</span>
@@ -426,6 +513,11 @@ fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').
   <button class="dneo" id="fab" aria-label="Parla con Neo"><span class="dav"><svg class="neo" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.2 9.2h19.6" stroke="#1d1b18" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M3 9.2h7.6v2.1a3.3 3.3 0 0 1-3.3 3.3H6.3A3.3 3.3 0 0 1 3 11.3z" fill="#1d1b18"/><path d="M13.4 9.2H21v2.1a3.3 3.3 0 0 1-3.3 3.3h-1A3.3 3.3 0 0 1 13.4 11.3z" fill="#1d1b18"/><path d="M4.6 10.4l1.6 0M15 10.4l1.6 0" stroke="#fff" stroke-width=".9" stroke-linecap="round" opacity=".7"/></svg></span><span class="lb">Neo</span></button>
   <a href="#/scadenze" data-r="agenda"><span class="di"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span class="lb">Agenda</span></a>
   <a href="#/file" data-r="brain"><span class="di"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="7" r="2.3"/><circle cx="18" cy="6" r="2.3"/><circle cx="12" cy="13" r="2.5"/><circle cx="6.5" cy="19" r="2"/><circle cx="18" cy="18.5" r="2"/><path d="M7.8 8.5l2.4 2.8M16.3 7.5l-2.8 3.6M10.4 14.9l-2.6 2.6M13.9 14.8l2.6 2.4"/></svg><span class="dcount" id="dcount"></span></span><span class="lb">Brain</span></a>
+</nav>
+<nav class="dock dock2" id="dock2" aria-label="Osservatorio">
+  <a href="#/home" data-r="sat"><span class="di"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9.5" y="9" width="5" height="6" rx="1"/><rect x="2" y="10" width="6" height="4" rx=".6"/><rect x="16" y="10" width="6" height="4" rx=".6"/><path d="M8 12h1.5M14.5 12H16M12 9V6.5M10.3 5.2h3.4"/></svg></span><span class="lb">Satellite</span></a>
+  <button class="dneo" onclick="chatOpen()" aria-label="Chiedi a Neo"><span class="dav"><svg class="neo" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.2 9.2h19.6" stroke="#1d1b18" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M3 9.2h7.6v2.1a3.3 3.3 0 0 1-3.3 3.3H6.3A3.3 3.3 0 0 1 3 11.3z" fill="#1d1b18"/><path d="M13.4 9.2H21v2.1a3.3 3.3 0 0 1-3.3 3.3h-1A3.3 3.3 0 0 1 13.4 11.3z" fill="#1d1b18"/><path d="M4.6 10.4l1.6 0M15 10.4l1.6 0" stroke="#fff" stroke-width=".9" stroke-linecap="round" opacity=".7"/></svg></span><span class="lb">Neo</span></button>
+  <a href="#/oss" data-r="oss" class="on"><span class="di"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 15.2 16.6 8.8l1.9 3.8-13.1 6.4z"/><path d="m16.6 8.8 3-1.5 1.9 3.8-3 1.5"/><path d="m10.5 15.6-3 5.4M11.6 15.1l3.1 5.9"/></svg></span><span class="lb">Novità</span></a>
 </nav>
 <div class="pop menu-pop" id="morePop"></div>
 <div class="splash" id="splash"><video src="assets/rethink-animato.mp4" poster="assets/rethink-logo-trasparente.png" autoplay muted loop playsinline aria-label="Logo ReThink"></video><p>Carico il satellite…</p></div>
@@ -450,7 +542,7 @@ const PEOPLE={D:{n:'Domenico'},L:{n:'Luca'},C:{n:'Neo'}};
 const STATI={attivo:['Attivo','green'],trattativa:['In trattativa','yellow'],nuovo:['Nuovo contatto','blue'],pausa:['In pausa','gray']};
 const SETTORI={Ristorazione:'orange',Retail:'purple',Fitness:'red',Food:'brown',Salute:'blue',Turismo:'green',Vino:'purple'};
 const COLS=[['idea','Idea','gray'],['lavoro','In lavorazione','blue'],['approva','Da approvare','yellow'],['prog','Programmato','purple'],['pub','Pubblicato','green']];
-const FOLDERS=[['agenzia','Agenzia','🏢'],['riunioni','Riunioni','👥']];
+const FOLDERS=[['agenzia','Agenzia','🏢'],['riunioni','Riunioni','👥'],['osservatorio','Dall\'Osservatorio','🔭']];
 let _id=1000;const uid=()=>'b'+(++_id)+Math.random().toString(36).slice(2,6);
 const B=(type,text,who='D',o='ut',extra={})=>({id:uid(),type,text,who,o,...extra});
 
@@ -572,6 +664,7 @@ const HELP={
  scadenze:['Scadenze','Le cose da fare con una data. Le create qui, o le crea Neo mentre gli parlate («ricordami di mandare il piano a Giulia venerdì»).'],
  calendario:['Calendario','Shooting, call e appuntamenti del mese. Sul telefono diventa un elenco giorno per giorno.'],
  piano:['Piano editoriale','I contenuti di tutti i clienti, divisi per stato. Trascina una scheda per cambiarle stato; sul telefono usa il menù sotto la scheda.'],
+ oss:['Osservatorio','Il posto fuori dal satellite: notizie, confronti e guide di ReThink su AI e strumenti digitali. Ogni pezzo si legge a livelli, si chiede a Neo cosa vuol dire per voi, e si porta nel Brain con un tocco.'],
  memoria:['Ricordi','Decisioni, cosa ha funzionato, com\'è ogni cliente. Molte righe sono estratte dalle pagine: cliccando la fonte risali a dove sono nate.'],
  conferma:['Da controllare','Righe che Neo ha dedotto ma che nessuno ha detto. Restano arancioni finché una persona non le conferma o le corregge.'],
  registro:['Registro','Una riga per ogni sessione di lavoro con Neo. Si divide per mese, così non diventa infinito.'],
@@ -630,10 +723,10 @@ let lastY=0;addEventListener('scroll',()=>{const y=scrollY,d=$('#dock');if(typeo
   if(y>lastY+6&&y>80)d.classList.add('mini');else if(y<lastY-6||y<80)d.classList.remove('mini');lastY=y},{passive:true});
 /* menu ⋯ */
 function openMore(btn){const m=$('#morePop');
-  const it=[['demo','🐇','Segui il coniglio bianco','Demo guidata · 2 minuti'],['intro','📖','Introduzione','Cos\'è Orbita, in tre schede'],['settings','⚙️','Impostazioni','Logo, colori, nome dell\'assistente'],['reset','↺','Ricomincia da capo','Torna ai dati di esempio']];
+  const it=[document.body.classList.contains('outside')?['sat','🛰️','Torna al satellite','I clienti, l\'agenda e il Brain di '+$('#brandName').textContent]:['oss','🔭','Osservatorio','Esci dal satellite: notizie e guide di ReThink'],['demo','🐇','Segui il coniglio bianco','Demo guidata · 2 minuti'],['intro','📖','Introduzione','Cos\'è Orbita, in tre schede'],['settings','⚙️','Impostazioni','Logo, colori, nome dell\'assistente'],['reset','↺','Ricomincia da capo','Torna ai dati di esempio']];
   m.innerHTML=it.map(([k,ic,n,d])=>`<button class="mi" data-k="${k}"><span class="mic">${ic}</span><span>${n}<small>${d}</small></span></button>`).join('')+'<div class="powered"><span>con</span><img src="assets/rethink-logo-senza-sfondo.svg" alt="ReThink" height="24"></div>';
   m.style.display='block';place(m,btn.getBoundingClientRect());
-  $$('#morePop .mi').forEach(x=>x.onclick=e=>{e.stopPropagation();m.style.display='none';({demo:guideStart,intro:()=>openTour(0),settings:openSettings,reset:resetDemo})[x.dataset.k]()})}
+  $$('#morePop .mi').forEach(x=>x.onclick=e=>{e.stopPropagation();m.style.display='none';({oss:()=>{location.hash='#/oss'},sat:()=>{location.hash='#/home'},demo:guideStart,intro:()=>openTour(0),settings:openSettings,reset:resetDemo})[x.dataset.k]()})}
 $('#moreBtn').onclick=e=>{e.stopPropagation();const m=$('#morePop');if(m.style.display==='block'){m.style.display='none';return}openMore(e.currentTarget)};
 /* impostazioni finte: mostrano che il satellite si brandizza */
 const SW=[['#5b54e8','#eeedfd'],['#e0592a','#fdeee6'],['#1f8a70','#e3f4ee'],['#2b2926','#efedea'],['#d4357a','#fce8f1']];
@@ -818,6 +911,109 @@ function newDoc(folder){const d={id:'pagina-'+Date.now(),folder,icon:'📄',titl
 /* VISTE */
 function fileCard(d){const href=d.folder==='clienti'&&d.c?'#/cliente/'+d.c:'#/doc/'+d.id;const ded=d.blocks.filter(b=>b.o==='ded').length;
   return `<a class="fcard" href="${href}"><div class="ft"><span class="fi">${d.icon}</span><span>${esc(d.title||'Senza titolo')}</span></div><div class="fe">${d.extract?esc(d.extract.t):'<span style="color:var(--faint)">Ancora nessun riassunto.</span>'}</div><div class="fm">${PEOPLE[d.by].n} · ${fd(d.updated)}${ded?` · <span style="color:var(--orange-t)">${ded} da controllare</span>`:''}</div></a>`}
+const ICON_TELE='<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 15.2 16.6 8.8l1.9 3.8-13.1 6.4z"/><path d="m16.6 8.8 3-1.5 1.9 3.8-3 1.5"/><path d="m10.5 15.6-3 5.4M11.6 15.1l3.1 5.9"/></svg>';
+/* OSSERVATORIO — fuori dal satellite. Pezzi D'ESEMPIO: titoli, numeri e fonti
+   sono inventati per mostrare il formato; nessuna azienda reale citata. */
+const OSS=[
+ {id:'ai-risponde-ai-clienti',tipo:'notizia',d:'2026-11-30',titolo:'Le piccole imprese iniziano a usare l\'AI per rispondere ai clienti',
+  breve:'Sempre più negozi e ristoranti usano un assistente AI per rispondere a messaggi e recensioni. Chi lo fa risponde prima, ma il tono va controllato.',
+  quadro:'Fino a un anno fa rispondere ai messaggi era un lavoro a mano, spesso fatto la sera. Oggi molti strumenti che le imprese usano già propongono una risposta scritta dall\'AI: il titolare la legge, la ritocca e la manda. Il vantaggio è la velocità. Il rischio è sembrare tutti uguali: le risposte generiche si riconoscono, e un cliente che si sente trattato da un robot non torna.',
+  appro:['Cosa cambia in pratica: il tempo di risposta scende da ore a minuti, soprattutto fuori orario. Le recensioni negative ricevono una risposta più spesso, perché scriverla costa meno fatica.','Dove si sbaglia: chi lascia rispondere l\'assistente senza rileggere. Le risposte sono corrette ma piatte, e a volte promettono cose che il locale non fa.','Cosa serve davvero: un tono di voce scritto bene, con esempi veri del titolare. È quello che rende la risposta riconoscibile.'],
+  numeri:[['1 su 3','piccole imprese del campione prova un assistente per i messaggi'],['−60%','tempo medio di risposta per chi lo usa'],['4 su 10','risposte ancora ritoccate a mano']],
+  punto:'Per un\'agenzia è un servizio da vendere, e non è il software: è il tono di voce del cliente messo per iscritto, così l\'assistente risponde come lui.',
+  neo:[['Cosa vuol dire per i nostri clienti?','Guardando il vostro satellite: Trattoria Il Cortile e Bar Centrale sono i clienti della ristorazione, ed è lì che arrivano più messaggi. Nei Ricordi c\'è che Giulia vuole vedere tutto prima che esca: per lei proporrei risposte suggerite, mai automatiche. Bar Centrale invece potrebbe partire subito, con le domande più frequenti sull\'aperitivo.'],['Spiegamelo in due righe','I locali usano l\'AI per rispondere prima ai messaggi. Funziona se il tono è il loro: lì c\'è il lavoro per un\'agenzia.']]},
+ {id:'reel-battono-foto',tipo:'notizia',d:'2026-11-28',titolo:'I video brevi superano le foto anche per i ristoranti di quartiere',
+  breve:'Nei profili di piccoli locali i reel portano più interazioni delle foto, anche con pochi follower. Contano i primi secondi, non la qualità della videocamera.',
+  quadro:'Si pensava che i video servissero solo ai grandi marchi. I dati dei profili piccoli dicono il contrario: un reel girato col telefono, se mostra persone e gesti, viene visto da più gente di una bella foto del piatto. Il motivo è semplice: le piattaforme spingono i video, e i video raccontano chi c\'è dietro.',
+  appro:['Cosa funziona: mani al lavoro, la cucina che si accende, il titolare che parla. Le inquadrature perfette contano poco.','Cosa non funziona: lo spot con la musica di repertorio e il logo all\'inizio. Si scorre via.','Il formato che regge: 10-20 secondi, sottotitoli sempre, perché la maggior parte guarda senza audio.'],
+  numeri:[['2,4×','interazioni dei reel rispetto alle foto'],['15 s','durata che funziona meglio'],['7 su 10','reel guardati senza audio']],
+  punto:'Il video non è più un extra da preventivo: è il formato base. Il valore dell\'agenzia sta nel sapere cosa raccontare, non nel montaggio.',
+  neo:[['Quali clienti dovrebbero fare più reel?','Forno Bellucci lo sa già: nei Ricordi c\'è che i reel girati all\'alba fanno circa 3 volte le visualizzazioni. Il Cortile nel piano ha un carosello e una storia, nessun reel: con Giulia che vuole raccontare la cucina, un reel dello chef al lavoro è la prova più semplice. Ottica Marini non ha video nel piano.'],['Spiegamelo in due righe','Anche per i locali piccoli i video brevi rendono più delle foto. Conta mostrare persone e gesti, non la qualità.']]},
+ {id:'post-ai-gratis',tipo:'notizia',d:'2026-11-26',titolo:'Scrivere post con l\'AI diventa gratis nei piani base dei social',
+  breve:'Le principali piattaforme offrono gratis un assistente che scrive didascalie e risposte. Scrivere un post costa meno: farlo diverso dagli altri costa di più.',
+  quadro:'Quello che prima era un servizio a pagamento ora è un pulsante dentro l\'app. Chiunque può farsi scrivere una didascalia in un secondo. Per le agenzie è una cattiva notizia solo se vendevano testi a peso. Per chi vende strategia, è una buona notizia: il cliente capisce che il testo non basta.',
+  appro:['Per il cliente: scrive da solo i post di tutti i giorni, risparmia.','Per l\'agenzia: il lavoro si sposta sul piano, sulle idee e sul tono, che lo strumento gratis non conosce.','Il rischio comune: profili pieni di testi simili. Distinguersi diventa il vero servizio.'],
+  numeri:[['0 €','costo dell\'assistente nei piani base'],['3 s','per una didascalia'],['+40%','post pubblicati da chi lo usa']],
+  punto:'Smettete di vendere testi e vendete il piano: cosa dire, quando e perché. È quello che un pulsante gratis non fa.',
+  neo:[['Cosa vuol dire per i nostri pacchetti?','Nella pagina Pacchetti il Social base è «2 post a settimana + storie»: è la parte che i clienti possono farsi da soli. Social + shooting e Campagna reggono meglio, perché contengono idee e foto vere. Proporrei di raccontare il Social base come piano, non come numero di post.']]},
+ {id:'tre-modi-assistente-agenzia',tipo:'confronto',d:'2026-11-25',titolo:'Tre modi di usare un assistente AI in agenzia: quanto costa, quanto rende',
+  breve:'Abbonamenti sparsi, un account di squadra, o un assistente collegato ai file dell\'agenzia. Il terzo costa poco di più e ricorda tutto.',
+  quadro:'Molte agenzie usano già l\'AI, ma ognuno col suo account: le conversazioni restano nel telefono di chi le ha fatte. Un account di squadra mette ordine nei costi, non nella memoria. Collegare l\'assistente ai file dell\'agenzia è il passo che fa la differenza: quello che si decide resta, e chi arriva dopo lo ritrova.',
+  appro:['Abbonamenti sparsi: costo basso, nessuna memoria comune, ognuno rifà lo stesso lavoro.','Account di squadra: costi chiari e controllo, ma ogni conversazione riparte da zero.','Assistente sui file dell\'agenzia: legge clienti, decisioni e piani; costa poco di più e il valore cresce col tempo.'],
+  numeri:[['A','abbonamenti sparsi · memoria: nessuna'],['B','account di squadra · memoria: per conversazione'],['C','collegato ai file · memoria: di tutta l\'agenzia']],
+  punto:'È il motivo per cui esiste Orbita: il punto non è avere l\'AI, è che l\'AI ricordi quello che l\'agenzia sa.',
+  neo:[['Noi a che punto siamo?','Siete già sulla strada C: il vostro satellite tiene clienti, pagine e ricordi, e io li leggo tutti. Quello che manca è l\'abitudine: alcune mie ipotesi aspettano ancora una conferma in «Da controllare».']]},
+ {id:'reel-a-mano-app-ai',tipo:'confronto',d:'2026-11-20',titolo:'Fare un reel: a mano, con un\'app o con l\'AI',
+  breve:'Tre strade per lo stesso reel di 15 secondi. L\'AI accorcia il montaggio, non le riprese: girare resta il lavoro vero.',
+  quadro:'Montare a mano dà il controllo completo e costa tempo. Le app con i modelli pronti velocizzano, ma i reel si somigliano. L\'AI che taglia, sottotitola e propone il ritmo fa risparmiare di più: resta da girare il materiale giusto, ed è lì che serve qualcuno che sappia cosa raccontare.',
+  appro:['A mano: 2-3 ore per reel, risultato unico.','App con modelli: 40 minuti, stile riconoscibile ma comune.','Montaggio con l\'AI: 15 minuti di revisione, le riprese restano uguali.'],
+  numeri:[['2-3 h','a mano'],['40 min','con un\'app'],['15 min','con l\'AI, più la revisione']],
+  punto:'Il tempo risparmiato nel montaggio va speso nelle riprese: è lì che un reel diventa del cliente e non di tutti.',
+  neo:[['Quanto risparmieremmo con Bellucci?','Nel piano di dicembre per Forno Bellucci c\'è il reel «il forno alle 5». Con il montaggio assistito passereste da 2-3 ore a una ventina di minuti, e lo shooting del 10 dicembre resta com\'è.']]},
+ {id:'impresa-su-assistente-5-passi',tipo:'strumento',d:'2026-11-18',titolo:'Come mettere la tua impresa su un assistente AI, in 5 passi',
+  breve:'Una guida per titolari: cosa scrivere, cosa caricare e cosa non fare. Un\'ora di lavoro per avere un assistente che conosce davvero la tua attività.',
+  quadro:'Un assistente AI risponde bene solo se sa chi sei. La guida parte da lì: una pagina che descrive l\'impresa, le domande che fanno i clienti, i prezzi che si possono dire e quelli no. Poi si prova con domande vere e si corregge. Non serve un tecnico: serve un\'ora e la voglia di scrivere come si parla.',
+  appro:['1. Scrivi chi sei in 10 righe: cosa fai, per chi, come lo dici.','2. Elenca le 15 domande che i clienti fanno più spesso, con la tua risposta.','3. Decidi cosa l\'assistente non deve mai dire: prezzi, promesse, dati personali.','4. Provalo con 10 domande vere e correggi le risposte che non ti somigliano.','5. Rileggi ogni mese: l\'impresa cambia, l\'assistente deve saperlo.'],
+  numeri:[['1 h','per la prima versione'],['15','domande da preparare'],['ogni mese','la rilettura']],
+  punto:'Questi cinque passi sono il nostro metodo in piccolo: prima si scrive chi sei, poi si accende la tecnologia.',
+  neo:[['Possiamo farlo per un nostro cliente?','Sì, e il materiale c\'è già: la pagina di Trattoria Il Cortile ha «Chi sono», «Cosa vogliono» e «Come lavorarci». Mancano le 15 domande dei clienti: le preparo come bozza da far confermare a Giulia?']]},
+];
+const OTIPI={notizia:['Notizia','n'],confronto:['Confronto','c'],strumento:['Guida','s']};
+const LIVELLI=[['breve','In breve'],['quadro','Il quadro'],['appro','Approfondimento'],['neo','Chiedi a Neo']];
+let ossFilter='tutto',ossLevel={},ossSaved=new Set();
+const ossById=id=>OSS.find(p=>p.id===id);
+const otype=p=>`<span class="otype t-${OTIPI[p.tipo][1]}">${OTIPI[p.tipo][0]}</span>`;
+function ossCard(p,big){return `<a class="ocard ${big?'feat':''}" href="#/oss/${p.id}"><div class="row" style="gap:8px">${otype(p)}<span class="odate">${fd(p.d)}</span>${ossSaved.has(p.id)?'<span class="odate">· nel Brain ✓</span>':''}</div><h3>${esc(p.titolo)}</h3><p>${esc(p.breve)}</p>${big?'<span class="olink">Leggi in 30 secondi →</span>':''}</a>`}
+function ossFeed(){
+  const list=OSS.filter(p=>ossFilter==='tutto'||p.tipo===ossFilter);
+  return {crumbs:'Osservatorio',html:`
+  <div class="ohero"><div class="otele">${ICON_TELE}</div><div><h1>Osservatorio ${help('oss')}</h1><p class="sub">Fuori dal satellite: notizie, confronti e guide su AI e strumenti digitali, spiegati semplici. Di ReThink.</p></div></div>
+  <div class="oexample">Pezzi di esempio: titoli e numeri inventati per mostrare il formato.</div>
+  <div class="chipsrow" id="ofil">${[['tutto','Tutto'],['notizia','Notizie'],['confronto','Confronti'],['strumento','Guide']].map(([k,l])=>`<button class="${k===ossFilter?'on':''}" data-k="${k}">${l}</button>`).join('')}</div>
+  ${list.length?ossCard(list[0],true):''}
+  <div class="ogrid">${list.slice(1).map(p=>ossCard(p)).join('')}</div>`,
+  after(){$$('#ofil button').forEach(b=>b.onclick=()=>{ossFilter=b.dataset.k;render()})}};
+}
+function ossArticle(p){
+  const lv=ossLevel[p.id]||'breve';
+  const body={breve:`<p class="obig">${esc(p.breve)}</p>`,
+    quadro:`<p class="obig">${esc(p.quadro)}</p>`,
+    appro:p.appro.map(x=>`<p>${esc(x)}</p>`).join(''),
+    neo:`<p>Neo legge il pezzo con gli occhi del vostro satellite: clienti, ricordi, piano.</p><div class="oqs">${p.neo.map(([q],i)=>`<button class="oq" data-i="${i}">🕶️ ${esc(q)}</button>`).join('')}</div>`}[lv];
+  return {crumbs:`<a href="#/oss">Osservatorio</a> / ${OTIPI[p.tipo][0]}`,html:`
+  <a class="oback" href="#/oss">← Tutti i pezzi</a>
+  <div class="row" style="gap:8px;margin-top:18px">${otype(p)}<span class="odate">${fd(p.d)} · pezzo di esempio</span></div>
+  <h1 class="otitle">${esc(p.titolo)}</h1>
+  <nav class="olevels" id="olev">${LIVELLI.map(([k,l])=>`<button class="${k===lv?'on':''}" data-k="${k}">${l}</button>`).join('')}</nav>
+  <div class="obody">${body}</div>
+  <div class="onums">${p.numeri.map(([n,l])=>`<div><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join('')}</div>
+  ${lv!=='breve'?`<div class="opunto"><div class="ok">Il punto di ReThink</div>${esc(p.punto)}</div>`:''}
+  <div class="row oacts">${ossSaved.has(p.id)?`<a class="btn" href="#/doc/oss-${p.id}">✓ Nel Brain · Apri</a>`:`<button class="btn primary" id="osave">＋ Porta nel Brain</button>`}<button class="btn" id="oask">🕶️ Chiedi a Neo</button></div>
+  <p class="ofonti">Fonti: in questo esempio non ci sono. Nel prodotto ogni pezzo ha almeno due fonti con la data.</p>`,
+  after(){
+    $$('#olev button').forEach(b=>b.onclick=()=>{ossLevel[p.id]=b.dataset.k;render()});
+    $$('.oq').forEach(b=>b.onclick=()=>ossAsk(p,+b.dataset.i));
+    $('#oask').onclick=()=>chatOpen();
+    const sv=$('#osave');if(sv)sv.onclick=()=>ossSave(p);
+  }};
+}
+function ossAsk(p,i){const [q,a]=p.neo[i];chatOpen();if(chat.busy)return;$('#cin').value=q;send(q)}
+function ossSave(p){
+  const d={id:'oss-'+p.id,folder:'osservatorio',icon:'🔭',title:p.titolo,updated:TODAY_S,by:S.me,extract:{t:p.breve,d:TODAY_S},
+    blocks:[B('callout',`Dall'Osservatorio di ReThink · ${fd(p.d)}`,S.me),B('p',p.quadro,S.me),B('h2','I numeri',S.me),...p.numeri.map(([n,l])=>B('li',`${n}: ${l}`,S.me)),B('h2','Il punto di ReThink',S.me),B('p',p.punto,S.me),B('h2','Cosa ne facciamo noi',S.me),B('p','',S.me)]};
+  S.docs.push(d);ossSaved.add(p.id);logLine(`Dall'Osservatorio: portato nel Brain «${p.titolo}».`);save();
+  toast(`🕶️ Neo: «Ora lo so.» Il pezzo è nel <a href="#/doc/${d.id}" style="color:#fff">Brain</a>, tra le pagine.`);render()}
+/* Neo dentro l'Osservatorio */
+const ossNow=()=>{const [,r,arg]=(location.hash||'').split('/');return r==='oss'?(arg?ossById(arg)||'feed':'feed'):null};
+function ossChips(){const o=ossNow();if(!o)return null;
+  if(o==='feed')return [['🔭 Cosa c\'è di nuovo?','Cosa c\'è di nuovo nell\'Osservatorio?'],['🧭 Cosa conviene leggere a noi?','Quale pezzo conviene leggere a noi?']];
+  return o.neo.map(([q])=>['🕶️ '+q,q])}
+function ossReply(text){const o=ossNow();if(!o)return null;const t=text.toLowerCase();
+  if(o!=='feed'){const hit=o.neo.find(([q])=>q.toLowerCase()===t);if(hit)return {t:hit[1],refresh:false}}
+  if(/nuovo|novit/.test(t))return {t:'Questa settimana nell\'Osservatorio:\n'+OSS.slice(0,3).map(p=>'• '+p.titolo).join('\n'),acts:OSS.slice(0,3).map(p=>({ic:'🔭',t:p.titolo,s:OTIPI[p.tipo][0]+' · '+fd(p.d),href:'#/oss/'+p.id})),refresh:false};
+  if(/conviene|leggere|noi/.test(t)){const p=ossById('reel-battono-foto');return {t:'Per voi il più utile è quello sui reel: Forno Bellucci lo conferma già nei Ricordi, e Il Cortile non ha ancora video nel piano.',acts:[{ic:'🔭',t:p.titolo,s:'Notizia · '+fd(p.d),href:'#/oss/'+p.id}],refresh:false}}
+  return null}
+
 const AG=[['scadenze','Lista'],['calendario','Mese']];
 const BR=[['file','Pagine'],['piano','Piano editoriale'],['memoria','Ricordi'],['conferma','Da controllare'],['registro','Registro']];
 function secHead(title,sub,items,cur,hk){const n=pendingN();return `<h1>${title} ${help(hk)}</h1><p class="sub">${sub}</p><nav class="tabs subnav" id="subnav">${items.map(([k,l])=>`<a href="#/${k}" data-r="${k}" class="${k===cur?'on':''}">${l}${k==='conferma'&&n?`<span class="cnt">${n}</span>`:''}</a>`).join('')}</nav>`}
@@ -847,6 +1043,7 @@ home(){
     <div class="box">${boxH('🕶️','c','Neo chiede conferma',n?`<a class="more" href="#/conferma">Tutte (${n}) →</a>`:'')}
       ${pend.slice(0,2).map(m=>memLine(m,true)).join('')||'<div class="empty">Niente da controllare. Ogni riga ha una persona dietro.</div>'}</div>
   </div>
+  <a class="osstease" href="#/oss"><span class="otele">${ICON_TELE}</span><span class="ot"><small>Dall'Osservatorio · fuori dal satellite</small><b>${esc(OSS[0].titolo)}</b><span>${OSS.length} pezzi tra notizie, confronti e guide · esci a guardare →</span></span></a>
   <h2>Pagine aggiornate di recente</h2>
   <div class="cards">${recent.map(fileCard).join('')}</div>`};
 },
@@ -902,7 +1099,7 @@ file(){
   return {crumbs:BRC('file'),html:`
   ${brainHead('file','files')}
   <p class="sub2">Si scrivono come in Notion. Le scrivete voi, le scrive Neo.</p>
-  ${groups.map(([k,n,ic])=>{const ds=S.docs.filter(d=>d.folder===k);return ds.length?`<h2>${ic} ${n}${k!=='clienti'?`<button class="btn sm ghost" style="margin-left:auto" onclick="newDoc('${k}')">＋ Nuova pagina</button>`:''}</h2><div class="cards">${ds.map(fileCard).join('')}</div>`:''}).join('')}`};
+  ${groups.map(([k,n,ic])=>{const ds=S.docs.filter(d=>d.folder===k);return ds.length?`<h2>${ic} ${n}${k!=='clienti'&&k!=='osservatorio'?`<button class="btn sm ghost" style="margin-left:auto" onclick="newDoc('${k}')">＋ Nuova pagina</button>`:''}</h2><div class="cards">${ds.map(fileCard).join('')}</div>`:''}).join('')}`};
 },
 scadenze(){
   const open=S.tasks.filter(t=>!t.done).sort((a,b)=>a.d.localeCompare(b.d));
@@ -1039,7 +1236,8 @@ function curKey(){const [,r='home',arg]=(location.hash||'#/home').split('/');ret
 let lastHash=null;
 function render(force){
   const [,r='home',arg]=(location.hash||'#/home').split('/');
-  const v=r==='cliente'?VIEWS.cliente(arg):r==='doc'?VIEWS.doc(arg):(VIEWS[r]||VIEWS.home)();
+  const v=r==='cliente'?VIEWS.cliente(arg):r==='doc'?VIEWS.doc(arg):r==='oss'?(arg&&ossById(arg)?ossArticle(ossById(arg)):ossFeed()):(VIEWS[r]||VIEWS.home)();
+  document.body.classList.toggle('outside',r==='oss');
   if(!v.html)return;
   const changed=force===true||lastHash!==location.hash;const y=scrollY;
   closeSlash();hidePops();
@@ -1055,6 +1253,6 @@ addEventListener('hashchange',()=>{closeSide();closeModal();render()});
 render(true);
 setTimeout(()=>{$('#splash').classList.add('off');if(!(typeof guide!=='undefined'&&guide.on))openTour(0)},1100);
 </script>
-<script src="chat.js?v=12"></script>
+<script src="chat.js?v=13"></script>
 </body>
 </html>

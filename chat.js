@@ -27,6 +27,8 @@ const actHTML=a=>`<a class="act" href="${a.href}"><span class="ai">${a.ic}</span
 function drawChat(){$('#cmsgs').innerHTML=chat.msgs.map(msgHTML).join('');scrollChat()}
 const scrollChat=()=>{const m=$('#cmsgs');m.scrollTop=m.scrollHeight};
 function drawChips(){
+  const oc=typeof ossChips==='function'&&ossChips();
+  if(oc){$('#chips').innerHTML=oc.map(([l,x])=>`<button class="chip" data-t="${esc(x)}">${esc(l)}</button>`).join('');$$('#chips .chip').forEach(b=>b.onclick=()=>{if(chat.busy)return;send(b.dataset.t)});return}
   const d=viewDoc(),c=viewClient();const chips=[];
   if(!S.docs.some(x=>x.c==='bellucci'&&x.id.startsWith('call-')))chips.push(['☎️ Racconta una call',TOURMSG]);
   if(d)chips.push(['🕶️ Riassumi questa pagina','Riassumi questa pagina']);
@@ -78,6 +80,7 @@ const DED={bellucci:'Mario sembra più sciolto davanti alla camera quando raccon
   cortile:'Giulia ragiona a lungo termine: le proposte che parlano di clienti che tornano la convincono più di quelle sui numeri di una sera.'};
 
 function claudeReply(text){
+  const o=typeof ossReply==='function'&&ossReply(text);if(o)return o;
   const t=text.toLowerCase();const c=findClient(text);
   if(/nuovo cliente/.test(t))return intentNewClient(text);
   if(c&&/(ho sentito|ho chiamato|call|chiamat|incontrat|parlato con|sentito)/.test(t))return intentCall(text,c);

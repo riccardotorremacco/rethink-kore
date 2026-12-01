@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kore · CRM–second brain — prototipo ReThink</title>
 <meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="assets/rethink-logo-trasparente.png">
 <style>
 :root{
   --bg:#ffffff; --side:#f7f7f5; --hover:#efefed; --text:#37352f; --muted:#787774; --faint:#acaba9;
@@ -260,10 +261,10 @@ pre.file{background:#f7f6f3;border-radius:var(--radius);padding:14px 16px;font:1
   .t-h2 .bt{font-size:20px}
 }
 </style>
-<link rel="stylesheet" href="chat.css?v=8">
+<link rel="stylesheet" href="chat.css?v=9">
 <script>
 /* aggiornamento automatico: se è uscita una versione nuova, il browser la carica invece di usare quella in memoria */
-const APP_V='8';
+const APP_V='9';
 fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();const u=new URL(location.href);
   if(v&&v!==APP_V&&u.searchParams.get('v')!==v){u.searchParams.set('v',v);location.replace(u.toString())}}).catch(()=>{});
 </script>
@@ -283,14 +284,7 @@ fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').
     <button onclick="guideStart()"><span class="ic">▶</span><span class="lbl">Demo guidata</span></button>
     <button onclick="openTour(0)"><span class="ic">？</span><span class="lbl">Introduzione alla piattaforma</span></button>
     <button onclick="resetDemo()"><span class="ic">↺</span><span class="lbl">Ripristina i dati iniziali</span></button>
-    <div class="powered">
-      <svg width="44" height="22" viewBox="0 0 44 22" aria-hidden="true">
-        <ellipse cx="22" cy="11" rx="20" ry="6" fill="none" stroke="#37352f" stroke-width="1" transform="rotate(-18 22 11)"/>
-        <g transform="rotate(-18 22 11)"><circle r="2.4" fill="#37352f"><animateMotion dur="6s" repeatCount="indefinite" path="M2,11 a20,6 0 1,0 40,0 a20,6 0 1,0 -40,0"/></circle></g>
-        <circle cx="22" cy="11" r="5" fill="#f1f1ef" stroke="#37352f" stroke-width="1"/>
-      </svg>
-      <span>con <b style="color:var(--text)">ReThink</b></span>
-    </div>
+    <div class="powered"><span>con</span><img src="assets/rethink-logo-senza-sfondo.svg" alt="ReThink" height="34" style="display:block"></div>
   </div>
 </aside>
 <div class="shade" id="shade"></div>
@@ -875,12 +869,8 @@ const TOUR=[
  {e:'💬',h:'Voi raccontate, Claude scrive',p:'Raccontate a Claude una call o un\'idea, dalla chat in basso a destra. Lui scrive la pagina, crea la scadenza, annota la decisione. Ogni riga porta il nome di chi l\'ha scritta, e quello che Claude <b>deduce</b> resta arancione finché uno di voi non lo conferma.'},
  {e:'▶',h:'Demo guidata · 2 minuti',p:'Vi guidiamo passo passo: aprite la chat, mandate il racconto di una call e guardate Claude scrivere la pagina. Poi la correggete voi. Toccate voi, noi vi diciamo dove. Se preferite guardare, attivate la <b>modalità auto</b>: la demo va avanti da sola e potete metterla in pausa.<br><br><span class="pill c-yellow">Prototipo con dati finti: ricaricando la pagina si riparte da zero.</span>'},
 ];
-const ORBIT=`<svg width="150" height="84" viewBox="0 0 150 84" aria-hidden="true"><circle cx="75" cy="42" r="26" fill="#f1f1ef"/>
- <ellipse cx="75" cy="42" rx="68" ry="18" fill="none" stroke="#37352f" stroke-width="1.2" transform="rotate(-16 75 42)"/>
- <g transform="rotate(-16 75 42)"><circle r="5" fill="#37352f"><animateMotion dur="5s" repeatCount="indefinite" path="M7,42 a68,18 0 1,0 136,0 a68,18 0 1,0 -136,0"/></circle>
- <circle r="3.5" fill="#37352f"><animateMotion dur="5s" begin="-2.5s" repeatCount="indefinite" path="M7,42 a68,18 0 1,0 136,0 a68,18 0 1,0 -136,0"/></circle></g>
- <text x="75" y="48" text-anchor="middle" font-family="ui-sans-serif,-apple-system,Segoe UI,Helvetica,Arial" font-weight="700" font-size="18" fill="#191919">ReThink</text></svg>`;
-function openTour(i){closeSide();const s=TOUR[i];const last=i===TOUR.length-1;const html=`<div class="hero">${s.e==='orbit'?ORBIT:`<div style="font-size:52px">${s.e}</div>`}</div>
+const ORBIT=`<video src="assets/rethink-animato.mp4" poster="assets/rethink-logo-trasparente.png" autoplay muted loop playsinline style="height:112px;display:block" aria-label="Logo ReThink animato"></video>`;
+function openTour(i){closeSide();const s=TOUR[i];const last=i===TOUR.length-1;const html=`<div class="hero" style="${s.e==='orbit'?'background:#fff;height:130px':''}">${s.e==='orbit'?ORBIT:`<div style="font-size:52px">${s.e}</div>`}</div>
   <div class="inner"><div class="tourbody"><h3>${s.h}</h3><p>${s.p}</p></div>
   <div class="steps">${TOUR.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div>
   <div class="mfoot"><button class="btn" onclick="closeTour()">Salta l'introduzione</button><div class="row">${i?`<button class="btn" onclick="openTour(${i-1})">Indietro</button>`:''}
@@ -923,6 +913,6 @@ addEventListener('hashchange',()=>{closeSide();closeModal();render()});
 render(true);
 openTour(0);
 </script>
-<script src="chat.js?v=8"></script>
+<script src="chat.js?v=9"></script>
 </body>
 </html>

@@ -585,7 +585,8 @@ h2{font-weight:700;letter-spacing:-.02em}
 .box,.tile,.fcard,.fact,.callout,.paper,.card{box-shadow:none!important;border:1px solid var(--line)}
 .tile:hover,.fcard:hover{transform:none;border-color:#111;box-shadow:none}
 .paper{border:0;padding-left:0;padding-right:0}
-.bi{background:transparent!important;color:#111!important;border:1.5px solid #111;width:34px;height:34px;border-radius:10px}
+.bi{border:0;width:38px;height:38px;border-radius:12px}
+.bi.o{color:var(--orange-t)}.bi.p{color:var(--purple-t)}.bi.g{color:var(--green-t)}.bi.b{color:var(--blue-t)}.bi.y{color:var(--yellow-t)}.bi.r{color:var(--red-t)}.bi.c{background:var(--claude-soft);color:#a34a1c}
 .bi svg{width:18px;height:18px}
 /* il riquadro di Neo in Home: bordo d'inchiostro come la citazione dei video */
 .welcome{background:#fff!important;border:2px solid #111;box-shadow:none}
@@ -663,6 +664,49 @@ body.outside .btn:not(.primary):hover{background:#f3f3f3}
 @media (max-width:760px){.psat .pgo{margin-left:0}.psat .pstats{gap:20px}}
 :root{--orange-t:#a34a1c;--yellow-t:#7a5a12;--red-t:#a3362f;--green-t:#2f6a45;--blue-t:#2f5f94;--purple-t:#5f449a}
 .av.D{background:#3e6aa0}.av.L{background:#3b7352}
+
+/* ===== v17: stesso inchiostro, ma più colore, più bottoni, meno testo, caricamenti tra le cose ===== */
+.welcome{background:#fff8f3!important}
+.tiles .tile:nth-child(1){background:#fff7f1;border-color:#f6dfcf}
+.tiles .tile:nth-child(2){background:#f6f3fd;border-color:#e3dcf6}
+.tiles .tile:nth-child(3){background:#fdf3ee;border-color:#f3d9cc}
+.tile:hover{border-color:#111}
+.tile .n{font-size:32px;font-weight:800}
+/* azioni rapide in Home: quattro bottoni grandi invece di un paragrafo */
+.qa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.qa button{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:14px;border-radius:16px;background:#fff;border:1px solid var(--line);text-align:left;font-weight:600;font-size:14px;line-height:1.3;transition:transform .15s cubic-bezier(.22,.8,.26,1),border-color .15s}
+.qa button:hover{transform:translateY(-2px);border-color:#111}
+.qa .bi{width:34px;height:34px}
+@media (max-width:760px){.qa{grid-template-columns:repeat(2,minmax(0,1fr))}#pOrbit{max-height:190px}.phero2{gap:8px}}
+/* fuori dal satellite: notizie in blu, bacheca in viola */
+.otele,.omark{background:var(--blue)!important;color:var(--blue-t)!important;border:0!important}
+.ctele,.otele.ctele{background:var(--purple)!important;color:var(--purple-t)!important}
+.ocard.feat{background:#f5f9fe;border-color:#cfe0f3}
+.otype.t-n{color:var(--blue-t)!important}.otype.t-c{color:var(--orange-t)!important}.otype.t-s{color:var(--green-t)!important}
+.otype.t-i{color:var(--yellow-t)!important}.otype.t-o{color:var(--blue-t)!important}.otype.t-k{color:var(--green-t)!important}
+.cneo{background:#fff8f3}
+.psat:not(.add){background:var(--accent-soft);border-color:transparent}
+.psat:not(.add):hover{border-color:var(--accent)}
+.psat .pgo{background:var(--accent);color:#fff;text-decoration:none;padding:9px 18px;border-radius:12px}
+.ptool .bi{flex:none}
+.dock a.on .di,body.outside .dock a.on .di{color:var(--accent)}
+/* caricamento finto tra una pagina e l'altra: l'orbita che si disegna */
+#pload{position:fixed;left:0;right:0;top:60px;bottom:0;z-index:15;background:#fff;display:grid;place-content:center;justify-items:center;gap:10px;opacity:1;transition:opacity .2s ease}
+#pload.off{opacity:0;pointer-events:none}
+#pload p{margin:0;color:var(--muted);font-size:14.5px;font-weight:500}
+#pload svg{overflow:visible}
+#pload .ring{stroke-dasharray:260;stroke-dashoffset:260;animation:pdraw .6s cubic-bezier(.22,.8,.26,1) forwards}
+@keyframes pdraw{to{stroke-dashoffset:0}}
+/* e tra un riquadro e l'altro: prima la sagoma grigia, poi il contenuto */
+.sk{position:relative;border-color:transparent!important;background:#f2f2f2!important;overflow:hidden}
+.sk>*{visibility:hidden}
+.sk::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);transform:translateX(-100%);animation:shim .9s ease-in-out infinite}
+@keyframes shim{to{transform:translateX(100%)}}
+.unsk{animation:unsk .3s cubic-bezier(.22,.8,.26,1)}
+@keyframes unsk{from{opacity:.2;transform:translateY(6px)}}
+/* bottone che lavora: il razzo parte */
+.btn.busy{pointer-events:none;opacity:.85}
+@media (prefers-reduced-motion:reduce){#pload .ring{animation:none;stroke-dashoffset:0}.sk::after{animation:none}.unsk{animation:none}}
 /* contrasto: testo sempre almeno 4,5:1 (stile-sito.md §2) */
 /* l'orbita in alto: ferma; gira solo mentre Neo lavora */
 .orbbtn{color:#111}
@@ -671,10 +715,10 @@ body.outside .btn:not(.primary):hover{background:#f3f3f3}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="chat.css?v=16">
+<link rel="stylesheet" href="chat.css?v=17">
 <script>
 /* aggiornamento automatico: se è uscita una versione nuova, il browser la carica invece di usare quella in memoria */
-const APP_V='16';
+const APP_V='17';
 fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();const u=new URL(location.href);
   if(v&&v!==APP_V&&u.searchParams.get('v')!==v){u.searchParams.set('v',v);location.replace(u.toString())}}).catch(()=>{});
 </script>
@@ -1154,7 +1198,7 @@ let ossFilter='tutto',ossLevel={},ossSaved=new Set();
 const ossById=id=>OSS.find(p=>p.id===id);
 const otype=p=>`<span class="otype t-${OTIPI[p.tipo][1]}">${OTIPI[p.tipo][0]}</span>`;
 function ossCard(p,big){return `<a class="ocard ${big?'feat':''}" href="#/oss/${p.id}"><div class="row" style="gap:8px">${otype(p)}<span class="odate">${fd(p.d)}</span>${ossSaved.has(p.id)?'<span class="odate">· nel Brain ✓</span>':''}</div><h3>${esc(p.titolo)}</h3><p>${esc(p.breve)}</p>${big?'<span class="olink">Leggi in 30 secondi →</span>':''}</a>`}
-const oTabs=k=>`<div class="ohero"><div class="otele">${ICON_TELE}</div><div><h1>Osservatorio ${help(k)}</h1><p class="sub">Fuori dal satellite. Le notizie le scrive ReThink, la bacheca chi usa Orbita: imprenditori e commercianti.</p></div></div>
+const oTabs=k=>`<div class="ohero"><div class="otele">${ICON_TELE}</div><div><h1>Osservatorio ${help(k)}</h1><p class="sub">Notizie di ReThink e la bacheca di chi usa Orbita.</p></div></div>
   <nav class="otabs"><a href="#/oss" class="${k==='oss'?'on':''}">Notizie</a><a href="#/bacheca" class="${k==='cost'?'on':''}">Bacheca${k!=='cost'&&costHint?'<span class="cnt">1</span>':''}</a></nav>`;
 function ossFeed(){
   const list=OSS.filter(p=>ossFilter==='tutto'||p.tipo===ossFilter);
@@ -1186,7 +1230,7 @@ function ossArticle(p){
     $$('#olev button').forEach(b=>b.onclick=()=>{ossLevel[p.id]=b.dataset.k;render()});
     $$('.oq').forEach(b=>b.onclick=()=>ossAsk(p,+b.dataset.i));
     $('#oask').onclick=()=>chatOpen();
-    const sv=$('#osave');if(sv)sv.onclick=()=>ossSave(p);
+    const sv=$('#osave');if(sv)sv.onclick=()=>busy(sv,'Lo porto nel Brain…',900,()=>ossSave(p));
   }};
 }
 function ossAsk(p,i){const [q,a]=p.neo[i];chatOpen();if(chat.busy)return;$('#cin').value=q;send(q)}
@@ -1263,9 +1307,9 @@ function costFeed(){
     $$('#ctipi button').forEach(b=>b.onclick=()=>{costDraft.t=$('#ctxt').value;costDraft.tipo=b.dataset.k;render()});
     $('#ctxt').oninput=e=>{costDraft.t=e.target.value};
     const nh=$('#cnohint');if(nh)nh.onclick=()=>{costHint=false;render()};
-    $('#ccomp').onsubmit=e=>{e.preventDefault();costPublish(false)};
+    $('#ccomp').onsubmit=e=>{e.preventDefault();busy($('#cpub'),'Pubblico…',800,()=>costPublish(false))};
     const fx=$('#cfix');if(fx)fx.onclick=()=>{costDraft.t=costDraft.t.split(costWarn).join('un nostro cliente');costWarn=null;render()};
-    const go=$('#cgo');if(go)go.onclick=()=>costPublish(true);
+    const go=$('#cgo');if(go)go.onclick=()=>busy(go,'Pubblico…',800,()=>costPublish(true));
     $$('[data-u]').forEach(b=>b.onclick=()=>{const id=b.dataset.u;costUtile.has(id)?costUtile.delete(id):costUtile.add(id);render()});
     $$('[data-c]').forEach(b=>b.onclick=()=>{const id=b.dataset.c;costOpen.has(id)?costOpen.delete(id):costOpen.add(id);render()});
     $$('[data-w]').forEach(b=>b.onclick=()=>{const p=COST.find(x=>x.id===b.dataset.w);toast(`✉️ Messaggio a <b>${esc(cp(p.who).n)}</b> partito. Se risponde, il contatto finisce nel vostro Brain.`)});
@@ -1298,15 +1342,15 @@ function orbitaPanel(){
   <h2 class="ptitle">I tuoi satelliti</h2>
   <a class="psat" href="#/home"><div class="row"><span class="mark">${esc(name[0]||'K')}</span><span><b>${esc(name)}</b><small>Agenzia di comunicazione</small></span></div>
     <div class="pstats"><span><b>${S.clients.length}</b>clienti</span><span><b>${week.length}</b>cose da fare</span><span><b>${n}</b>da controllare</span></div>
-    <span class="pgo">Entra</span></a>
+    <span class="pgo">Entra →</span></a>
   <button class="psat add" id="padd"><b>＋ Nuovo satellite</b><span>per un'altra azienda</span></button>
   <h2 class="ptitle">Fuori dal satellite</h2>
   <div class="poss">
     <a class="osstease" href="#/oss/${OSS[0].id}"><span class="otele">${ICON_TELE}</span><span class="ot"><small>Notizie di ReThink</small><b>${esc(OSS[0].titolo)}</b><span>Leggi in 30 secondi →</span></span></a>
-    <a class="osstease" href="#/bacheca"><span class="otele">${ICON_COST}</span><span class="ot"><small>Bacheca</small><b>${esc(cp(COST[0].who).n)} cerca un fotografo a Parma</b><span>Neo pensa che vi interessi →</span></span></a>
+    <a class="osstease" href="#/bacheca"><span class="otele ctele">${ICON_COST}</span><span class="ot"><small>Bacheca</small><b>${esc(cp(COST[0].who).n)} cerca un fotografo a Parma</b><span>Neo pensa che vi interessi →</span></span></a>
   </div>
   <h2 class="ptitle">Strumenti</h2>
-  <div class="ptools">${tools.map(([k,ic,t,d])=>`<button class="ptool" data-k="${k}"><span class="mic">${TI[k]}</span><span>${t}<small>${d}</small></span></button>`).join('')}</div>
+  <div class="ptools">${tools.map(([k,ic,t,d])=>`<button class="ptool" data-k="${k}"><span class="bi ${({demo:'c',intro:'b',settings:'p',reset:'g'})[k]}">${TI[k]}</span><span>${t}<small>${d}</small></span></button>`).join('')}</div>
   <div class="ppow"><span>Orbita è un prodotto di</span><img src="assets/rethink-logo-senza-sfondo.svg" alt="ReThink" height="34"></div>
   </div>`,
   after(){$('#padd').onclick=()=>toast('Nel prototipo c\'è un satellite solo. Ogni azienda avrà il suo, e chi ne segue più di una li trova tutti qui.');
@@ -1329,6 +1373,26 @@ function drawPanelOrbit(name){const svg=$('#pOrbit');if(!svg)return;const NS='ht
     const [ex,ey]=P(Math.PI*.15);el('circle',{cx:ex,cy:ey,r:11,fill:'#fff',stroke:'#9b9b9b','stroke-width':1.5,'stroke-dasharray':'3 4'})};
   if(RM){done();return}const t0=performance.now();const step=now=>{const t=Math.max(0,Math.min(1,(now-t0)/900)),e=1-Math.pow(1-t,3),k=Math.floor(e*N);segs.forEach((l,i)=>l.setAttribute('opacity',i<k?1:0));t<1?requestAnimationFrame(step):done()};requestAnimationFrame(step)}
 
+/* CARICAMENTI FINTI: tra una pagina e l'altra l'orbita si disegna con una frase;
+   dentro la pagina i riquadri arrivano uno alla volta. Saltati durante la demo guidata. */
+const LOADMSG={orbita:'Torno in orbita…',home:'Accendo il satellite…',clienti:'Raduno i clienti…',cliente:'Apro la scheda del cliente…',scadenze:'Sfoglio l\'agenda…',calendario:'Sfoglio l\'agenda…',file:'Apro il Brain…',piano:'Sistemo il piano editoriale…',memoria:'Rileggo i ricordi…',conferma:'Raccolgo le righe da controllare…',registro:'Apro il registro…',doc:'Apro la pagina…',oss:'Punto il telescopio…',bacheca:'Leggo la Bacheca…'};
+const RMOT=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let firstPaint=true,skT=[];
+function fakeLoad(r){
+  skT.forEach(clearTimeout);skT=[];
+  if(firstPaint||RMOT||(typeof guide!=='undefined'&&guide.on)){firstPaint=false;return}
+  let o=$('#pload');if(!o){o=document.createElement('div');o.id='pload';document.body.appendChild(o)}
+  o.innerHTML=`<svg width="120" height="70" viewBox="0 0 120 70" aria-hidden="true"><ellipse class="ring" cx="60" cy="35" rx="52" ry="17" transform="rotate(24.5 60 35)" fill="none" stroke="#111" stroke-width="2.2"/><circle cx="60" cy="35" r="9" fill="#111"/><circle r="5" fill="${getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#5b54e8'}" stroke="#fff" stroke-width="2"><animateMotion dur="1.1s" repeatCount="indefinite" path="M112 35a52 17 0 1 1 -104 0a52 17 0 1 1 104 0" rotate="0" transform="rotate(24.5 60 35)"/></circle></svg><p>${LOADMSG[r]||'Un attimo…'}</p>`;
+  o.querySelector('animateMotion').parentNode.setAttribute('transform','rotate(24.5 60 35)');
+  o.classList.remove('off');
+  const blocks=$$('#view .welcome,#view .tile,#view .box,#view .fcard,#view .ocard,#view .cpost,#view .cneo,#view .ccompose,#view .psat,#view .osstease,#view .ptool,#view .qa button,#view .callout,#view .fact,#view .onums div').slice(0,24);
+  blocks.forEach(b=>b.classList.add('sk'));
+  skT.push(setTimeout(()=>{o.classList.add('off');
+    blocks.forEach((b,i)=>skT.push(setTimeout(()=>{b.classList.remove('sk');b.classList.add('unsk')},180+i*110)))},650));
+}
+/* un bottone che lavora: dentro parte il razzo, poi fa la sua cosa */
+function busy(btn,label,ms,fn){if(!btn||RMOT){fn();return}const h=btn.innerHTML;btn.classList.add('busy');btn.innerHTML=ROCKET+' '+label;setTimeout(()=>{btn.classList.remove('busy');btn.innerHTML=h;fn()},ms)}
+
 const AG=[['scadenze','Lista'],['calendario','Mese']];
 const BR=[['file','Pagine'],['piano','Piano editoriale'],['memoria','Ricordi'],['conferma','Da controllare'],['registro','Registro']];
 function secHead(title,sub,items,cur,hk){const n=pendingN();return `<h1>${title} ${help(hk)}</h1><p class="sub">${sub}</p><nav class="tabs subnav" id="subnav">${items.map(([k,l])=>`<a href="#/${k}" data-r="${k}" class="${k===cur?'on':''}">${l}${k==='conferma'&&n?`<span class="cnt">${n}</span>`:''}</a>`).join('')}</nav>`}
@@ -1343,6 +1407,8 @@ const IC={'⏰':SV('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M5 3.5 
   '💭':SV('<path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4 4v-4h0A2 2 0 0 1 4 14z"/>'),
   '📄':SV('<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>')};
 const ico=e=>IC[e]||e;
+/* azione rapida: apre Neo con la frase già cominciata */
+function quick(t){chatOpen();setTimeout(()=>{const i=$('#cin');if(i){i.value=t;i.focus();i.setSelectionRange(t.length,t.length)}},120)}
 const boxH=(ic,c,t,more='')=>`<div class="box-h"><span class="bi ${c}">${ico(ic)}</span><h3>${t}</h3>${more}</div>`;
 const VIEWS={
 home(){
@@ -1354,8 +1420,13 @@ home(){
   <p class="sub">Martedì 1 dicembre</p>
   <div class="welcome"><div class="wi">${NEO}</div><div>
     <h3>Hai sentito un cliente? Raccontalo a Neo.</h3>
-    <p>Lui scrive gli appunti, crea le scadenze e si ricorda le decisioni. A te resta solo controllare.</p>
-    <div class="row"><button class="btn primary" onclick="chatOpen()">Scrivi a Neo</button></div></div></div>
+    <p>Lui scrive, tu controlli.</p>
+    <div class="qa">
+      <button onclick="quick('Ho sentito ')"><span class="bi c">${SV('<path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>')}</span>Racconta una call</button>
+      <button onclick="quick('Ricordami di ')"><span class="bi o">${IC['⏰']}</span>Crea una scadenza</button>
+      <button onclick="quick('Nuovo cliente: ')"><span class="bi b">${SV('<circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.8-3.6 3.4-5.5 6.5-5.5 1.6 0 3 .5 4.2 1.4M18 14v6M15 17h6"/>')}</span>Nuovo cliente</button>
+      <button onclick="quick('Cosa so di ')"><span class="bi g">${SV('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>')}</span>Chiedi a Neo</button>
+    </div></div></div>
   <div class="tiles">
     <a class="tile" href="#/scadenze"><span class="bi o">${IC['⏰']}</span><div><div class="n">${week.length}</div><div class="l">cose da fare questa settimana</div></div></a>
     <a class="tile" href="#/piano"><span class="bi p">${IC['📝']}</span><div><div class="n">${S.posts.filter(p=>p.s==='approva').length}</div><div class="l">contenuti da approvare</div></div></a>
@@ -1363,7 +1434,7 @@ home(){
   </div>
   <div class="box">${boxH('⏰','o','Da fare questa settimana','<a class="more" href="#/scadenze">Tutte →</a>')}
     <div class="list">${week.slice(0,4).map(t=>taskRow(t)).join('')||'<div class="empty">Niente in scadenza.</div>'}</div></div>
-  <a class="osstease" href="#/bacheca"><span class="otele">${ICON_COST}</span><span class="ot"><small>Fuori dal satellite, in Bacheca</small><b>${esc(cp(COST[0].who).n)} cerca un fotografo a Parma</b><span>Neo pensa che vi interessi →</span></span></a>
+  <a class="osstease" href="#/bacheca"><span class="otele ctele">${ICON_COST}</span><span class="ot"><small>Fuori dal satellite, in Bacheca</small><b>${esc(cp(COST[0].who).n)} cerca un fotografo a Parma</b><span>Neo pensa che vi interessi →</span></span></a>
   <h2>Pagine aggiornate di recente</h2>
   <div class="cards">${recent.map(fileCard).join('')}</div>`};
 },
@@ -1566,6 +1637,7 @@ function render(force){
   drawNav(curKey());
   if(v.after)v.after();
   bindHelp();
+  if(changed)fakeLoad(r);
   scrollTo(0,changed?0:y);
   lastHash=location.hash;
 }
@@ -1574,6 +1646,6 @@ addEventListener('hashchange',()=>{closeSide();closeModal();render()});
 render(true);
 setTimeout(()=>{$('#splash').classList.add('off');if(!(typeof guide!=='undefined'&&guide.on))openTour(0)},1100);
 </script>
-<script src="chat.js?v=16"></script>
+<script src="chat.js?v=17"></script>
 </body>
 </html>

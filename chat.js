@@ -26,9 +26,10 @@ function msgHTML(m){
 const actHTML=a=>`<a class="act" href="${a.href}"><span class="ai">${a.ic}</span><span>${esc(a.t)}<small>${esc(a.s)}</small></span></a>`;
 function drawChat(){$('#cmsgs').innerHTML=chat.msgs.map(msgHTML).join('');scrollChat()}
 const scrollChat=()=>{const m=$('#cmsgs');m.scrollTop=m.scrollHeight};
+const noEmo=l=>String(l).replace(/^[^\p{L}\p{N}«"(]+/u,'');
 function drawChips(){
   const oc=typeof ossChips==='function'&&ossChips();
-  if(oc){$('#chips').innerHTML=oc.map(([l,x])=>`<button class="chip" data-t="${esc(x)}">${esc(l)}</button>`).join('');$$('#chips .chip').forEach(b=>b.onclick=()=>{if(chat.busy)return;send(b.dataset.t)});return}
+  if(oc){$('#chips').innerHTML=oc.map(([l,x])=>`<button class="chip" data-t="${esc(x)}">${esc(noEmo(l))}</button>`).join('');$$('#chips .chip').forEach(b=>b.onclick=()=>{if(chat.busy)return;send(b.dataset.t)});return}
   const d=viewDoc(),c=viewClient();const chips=[];
   if(!S.docs.some(x=>x.c==='bellucci'&&x.id.startsWith('call-')))chips.push(['☎️ Racconta una call',TOURMSG]);
   if(d)chips.push(['🕶️ Riassumi questa pagina','Riassumi questa pagina']);
@@ -36,7 +37,7 @@ function drawChips(){
   chips.push([c?`🔎 Cosa so di ${c.name}?`:'🔎 Cosa so del Cortile?',c?`Cosa so di ${c.name}?`:'Cosa so del Cortile?']);
   chips.push(['⏰ Cosa c\'è questa settimana?','Cosa c\'è da fare questa settimana?']);
   chips.push(['＋ Nuovo cliente','Abbiamo un nuovo cliente: Gelateria Polare, referente Chiara.']);
-  $('#chips').innerHTML=chips.map(([l,t])=>`<button class="chip" data-t="${esc(t)}">${esc(l)}</button>`).join('');
+  $('#chips').innerHTML=chips.map(([l,t])=>`<button class="chip" data-t="${esc(t)}">${esc(noEmo(l))}</button>`).join('');
   $$('#chips .chip').forEach(b=>b.onclick=()=>{if(chat.busy)return;$('#cin').value=b.dataset.t;autosize();send(b.dataset.t)});
 }
 

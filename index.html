@@ -404,11 +404,19 @@ body.outside .orbbtn{color:#fff}body.outside .orbbtn:hover{background:rgba(255,2
 body.panel .brand{display:none!important}
 .brand.orb{display:none}body.panel .brand.orb{display:flex!important}
 /* pannello */
-.pwrap{max-width:860px}
+.pwrap{max-width:900px}
+.phero2{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:center;margin:8px 0 10px}
+.phero2 h1{font-size:clamp(40px,6vw,68px);line-height:1;margin-bottom:14px}
+.lead2{font-size:18px;line-height:1.55;color:#333;margin:0;max-width:28ch}
+#pOrbit{width:100%;height:auto;overflow:visible}
+.psat{display:flex;flex-wrap:wrap;align-items:center;gap:18px 40px}
+.psat .pstats{margin:0}
+.psat .pgo{margin-left:auto}
+.psat.add{display:flex;min-height:0;margin-top:12px;justify-content:flex-start;gap:10px;padding:16px 20px}
+@media (max-width:760px){.phero2{grid-template-columns:1fr}.psat .pgo{margin-left:0}}
 .phero{display:flex;align-items:center;gap:18px;margin-bottom:26px}
 .phero .otele{color:#fff}
 .ptitle{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#ffcf8a;margin:26px 0 12px}
-.psats{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
 .psat{display:block;text-decoration:none;color:#fff;background:#1f1d40;border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:20px;transition:transform .15s,border-color .15s}
 .psat:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.22)}
 .psat .row{gap:12px}.psat b{font-size:17px}.psat small{display:block;color:#a9a7cc;font-size:12.5px}
@@ -563,13 +571,110 @@ body.outside .btn:not(.primary):hover{background:rgba(255,255,255,.14)}
   .otele{width:50px;height:50px;border-radius:15px}
   .ohero{align-items:flex-start}
 }
+/* ===== v16 INCHIOSTRO: lo stile dei video su tutto Orbita (docs/stile-sito.md) =====
+   carta bianca, inchiostro, due grigi leggibili; il colore è solo dell'azienda;
+   niente gradienti, bagliori, ombre colorate, etichette maiuscole. */
+:root{--bg:#ffffff;--card:#ffffff;--side:#ffffff;--hover:#f3f3f3;--text:#111111;--muted:#5c5c5c;--faint:#767676;--line:#e6e6e6;
+  --shadow-card:none;--claude:#c2532f;--claude-soft:#fbefe9;--ink:#111111;--neo:#e0714f}
+body{background:#fff;color:#111}
+h1{font-weight:800;letter-spacing:-.035em;font-size:36px}
+h2{font-weight:700;letter-spacing:-.02em}
+.sub{color:var(--muted)}
+.top{background:rgba(255,255,255,.9)}
+/* riquadri: lo spazio separa, il tratto sottolinea; niente ombre */
+.box,.tile,.fcard,.fact,.callout,.paper,.card{box-shadow:none!important;border:1px solid var(--line)}
+.tile:hover,.fcard:hover{transform:none;border-color:#111;box-shadow:none}
+.paper{border:0;padding-left:0;padding-right:0}
+.bi{background:transparent!important;color:#111!important;border:1.5px solid #111;width:34px;height:34px;border-radius:10px}
+.bi svg{width:18px;height:18px}
+/* il riquadro di Neo in Home: bordo d'inchiostro come la citazione dei video */
+.welcome{background:#fff!important;border:2px solid #111;box-shadow:none}
+.welcome .wi{background:var(--neo);box-shadow:none;border-radius:14px}
+.welcome p{color:var(--muted)}
+.btn.primary,.btn.primary:hover{box-shadow:none}
+.btn{border-radius:12px}
+.line.pending{background:#fbefe9}
+.modal .hero{background:#fff;border-bottom:1px solid var(--line)}
+.demo{background:#fff;color:#111;border:1.5px solid #111;font-weight:600;letter-spacing:.08em;font-size:11px}
+.demo-cta{background:#fff}
+/* Neo: un colore solo, niente bagliore */
+.dneo .dav,.cav,.av.C,.fab-old{background:var(--neo)!important;box-shadow:none!important}
+.dock{background:rgba(255,255,255,.94);box-shadow:0 1px 3px rgba(0,0,0,.1),0 0 0 1px var(--line)}
+.dock a.on{background:#f2f2f2}
+.mark{box-shadow:none}
+.writing i,.dots i{animation:none}
+.toast{background:#111}
+
+/* ===== fuori dal satellite: stessa carta, stelle d'inchiostro ===== */
+body.outside{background:#fff;color:#111}
+body.outside::before{opacity:.5;background-image:radial-gradient(1.4px 1.4px at 8% 14%,#111,transparent 70%),radial-gradient(1px 1px at 22% 62%,#111,transparent 70%),radial-gradient(1.2px 1.2px at 37% 28%,#111,transparent 70%),radial-gradient(1px 1px at 66% 18%,#111,transparent 70%),radial-gradient(1.2px 1.2px at 91% 76%,#111,transparent 70%),radial-gradient(1px 1px at 86% 8%,#111,transparent 70%);background-size:640px 640px}
+body.outside .top{background:rgba(255,255,255,.9);color:var(--muted)}
+body.outside .brand,body.outside h1,body.outside .orbbtn{color:#111}
+body.outside .orbbtn:hover{background:#f3f3f3}
+body.outside .brand small,body.outside .crumbs,body.outside .sub,body.outside .tbtn{color:var(--muted);border-color:var(--line)}
+body.outside .tbtn:hover{background:#f3f3f3;color:#111}
+body.outside h1 .help{border-color:var(--line);color:var(--muted)}
+body.outside .dock{background:rgba(255,255,255,.94);box-shadow:0 1px 3px rgba(0,0,0,.1),0 0 0 1px var(--line)}
+body.outside .dock a{color:var(--muted)}body.outside .dock a:hover{color:#111}
+body.outside .dock a.on{background:#f2f2f2;color:#111}body.outside .dock a.on .di{color:#111}
+body.outside .chipsrow button{border-color:var(--line);color:var(--muted)}
+body.outside .chipsrow button.on,.ctipi button.on,.olevels button.on,.otabs a.on{background:#111;border-color:#111;color:#fff}
+body.outside .btn:not(.primary){background:#fff;border-color:#d0d0d0;color:#111}
+body.outside .btn:not(.primary):hover{background:#f3f3f3}
+.omark,.otele,.ctele{background:#fff!important;color:#111!important;border:1.5px solid #111;box-shadow:none!important}
+.oexample{background:none;color:var(--muted);padding:0;font-size:13px}
+.ocard,.ocard.feat,.oq,.onums div,.ccompose,.cpost,.psat,.ptool{background:#fff;border:1px solid var(--line);color:#111}
+.ocard.feat{border:2px solid #111}
+.ocard:hover,.oq:hover,.psat:hover,.ptool:hover{background:#fafafa;border-color:#111;transform:none}
+.ocard h3,.obody .obig,.cneo b,.cwho b,.cc b,.clink,.psat b,.ptool,.pstats b{color:#111}
+.ocard p,.obody,.onums span,.cneo p,.cc p,.ctext{color:#333}
+.odate,.cwho small,.cc small,.cnote,.ofonti,.oback,.osstease .ot>span,.psat small,.ptool small,.pstats span,.ppow{color:var(--muted)}
+.oback:hover{color:#111}
+.olink,.pgo{color:#111;text-decoration:underline;text-underline-offset:3px}
+.onums b{color:#111}
+/* etichette: niente maiuscolo spaziato, niente pillole colorate */
+.otype,.otype.t-n,.otype.t-c,.otype.t-s,.otype.t-i,.otype.t-o,.otype.t-k{background:none!important;color:var(--muted)!important;text-transform:none;letter-spacing:0;font-size:13px;font-weight:600;padding:0}
+.osstease small,.clink small,.opunto .ok,.ptitle{text-transform:none!important;letter-spacing:0!important;font-size:13px!important;color:var(--muted)!important;font-weight:600}
+.ptitle{font-size:20px!important;color:#111!important;font-weight:800;letter-spacing:-.02em!important;margin:40px 0 14px}
+.opunto{background:none;border-left:2px solid #111;color:#111}
+.olevels,.otabs{background:#f2f2f2}
+.olevels button,.otabs a{color:var(--muted)}
+.ccompose textarea{color:#111}.ccompose textarea::placeholder{color:var(--faint)}
+.ctipi button{border-color:var(--line);color:var(--muted)}
+.cneo{background:#fff;border:2px solid #111}
+.cwarn{background:#fbefe9;border-color:var(--claude);color:#111}
+.cbtn{background:#f2f2f2;color:#333}.cbtn:hover{background:#e9e9e9;color:#111}.cbtn.on{background:#111;color:#fff}
+.ccomm{border-top-color:var(--line)}
+.creply input{background:#fff;border-color:#d0d0d0;color:#111}
+.clink{background:#f7f7f7}.clink:hover{background:#efefef}
+.cav2{background:#fff!important;color:#111!important;border:1.5px solid #111}
+.osstease,.costtease{background:#fff!important;color:#111;border:1px solid var(--line);box-shadow:none}
+.osstease:hover{border-color:#111;transform:none}
+.osstease b{color:#111}
+.psat.add{background:#fff;border:1.5px dashed #cfcfcf;color:var(--muted)}
+.psat.add b{color:#111}
+.ppow img{filter:none;opacity:1}
+.otabs .cnt,.subnav .cnt,.dock .dcount{background:var(--claude)}
+.psat{display:flex!important;flex-wrap:wrap;align-items:center;gap:16px 36px;padding:22px 24px}
+.psat .pstats{display:flex;gap:28px;margin:0}
+.psat .pgo{margin-left:auto;font-weight:700}
+.psat.add{min-height:0!important;margin-top:12px;justify-content:flex-start!important;gap:10px;padding:16px 22px;place-content:initial}
+.psat.add span{color:var(--muted)}
+@media (max-width:760px){.psat .pgo{margin-left:0}.psat .pstats{gap:20px}}
+:root{--orange-t:#a34a1c;--yellow-t:#7a5a12;--red-t:#a3362f;--green-t:#2f6a45;--blue-t:#2f5f94;--purple-t:#5f449a}
+.av.D{background:#3e6aa0}.av.L{background:#3b7352}
+/* contrasto: testo sempre almeno 4,5:1 (stile-sito.md §2) */
+/* l'orbita in alto: ferma; gira solo mentre Neo lavora */
+.orbbtn{color:#111}
+@media (max-width:640px){h1{font-size:28px}}
+
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="chat.css?v=15">
+<link rel="stylesheet" href="chat.css?v=16">
 <script>
 /* aggiornamento automatico: se è uscita una versione nuova, il browser la carica invece di usare quella in memoria */
-const APP_V='15';
+const APP_V='16';
 fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();const u=new URL(location.href);
   if(v&&v!==APP_V&&u.searchParams.get('v')!==v){u.searchParams.set('v',v);location.replace(u.toString())}}).catch(()=>{});
 </script>
@@ -1102,7 +1207,7 @@ function ossReply(text){if(costNow())return costReply(text);const o=ossNow();if(
   return null}
 /* BACHECA dell'Osservatorio: la community di Orbita, fuori dal satellite. Post di esempio, persone inventate. */
 const ICON_COST='<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6.5l1 2.2 2.2 1-2.2 1-1 2.2-1-2.2-2.2-1 2.2-1z" fill="currentColor" stroke-width="1"/><path d="M18 3.5l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z" fill="currentColor" stroke-width="1"/><path d="M15.5 15.5l1 2.2 2.2 1-2.2 1-1 2.2-1-2.2-2.2-1 2.2-1z" fill="currentColor" stroke-width="1"/><path d="M7.6 8.6l8.5-2.4M6.4 12l7.6 5.2M17.6 8.6l-1.6 5.4" stroke-dasharray="1.5 2.2" stroke-width="1.3"/></svg>';
-const CTIPI={idea:['Idea','i','💡'],opinione:['Opinione','o','💬'],notizia:['Notizia','n','📰'],contatto:['Contatto','k','🤝']};
+const CTIPI={idea:['Idea','i',''],opinione:['Opinione','o',''],notizia:['Notizia','n',''],contatto:['Contatto','k','']};
 const CPEOPLE={
  ch:{n:'Chiara Fontana',b:'Pasticceria Fontana',c:'Reggio Emilia',col:'#c06c84'},
  gi:{n:'Giorgio Gatti',b:'Ferramenta Gatti',c:'Modena',col:'#6c8ebf'},
@@ -1132,7 +1237,7 @@ function costPost(p){
    <div class="chd">${cav(p.who)}<div class="cwho"><b>${esc(w.n)}${w.me?' <span class="cyou">Kore</span>':''}</b><small>${esc(w.b)} · ${esc(w.c)} · ${cwhen(p)}</small></div>${ctype(p)}</div>
    <p class="ctext">${esc(p.t)}</p>
    ${o?`<a class="clink" href="#/oss/${o.id}"><span class="otele">${ICON_TELE}</span><span><small>Dall'Osservatorio</small>${esc(o.titolo)}</span></a>`:''}
-   <div class="cacts"><button class="cbtn ${on?'on':''}" data-u="${p.id}">👍 Utile · ${p.utile+(on?1:0)}</button><button class="cbtn" data-c="${p.id}">💬 ${p.comm.length?p.comm.length+' rispost'+(p.comm.length===1?'a':'e'):'Rispondi'}</button>${p.tipo==='contatto'&&!cp(p.who).me?`<button class="cbtn" data-w="${p.id}">✉️ Scrivigli</button>`:''}</div>
+   <div class="cacts"><button class="cbtn ${on?'on':''}" data-u="${p.id}">Utile · ${p.utile+(on?1:0)}</button><button class="cbtn" data-c="${p.id}">${p.comm.length?p.comm.length+' rispost'+(p.comm.length===1?'a':'e'):'Rispondi'}</button>${p.tipo==='contatto'&&!cp(p.who).me?`<button class="cbtn" data-w="${p.id}">Scrivigli</button>`:''}</div>
    ${open?`<div class="ccomm">${p.comm.map(c=>`<div class="cc">${cav(c.who)}<div><b>${esc(cp(c.who).n)}</b> <small>${esc(cp(c.who).b)}</small><p>${esc(c.t)}</p></div></div>`).join('')}
      <form class="creply" data-r="${p.id}"><input placeholder="Rispondi come ${PEOPLE[S.me].n} di Kore…" aria-label="Risposta"><button class="btn primary sm">Invia</button></form></div>`:''}
   </article>`}
@@ -1148,7 +1253,7 @@ function costFeed(){
     <div class="row" style="gap:10px;align-items:flex-start">${cav(S.me)}<textarea id="ctxt" rows="2" placeholder="Cosa vuoi dire agli altri su Orbita?">${esc(costDraft.t)}</textarea></div>
     ${costWarn?`<div class="cwarn"><span class="cav">${NEO}</span><div>Stai nominando <b>${esc(costWarn)}</b>, un vostro cliente. Quello che pubblichi qui esce dal satellite e lo leggono tutti.<div class="row"><button type="button" class="btn sm" id="cfix">Togli il nome</button><button type="button" class="btn sm ghost" id="cgo">Pubblica così</button></div></div></div>`:''}
     <div class="row cfoot"><div class="ctipi" id="ctipi">${Object.entries(CTIPI).map(([k,[l,,ic]])=>`<button type="button" class="${k===costDraft.tipo?'on':''}" data-k="${k}">${ic} ${l}</button>`).join('')}</div><button class="btn primary" id="cpub">Pubblica</button></div>
-    <small class="cnote">🛰️ Esce dal satellite solo quello che scrivi qui. Clienti, pagine e Ricordi restano vostri.</small>
+    <small class="cnote">Esce dal satellite solo quello che scrivi qui. Clienti, pagine e Ricordi restano vostri.</small>
   </form>
   <div class="chipsrow" id="cfil">${[['tutto','Tutto'],['idea','Idee'],['opinione','Opinioni'],['notizia','Notizie'],['contatto','Contatti']].map(([k,l])=>`<button class="${k===costFilter?'on':''}" data-k="${k}">${l}</button>`).join('')}</div>
   ${list.map(costPost).join('')||'<div class="empty">Ancora niente qui.</div>'}
@@ -1186,60 +1291,79 @@ function costReply(text){const t=text.toLowerCase();
 /* PANNELLO D'INGRESSO: Orbita, fuori da tutti i satelliti */
 function orbitaPanel(){
   const open=S.tasks.filter(t=>!t.done);const week=open.filter(t=>days(t.d)<=7);const n=pendingN();const name=$('#brandName').textContent;
-  const tools=[['demo','🐇','Segui il coniglio bianco','Demo guidata · 2 minuti'],['intro','📖','Introduzione','Cos\'è Orbita, in tre schede'],['settings','⚙️','Impostazioni del satellite','Logo, colori, nome dell\'assistente'],['reset','↺','Ricomincia da capo','Torna ai dati di esempio']];
+  const tools=[['demo','🐇','Guarda come funziona','Una demo guidata di due minuti'],['intro','📖','Cos\'è Orbita','Tre schede, un minuto'],['settings','⚙️','Il vostro marchio','Nome, colore, nome dell\'assistente'],['reset','↺','Ricomincia da capo','Torna ai dati di esempio']];
+  const TI={demo:SV('<path d="M8 4c1.5 0 2.5 2.5 2.5 6M15 3.5c1.5 0 2 3 1.5 7"/><circle cx="12" cy="15.5" r="5"/>'),intro:IC['📄'],settings:SV('<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>'),reset:SV('<path d="M4 4v6h6"/><path d="M4.5 10A8 8 0 1 1 6 17"/>')};
   return {crumbs:'',html:`<div class="pwrap">
-  <div class="phero"><div class="otele">${ORB_ICON}</div><div><h1>Ciao ${PEOPLE[S.me].n} ${help('orbita')}</h1><p class="sub">Sei in Orbita. Entra in un satellite o esci a guardare l'Osservatorio.</p></div></div>
-  <div class="ptitle">I tuoi satelliti</div>
-  <div class="psats">
-    <a class="psat" href="#/home"><div class="row"><span class="mark">${esc(name[0]||'K')}</span><span><b>${esc(name)}</b><small>Agenzia di comunicazione</small></span></div>
-      <div class="pstats"><span><b>${S.clients.length}</b>clienti</span><span><b>${week.length}</b>da fare in settimana</span><span><b>${n}</b>da controllare</span></div>
-      <span class="pgo">Entra nel satellite →</span></a>
-    <button class="psat add" id="padd"><b>＋ Nuovo satellite</b><span>per un'altra azienda</span></button>
-  </div>
-  <div class="ptitle">Osservatorio</div>
+  <div class="phero2"><div><h1>Ciao ${PEOPLE[S.me].n}.</h1><p class="lead2">Hai <b>un satellite</b> e <b>${n} righe</b> che Neo aspetta tu controlli.</p></div><svg id="pOrbit" viewBox="0 0 460 300" aria-hidden="true"></svg></div>
+  <h2 class="ptitle">I tuoi satelliti</h2>
+  <a class="psat" href="#/home"><div class="row"><span class="mark">${esc(name[0]||'K')}</span><span><b>${esc(name)}</b><small>Agenzia di comunicazione</small></span></div>
+    <div class="pstats"><span><b>${S.clients.length}</b>clienti</span><span><b>${week.length}</b>cose da fare</span><span><b>${n}</b>da controllare</span></div>
+    <span class="pgo">Entra</span></a>
+  <button class="psat add" id="padd"><b>＋ Nuovo satellite</b><span>per un'altra azienda</span></button>
+  <h2 class="ptitle">Fuori dal satellite</h2>
   <div class="poss">
-    <a class="osstease" href="#/oss/${OSS[0].id}"><span class="otele">${ICON_TELE}</span><span class="ot"><small>Notizie · di ReThink</small><b>${esc(OSS[0].titolo)}</b><span>${OSS.length} pezzi tra notizie, confronti e guide →</span></span></a>
-    <a class="osstease costtease" href="#/bacheca"><span class="otele ctele">${ICON_COST}</span><span class="ot"><small>Bacheca · la community</small><b>${esc(cp(COST[0].who).n)} cerca un fotografo a Parma</b><span>${COST.length} post · Neo pensa che vi interessi →</span></span></a>
+    <a class="osstease" href="#/oss/${OSS[0].id}"><span class="otele">${ICON_TELE}</span><span class="ot"><small>Notizie di ReThink</small><b>${esc(OSS[0].titolo)}</b><span>Leggi in 30 secondi →</span></span></a>
+    <a class="osstease" href="#/bacheca"><span class="otele">${ICON_COST}</span><span class="ot"><small>Bacheca</small><b>${esc(cp(COST[0].who).n)} cerca un fotografo a Parma</b><span>Neo pensa che vi interessi →</span></span></a>
   </div>
-  <div class="ptitle">Strumenti</div>
-  <div class="ptools">${tools.map(([k,ic,t,d])=>`<button class="ptool" data-k="${k}"><span class="mic">${ic}</span><span>${t}<small>${d}</small></span></button>`).join('')}</div>
-  <div class="ppow"><span>Orbita è un prodotto di</span><img src="assets/rethink-logo-senza-sfondo.svg" alt="ReThink" height="22"></div>
+  <h2 class="ptitle">Strumenti</h2>
+  <div class="ptools">${tools.map(([k,ic,t,d])=>`<button class="ptool" data-k="${k}"><span class="mic">${TI[k]}</span><span>${t}<small>${d}</small></span></button>`).join('')}</div>
+  <div class="ppow"><span>Orbita è un prodotto di</span><img src="assets/rethink-logo-senza-sfondo.svg" alt="ReThink" height="34"></div>
   </div>`,
   after(){$('#padd').onclick=()=>toast('Nel prototipo c\'è un satellite solo. Ogni azienda avrà il suo, e chi ne segue più di una li trova tutti qui.');
-    $$('.ptool').forEach(b=>b.onclick=()=>({demo:guideStart,intro:()=>openTour(0),settings:openSettings,reset:resetDemo})[b.dataset.k]())}};
+    $$('.ptool').forEach(b=>b.onclick=()=>({demo:guideStart,intro:()=>openTour(0),settings:openSettings,reset:resetDemo})[b.dataset.k]());
+    drawPanelOrbit(name)}};
 }
+/* l'orbita del pannello, come nei video: spessa e scura ai lati, sottile e grigia al centro */
+function drawPanelOrbit(name){const svg=$('#pOrbit');if(!svg)return;const NS='http://www.w3.org/2000/svg';
+  const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e};
+  const cx=230,cy=150,rx=200,ry=70,rot=24.5*Math.PI/180,P=a=>{const x=rx*Math.cos(a),y=ry*Math.sin(a);return [cx+x*Math.cos(rot)-y*Math.sin(rot),cy+x*Math.sin(rot)+y*Math.cos(rot)]};
+  for(let i=0;i<26;i++)el('circle',{cx:Math.random()*460,cy:Math.random()*300,r:.8+Math.random()*1.4,fill:'#111',opacity:.25});
+  el('circle',{cx,cy,r:30,fill:'#111'});
+  const N=180,RM=matchMedia('(prefers-reduced-motion: reduce)').matches,segs=[];
+  for(let i=0;i<N;i++){const a0=Math.PI+i/N*2*Math.PI,a1=Math.PI+(i+1.2)/N*2*Math.PI,k=Math.pow(Math.abs(Math.cos((a0+a1)/2)),2.2),g=Math.round(155-138*k);
+    const [x0,y0]=P(a0),[x1,y1]=P(a1);segs.push(el('line',{x1:x0,y1:y0,x2:x1,y2:y1,stroke:`rgb(${g},${g},${g})`,'stroke-width':1.3+3.4*k,'stroke-linecap':'round',opacity:RM?1:0}))}
+  const done=()=>{const [kx,ky]=P(Math.PI*1.2);const c=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#5b54e8';
+    const g=el('g',{style:'cursor:pointer'});g.onclick=()=>location.hash='#/home';
+    const d=document.createElementNS(NS,'circle');for(const [k,v] of Object.entries({cx:kx,cy:ky,r:15,fill:c,stroke:'#fff','stroke-width':4}))d.setAttribute(k,v);g.appendChild(d);
+    const t=document.createElementNS(NS,'text');t.setAttribute('x',kx-22);t.setAttribute('y',ky-24);t.setAttribute('font-size','14');t.setAttribute('font-weight','700');t.textContent=name;g.appendChild(t);
+    const [ex,ey]=P(Math.PI*.15);el('circle',{cx:ex,cy:ey,r:11,fill:'#fff',stroke:'#9b9b9b','stroke-width':1.5,'stroke-dasharray':'3 4'})};
+  if(RM){done();return}const t0=performance.now();const step=now=>{const t=Math.max(0,Math.min(1,(now-t0)/900)),e=1-Math.pow(1-t,3),k=Math.floor(e*N);segs.forEach((l,i)=>l.setAttribute('opacity',i<k?1:0));t<1?requestAnimationFrame(step):done()};requestAnimationFrame(step)}
 
 const AG=[['scadenze','Lista'],['calendario','Mese']];
 const BR=[['file','Pagine'],['piano','Piano editoriale'],['memoria','Ricordi'],['conferma','Da controllare'],['registro','Registro']];
 function secHead(title,sub,items,cur,hk){const n=pendingN();return `<h1>${title} ${help(hk)}</h1><p class="sub">${sub}</p><nav class="tabs subnav" id="subnav">${items.map(([k,l])=>`<a href="#/${k}" data-r="${k}" class="${k===cur?'on':''}">${l}${k==='conferma'&&n?`<span class="cnt">${n}</span>`:''}</a>`).join('')}</nav>`}
 const brainHead=(cur,hk)=>secHead('Brain','Tutto quello che sa la vostra agenzia: pagine, contenuti, ricordi.',BR,cur,hk);
 const BRC=k=>`<a href="#/file">Brain</a> / ${BR.find(x=>x[0]===k)[1]}`;
-const boxH=(ic,c,t,more='')=>`<div class="box-h"><span class="bi ${c}">${ic}</span><h3>${t}</h3>${more}</div>`;
+/* icone a linea al posto delle emoji nei comandi (stile-sito.md §4) */
+const SV=d=>`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const IC={'⏰':SV('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M5 3.5 2.5 6M19 3.5 21.5 6"/>'),
+  '📝':SV('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>'),
+  '🕶️':SV('<path d="M2.5 9h19"/><path d="M3.5 9h7v2.2a3 3 0 0 1-3 3h-1a3 3 0 0 1-3-3zM13.5 9h7v2.2a3 3 0 0 1-3 3h-1a3 3 0 0 1-3-3z" fill="currentColor"/>'),
+  '🧠':SV('<circle cx="6" cy="7" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="13" r="2.3"/><circle cx="7" cy="19" r="1.8"/><circle cx="18" cy="18" r="1.8"/><path d="M7.5 8.5l3 3M16.5 7.5l-3 4M10.5 14.7l-2.3 2.6M13.8 14.6l2.6 2.3"/>'),
+  '💭':SV('<path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4 4v-4h0A2 2 0 0 1 4 14z"/>'),
+  '📄':SV('<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>')};
+const ico=e=>IC[e]||e;
+const boxH=(ic,c,t,more='')=>`<div class="box-h"><span class="bi ${c}">${ico(ic)}</span><h3>${t}</h3>${more}</div>`;
 const VIEWS={
 home(){
   const open=S.tasks.filter(t=>!t.done).sort((a,b)=>a.d.localeCompare(b.d));const week=open.filter(t=>days(t.d)<=7);
-  const pend=S.memory.filter(m=>m.o==='ded');const n=pendingN();
+  const n=pendingN();
   const recent=[...S.docs].sort((a,b)=>b.updated.localeCompare(a.updated)).slice(0,3);
   return {crumbs:'Home',html:`
-  <h1>Buongiorno, ${PEOPLE[S.me].n} 👋 ${help('home')}</h1>
+  <h1>Buongiorno, ${PEOPLE[S.me].n} ${help('home')}</h1>
   <p class="sub">Martedì 1 dicembre</p>
-  <div class="welcome"><div class="wi">💬</div><div>
+  <div class="welcome"><div class="wi">${NEO}</div><div>
     <h3>Hai sentito un cliente? Raccontalo a Neo.</h3>
     <p>Lui scrive gli appunti, crea le scadenze e si ricorda le decisioni. A te resta solo controllare.</p>
-    <div class="row"><button class="btn primary" onclick="chatOpen()">Scrivi a Neo</button><button class="btn" onclick="guideStart()">▶ Guarda come funziona</button></div></div></div>
+    <div class="row"><button class="btn primary" onclick="chatOpen()">Scrivi a Neo</button></div></div></div>
   <div class="tiles">
-    <a class="tile" href="#/scadenze"><span class="bi o">⏰</span><div><div class="n">${week.length}</div><div class="l">cose da fare questa settimana</div></div></a>
-    <a class="tile" href="#/piano"><span class="bi p">📝</span><div><div class="n">${S.posts.filter(p=>p.s==='approva').length}</div><div class="l">contenuti da approvare</div></div></a>
-    <a class="tile" href="#/conferma"><span class="bi c">🕶️</span><div><div class="n">${n}</div><div class="l">ipotesi di Neo da controllare</div></div></a>
+    <a class="tile" href="#/scadenze"><span class="bi o">${IC['⏰']}</span><div><div class="n">${week.length}</div><div class="l">cose da fare questa settimana</div></div></a>
+    <a class="tile" href="#/piano"><span class="bi p">${IC['📝']}</span><div><div class="n">${S.posts.filter(p=>p.s==='approva').length}</div><div class="l">contenuti da approvare</div></div></a>
+    <a class="tile" href="#/conferma"><span class="bi c">${IC['🕶️']}</span><div><div class="n">${n}</div><div class="l">righe di Neo da controllare</div></div></a>
   </div>
-  <div class="grid2">
-    <div class="box">${boxH('⏰','o','Da fare questa settimana','<a class="more" href="#/scadenze">Tutte →</a>')}
-      <div class="list">${week.slice(0,4).map(t=>taskRow(t)).join('')||'<div class="empty">Niente in scadenza. 🎉</div>'}</div></div>
-    <div class="box">${boxH('🕶️','c','Neo chiede conferma',n?`<a class="more" href="#/conferma">Tutte (${n}) →</a>`:'')}
-      ${pend.slice(0,2).map(m=>memLine(m,true)).join('')||'<div class="empty">Niente da controllare. Ogni riga ha una persona dietro.</div>'}</div>
-  </div>
-  <a class="osstease" href="#/oss"><span class="otele">${ICON_TELE}</span><span class="ot"><small>Dall'Osservatorio · fuori dal satellite</small><b>${esc(OSS[0].titolo)}</b><span>${OSS.length} pezzi tra notizie, confronti e guide · esci a guardare →</span></span></a>
-  <a class="osstease costtease" href="#/bacheca"><span class="otele ctele">${ICON_COST}</span><span class="ot"><small>Osservatorio · Bacheca</small><b>${esc(cp(COST[0].who).n)} cerca un fotografo a Parma</b><span>${COST.length} post di imprenditori e commercianti · Neo pensa che vi interessi →</span></span></a>
+  <div class="box">${boxH('⏰','o','Da fare questa settimana','<a class="more" href="#/scadenze">Tutte →</a>')}
+    <div class="list">${week.slice(0,4).map(t=>taskRow(t)).join('')||'<div class="empty">Niente in scadenza.</div>'}</div></div>
+  <a class="osstease" href="#/bacheca"><span class="otele">${ICON_COST}</span><span class="ot"><small>Fuori dal satellite, in Bacheca</small><b>${esc(cp(COST[0].who).n)} cerca un fotografo a Parma</b><span>Neo pensa che vi interessi →</span></span></a>
   <h2>Pagine aggiornate di recente</h2>
   <div class="cards">${recent.map(fileCard).join('')}</div>`};
 },
@@ -1403,7 +1527,7 @@ const TOUR=[
  {e:'▶',h:'Proviamo insieme · 2 minuti',p:'Vi diciamo dove toccare, voi toccate. Se preferite solo guardare, scegliete la <b>modalità auto</b>.<br><br><span class="pill c-yellow">Dati finti: ricaricando la pagina si riparte da zero.</span>'},
 ];
 const NEO='<svg class="neo" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.2 9.2h19.6" stroke="#1d1b18" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M3 9.2h7.6v2.1a3.3 3.3 0 0 1-3.3 3.3H6.3A3.3 3.3 0 0 1 3 11.3z" fill="#1d1b18"/><path d="M13.4 9.2H21v2.1a3.3 3.3 0 0 1-3.3 3.3h-1A3.3 3.3 0 0 1 13.4 11.3z" fill="#1d1b18"/><path d="M4.6 10.4l1.6 0M15 10.4l1.6 0" stroke="#fff" stroke-width=".9" stroke-linecap="round" opacity=".7"/></svg>';
-const ROCKET='<span class="rocket"><span>🚀</span></span>';
+const ROCKET='<span class="rocket"><span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2c3 2.5 4 6 4 10v4H8v-4c0-4 1-7.5 4-10z"/><path d="M8 13l-3 4h3M16 13l3 4h-3M10 20h4"/></svg></span></span>';
 const ORBIT=`<video src="assets/rethink-animato.mp4" poster="assets/rethink-logo-trasparente.png" autoplay muted loop playsinline style="height:112px;display:block" aria-label="Logo ReThink animato"></video>`;
 function openTour(i){closeSide();const s=TOUR[i];const last=i===TOUR.length-1;const html=`<div class="hero" style="${s.e==='orbit'?'background:#fff;height:130px':''}">${s.e==='orbit'?ORBIT:s.e==='neo'?`<div class="cav" style="width:84px;height:84px;border-radius:24px">${NEO}</div>`:`<div style="font-size:52px">${s.e}</div>`}</div>
   <div class="inner"><div class="tourbody"><h3>${s.h}</h3><p>${s.p}</p></div>
@@ -1446,9 +1570,10 @@ function render(force){
   lastHash=location.hash;
 }
 addEventListener('hashchange',()=>{closeSide();closeModal();render()});
+{const o=document.querySelector('.orbbtn svg');if(o&&o.pauseAnimations){o.pauseAnimations();new MutationObserver(()=>{document.querySelector('.writing')?o.unpauseAnimations():o.pauseAnimations()}).observe(document.body,{childList:true,subtree:true})}}
 render(true);
 setTimeout(()=>{$('#splash').classList.add('off');if(!(typeof guide!=='undefined'&&guide.on))openTour(0)},1100);
 </script>
-<script src="chat.js?v=15"></script>
+<script src="chat.js?v=16"></script>
 </body>
 </html>

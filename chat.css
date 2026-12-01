@@ -7,7 +7,7 @@ body.chat-open .fab{display:none}
 .chat.on{transform:none;visibility:visible}
 @media (min-width:1180px){body.chat-open .app{margin-right:390px}}
 .chead{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);flex:none}
-.cav{width:30px;height:30px;border-radius:8px;background:#d97757;color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.cav{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#f0a07e,#d4694a);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
 .chead b{display:block;font-size:14px;line-height:1.2}
 .chead small{color:var(--muted);font-size:12px}
 .chead .x{margin-left:auto;width:32px;height:32px;border-radius:6px;font-size:20px;color:var(--muted)}
@@ -54,3 +54,9 @@ body.chat-open .fab{display:none}
 .coach .bar i{display:block;height:100%;background:#d97757;transition:width .3s}
 @media (max-width:640px){.coach{width:calc(100vw - 24px);padding:14px 16px}.coach p{margin-bottom:10px}.coach .mfoot{flex-wrap:nowrap}.coach .btn{padding:4px 10px}}
 .coach .btn:disabled{opacity:.4;cursor:default}
+
+/* Neo, con gli occhiali da sole */
+.neo{width:78%;height:78%;display:block}
+.neo.big{width:34px;height:34px}
+.av.C{background:linear-gradient(135deg,#f0a07e,#d4694a)}
+.av .neo{width:90%;height:90%}

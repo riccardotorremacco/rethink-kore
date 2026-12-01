@@ -8,7 +8,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const WIDE=()=>innerWidth>=1180;
 const pendingType=new Set();
 let animP=Promise.resolve();
-const chat={msgs:[{r:'c',t:'Ciao! Sono Claude, lavoro sulle pagine di Kore con voi.\nRaccontatemi una call, chiedetemi di un cliente, o fatemi riassumere una pagina.'}],busy:false};
+const chat={msgs:[{r:'c',t:'Ciao! Sono Neo e conosco il vostro satellite.\nRaccontatemi una call, chiedetemi di un cliente, o fatemi riassumere una pagina.'}],busy:false};
 
 /* ---------- apertura, contesto ---------- */
 function chatOpen(){$('#chat').classList.add('on');document.body.classList.add('chat-open');chatCtx();drawChat();if(innerWidth>640)setTimeout(()=>$('#cin').focus({preventScroll:true}),230)}
@@ -21,7 +21,7 @@ function chatCtx(){const d=viewDoc(),c=viewClient();$('#cctx').textContent='Sta 
 const TOURMSG='Ho sentito Mario del Forno Bellucci. Il reel all\'alba lo giriamo giovedì alle 6. Abbiamo deciso di puntare tutto sul panettone fino a Natale. Ricordami di mandargli le domande per l\'intervista lunedì.';
 function msgHTML(m){
   if(m.r==='u')return `<div class="msg u"><span class="mt">${esc(m.t)}</span></div>`;
-  return `<div class="msg c"><div class="cav">✦</div><div class="mb">${m.wait?'<span class="dots"><i></i><i></i><i></i></span>':`<span class="mt">${esc(m.t)}</span>`}${(m.acts||[]).map(actHTML).join('')}</div></div>`;
+  return `<div class="msg c"><div class="cav">${NEO}</div><div class="mb">${m.wait?'<span class="dots"><i></i><i></i><i></i></span>':`<span class="mt">${esc(m.t)}</span>`}${(m.acts||[]).map(actHTML).join('')}</div></div>`;
 }
 const actHTML=a=>`<a class="act" href="${a.href}"><span class="ai">${a.ic}</span><span>${esc(a.t)}<small>${esc(a.s)}</small></span></a>`;
 function drawChat(){$('#cmsgs').innerHTML=chat.msgs.map(msgHTML).join('');scrollChat()}
@@ -29,7 +29,7 @@ const scrollChat=()=>{const m=$('#cmsgs');m.scrollTop=m.scrollHeight};
 function drawChips(){
   const d=viewDoc(),c=viewClient();const chips=[];
   if(!S.docs.some(x=>x.c==='bellucci'&&x.id.startsWith('call-')))chips.push(['☎️ Racconta una call',TOURMSG]);
-  if(d)chips.push(['✦ Riassumi questa pagina','Riassumi questa pagina']);
+  if(d)chips.push(['🕶️ Riassumi questa pagina','Riassumi questa pagina']);
   if(d&&d.blocks.some(b=>/^decisione:/i.test(b.text)))chips.push(['🧭 Estrai le decisioni','Estrai le decisioni da questa pagina']);
   chips.push([c?`🔎 Cosa so di ${c.name}?`:'🔎 Cosa so del Cortile?',c?`Cosa so di ${c.name}?`:'Cosa so del Cortile?']);
   chips.push(['⏰ Cosa c\'è questa settimana?','Cosa c\'è da fare questa settimana?']);
@@ -94,7 +94,7 @@ function intentCall(text,c){
   let body=text.replace(/^[^.:]*?(ho sentito|ho chiamato|sentito|parlato con)[^.:]*[.:]\s*/i,'');
   const sents=body.split(/(?<=[.!?])\s+/).map(s=>s.trim()).filter(Boolean);
   const doc={id:'call-'+c.id+'-'+Date.now(),folder:'riunioni',c:c.id,icon:'☎️',title:`Call ${c.name} · 1 dicembre`,updated:TODAY_S,by:S.me,extract:null,blocks:[]};
-  const blocks=[B('p',`Call con ${c.contatto}. Appunti di ${PEOPLE[S.me].n}, scritti da Claude.`,S.me)];
+  const blocks=[B('p',`Call con ${c.contatto}. Appunti di ${PEOPLE[S.me].n}, scritti da Neo.`,S.me)];
   const tasks=[],decs=[];
   for(const s of sents){
     if(/ricordami di|ricordami che/i.test(s)){const what=unPron(cap(stripDay(s.replace(/.*ricordami (di|che)\s*/i,''))),c);const d=parseDay(s);
@@ -106,7 +106,7 @@ function intentCall(text,c){
   doc.blocks=blocks;S.docs.push(doc);S.tasks.push(...tasks);
   const mems=decs.map((b,i)=>({id:Date.now()+100+i,c:c.id,kind:'Decisione',t:cap(b.text.replace(/^decisione:\s*/i,'')),o:'ded',who:'C',d:TODAY_S,src:doc.id,srcBlock:b.id}));
   S.memory.push(...mems);openFolders.riunioni=true;
-  logLine(`Con Claude: call con ${c.name}; scritta la pagina, ${tasks.length} scadenz${tasks.length===1?'a':'e'}, ${decs.length} decision${decs.length===1?'e':'i'} in memoria.`);
+  logLine(`Con Neo: call con ${c.name}; scritta la pagina, ${tasks.length} scadenz${tasks.length===1?'a':'e'}, ${decs.length} decision${decs.length===1?'e':'i'} in memoria.`);
   guide.ctx={docId:doc.id,taskId:tasks[0]?.id,memId:mems[0]?.id};
   const acts=[{ic:'📄',t:doc.title,s:'Pagina scritta nella cartella Riunioni',href:'#/doc/'+doc.id}];
   tasks.forEach(k=>acts.push({ic:'⏰',t:k.t,s:`Scadenza creata · ${rel(k.d)}`,href:'#/scadenze'}));
@@ -115,7 +115,7 @@ function intentCall(text,c){
 }
 function intentTask(text,c){
   const what=cap(stripDay(text.replace(/.*?(ricordami di|ricordami che|promemoria:?|scadenza per)\s*/i,'')))||'Promemoria';const d=parseDay(text);
-  const task={id:Date.now(),t:what,c:c?.id||null,who:S.me,d,done:false};S.tasks.push(task);logLine('Con Claude: creata la scadenza "'+what+'".');
+  const task={id:Date.now(),t:what,c:c?.id||null,who:S.me,d,done:false};S.tasks.push(task);logLine('Con Neo: creata la scadenza "'+what+'".');
   return {t:`Segnato per ${rel(d)}${c?`, sul cliente ${c.name}`:''}.`,acts:[{ic:'⏰',t:what,s:`Scadenza · ${rel(d)}`,href:'#/scadenze'}]};
 }
 function intentExtract(){
@@ -148,14 +148,14 @@ function intentNewClient(text){
   if(!name)return {t:'Come si chiama il nuovo cliente?',refresh:false};name=cap(name);
   const ref=(text.match(/referente\s+([A-ZÀ-Ü][\wà-ü]+)/i)||[])[1]||'—';
   let id=name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');if(cl(id))id+='-'+Date.now();
-  S.clients.push({id,name,settore:'Food',stato:'nuovo',ref:S.me,contatto:ref,piano:'Da definire',da:'2026-12',emoji:'✨'});logLine(`Con Claude: nuovo cliente ${name}.`);
+  S.clients.push({id,name,settore:'Food',stato:'nuovo',ref:S.me,contatto:ref,piano:'Da definire',da:'2026-12',emoji:'✨'});logLine(`Con Neo: nuovo cliente ${name}.`);
   return {t:`Ho creato ${name} come nuovo contatto, seguito da ${PEOPLE[S.me].n}${ref!=='—'?`, referente ${ref}`:''}. Il settore l'ho messo a caso: correggilo nella pagina.`,acts:[{ic:'✨',t:name,s:`Nuovo cliente · clienti/${id}.md`,href:'#/cliente/'+id}]};
 }
 
 /* ---------- pagina che si scrive davanti a te ---------- */
 function animateDoc(doc){
   animP=new Promise(async res=>{
-    const root=$('#blocks');if(!root)return res();root.innerHTML='';const by=$('#docby');if(by)by.innerHTML='<span class="writing"><i></i>Claude sta scrivendo…</span>';
+    const root=$('#blocks');if(!root)return res();root.innerHTML='';const by=$('#docby');if(by)by.innerHTML='<span class="writing"><i></i>Neo sta leggendo il satellite…</span>';
     for(const b of doc.blocks){if(!document.body.contains(root))break;root.insertAdjacentHTML('beforeend',blockHTML({...b,text:''}));const bl=root.lastElementChild;bl.classList.add('typing');
       const rc=bl.getBoundingClientRect();if(rc.bottom>innerHeight-30)bl.scrollIntoView({block:'end',behavior:'smooth'});
       await new Promise(r=>typeInto(bl.querySelector('.bt'),b.text,r));bl.outerHTML=blockHTML(b);await sleep(90)}
@@ -174,38 +174,38 @@ const MOBILE=()=>innerWidth<=900;
 function navTarget(key){if(!MOBILE())return $(`#nav a[data-r="${key}"]`);return $('#side').classList.contains('open')?$(`#nav a[data-r="${key}"]`):$('#menuBtn')}
 const navText=(name)=>()=>MOBILE()?`Toccate ☰ in alto a sinistra, poi «${name}».`:`Toccate «${name}» nel menu a sinistra.`;
 const GUIDE=[
- {go:'#/home',target:'#fab',h:'Aprite la chat',p:'Toccate l\'icona in basso a destra. Claude è sempre lì, in ogni pagina.',
+ {go:'#/home',target:'#fab',h:'Aprite la chat',p:'Toccate l\'icona in basso a destra. Neo è sempre lì, in ogni pagina.',
   done:chatIsOpen,auto:()=>chatOpen()},
  {target:'#csend',before:async()=>{if(!chatIsOpen())chatOpen();await sleep(250);const ta=$('#cin');for(let i=0;i<=TOURMSG.length;i+=5){ta.value=TOURMSG.slice(0,i);autosize();await sleep(8)}ta.value=TOURMSG;autosize()},
   h:'Mandate il racconto della call',p:'Abbiamo scritto noi quello che Domenico direbbe dopo aver sentito Mario del Forno Bellucci. Toccate la freccia per inviarlo.',
   done:()=>!!guide.ctx.docId&&!chat.busy,auto:()=>send($('#cin').value.trim()?$('#cin').value:TOURMSG)},
  {target:()=>{const m=[...$$('#cmsgs .msg.c')].pop();return m?.querySelector('.act')||m},before:()=>{pendingType.add(guide.ctx.docId)},
-  h:'Claude ha fatto tre cose',p:'Ha scritto la pagina della call, creato la scadenza e portato la decisione in memoria. Ogni azione è un link: toccate la prima, la pagina.',
+  h:'Neo ha fatto tre cose',p:'Ha scritto la pagina della call, creato la scadenza e portato la decisione in memoria. Ogni azione è un link: toccate la prima, la pagina.',
   done:()=>location.hash==='#/doc/'+guide.ctx.docId,auto:()=>{if(!WIDE())chatClose();location.hash='#/doc/'+guide.ctx.docId}},
  {target:'#blocks',before:async()=>{await sleep(60);await animP},h:'La pagina si è scritta da sola',
   p:'È un file nel vostro Drive. Le righe grigie sono le parole di Domenico, messe in ordine: la decisione inizia con "Decisione:", la cosa da fare ha la casella.',next:'Continua'},
- {target:'#blocks .o-ded',h:'Confermate o correggete l\'ipotesi',p:'Questa riga l\'ha dedotta Claude: nessuno l\'ha detta. Toccate ✓ se vi torna, oppure cliccateci sopra e cambiatela: diventa vostra.',
+ {target:'#blocks .o-ded',h:'Confermate o correggete l\'ipotesi',p:'Questa riga l\'ha dedotta Neo: nessuno l\'ha detta. Toccate ✓ se vi torna, oppure cliccateci sopra e cambiatela: diventa vostra.',
   done:()=>!!tourDoc()&&!tourDoc().blocks.some(b=>b.o==='ded'),auto:()=>$('#blocks .o-ded [data-ok]')?.click()},
  {target:'#addline',before:()=>{guide.ctx.n=tourDoc().blocks.filter(b=>b.text.trim()).length},h:'Ora scrivete voi una riga',
-  p:'Toccate qui e scrivete, per esempio cosa portare allo shooting. Voi e Claude scrivete sullo stesso file. Quando avete finito, «Ho finito, continua».',
+  p:'Toccate qui e scrivete, per esempio cosa portare allo shooting. Voi e Neo scrivete sullo stesso file. Quando avete finito, «Ho finito, continua».',
   next:'Ho finito, continua',ready:()=>tourDoc().blocks.filter(b=>b.text.trim().length>2).length>guide.ctx.n,
   auto:async()=>{const d=tourDoc();const last=d.blocks[d.blocks.length-1];if(last&&!last.text&&last.type==='p'){d.blocks.pop();$('#blocks').lastElementChild?.remove()}
     const b=B('li','Portare due luci in più: all\'alba nel forno è buio.',S.me);d.blocks.push(b);touch(d);
     $('#blocks').insertAdjacentHTML('beforeend',blockHTML({...b,text:''}));const bl=$('#blocks').lastElementChild;bl.scrollIntoView({block:'center',behavior:'smooth'});
     await new Promise(r=>typeInto(bl.querySelector('.bt'),b.text,r));bl.outerHTML=blockHTML(b);await sleep(250)}},
  {target:()=>$('#extract .btn.claude')||$('#extract'),before:()=>{document.activeElement?.blur?.();const d=tourDoc();const ex=$('#extract');if(ex){ex.outerHTML=extractHTML(d);bindHelp()}},
-  h:'Generate l\'estratto',p:'In cima alla pagina, toccate il pulsante arancione: Claude rilegge tutto, anche la vostra riga, e lo riassume in poche righe.',
+  h:'Generate l\'estratto',p:'In cima alla pagina, toccate il pulsante arancione: Neo rilegge tutto, anche la vostra riga, e lo riassume in poche righe.',
   done:()=>{const d=tourDoc(),ex=$('#extract');return !!d.extract&&!extractStale(d)&&!!ex&&!ex.classList.contains('typing')},auto:()=>claudeExtract(guide.ctx.docId)},
  {target:()=>navTarget('scadenze'),h:'Aprite le Scadenze',p:navText('Scadenze'),done:()=>location.hash==='#/scadenze',auto:()=>{location.hash='#/scadenze'}},
  {target:()=>$(`[data-task="${guide.ctx.taskId}"] input`)||$(`[data-task="${guide.ctx.taskId}"]`),h:'Ecco la scadenza di lunedì',
-  p:'Claude l\'ha creata dalla frase «ricordami… lunedì», sul cliente giusto. Facciamo finta che sia fatta: spuntatela.',
+  p:'Neo l\'ha creata dalla frase «ricordami… lunedì», sul cliente giusto. Facciamo finta che sia fatta: spuntatela.',
   done:()=>!!S.tasks.find(x=>x.id===guide.ctx.taskId)?.done,auto:()=>toggleTask(guide.ctx.taskId)},
  {target:()=>navTarget('memoria'),h:'Aprite la Memoria',p:navText('Memoria'),done:()=>location.hash==='#/memoria',auto:()=>{location.hash='#/memoria'}},
  {target:()=>$(`[data-mem="${guide.ctx.memId}"]`),h:'Confermate la decisione',
-  p:'Viene dalla pagina della call: il link è sotto. È arancione perché l\'ha estratta Claude. Toccate «Conferma»: diventa un fatto, con il vostro nome.',
+  p:'Viene dalla pagina della call: il link è sotto. È arancione perché l\'ha estratta Neo. Toccate «Conferma»: diventa un fatto, con il vostro nome.',
   done:()=>S.memory.find(m=>m.id===guide.ctx.memId)?.o!=='ded',auto:()=>confirmMem(guide.ctx.memId)},
  {target:()=>navTarget('home'),h:'Tornate alla Home',p:navText('Home'),done:()=>location.hash==='#/home'||location.hash==='',auto:()=>{location.hash='#/home'}},
- {target:'.cards .fcard',h:'Fine del giro',p:'In Home ritrovate tutto: la pagina che avete scritto con Claude, le scadenze, le cose da controllare. Adesso provate voi: scrivete a Claude quello che volete.',next:'Chiudi la demo'},
+ {target:'.cards .fcard',h:'Fine del giro',p:'In Home ritrovate tutto: la pagina che avete scritto con Neo, le scadenze, le cose da controllare. Adesso provate voi: scrivete a Neo quello che volete.',next:'Chiudi la demo'},
 ];
 function guideStart(){closeModal();closeSide();hidePops();guide.on=true;guide.i=-1;guide.ctx={};guide.busy=false;guideNext()}
 function guideEnd(){guide.on=false;guide.autoplay=false;clearTimeout(guide.autoT);clearInterval(gTimer);hideCoach();$('#spot').style.display='none'}

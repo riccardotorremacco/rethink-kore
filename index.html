@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kore · CRM–second brain — prototipo ReThink</title>
+<title>Kore · Orbita — prototipo ReThink</title>
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="assets/rethink-logo-trasparente.png">
 <style>
@@ -52,7 +52,7 @@ code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(135,1
 .side .foot{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px}
 .demo-cta{display:flex;align-items:center;gap:10px;width:100%;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,#fff3ec,#f3efff);border:1px solid #efe4f5;text-align:left;font-weight:600;font-size:14px;transition:transform .15s}
 .demo-cta:hover{transform:translateY(-1px)}
-.demo-cta .pl{width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:11px;flex:none}
+.demo-cta .pl{width:34px;height:34px;border-radius:50%;background:#fff;box-shadow:var(--shadow-card);display:grid;place-items:center;font-size:18px;flex:none}
 .demo-cta small{display:block;font-weight:400;color:var(--muted);font-size:12px}
 .footlinks{display:flex;gap:4px;justify-content:space-between;align-items:center;padding:2px 4px}
 .footlinks button{font-size:12px;color:var(--muted);padding:4px 6px;border-radius:6px}
@@ -323,10 +323,10 @@ pre.file{background:#faf8f4;border-radius:12px;padding:16px 18px;font:12.5px/1.6
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="chat.css?v=10">
+<link rel="stylesheet" href="chat.css?v=11">
 <script>
 /* aggiornamento automatico: se è uscita una versione nuova, il browser la carica invece di usare quella in memoria */
-const APP_V='10';
+const APP_V='11';
 fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();const u=new URL(location.href);
   if(v&&v!==APP_V&&u.searchParams.get('v')!==v){u.searchParams.set('v',v);location.replace(u.toString())}}).catch(()=>{});
 </script>
@@ -337,13 +337,13 @@ fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').
   <div class="scroll">
     <div class="ws">
       <div class="mark">K</div>
-      <div><b>Kore</b><small>Clienti e memoria</small></div>
+      <div><b>Kore</b><small>Satellite su Orbita</small></div>
       <button class="me" id="meBtn" title="Cambia persona, per provare il lavoro in squadra"></button>
     </div>
     <nav class="nav" id="nav" style="margin-top:6px"></nav>
   </div>
   <div class="foot">
-    <button class="demo-cta" onclick="guideStart()"><span class="pl">▶</span><span>Guarda la demo<small>2 minuti, ti guidiamo noi</small></span></button>
+    <button class="demo-cta" onclick="guideStart()"><span class="pl">🐇</span><span>Segui il coniglio bianco<small>Demo guidata · 2 minuti</small></span></button>
     <div class="footlinks"><button onclick="openTour(0)">Introduzione</button><button onclick="resetDemo()">↺ Ricomincia</button></div>
     <div class="powered"><span>con</span><img src="assets/rethink-logo-senza-sfondo.svg" alt="ReThink" height="28" style="display:block"></div>
   </div>
@@ -365,14 +365,14 @@ fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').
 <div class="scrim" id="scrim"><div class="modal" id="modal"></div></div>
 <div class="toast" id="toast"></div>
 
-<button class="fab" id="fab" aria-label="Parla con Claude"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg><span class="dot"></span></button>
-<aside class="chat" id="chat" aria-label="Chat con Claude">
-  <div class="chead"><div class="cav">✦</div><div><b>Claude</b><small>Assistente di Kore · metodo ReThink</small></div><button class="x" id="chatX" aria-label="Chiudi la chat">×</button></div>
+<button class="fab" id="fab" aria-label="Parla con Neo"><svg class="neo big" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.2 9.2h19.6" stroke="#1d1b18" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M3 9.2h7.6v2.1a3.3 3.3 0 0 1-3.3 3.3H6.3A3.3 3.3 0 0 1 3 11.3z" fill="#1d1b18"/><path d="M13.4 9.2H21v2.1a3.3 3.3 0 0 1-3.3 3.3h-1A3.3 3.3 0 0 1 13.4 11.3z" fill="#1d1b18"/><path d="M4.6 10.4l1.6 0M15 10.4l1.6 0" stroke="#fff" stroke-width=".9" stroke-linecap="round" opacity=".7"/></svg><span class="dot"></span></button>
+<aside class="chat" id="chat" aria-label="Chat con Neo">
+  <div class="chead"><div class="cav"><svg class="neo" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.2 9.2h19.6" stroke="#1d1b18" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M3 9.2h7.6v2.1a3.3 3.3 0 0 1-3.3 3.3H6.3A3.3 3.3 0 0 1 3 11.3z" fill="#1d1b18"/><path d="M13.4 9.2H21v2.1a3.3 3.3 0 0 1-3.3 3.3h-1A3.3 3.3 0 0 1 13.4 11.3z" fill="#1d1b18"/><path d="M4.6 10.4l1.6 0M15 10.4l1.6 0" stroke="#fff" stroke-width=".9" stroke-linecap="round" opacity=".7"/></svg></div><div><b>Neo</b><small>Assistente di Kore · metodo ReThink</small></div><button class="x" id="chatX" aria-label="Chiudi la chat">×</button></div>
   <div class="cctx" id="cctx"></div>
   <div class="cmsgs" id="cmsgs"></div>
   <div class="chips" id="chips"></div>
-  <form class="cform" id="cform"><textarea id="cin" rows="1" placeholder="Scrivi a Claude…" aria-label="Messaggio per Claude"></textarea><button class="send" id="csend" aria-label="Invia">↑</button></form>
-  <div class="cnote">Prototipo: qui Claude è simulato, le risposte sono preparate.</div>
+  <form class="cform" id="cform"><textarea id="cin" rows="1" placeholder="Scrivi a Neo…" aria-label="Messaggio per Neo"></textarea><button class="send" id="csend" aria-label="Invia">↑</button></form>
+  <div class="cnote">Prototipo: qui Neo è simulato, le risposte sono preparate.</div>
 </aside>
 <div class="spot" id="spot"></div>
 <div class="coach" id="coach"></div>
@@ -382,7 +382,7 @@ fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').
    browser. Ricaricare la pagina riparte sempre da zero. */
 const TODAY=new Date(2026,11,1);   // martedì 1 dicembre 2026
 const TODAY_S='2026-12-01';
-const PEOPLE={D:{n:'Domenico'},L:{n:'Luca'},C:{n:'Claude'}};
+const PEOPLE={D:{n:'Domenico'},L:{n:'Luca'},C:{n:'Neo'}};
 const STATI={attivo:['Attivo','green'],trattativa:['In trattativa','yellow'],nuovo:['Nuovo contatto','blue'],pausa:['In pausa','gray']};
 const SETTORI={Ristorazione:'orange',Retail:'purple',Fitness:'red',Food:'brown',Salute:'blue',Turismo:'green',Vino:'purple'};
 const COLS=[['idea','Idea','gray'],['lavoro','In lavorazione','blue'],['approva','Da approvare','yellow'],['prog','Programmato','purple'],['pub','Pubblicato','green']];
@@ -438,22 +438,22 @@ function seed(){return{
   {id:3,c:'cortile',kind:'Cosa ha funzionato',t:'I post con lo chef in cucina hanno il doppio dei salvataggi rispetto ai piatti da soli.',o:'ded',who:'C',d:'2026-11-30',from:'Dedotto dai risultati di 14 post tra settembre e novembre'},
   {id:4,c:'bellucci',kind:'Cosa ha funzionato',t:'I reel girati all\'alba fanno circa 3 volte le visualizzazioni degli altri.',o:'ded',who:'C',d:'2026-11-29',from:'Dedotto da 6 reel pubblicati'},
   {id:5,c:'kinetic',kind:'Decisione',t:'Proponiamo il pacchetto annuale invece del mensile: chiedono stabilità.',o:'ut',who:'D',d:'2026-11-20'},
-  {id:6,c:'kinetic',kind:'Cliente',t:'Sara risponde solo su WhatsApp, mai alle mail.',o:'ok',who:'L',d:'2026-11-18',from:'Dedotto da Claude, confermato da Luca'},
+  {id:6,c:'kinetic',kind:'Cliente',t:'Sara risponde solo su WhatsApp, mai alle mail.',o:'ok',who:'L',d:'2026-11-18',from:'Dedotto da Neo, confermato da Luca'},
   {id:7,c:'marini',kind:'Cliente',t:'Paolo probabilmente rinnova solo se gli mostriamo i clienti arrivati dai social.',o:'ded',who:'C',d:'2026-11-26',from:'Dedotto dalla call del 26 novembre'},
   {id:8,c:'ferraro',kind:'Decisione',t:'Non facciamo pubblicità sui prezzi: in ambito sanitario ci sono regole precise.',o:'ut',who:'D',d:'2026-11-15'},
   {id:9,c:'centrale',kind:'Cosa ha funzionato',t:'Le storie del venerdì sera portano più gente all\'aperitivo.',o:'ded',who:'C',d:'2026-11-28',from:'Dedotto da quello che ha raccontato Enzo il 28/11'},
   {id:10,c:null,kind:'Processo',t:'Come prepariamo uno shooting: lista dei prodotti 3 giorni prima, luce naturale, ok del cliente entro 48 ore.',o:'ut',who:'L',d:'2026-10-02',src:'come-lavoriamo'},
  ],
  log:[
-  {d:'2026-12-01 09:40',who:'D',t:'Con Claude: call con Il Cortile; scritta la pagina della call, creata la scadenza dello shooting del 4/12.'},
+  {d:'2026-12-01 09:40',who:'D',t:'Con Neo: call con Il Cortile; scritta la pagina della call, creata la scadenza dello shooting del 4/12.'},
   {d:'2026-11-30 18:12',who:'C',t:'Riletti i risultati di novembre: 2 righe nuove in "Cosa ha funzionato", da confermare.'},
-  {d:'2026-11-29 11:05',who:'L',t:'Con Claude: piano editoriale di Forno Bellucci fino a Natale.'},
-  {d:'2026-11-26 16:30',who:'L',t:'Con Claude: appunti della call con Ottica Marini; aggiunta l\'ipotesi sul rinnovo.'},
+  {d:'2026-11-29 11:05',who:'L',t:'Con Neo: piano editoriale di Forno Bellucci fino a Natale.'},
+  {d:'2026-11-26 16:30',who:'L',t:'Con Neo: appunti della call con Ottica Marini; aggiunta l\'ipotesi sul rinnovo.'},
   {d:'2026-11-24 10:00',who:'D',t:'Riunione team: basta promo con lo sconto per Il Cortile; revisione del piano ogni venerdì.'},
  ],
  docs:[
   {id:'come-lavoriamo',folder:'agenzia',icon:'🧭',title:'Come lavoriamo',updated:'2026-11-20',by:'L',
-   extract:{t:'Il metodo di Kore in tre momenti: cliente nuovo, shooting, approvazione. Regola fissa: nessun post esce senza l\'ok del cliente. Claude ha notato un legame tra piano consegnato presto e rinnovi: da confermare.',d:'2026-11-20'},
+   extract:{t:'Il metodo di Kore in tre momenti: cliente nuovo, shooting, approvazione. Regola fissa: nessun post esce senza l\'ok del cliente. Neo ha notato un legame tra piano consegnato presto e rinnovi: da confermare.',d:'2026-11-20'},
    blocks:[B('p','Questa pagina spiega come lavora Kore, dal primo incontro al post pubblicato. Chi entra in squadra parte da qui.','D'),
     B('h2','Con un cliente nuovo','D'),B('li','Primo incontro di persona, mai solo in call.','D'),B('li','Entro una settimana: proposta con 3 idee di contenuto, non un listino.','D'),B('li','Si apre la pagina del cliente qui dentro, con referente e piano.','L'),
     B('h2','Shooting','L'),B('li','Lista dei prodotti 3 giorni prima.','L'),B('li','Luce naturale quando si può.','L'),B('li','Il cliente approva le foto entro 48 ore.','L'),
@@ -503,20 +503,20 @@ function resetDemo(){location.hash='#/home';location.reload()}
 
 /* TESTI DI AIUTO */
 const HELP={
- home:['Home','Quello che serve oggi: scadenze vicine, cosa Claude aspetta che confermiate, gli estratti delle ultime pagine.'],
+ home:['Home','Quello che serve oggi: scadenze vicine, cosa Neo aspetta che confermiate, gli estratti delle ultime pagine.'],
  clienti:['Clienti','Ogni cliente è una pagina. Qui la vedi come tabella; dentro trovi la pagina scrivibile, la memoria, le scadenze e i contenuti.'],
- scadenze:['Scadenze','Le cose da fare con una data. Le create qui, o le crea Claude mentre gli parlate («ricordami di mandare il piano a Giulia venerdì»).'],
+ scadenze:['Scadenze','Le cose da fare con una data. Le create qui, o le crea Neo mentre gli parlate («ricordami di mandare il piano a Giulia venerdì»).'],
  calendario:['Calendario','Shooting, call e appuntamenti del mese. Sul telefono diventa un elenco giorno per giorno.'],
  piano:['Piano editoriale','I contenuti di tutti i clienti, divisi per stato. Trascina una scheda per cambiarle stato; sul telefono usa il menù sotto la scheda.'],
  memoria:['Memoria','La parte "second brain": decisioni, cosa ha funzionato, com\'è ogni cliente. Molte righe sono estratte dalle pagine: cliccando la fonte risali a dove sono nate.'],
- conferma:['Da controllare','Righe che Claude ha dedotto ma che nessuno ha detto. Restano arancioni finché una persona non le conferma o le corregge.'],
- registro:['Registro','Una riga per ogni sessione di lavoro con Claude. Si divide per mese, così non diventa infinito.'],
- origin:['Chi l\'ha scritto','Grigio: una persona. Arancione: dedotto da Claude, da confermare. Verde: dedotto da Claude e confermato da una persona.'],
- files:['Pagine','Le pagine dell\'agenzia: come lavorate, riunioni, clienti. Si scrivono come in Notion, e le scrive anche Claude. Ogni scheda mostra l\'estratto: cosa c\'è dentro in tre righe.'],
- editor:['Scrivere in una pagina','Clicca e scrivi. Invio = riga nuova. Scrivi / per scegliere il tipo di blocco, oppure inizia la riga con "# " (titolo), "- " (elenco), "[] " (da fare), "> " (riquadro). Le righe arancioni le ha scritte Claude: ✓ per confermarle, oppure correggile e diventano tue.'],
- extract:['Estratto','Il riassunto della pagina in poche righe, scritto da Claude. Quando la pagina cambia, l\'estratto si segna come vecchio e "Aggiorna" lo riscrive.'],
- claude:['Claude','La chat in basso a destra è sempre disponibile: raccontate, chiedete, fate riassumere. Claude scrive sulle stesse pagine che vedete, e quello che deduce resta da confermare. Nel prototipo le risposte sono simulate.'],
- nuovo:['Nuovo cliente','Crea la pagina del cliente. Si può fare anche a voce con Claude: «abbiamo un nuovo cliente, la Cantina Vigna Alta, referente Fabio».'],
+ conferma:['Da controllare','Righe che Neo ha dedotto ma che nessuno ha detto. Restano arancioni finché una persona non le conferma o le corregge.'],
+ registro:['Registro','Una riga per ogni sessione di lavoro con Neo. Si divide per mese, così non diventa infinito.'],
+ origin:['Chi l\'ha scritto','Grigio: una persona. Arancione: dedotto da Neo, da confermare. Verde: dedotto da Neo e confermato da una persona.'],
+ files:['Pagine','Le pagine dell\'agenzia: come lavorate, riunioni, clienti. Si scrivono come in Notion, e le scrive anche Neo. Ogni scheda mostra l\'estratto: cosa c\'è dentro in tre righe.'],
+ editor:['Scrivere in una pagina','Clicca e scrivi. Invio = riga nuova. Scrivi / per scegliere il tipo di blocco, oppure inizia la riga con "# " (titolo), "- " (elenco), "[] " (da fare), "> " (riquadro). Le righe arancioni le ha scritte Neo: ✓ per confermarle, oppure correggile e diventano tue.'],
+ extract:['Estratto','Il riassunto della pagina in poche righe, scritto da Neo. Quando la pagina cambia, l\'estratto si segna come vecchio e "Aggiorna" lo riscrive.'],
+ claude:['Neo','La chat in basso a destra è sempre disponibile: raccontate, chiedete, fate riassumere. Neo scrive sulle stesse pagine che vedete, e quello che deduce resta da confermare. Nel prototipo le risposte sono simulate.'],
+ nuovo:['Nuovo cliente','Crea la pagina del cliente. Si può fare anche a voce con Neo: «abbiamo un nuovo cliente, la Cantina Vigna Alta, referente Fabio».'],
 };
 const help=k=>`<button class="help" data-help="${k}" aria-label="Aiuto">?</button>`;
 
@@ -533,7 +533,8 @@ const fd=s=>{const d=pd(s);return `${d.getDate()} ${MESI[d.getMonth()]}`};
 const days=s=>Math.round((pd(s)-TODAY)/864e5);
 function rel(s){const n=days(s);if(n===0)return'oggi';if(n===1)return'domani';if(n===-1)return'ieri';if(n<0)return`${-n} gg fa`;if(n<7)return GIORNI[pd(s).getDay()]+' '+pd(s).getDate();return fd(s)}
 const dateCls=t=>{if(t.done)return'';const n=days(t.d);return n<0?'late':n<=2?'soon':''};
-const who=k=>`<span class="who"><span class="av ${k}">${PEOPLE[k].n[0]}</span>${PEOPLE[k].n}</span>`;
+const ini=k=>k==='C'?NEO:PEOPLE[k].n[0];
+const who=k=>`<span class="who"><span class="av ${k}">${ini(k)}</span>${PEOPLE[k].n}</span>`;
 const pill=(t,c)=>`<span class="pill c-${c}">${esc(t)}</span>`;
 const stato=s=>pill(STATI[s][0],STATI[s][1]);
 const clientLink=id=>{const c=cl(id);return c?`<a href="#/cliente/${c.id}">${c.emoji} ${esc(c.name)}</a>`:'<span style="color:var(--muted)">Tutta l\'agenzia</span>'};
@@ -541,7 +542,7 @@ const kindColor=k=>({Decisione:'blue','Cosa ha funzionato':'green',Cliente:'purp
 function originChip(m){
   if(m.o==='ut')return `<span class="origin ut">✍️ ${PEOPLE[m.who].n} · ${fd(m.d)}</span>`;
   if(m.o==='ok')return `<span class="origin ok">✓ confermato · ${fd(m.d)}</span>`;
-  return `<span class="origin ded">✦ dedotto da Claude</span>`;
+  return `<span class="origin ded">🕶️ dedotto da Neo</span>`;
 }
 function toast(msg){const t=$('#toast');t.innerHTML=msg;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),4000)}
 const pendingN=()=>S.memory.filter(m=>m.o==='ded').length+S.docs.reduce((n,d)=>n+d.blocks.filter(b=>b.o==='ded').length,0);
@@ -563,7 +564,7 @@ function drawNav(r){
    ${link('#/clienti','👥','Clienti','clienti')}${link('#/scadenze','⏰','Scadenze','scadenze')}${link('#/calendario','🗓️','Calendario','calendario')}${link('#/piano','📝','Piano editoriale','piano')}
    <div class="navlabel">Memoria</div>
    ${link('#/memoria','🧠','Memoria','memoria')}
-   ${link('#/conferma','✦','Da controllare','conferma',n?`<span class="count">${n}</span>`:'')}
+   ${link('#/conferma','🕶️','Da controllare','conferma',n?`<span class="count">${n}</span>`:'')}
    ${link('#/file','📄','Pagine','file')}`;
   $('#side .scroll').scrollTop=y;
   $('#searchBtn').onclick=openSearch;
@@ -582,7 +583,7 @@ function memLine(m,showClient){
   if(ded&&m.from)parts.push(esc(m.from));
   if(!ded)parts.push(`${PEOPLE[m.who].n} · ${fd(m.d)}`);
   return `<div class="line ${ded?'pending':''}" data-mem="${m.id}">
-    <div class="lt"><span class="pill c-${kindColor(m.kind)}">${m.kind}</span>${ded?'<span class="origin ded">✦ Ipotesi di Claude</span>':m.o==='ok'?'<span class="origin ok">✓ Confermata</span>':''}</div>
+    <div class="lt"><span class="pill c-${kindColor(m.kind)}">${m.kind}</span>${ded?'<span class="origin ded">🕶️ Ipotesi di Neo</span>':m.o==='ok'?'<span class="origin ok">✓ Confermata</span>':''}</div>
     <div class="txt">${esc(m.t)}</div>
     ${parts.length?`<div class="src">${parts.join(' · ')}</div>`:''}
     ${ded?`<div class="meta"><button class="btn sm primary" onclick="confirmMem(${m.id})">✓ Conferma</button><button class="btn sm" onclick="editMem(${m.id})">Correggi</button></div>`:''}</div>`;
@@ -591,14 +592,14 @@ function taskRow(t,showClient=true){
   return `<div class="li ${t.done?'done':''}" data-task="${t.id}">
     <input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${t.id})" aria-label="Fatto">
     <div class="t">${esc(t.t)}${showClient&&t.c?`<small>${clientLink(t.c)}</small>`:''}</div>
-    <span class="hide-m av ${t.who}" title="${PEOPLE[t.who].n}">${PEOPLE[t.who].n[0]}</span><span class="date ${dateCls(t)}">${rel(t.d)}</span></div>`;
+    <span class="hide-m av ${t.who}" title="${PEOPLE[t.who].n}">${ini(t.who)}</span><span class="date ${dateCls(t)}">${rel(t.d)}</span></div>`;
 }
 
 /* EDITOR DI PAGINA (stile Notion) */
 const PH={p:'Scrivi qualcosa, oppure / per i comandi',h2:'Titolo',h3:'Sottotitolo',li:'Elenco',todo:'Da fare',callout:'Riquadro'};
 const SLASH=[['p','Testo','Un paragrafo normale','¶'],['h2','Titolo','Un titolo di sezione','H'],['li','Elenco puntato','Una lista semplice','•'],['todo','Da fare','Con la casella da spuntare','☐'],['callout','Riquadro','Per mettere in evidenza','💡']];
 function blockHTML(b){
-  const lab=b.o==='ded'?'✦ Claude · da confermare':b.o==='ok'?'✓ Claude, confermato':(PEOPLE[b.who]?.n||'');
+  const lab=b.o==='ded'?'🕶️ Neo · da confermare':b.o==='ok'?'✓ Neo, confermato':(PEOPLE[b.who]?.n||'');
   return `<div class="blk t-${b.type} o-${b.o} ${b.checked?'checked':''}" data-id="${b.id}">`+
     (b.type==='li'?'<span class="bul">•</span>':'')+
     (b.type==='todo'?`<input type="checkbox" data-chk ${b.checked?'checked':''} aria-label="Fatto">`:'')+
@@ -612,14 +613,14 @@ function setCaret(el,off){if(!el)return;el.focus({preventScroll:true});const r=d
   const rc=el.getBoundingClientRect();if(rc.bottom>innerHeight-40||rc.top<60)el.scrollIntoView({block:'nearest'})}
 const extractStale=doc=>!!(doc.extract&&doc.updated>doc.extract.d);
 function extractHTML(doc){
-  if(!doc.extract)return `<div class="extract stale" id="extract"><div class="eh">✦ Estratto di Claude<span class="sp"></span><button class="btn sm claude" onclick="claudeExtract('${doc.id}')">Genera l\'estratto</button></div><div class="et">Ancora nessun riassunto di questa pagina.</div></div>`;
+  if(!doc.extract)return `<div class="extract stale" id="extract"><div class="eh">🕶️ Estratto di Neo<span class="sp"></span><button class="btn sm claude" onclick="claudeExtract('${doc.id}')">Genera l\'estratto</button></div><div class="et">Ancora nessun riassunto di questa pagina.</div></div>`;
   const st=extractStale(doc);
-  return `<div class="extract ${st?'stale':''}" id="extract"><div class="eh">✦ Estratto di Claude<span class="sp"></span>${st?`<button class="btn sm claude" onclick="claudeExtract('${doc.id}')">La pagina è cambiata · Aggiorna</button>`:''}</div><div class="et">${esc(doc.extract.t)}</div></div>`;
+  return `<div class="extract ${st?'stale':''}" id="extract"><div class="eh">🕶️ Estratto di Neo<span class="sp"></span>${st?`<button class="btn sm claude" onclick="claudeExtract('${doc.id}')">La pagina è cambiata · Aggiorna</button>`:''}</div><div class="et">${esc(doc.extract.t)}</div></div>`;
 }
 function editorHTML(doc,withTitle=true){
   return `${withTitle?`<div class="doc-icon">${doc.icon}</div><div class="dtitle" contenteditable="true" spellcheck="false" id="dtitle">${esc(doc.title)}</div>`:''}
    <div class="docmeta" id="docmeta"><span id="docby">Modificata da ${who(doc.by)} · ${fd(doc.updated)}</span><span class="sp"></span>
-   <button class="btn sm claude" id="askClaude">✦ Chiedi a Claude</button>
+   <button class="btn sm claude" id="askClaude">🕶️ Chiedi a Neo</button>
    <button class="btn sm ghost" id="viewFile" title="Il file vero, come sta nel vostro Drive">📄 File</button></div>
    ${extractHTML(doc)}
    <div class="blocks" id="blocks">${doc.blocks.map(blockHTML).join('')}</div>
@@ -678,7 +679,7 @@ function bindEditor(doc){
   root.addEventListener('click',e=>{
     const bl=e.target.closest('.blk');if(!bl)return;const b=get(bl);if(!b)return;
     if(e.target.matches('[data-chk]')){b.checked=e.target.checked;bl.classList.toggle('checked',b.checked);touch(doc)}
-    if(e.target.matches('[data-ok]')){b.o='ok';bl.className=`blk t-${b.type} o-ok ${b.checked?'checked':''}`;e.target.remove();bl.querySelector('.bwho').textContent='✓ Claude, confermato';save();drawNav(curKey());toast(`Confermata da ${PEOPLE[S.me].n}: adesso vale come un fatto.`)}
+    if(e.target.matches('[data-ok]')){b.o='ok';bl.className=`blk t-${b.type} o-ok ${b.checked?'checked':''}`;e.target.remove();bl.querySelector('.bwho').textContent='✓ Neo, confermato';save();drawNav(curKey());learned()}
   });
   $('#askClaude').onclick=e=>{e.stopPropagation();openAsk(e.currentTarget,doc)};
   $('#viewFile').onclick=()=>{const box=$('#srcbox');if(box.innerHTML){box.innerHTML='';return}
@@ -692,10 +693,10 @@ function drawSlash(){const m=$('#menuPop');m.innerHTML=`<div style="font-size:11
 function closeSlash(){if(slash.open){slash.open=false;$('#menuPop').style.display='none'}}
 function place(el,r){const w=el.offsetWidth,h=el.offsetHeight;const x=Math.max(12,Math.min(r.left,innerWidth-w-12));let y=r.bottom+6;if(y+h>innerHeight-12)y=Math.max(12,r.top-h-6);el.style.left=x+'px';el.style.top=y+'px'}
 
-/* Claude che scrive (simulato) */
+/* l'assistente che scrive (simulato) */
 function openAsk(btn,doc){
   const m=$('#menuPop');const opts=[
-   ['extract','✦','Genera l\'estratto','Il riassunto della pagina in poche righe'],
+   ['extract','🕶️','Genera l\'estratto','Il riassunto della pagina in poche righe'],
    ['decisions','🧭','Estrai le decisioni','Le porta nella Memoria, da confermare'],
    ['next','☐','Proponi le prossime azioni','Le aggiunge in fondo alla pagina'],
    ['chat','💬','Apri la chat su questa pagina','Apre la chat su questa pagina']];
@@ -710,30 +711,30 @@ function makeExtract(doc){
   const open=doc.blocks.filter(b=>b.type==='todo'&&!b.checked).length;
   const ded=doc.blocks.filter(b=>b.o==='ded').length;
   const first=(txt[0]||'Pagina ancora vuota.').split(/(?<=\.)\s/)[0];
-  const s=first+(dec.length?` ${dec.length===1?'Una decisione':dec.length+' decisioni'}: ${dec.join('; ')}.`:'')+(open?` ${open===1?'Una cosa da fare aperta':open+' cose da fare aperte'}.`:'')+(ded?` ${ded===1?'Una riga':ded+' righe'} di Claude da confermare.`:'');
+  const s=first+(dec.length?` ${dec.length===1?'Una decisione':dec.length+' decisioni'}: ${dec.join('; ')}.`:'')+(open?` ${open===1?'Una cosa da fare aperta':open+' cose da fare aperte'}.`:'')+(ded?` ${ded===1?'Una riga':ded+' righe'} di Neo da confermare.`:'');
   return s.length>320?s.slice(0,317)+'…':s;
 }
 function claudeExtract(id){const doc=docById(id);doc.extract={t:makeExtract(doc),d:TODAY_S};save();
   const ex=$('#extract');if(!ex){render();return}
   ex.outerHTML=extractHTML(doc);bindHelp();const box=$('#extract');const et=box.querySelector('.et');const t=et.textContent;et.textContent='';box.classList.add('typing');
-  typeInto(et,t,()=>box.classList.remove('typing'));toast('Claude ha scritto l\'estratto. Lo trovate anche tra i file e in Home.')}
+  typeInto(et,t,()=>box.classList.remove('typing'));toast('Neo ha scritto l\'estratto. Lo trovate anche tra i file e in Home.')}
 function claudeDecisions(id){const doc=docById(id);const found=doc.blocks.filter(b=>/^decisione:/i.test(b.text));let n=0;
   for(const b of found){if(S.memory.some(m=>m.srcBlock===b.id))continue;
     S.memory.push({id:Date.now()+n,c:doc.c||null,kind:'Decisione',t:b.text.replace(/^decisione:\s*/i,''),o:'ded',who:'C',d:TODAY_S,src:doc.id,srcBlock:b.id});n++}
   save();drawNav(curKey());
-  toast(n?`Claude ha estratto ${n} ${n===1?'decisione':'decisioni'} nella <a href="#/memoria" style="color:#fff">Memoria</a>, da confermare.`:(found.length?'Le decisioni di questa pagina sono già nella Memoria.':'Nessuna riga che inizia con "Decisione:" in questa pagina.'))}
-function claudeNext(id){const doc=docById(id);const list=doc.next||['Rileggere la pagina e confermare le righe di Claude','Fissare il prossimo passo con una data'];
-  const nb=[B('h2','Prossime azioni (proposte da Claude)','C','ded'),...list.map(t=>B('todo',t,'C','ded',{checked:false}))];
+  toast(n?`Neo ha estratto ${n} ${n===1?'decisione':'decisioni'} nella <a href="#/memoria" style="color:#fff">Memoria</a>, da confermare.`:(found.length?'Le decisioni di questa pagina sono già nella Memoria.':'Nessuna riga che inizia con "Decisione:" in questa pagina.'))}
+function claudeNext(id){const doc=docById(id);const list=doc.next||['Rileggere la pagina e confermare le righe di Neo','Fissare il prossimo passo con una data'];
+  const nb=[B('h2','Prossime azioni (proposte da Neo)','C','ded'),...list.map(t=>B('todo',t,'C','ded',{checked:false}))];
   doc.blocks.push(...nb);doc.next=null;doc.updated=TODAY_S;doc.by='C';save();drawNav(curKey());
   const root=$('#blocks');if(!root){render();return}
-  $('#docby').innerHTML=`<span class="writing"><i></i>Claude sta scrivendo…</span>`;
+  $('#docby').innerHTML=`<span class="writing"><i></i>Neo sta scrivendo…</span>`;
   let k=0;const next=()=>{if(k>=nb.length){const m=$('#docby');if(m)m.innerHTML=`Modificata da ${who('C')} · ${fd(TODAY_S)}`;const ex=$('#extract');if(ex){ex.outerHTML=extractHTML(doc);bindHelp()}return}
     const b=nb[k++];root.insertAdjacentHTML('beforeend',blockHTML({...b,text:''}));const bl=root.lastElementChild;bl.classList.add('typing');const el=bl.querySelector('.bt');
     const rc=bl.getBoundingClientRect();if(rc.bottom>innerHeight-20)bl.scrollIntoView({block:'end',behavior:'smooth'});
     typeInto(el,b.text,()=>{bl.classList.remove('typing');setTimeout(next,120)})};next()}
 function docToMd(doc){
   const fm=`---\ntype:     pagina\ntitolo:   ${doc.title}\ncartella: ${doc.folder}${doc.c?`\ncliente:  ${doc.c}`:''}\nmodificata: ${doc.updated} (${PEOPLE[doc.by].n})\n---\n\n# ${doc.title}\n\n`;
-  const ex=doc.extract?`> [!estratto] ${doc.extract.t} \`Claude ${doc.extract.d}\`\n\n`:'';
+  const ex=doc.extract?`> [!estratto] ${doc.extract.t} \`Neo ${doc.extract.d}\`\n\n`:'';
   const mark=b=>b.o==='ded'?' `ded`':b.o==='ok'?' `ded, confermato`':'';
   return fm+ex+doc.blocks.map(b=>({h2:'## ',h3:'### ',li:'- ',todo:b.checked?'- [x] ':'- [ ] ',callout:'> ',p:''}[b.type])+b.text+(b.text?mark(b):'')).join('\n')+'\n';
 }
@@ -753,18 +754,18 @@ home(){
   <h1>Buongiorno, ${PEOPLE[S.me].n} 👋 ${help('home')}</h1>
   <p class="sub">Martedì 1 dicembre</p>
   <div class="welcome"><div class="wi">💬</div><div>
-    <h3>Hai sentito un cliente? Raccontalo a Claude.</h3>
+    <h3>Hai sentito un cliente? Raccontalo a Neo.</h3>
     <p>Lui scrive gli appunti, crea le scadenze e si ricorda le decisioni. A te resta solo controllare.</p>
-    <div class="row"><button class="btn primary" onclick="chatOpen()">Scrivi a Claude</button><button class="btn" onclick="guideStart()">▶ Guarda come funziona</button></div></div></div>
+    <div class="row"><button class="btn primary" onclick="chatOpen()">Scrivi a Neo</button><button class="btn" onclick="guideStart()">▶ Guarda come funziona</button></div></div></div>
   <div class="tiles">
     <a class="tile" href="#/scadenze"><span class="bi o">⏰</span><div><div class="n">${week.length}</div><div class="l">cose da fare questa settimana</div></div></a>
     <a class="tile" href="#/piano"><span class="bi p">📝</span><div><div class="n">${S.posts.filter(p=>p.s==='approva').length}</div><div class="l">contenuti da approvare</div></div></a>
-    <a class="tile" href="#/conferma"><span class="bi c">✦</span><div><div class="n">${n}</div><div class="l">ipotesi di Claude da controllare</div></div></a>
+    <a class="tile" href="#/conferma"><span class="bi c">🕶️</span><div><div class="n">${n}</div><div class="l">ipotesi di Neo da controllare</div></div></a>
   </div>
   <div class="grid2">
     <div class="box">${boxH('⏰','o','Da fare questa settimana','<a class="more" href="#/scadenze">Tutte →</a>')}
       <div class="list">${week.slice(0,4).map(t=>taskRow(t)).join('')||'<div class="empty">Niente in scadenza. 🎉</div>'}</div></div>
-    <div class="box">${boxH('✦','c','Claude chiede conferma',n?`<a class="more" href="#/conferma">Tutte (${n}) →</a>`:'')}
+    <div class="box">${boxH('🕶️','c','Neo chiede conferma',n?`<a class="more" href="#/conferma">Tutte (${n}) →</a>`:'')}
       ${pend.slice(0,2).map(m=>memLine(m,true)).join('')||'<div class="empty">Niente da controllare. Ogni riga ha una persona dietro.</div>'}</div>
   </div>
   <h2>Pagine aggiornate di recente</h2>
@@ -821,7 +822,7 @@ file(){
   const groups=[...FOLDERS,['clienti','Clienti','🗂️']];
   return {crumbs:'Pagine',html:`
   <h1>Pagine ${help('files')}</h1>
-  <p class="sub">Si scrivono come in Notion. Le scrivete voi, le scrive Claude.</p>
+  <p class="sub">Si scrivono come in Notion. Le scrivete voi, le scrive Neo.</p>
   ${groups.map(([k,n,ic])=>{const ds=S.docs.filter(d=>d.folder===k);return ds.length?`<h2>${ic} ${n}${k!=='clienti'?`<button class="btn sm ghost" style="margin-left:auto" onclick="newDoc('${k}')">＋ Nuova pagina</button>`:''}</h2><div class="cards">${ds.map(fileCard).join('')}</div>`:''}).join('')}`};
 },
 scadenze(){
@@ -831,7 +832,7 @@ scadenze(){
   <h1>Scadenze ${help('scadenze')}</h1><p class="sub">${open.length} cose da fare.</p>
   <div class="toolbar"><input class="search" style="max-width:none" id="newtask" placeholder="＋ Aggiungi una scadenza e premi Invio" autocomplete="off"></div>
   ${g.filter(x=>x[3].length).map(([h,ic,c,l])=>`<div class="box">${boxH(ic,c,h,`<span class="more">${l.length}</span>`)}<div class="list">${l.map(t=>taskRow(t)).join('')}</div></div>`).join('')}`,
-  after(){$('#newtask').onkeydown=e=>{if(e.key==='Enter'&&e.target.value.trim()){S.tasks.push({id:Date.now(),t:e.target.value.trim(),c:null,who:S.me,d:'2026-12-07',done:false});save();toast('Scadenza creata per lunedì 7. Nella versione vera Claude capisce data e cliente dalla frase.');render()}}}};
+  after(){$('#newtask').onkeydown=e=>{if(e.key==='Enter'&&e.target.value.trim()){S.tasks.push({id:Date.now(),t:e.target.value.trim(),c:null,who:S.me,d:'2026-12-07',done:false});save();toast('Scadenza creata per lunedì 7. Nella versione vera Neo capisce data e cliente dalla frase.');render()}}}};
 },
 calendario(){
   const lead=(new Date(2026,11,1).getDay()+6)%7;const cells=[];
@@ -867,7 +868,7 @@ memoria(){
   <h1>Memoria ${help('memoria')}</h1><p class="sub">Quello che l'agenzia ha imparato, e perché.</p>
   <div class="tabs" id="mtabs">${kinds.map(k=>`<button class="${k===memKind?'on':''}" data-k="${k}">${k}</button>`).join('')}</div>
   <div class="box" id="mlist"></div>
-  <p style="margin-top:20px"><a href="#/registro" style="color:var(--muted);font-size:14px;text-decoration:none">📒 Registro delle sessioni con Claude →</a></p>`,
+  <p style="margin-top:20px"><a href="#/registro" style="color:var(--muted);font-size:14px;text-decoration:none">📒 Registro delle sessioni con Neo →</a></p>`,
   after(){const draw=k=>{memKind=k;$('#mlist').innerHTML=S.memory.filter(m=>k==='Tutte'||m.kind===k).sort((a,b)=>b.d.localeCompare(a.d)).map(m=>memLine(m,true)).join('')||'<div class="empty">Ancora niente qui.</div>';bindHelp()};
     $$('#mtabs button').forEach(b=>b.onclick=()=>{$$('#mtabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');draw(b.dataset.k)});draw(memKind)}};
 },
@@ -875,24 +876,26 @@ conferma(){
   const l=S.memory.filter(m=>m.o==='ded');
   const inDocs=S.docs.flatMap(d=>d.blocks.filter(b=>b.o==='ded').map(b=>({d,b})));
   return {crumbs:'Da controllare',html:`
-  <h1>Da controllare ${help('conferma')}</h1><p class="sub">Claude le ha dedotte, nessuno le ha dette. Finché non le confermate restano ipotesi.</p>
+  <h1>Da controllare ${help('conferma')}</h1><p class="sub">Neo le ha dedotte, nessuno le ha dette. Finché non le confermate restano ipotesi.</p>
   ${l.length?`<div class="box">${boxH('🧠','g','Nella memoria')}${l.map(m=>memLine(m,true)).join('')}</div>`:''}
   ${inDocs.length?`<div class="box">${boxH('📄','b','Nelle pagine')}<div class="list">${inDocs.map(({d,b})=>`<a class="li click" href="${d.folder==='clienti'?'#/cliente/'+d.c:'#/doc/'+d.id}"><div class="t">${esc(b.text)}<small>${d.icon} ${esc(d.title)}</small></div><span class="btn sm">Apri →</span></a>`).join('')}</div></div>`:''}
   ${!l.length&&!inDocs.length?'<div class="callout"><span class="e">✅</span><div>Tutto confermato. Ogni riga ha una persona dietro.</div></div>':''}`};
 },
 registro(){
   return {crumbs:'<a href="#/memoria">Memoria</a> / Registro',html:`
-  <h1>Registro ${help('registro')}</h1><p class="sub">Dicembre 2026 · una riga per ogni sessione di lavoro con Claude.</p>
-  <div class="box"><div class="list">${S.log.map(r=>`<div class="li" style="align-items:flex-start"><span class="date">${r.d.slice(8,10)}/${r.d.slice(5,7)}</span><div class="t" style="font-weight:400">${esc(r.t)}</div><span class="hide-m av ${r.who}" title="${PEOPLE[r.who].n}">${PEOPLE[r.who].n[0]}</span></div>`).join('')}</div></div>`};
+  <h1>Registro ${help('registro')}</h1><p class="sub">Dicembre 2026 · una riga per ogni sessione di lavoro con Neo.</p>
+  <div class="box"><div class="list">${S.log.map(r=>`<div class="li" style="align-items:flex-start"><span class="date">${r.d.slice(8,10)}/${r.d.slice(5,7)}</span><div class="t" style="font-weight:400">${esc(r.t)}</div><span class="hide-m av ${r.who}" title="${PEOPLE[r.who].n}">${ini(r.who)}</span></div>`).join('')}</div></div>`};
 },
 };
 let tabState={},memKind='Tutte',boardScroll=0;
 
 /* AZIONI */
 function toggleTask(id){const t=S.tasks.find(x=>x.id===id);t.done=!t.done;save();if(t.done)toast('Fatto ✓');setTimeout(render,200)}
-function confirmMem(id){const m=S.memory.find(x=>x.id===id);m.o='ok';m.from=`Dedotto da Claude, confermato da ${PEOPLE[S.me].n}`;m.d=TODAY_S;save();toast('Confermata: adesso vale come un fatto, con il tuo nome sopra.');render()}
+let pillTaken=false;
+function learned(){if(!pillTaken){pillTaken=true;toast('💊 Pillola rossa presa. Neo: «Ora lo so.» Da adesso vale come un fatto, con il tuo nome sopra.')}else toast('🕶️ Neo: «Ora lo so.» Confermata, con il tuo nome sopra.')}
+function confirmMem(id){const m=S.memory.find(x=>x.id===id);m.o='ok';m.from=`Dedotto da Neo, confermato da ${PEOPLE[S.me].n}`;m.d=TODAY_S;save();learned();render()}
 function editMem(id){const m=S.memory.find(x=>x.id===id);
-  openModal(`<div class="inner" style="padding-top:24px"><h3>Correggi la riga</h3><p>Quello che scrivi diventa tuo: la riga passa da "dedotta da Claude" a "scritta da ${PEOPLE[S.me].n}".</p>
+  openModal(`<div class="inner" style="padding-top:24px"><h3>Correggi la riga</h3><p>Quello che scrivi diventa tuo: la riga passa da "dedotta da Neo" a "scritta da ${PEOPLE[S.me].n}".</p>
   <div class="field"><textarea id="memtxt" rows="4">${esc(m.t)}</textarea></div>
   <div class="mfoot"><button class="btn" onclick="closeModal()">Annulla</button><div class="row"><button class="btn" onclick="dropMem(${id})">Scarta</button><button class="btn primary" onclick="saveMem(${id})">Salva</button></div></div></div>`)}
 function saveMem(id){const m=S.memory.find(x=>x.id===id);m.t=$('#memtxt').value;m.o='ut';m.who=S.me;m.d=TODAY_S;delete m.from;save();closeModal();toast('Corretta: ora è una riga tua.');render()}
@@ -901,9 +904,9 @@ function addMem(cid){openModal(`<div class="inner" style="padding-top:24px"><h3>
   <div class="field"><label>Tipo</label><select id="mk"><option>Decisione</option><option>Cosa ha funzionato</option><option>Cliente</option><option>Processo</option></select></div>
   <div class="field"><label>Cosa volete ricordare</label><textarea id="mt" rows="3" placeholder="Es. Giulia preferisce le call il lunedì mattina"></textarea></div>
   <div class="mfoot"><button class="btn" onclick="closeModal()">Annulla</button><button class="btn primary" id="msave">Salva</button></div></div>`);
-  $('#msave').onclick=()=>{const t=$('#mt').value.trim();if(!t)return;S.memory.push({id:Date.now(),c:cid,kind:$('#mk').value,t,o:'ut',who:S.me,d:TODAY_S});save();closeModal();toast('Aggiunta, con il tuo nome.');render()}}
+  $('#msave').onclick=()=>{const t=$('#mt').value.trim();if(!t)return;S.memory.push({id:Date.now(),c:cid,kind:$('#mk').value,t,o:'ut',who:S.me,d:TODAY_S});save();closeModal();toast('🕶️ Neo: «Ora lo so.» Aggiunta, con il tuo nome.');render()}}
 function openNewClient(){closeSide();
-  openModal(`<div class="inner" style="padding-top:24px"><h3>Nuovo cliente</h3><p>Diventa una pagina nel vostro Drive. Si può anche dire a Claude, a voce.</p>
+  openModal(`<div class="inner" style="padding-top:24px"><h3>Nuovo cliente</h3><p>Diventa una pagina nel vostro Drive. Si può anche dire a Neo, a voce.</p>
   <div class="field"><label>Nome</label><input id="nn" placeholder="Es. Gelateria Polare" autocomplete="off"></div>
   <div class="row" style="gap:12px;align-items:flex-start"><div class="field" style="flex:1 1 140px"><label>Settore</label><select id="ns">${Object.keys(SETTORI).map(s=>`<option>${s}</option>`).join('')}</select></div>
   <div class="field" style="flex:1 1 140px"><label>Stato</label><select id="nst">${Object.entries(STATI).map(([k,v])=>`<option value="${k}" ${k==='nuovo'?'selected':''}>${v[0]}</option>`).join('')}</select></div></div>
@@ -925,12 +928,13 @@ function openSearch(){closeSide();
 
 /* TOUR */
 const TOUR=[
- {e:'orbit',h:'Il CRM–second brain di Kore',p:'Clienti, scadenze e contenuti in un posto solo. In più, la <b>memoria dell\'agenzia</b>: cosa avete deciso e cosa ha funzionato, cliente per cliente.'},
- {e:'💬',h:'Voi raccontate, Claude scrive',p:'Dite a Claude com\'è andata una call. Lui scrive gli appunti, crea le scadenze e annota le decisioni. Quello che <b>deduce</b> da solo resta arancione finché non lo confermate voi.'},
+ {e:'orbit',h:'Benvenuti nel satellite di Kore',p:'<b>Orbita</b> è la piattaforma; ogni azienda ha il suo <b>satellite</b>. Dentro ci sono clienti, scadenze e contenuti, più la <b>memoria dell\'agenzia</b>: cosa avete deciso e cosa ha funzionato, cliente per cliente.'},
+ {e:'neo',h:'Voi raccontate, Neo scrive',p:'Neo è l\'assistente, quello con gli occhiali da sole. Ditegli com\'è andata una call. Lui scrive gli appunti, crea le scadenze e annota le decisioni. Quello che <b>deduce</b> da solo resta arancione finché non lo confermate voi.'},
  {e:'▶',h:'Proviamo insieme · 2 minuti',p:'Vi diciamo dove toccare, voi toccate. Se preferite solo guardare, scegliete la <b>modalità auto</b>.<br><br><span class="pill c-yellow">Dati finti: ricaricando la pagina si riparte da zero.</span>'},
 ];
+const NEO='<svg class="neo" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.2 9.2h19.6" stroke="#1d1b18" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M3 9.2h7.6v2.1a3.3 3.3 0 0 1-3.3 3.3H6.3A3.3 3.3 0 0 1 3 11.3z" fill="#1d1b18"/><path d="M13.4 9.2H21v2.1a3.3 3.3 0 0 1-3.3 3.3h-1A3.3 3.3 0 0 1 13.4 11.3z" fill="#1d1b18"/><path d="M4.6 10.4l1.6 0M15 10.4l1.6 0" stroke="#fff" stroke-width=".9" stroke-linecap="round" opacity=".7"/></svg>';
 const ORBIT=`<video src="assets/rethink-animato.mp4" poster="assets/rethink-logo-trasparente.png" autoplay muted loop playsinline style="height:112px;display:block" aria-label="Logo ReThink animato"></video>`;
-function openTour(i){closeSide();const s=TOUR[i];const last=i===TOUR.length-1;const html=`<div class="hero" style="${s.e==='orbit'?'background:#fff;height:130px':''}">${s.e==='orbit'?ORBIT:`<div style="font-size:52px">${s.e}</div>`}</div>
+function openTour(i){closeSide();const s=TOUR[i];const last=i===TOUR.length-1;const html=`<div class="hero" style="${s.e==='orbit'?'background:#fff;height:130px':''}">${s.e==='orbit'?ORBIT:s.e==='neo'?`<div class="cav" style="width:84px;height:84px;border-radius:24px">${NEO}</div>`:`<div style="font-size:52px">${s.e}</div>`}</div>
   <div class="inner"><div class="tourbody"><h3>${s.h}</h3><p>${s.p}</p></div>
   <div class="steps">${TOUR.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div>
   <div class="mfoot"><button class="btn ghost" onclick="closeTour()">Salta</button><div class="row">${i?`<button class="btn" onclick="openTour(${i-1})">Indietro</button>`:''}
@@ -973,6 +977,6 @@ addEventListener('hashchange',()=>{closeSide();closeModal();render()});
 render(true);
 openTour(0);
 </script>
-<script src="chat.js?v=10"></script>
+<script src="chat.js?v=11"></script>
 </body>
 </html>

@@ -21,7 +21,7 @@ function chatCtx(){const d=viewDoc(),c=viewClient();$('#cctx').textContent='Sta 
 const TOURMSG='Ho sentito Mario del Forno Bellucci. Il reel all\'alba lo giriamo giovedì alle 6. Abbiamo deciso di puntare tutto sul panettone fino a Natale. Ricordami di mandargli le domande per l\'intervista lunedì.';
 function msgHTML(m){
   if(m.r==='u')return `<div class="msg u"><span class="mt">${esc(m.t)}</span></div>`;
-  return `<div class="msg c"><div class="cav">${NEO}</div><div class="mb">${m.wait?'<span class="dots"><i></i><i></i><i></i></span>':`<span class="mt">${esc(m.t)}</span>`}${(m.acts||[]).map(actHTML).join('')}</div></div>`;
+  return `<div class="msg c"><div class="cav">${NEO}</div><div class="mb">${m.wait?'<span class="writing">'+ROCKET+'Neo sta lavorando…</span>':`<span class="mt">${esc(m.t)}</span>`}${(m.acts||[]).map(actHTML).join('')}</div></div>`;
 }
 const actHTML=a=>`<a class="act" href="${a.href}"><span class="ai">${a.ic}</span><span>${esc(a.t)}<small>${esc(a.s)}</small></span></a>`;
 function drawChat(){$('#cmsgs').innerHTML=chat.msgs.map(msgHTML).join('');scrollChat()}
@@ -106,12 +106,12 @@ function intentCall(text,c){
   doc.blocks=blocks;S.docs.push(doc);S.tasks.push(...tasks);
   const mems=decs.map((b,i)=>({id:Date.now()+100+i,c:c.id,kind:'Decisione',t:cap(b.text.replace(/^decisione:\s*/i,'')),o:'ded',who:'C',d:TODAY_S,src:doc.id,srcBlock:b.id}));
   S.memory.push(...mems);openFolders.riunioni=true;
-  logLine(`Con Neo: call con ${c.name}; scritta la pagina, ${tasks.length} scadenz${tasks.length===1?'a':'e'}, ${decs.length} decision${decs.length===1?'e':'i'} in memoria.`);
+  logLine(`Con Neo: call con ${c.name}; scritta la pagina, ${tasks.length} scadenz${tasks.length===1?'a':'e'}, ${decs.length} decision${decs.length===1?'e':'i'} nei Ricordi.`);
   guide.ctx={docId:doc.id,taskId:tasks[0]?.id,memId:mems[0]?.id};
   const acts=[{ic:'📄',t:doc.title,s:'Pagina scritta nella cartella Riunioni',href:'#/doc/'+doc.id}];
   tasks.forEach(k=>acts.push({ic:'⏰',t:k.t,s:`Scadenza creata · ${rel(k.d)}`,href:'#/scadenze'}));
-  mems.forEach(k=>acts.push({ic:'🧭',t:k.t,s:'Decisione portata in Memoria · da confermare',href:'#/memoria'}));
-  return {t:`Fatto. Ho scritto gli appunti della call con ${c.contatto.split(' ')[0]} in una pagina nuova${tasks.length?', ho creato la scadenza':''}${decs.length?' e ho portato la decisione nella memoria di '+c.name:''}.\n\nHo aggiunto anche una mia ipotesi su ${c.contatto.split(' ')[0]}: è in arancione, confermala solo se ti torna.`,acts,go:'#/doc/'+doc.id,typeDoc:doc.id};
+  mems.forEach(k=>acts.push({ic:'🧭',t:k.t,s:'Decisione portata nei Ricordi · da confermare',href:'#/memoria'}));
+  return {t:`Fatto. Ho scritto gli appunti della call con ${c.contatto.split(' ')[0]} in una pagina nuova${tasks.length?', ho creato la scadenza':''}${decs.length?' e ho portato la decisione nei Ricordi di '+c.name:''}.\n\nHo aggiunto anche una mia ipotesi su ${c.contatto.split(' ')[0]}: è in arancione, confermala solo se ti torna.`,acts,go:'#/doc/'+doc.id,typeDoc:doc.id};
 }
 function intentTask(text,c){
   const what=cap(stripDay(text.replace(/.*?(ricordami di|ricordami che|promemoria:?|scadenza per)\s*/i,'')))||'Promemoria';const d=parseDay(text);
@@ -128,9 +128,9 @@ function intentDecisions(){
   const d=viewDoc();if(!d)return {t:'Apri la pagina di una riunione o di una call, e chiedimelo lì.',refresh:false};
   const found=d.blocks.filter(b=>/^decisione:/i.test(b.text));const nw=[];
   for(const b of found){if(S.memory.some(m=>m.srcBlock===b.id))continue;const m={id:Date.now()+nw.length,c:d.c||null,kind:'Decisione',t:b.text.replace(/^decisione:\s*/i,''),o:'ded',who:'C',d:TODAY_S,src:d.id,srcBlock:b.id};S.memory.push(m);nw.push(m)}
-  if(!found.length)return {t:'In questa pagina non trovo righe che iniziano con "Decisione:". Se una frase è una decisione, scrivila così e la porto in memoria.',refresh:false};
-  if(!nw.length)return {t:'Le decisioni di questa pagina sono già tutte in memoria.',refresh:false};
-  return {t:`Ho portato ${nw.length} ${nw.length===1?'decisione':'decisioni'} nella memoria, con il link a questa pagina. Restano da confermare.`,acts:nw.map(m=>({ic:'🧭',t:m.t,s:'In Memoria · da confermare',href:'#/memoria'})),refresh:false};
+  if(!found.length)return {t:'In questa pagina non trovo righe che iniziano con "Decisione:". Se una frase è una decisione, scrivila così e la porto nei Ricordi.',refresh:false};
+  if(!nw.length)return {t:'Le decisioni di questa pagina sono già tutte nei Ricordi.',refresh:false};
+  return {t:`Ho portato ${nw.length} ${nw.length===1?'decisione':'decisioni'} nei Ricordi, con il link a questa pagina. Restano da confermare.`,acts:nw.map(m=>({ic:'🧭',t:m.t,s:'Nei Ricordi · da confermare',href:'#/memoria'})),refresh:false};
 }
 function intentWeek(){
   const l=S.tasks.filter(x=>!x.done&&days(x.d)<=7).sort((a,b)=>a.d.localeCompare(b.d));
@@ -141,7 +141,7 @@ function intentWeek(){
 function intentClient(c){
   const mem=S.memory.filter(m=>m.c===c.id);const next=S.tasks.filter(x=>x.c===c.id&&!x.done).sort((a,b)=>a.d.localeCompare(b.d))[0];
   const lab=m=>m.o==='ded'?' (mia ipotesi, da confermare)':m.o==='ok'?' (confermato)':` (detto da ${PEOPLE[m.who].n})`;
-  return {t:`${c.name}: ${STATI[c.stato][0].toLowerCase()}, la segue ${PEOPLE[c.ref].n}. Piano: ${c.piano}.\n\n`+(mem.length?'Cosa sappiamo:\n'+mem.slice(0,4).map(m=>`• ${m.t}${lab(m)}`).join('\n'):'In memoria non c\'è ancora niente.')+(next?`\n\nProssima scadenza: ${next.t}, ${rel(next.d)}.`:''),acts:[{ic:c.emoji,t:c.name,s:'Apri la pagina del cliente',href:'#/cliente/'+c.id}],refresh:false};
+  return {t:`${c.name}: ${STATI[c.stato][0].toLowerCase()}, la segue ${PEOPLE[c.ref].n}. Piano: ${c.piano}.\n\n`+(mem.length?'Cosa sappiamo:\n'+mem.slice(0,4).map(m=>`• ${m.t}${lab(m)}`).join('\n'):'Nei Ricordi non c\'è ancora niente.')+(next?`\n\nProssima scadenza: ${next.t}, ${rel(next.d)}.`:''),acts:[{ic:c.emoji,t:c.name,s:'Apri la pagina del cliente',href:'#/cliente/'+c.id}],refresh:false};
 }
 function intentNewClient(text){
   let name=(text.split(/nuovo cliente[:,]?\s*/i)[1]||'').split(/[,.;]/)[0].replace(/^(la|il|lo|l'|i|le|gli)\s+/i,'').trim();
@@ -155,7 +155,7 @@ function intentNewClient(text){
 /* ---------- pagina che si scrive davanti a te ---------- */
 function animateDoc(doc){
   animP=new Promise(async res=>{
-    const root=$('#blocks');if(!root)return res();root.innerHTML='';const by=$('#docby');if(by)by.innerHTML='<span class="writing"><i></i>Neo sta leggendo il satellite…</span>';
+    const root=$('#blocks');if(!root)return res();root.innerHTML='';const by=$('#docby');if(by)by.innerHTML='<span class="writing">'+ROCKET+'Neo sta leggendo il satellite…</span>';
     for(const b of doc.blocks){if(!document.body.contains(root))break;root.insertAdjacentHTML('beforeend',blockHTML({...b,text:''}));const bl=root.lastElementChild;bl.classList.add('typing');
       const rc=bl.getBoundingClientRect();if(rc.bottom>innerHeight-30)bl.scrollIntoView({block:'end',behavior:'smooth'});
       await new Promise(r=>typeInto(bl.querySelector('.bt'),b.text,r));bl.outerHTML=blockHTML(b);await sleep(90)}
@@ -171,16 +171,20 @@ const chatIsOpen=()=>$('#chat').classList.contains('on');
 const tourDoc=()=>docById(guide.ctx.docId);
 const MOBILE=()=>innerWidth<=900;
 /* sul telefono il menu è chiuso: prima si indica ☰, poi la voce */
-function navTarget(key){if(!MOBILE())return $(`#nav a[data-r="${key}"]`);return $('#side').classList.contains('open')?$(`#nav a[data-r="${key}"]`):$('#menuBtn')}
-const navText=(name)=>()=>MOBILE()?`Toccate ☰ in alto a sinistra, poi «${name}».`:`Toccate «${name}» nel menu a sinistra.`;
+function navTarget(key){return $(`#dock [data-r="${key}"]`)}
+const navText=(name)=>()=>`Toccate «${name}» nel menu in basso.`;
+/* Brain ha le sue voci: prima il dock, poi la voce giusta in alto */
+const inBrain=()=>BRAIN.includes((location.hash||'').split('/')[1]);
+const brainTarget=k=>()=>inBrain()?$(`#subnav [data-r="${k}"]`):navTarget('brain');
+const brainText=(name)=>()=>inBrain()?`Ora toccate «${name}», qui in alto.`:`Toccate «Brain» nel menu in basso.`;
 const GUIDE=[
- {go:'#/home',target:'#fab',h:'Aprite la chat',p:'Toccate l\'icona in basso a destra. Neo è sempre lì, in ogni pagina.',
+ {go:'#/home',target:'#fab',h:'Chiamate Neo',p:'Toccate Neo, quello con gli occhiali, al centro del menu in basso. È sempre lì, in ogni pagina.',
   done:chatIsOpen,auto:()=>chatOpen()},
  {target:'#csend',before:async()=>{if(!chatIsOpen())chatOpen();await sleep(250);const ta=$('#cin');for(let i=0;i<=TOURMSG.length;i+=5){ta.value=TOURMSG.slice(0,i);autosize();await sleep(8)}ta.value=TOURMSG;autosize()},
   h:'Mandate il racconto della call',p:'Abbiamo scritto noi quello che Domenico direbbe dopo aver sentito Mario del Forno Bellucci. Toccate la freccia per inviarlo.',
   done:()=>!!guide.ctx.docId&&!chat.busy,auto:()=>send($('#cin').value.trim()?$('#cin').value:TOURMSG)},
  {target:()=>{const m=[...$$('#cmsgs .msg.c')].pop();return m?.querySelector('.act')||m},before:()=>{pendingType.add(guide.ctx.docId)},
-  h:'Neo ha fatto tre cose',p:'Ha scritto la pagina della call, creato la scadenza e portato la decisione in memoria. Ogni azione è un link: toccate la prima, la pagina.',
+  h:'Neo ha fatto tre cose',p:'Ha scritto la pagina della call, creato la scadenza e portato la decisione nei Ricordi. Ogni azione è un link: toccate la prima, la pagina.',
   done:()=>location.hash==='#/doc/'+guide.ctx.docId,auto:()=>{if(!WIDE())chatClose();location.hash='#/doc/'+guide.ctx.docId}},
  {target:'#blocks',before:async()=>{await sleep(60);await animP},h:'La pagina si è scritta da sola',
   p:'È un file nel vostro Drive. Le righe grigie sono le parole di Domenico, messe in ordine: la decisione inizia con "Decisione:", la cosa da fare ha la casella.',next:'Continua'},
@@ -196,11 +200,11 @@ const GUIDE=[
  {target:()=>$('#extract .btn.claude')||$('#extract'),before:()=>{document.activeElement?.blur?.();const d=tourDoc();const ex=$('#extract');if(ex){ex.outerHTML=extractHTML(d);bindHelp()}},
   h:'Generate l\'estratto',p:'In cima alla pagina, toccate il pulsante arancione: Neo rilegge tutto, anche la vostra riga, e lo riassume in poche righe.',
   done:()=>{const d=tourDoc(),ex=$('#extract');return !!d.extract&&!extractStale(d)&&!!ex&&!ex.classList.contains('typing')},auto:()=>claudeExtract(guide.ctx.docId)},
- {target:()=>navTarget('scadenze'),h:'Aprite le Scadenze',p:navText('Scadenze'),done:()=>location.hash==='#/scadenze',auto:()=>{location.hash='#/scadenze'}},
+ {target:()=>navTarget('agenda'),h:'Aprite l\'Agenda',p:navText('Agenda'),done:()=>location.hash==='#/scadenze',auto:()=>{location.hash='#/scadenze'}},
  {target:()=>$(`[data-task="${guide.ctx.taskId}"] input`)||$(`[data-task="${guide.ctx.taskId}"]`),h:'Ecco la scadenza di lunedì',
   p:'Neo l\'ha creata dalla frase «ricordami… lunedì», sul cliente giusto. Facciamo finta che sia fatta: spuntatela.',
   done:()=>!!S.tasks.find(x=>x.id===guide.ctx.taskId)?.done,auto:()=>toggleTask(guide.ctx.taskId)},
- {target:()=>navTarget('memoria'),h:'Aprite la Memoria',p:navText('Memoria'),done:()=>location.hash==='#/memoria',auto:()=>{location.hash='#/memoria'}},
+ {target:brainTarget('memoria'),h:'Aprite i Ricordi',p:brainText('Ricordi'),done:()=>location.hash==='#/memoria',auto:()=>{location.hash='#/memoria'}},
  {target:()=>$(`[data-mem="${guide.ctx.memId}"]`),h:'Confermate la decisione',
   p:'Viene dalla pagina della call: il link è sotto. È arancione perché l\'ha estratta Neo. Toccate «Conferma»: diventa un fatto, con il vostro nome.',
   done:()=>S.memory.find(m=>m.id===guide.ctx.memId)?.o!=='ded',auto:()=>confirmMem(guide.ctx.memId)},

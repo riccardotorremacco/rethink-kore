@@ -1,5 +1,5 @@
 /* ---------- chat con Claude ---------- */
-.fab{position:fixed;right:24px;bottom:calc(24px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#e2876a,#d16a48);color:#fff;display:grid;place-items:center;box-shadow:var(--shadow);z-index:35;transition:transform .15s}
+.fab-old{position:fixed;right:24px;bottom:calc(24px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#e2876a,#d16a48);color:#fff;display:grid;place-items:center;box-shadow:var(--shadow);z-index:35;transition:transform .15s}
 .fab:hover{transform:scale(1.06)}
 .fab .dot{position:absolute;top:3px;right:3px;width:12px;height:12px;border-radius:50%;background:#d97757;border:2px solid #fff}
 body.chat-open .fab{display:none}

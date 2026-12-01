@@ -244,7 +244,7 @@ pre.file{background:#faf8f4;border-radius:12px;padding:16px 18px;font:12.5px/1.6
 .cal .d.today .num span{background:var(--accent);color:#fff;border-radius:20px;padding:1px 8px}
 .ev{display:block;border-radius:6px;padding:2px 7px;margin-bottom:3px;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
 .agenda{display:none}
-.legend{display:flex;gap:8px;flex-wrap:wrap;margin:-14px 0 20px}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
 
 /* modali */
 .scrim{position:fixed;inset:0;background:rgba(30,24,16,.4);display:none;place-items:center;z-index:40;padding:16px}
@@ -320,42 +320,98 @@ pre.file{background:#faf8f4;border-radius:12px;padding:16px 18px;font:12.5px/1.6
   td{padding:12px 8px}
   td.name .em{width:30px;height:30px;margin-right:8px}
 }
+
+/* ===== dock in basso, barra in alto (v12) ===== */
+.app{margin-left:0!important}
+.top{padding:0 20px;height:60px;gap:6px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);margin-right:10px;flex:none}
+.mark{width:34px;height:34px;border-radius:10px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700;font-size:16px;flex:none;box-shadow:0 4px 10px rgba(40,30,15,.15)}
+.mark.big{width:56px;height:56px;border-radius:16px;font-size:24px}
+.brand b{display:block;font-size:15px;line-height:1.15}
+.brand small{display:block;font-size:11px;color:var(--muted);line-height:1.2}
+.crumbs{border-left:1px solid var(--line);padding-left:14px}
+.tbtn{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--muted);flex:none;font-size:22px;line-height:1}
+.tbtn:hover{background:var(--hover);color:var(--text)}
+.tbtn.more{font-weight:700;letter-spacing:1px}
+.top .me{margin:0 2px}
+.dock{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(500px,calc(100% - 24px));display:flex;align-items:flex-end;gap:2px;padding:6px;border-radius:34px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 10px 30px rgba(40,30,15,.18),0 0 0 .5px rgba(40,30,15,.1);z-index:34;transition:width .28s ease,padding .28s ease,left .22s ease}
+.dock a,.dock button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;border-radius:28px;color:var(--muted);text-decoration:none;font-size:11px;font-weight:600;transition:min-height .28s ease,background .2s,color .2s}
+.dock a:hover{color:var(--text)}
+.dock a.on{color:var(--text);background:rgba(43,41,38,.08)}
+.dock a.on .di{color:var(--accent)}
+.dock .di{position:relative;height:26px;display:flex;align-items:center}
+.dock .lb{display:block;max-height:16px;overflow:hidden;transition:max-height .28s ease,opacity .2s}
+.dock .dcount{position:absolute;top:-8px;left:15px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--claude);color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center;border:2px solid #fff;box-sizing:content-box}
+.dneo .dav{width:52px;height:52px;border-radius:18px;background:linear-gradient(135deg,#f0a07e,#d4694a);display:grid;place-items:center;margin-top:-22px;box-shadow:0 8px 18px rgba(212,105,74,.4);transition:transform .15s,width .28s,height .28s,margin .28s}
+.dneo .dav .neo{width:34px;height:34px}
+.dneo:hover .dav{transform:translateY(-2px)}
+.dneo{color:var(--orange-t)!important}
+.dock.mini{width:min(300px,calc(100% - 24px));padding:5px}
+.dock.mini a,.dock.mini button{min-height:44px}
+.dock.mini .lb{max-height:0;opacity:0}
+.dock.mini .dneo .dav{width:40px;height:40px;margin-top:0;border-radius:14px}
+.dock.mini .dneo .dav .neo{width:26px;height:26px}
+body.chat-open .dock{display:none}
+@media (min-width:1180px){body.chat-open .dock{display:flex;left:calc((100% - 390px)/2)}}
+.page{padding-bottom:150px}
+.toast{bottom:calc(110px + env(safe-area-inset-bottom))}
+/* menu ⋯ */
+#morePop{min-width:280px}
+#morePop .powered{display:flex;align-items:center;gap:6px;color:var(--faint);font-size:11px;padding:10px 10px 4px;border-top:1px solid var(--line);margin-top:4px}
+/* sezioni con sotto-voci: Agenda, Brain */
+.subnav a{padding:7px 14px;color:var(--muted);border-radius:10px;white-space:nowrap;flex:none;font-weight:500;font-size:14px;text-decoration:none;transition:background .15s,color .15s}
+.subnav a:hover{color:var(--text)}
+.subnav a.on{color:var(--text);background:#fff;box-shadow:0 1px 3px rgba(40,30,15,.1)}
+.subnav .cnt{display:inline-block;min-width:18px;text-align:center;background:var(--claude);color:#fff;font-size:11px;padding:0 6px;border-radius:9px;font-weight:700;margin-left:4px}
+.chipsrow{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.chipsrow button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:5px 14px;font-size:13px;color:var(--muted);font-weight:500}
+.chipsrow button.on{background:var(--text);border-color:var(--text);color:#fff}
+.sub2{color:var(--muted);font-size:14px;margin:-6px 0 18px}
+/* impostazioni */
+.sw{width:38px;height:38px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.sw.on{box-shadow:0 0 0 2px var(--text)}
+.btn.primary:hover{background:var(--accent);filter:brightness(.92)}
+.btn.primary{box-shadow:0 4px 12px rgba(40,30,15,.18)}
+/* caricamento: logo ReThink all'avvio, razzo quando Neo genera */
+.splash{position:fixed;inset:0;z-index:90;background:var(--bg);display:grid;place-content:center;justify-items:center;gap:6px;transition:opacity .4s ease}
+.splash video{height:120px;display:block}
+.splash p{margin:0;color:var(--muted);font-size:14px}
+.splash.off{opacity:0;pointer-events:none}
+.rocket{display:inline-block;width:20px;height:20px;position:relative;overflow:hidden;vertical-align:-4px;flex:none}
+.rocket>span{position:absolute;left:1px;top:2px;font-size:14px;line-height:1;animation:launch 1.2s ease-in infinite}
+@keyframes launch{0%{transform:translate(-6px,10px);opacity:0}25%{transform:translate(0,1px);opacity:1}45%{transform:translate(0,1px)}100%{transform:translate(14px,-18px);opacity:0}}
+.extract.typing .eh::after{content:'🚀';display:inline-block;animation:bob .6s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(1px)}to{transform:translateY(-3px)}}
+@media (max-width:900px){.crumbs{display:none}}
+@media (max-width:640px){
+  .top{padding:0 10px;height:56px}
+  .brand .bn small{display:none}
+  .tbtn{width:38px;height:38px}
+  .dock{width:calc(100% - 20px)}
+}
+@media (prefers-reduced-motion:reduce){.rocket>span{animation:none;opacity:1;transform:none}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="chat.css?v=11">
+<link rel="stylesheet" href="chat.css?v=12">
 <script>
 /* aggiornamento automatico: se è uscita una versione nuova, il browser la carica invece di usare quella in memoria */
-const APP_V='11';
+const APP_V='12';
 fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();const u=new URL(location.href);
   if(v&&v!==APP_V&&u.searchParams.get('v')!==v){u.searchParams.set('v',v);location.replace(u.toString())}}).catch(()=>{});
 </script>
 </head>
 <body>
 
-<aside class="side" id="side">
-  <div class="scroll">
-    <div class="ws">
-      <div class="mark">K</div>
-      <div><b>Kore</b><small>Satellite su Orbita</small></div>
-      <button class="me" id="meBtn" title="Cambia persona, per provare il lavoro in squadra"></button>
-    </div>
-    <nav class="nav" id="nav" style="margin-top:6px"></nav>
-  </div>
-  <div class="foot">
-    <button class="demo-cta" onclick="guideStart()"><span class="pl">🐇</span><span>Segui il coniglio bianco<small>Demo guidata · 2 minuti</small></span></button>
-    <div class="footlinks"><button onclick="openTour(0)">Introduzione</button><button onclick="resetDemo()">↺ Ricomincia</button></div>
-    <div class="powered"><span>con</span><img src="assets/rethink-logo-senza-sfondo.svg" alt="ReThink" height="28" style="display:block"></div>
-  </div>
-</aside>
-<div class="shade" id="shade"></div>
-
 <div class="app">
   <div class="top">
-    <button class="menu" id="menuBtn" aria-label="Menu">☰</button>
+    <a class="brand" href="#/home" aria-label="Home"><span class="mark">K</span><span class="bn"><b id="brandName">Kore</b><small>su Orbita</small></span></a>
     <span class="crumbs" id="crumbs"></span>
     <span class="sp"></span>
-    <span class="demo" title="Dati finti. Le modifiche si perdono quando chiudi o ricarichi la pagina.">DEMO · dati di esempio</span>
+    <span class="demo" title="Dati finti. Le modifiche si perdono quando chiudi o ricarichi la pagina.">DEMO</span>
+    <button class="tbtn" id="searchBtn" aria-label="Cerca"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    <button class="me" id="meBtn" title="Cambia persona, per provare il lavoro in squadra"></button>
+    <button class="tbtn more" id="moreBtn" aria-label="Altre opzioni">⋯</button>
   </div>
   <div id="view"></div>
 </div>
@@ -364,8 +420,16 @@ fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').
 <div class="pop menu-pop" id="menuPop"></div>
 <div class="scrim" id="scrim"><div class="modal" id="modal"></div></div>
 <div class="toast" id="toast"></div>
+<nav class="dock" id="dock" aria-label="Sezioni">
+  <a href="#/home" data-r="home"><span class="di"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span><span class="lb">Home</span></a>
+  <a href="#/clienti" data-r="clienti"><span class="di"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M15.5 4.8a3.3 3.3 0 0 1 0 6.4M17.5 14.7c2 .7 3.4 2.4 4 5.3"/></svg></span><span class="lb">Clienti</span></a>
+  <button class="dneo" id="fab" aria-label="Parla con Neo"><span class="dav"><svg class="neo" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.2 9.2h19.6" stroke="#1d1b18" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M3 9.2h7.6v2.1a3.3 3.3 0 0 1-3.3 3.3H6.3A3.3 3.3 0 0 1 3 11.3z" fill="#1d1b18"/><path d="M13.4 9.2H21v2.1a3.3 3.3 0 0 1-3.3 3.3h-1A3.3 3.3 0 0 1 13.4 11.3z" fill="#1d1b18"/><path d="M4.6 10.4l1.6 0M15 10.4l1.6 0" stroke="#fff" stroke-width=".9" stroke-linecap="round" opacity=".7"/></svg></span><span class="lb">Neo</span></button>
+  <a href="#/scadenze" data-r="agenda"><span class="di"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span class="lb">Agenda</span></a>
+  <a href="#/file" data-r="brain"><span class="di"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="7" r="2.3"/><circle cx="18" cy="6" r="2.3"/><circle cx="12" cy="13" r="2.5"/><circle cx="6.5" cy="19" r="2"/><circle cx="18" cy="18.5" r="2"/><path d="M7.8 8.5l2.4 2.8M16.3 7.5l-2.8 3.6M10.4 14.9l-2.6 2.6M13.9 14.8l2.6 2.4"/></svg><span class="dcount" id="dcount"></span></span><span class="lb">Brain</span></a>
+</nav>
+<div class="pop menu-pop" id="morePop"></div>
+<div class="splash" id="splash"><video src="assets/rethink-animato.mp4" poster="assets/rethink-logo-trasparente.png" autoplay muted loop playsinline aria-label="Logo ReThink"></video><p>Carico il satellite…</p></div>
 
-<button class="fab" id="fab" aria-label="Parla con Neo"><svg class="neo big" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.2 9.2h19.6" stroke="#1d1b18" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M3 9.2h7.6v2.1a3.3 3.3 0 0 1-3.3 3.3H6.3A3.3 3.3 0 0 1 3 11.3z" fill="#1d1b18"/><path d="M13.4 9.2H21v2.1a3.3 3.3 0 0 1-3.3 3.3h-1A3.3 3.3 0 0 1 13.4 11.3z" fill="#1d1b18"/><path d="M4.6 10.4l1.6 0M15 10.4l1.6 0" stroke="#fff" stroke-width=".9" stroke-linecap="round" opacity=".7"/></svg><span class="dot"></span></button>
 <aside class="chat" id="chat" aria-label="Chat con Neo">
   <div class="chead"><div class="cav"><svg class="neo" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.2 9.2h19.6" stroke="#1d1b18" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M3 9.2h7.6v2.1a3.3 3.3 0 0 1-3.3 3.3H6.3A3.3 3.3 0 0 1 3 11.3z" fill="#1d1b18"/><path d="M13.4 9.2H21v2.1a3.3 3.3 0 0 1-3.3 3.3h-1A3.3 3.3 0 0 1 13.4 11.3z" fill="#1d1b18"/><path d="M4.6 10.4l1.6 0M15 10.4l1.6 0" stroke="#fff" stroke-width=".9" stroke-linecap="round" opacity=".7"/></svg></div><div><b>Neo</b><small>Assistente di Kore · metodo ReThink</small></div><button class="x" id="chatX" aria-label="Chiudi la chat">×</button></div>
   <div class="cctx" id="cctx"></div>
@@ -508,7 +572,7 @@ const HELP={
  scadenze:['Scadenze','Le cose da fare con una data. Le create qui, o le crea Neo mentre gli parlate («ricordami di mandare il piano a Giulia venerdì»).'],
  calendario:['Calendario','Shooting, call e appuntamenti del mese. Sul telefono diventa un elenco giorno per giorno.'],
  piano:['Piano editoriale','I contenuti di tutti i clienti, divisi per stato. Trascina una scheda per cambiarle stato; sul telefono usa il menù sotto la scheda.'],
- memoria:['Memoria','La parte "second brain": decisioni, cosa ha funzionato, com\'è ogni cliente. Molte righe sono estratte dalle pagine: cliccando la fonte risali a dove sono nate.'],
+ memoria:['Ricordi','Decisioni, cosa ha funzionato, com\'è ogni cliente. Molte righe sono estratte dalle pagine: cliccando la fonte risali a dove sono nate.'],
  conferma:['Da controllare','Righe che Neo ha dedotto ma che nessuno ha detto. Restano arancioni finché una persona non le conferma o le corregge.'],
  registro:['Registro','Una riga per ogni sessione di lavoro con Neo. Si divide per mese, così non diventa infinito.'],
  origin:['Chi l\'ha scritto','Grigio: una persona. Arancione: dedotto da Neo, da confermare. Verde: dedotto da Neo e confermato da una persona.'],
@@ -549,31 +613,41 @@ const pendingN=()=>S.memory.filter(m=>m.o==='ded').length+S.docs.reduce((n,d)=>n
 const clientDoc=id=>S.docs.find(d=>d.folder==='clienti'&&d.c===id);
 function ensureClientDoc(id){let d=clientDoc(id);if(!d){const c=cl(id);d={id:'pagina-'+id,folder:'clienti',c:id,icon:c.emoji,title:c.name,updated:TODAY_S,by:S.me,extract:null,blocks:[B('h2','Chi sono',S.me),B('p','',S.me)]};S.docs.push(d);save()}return d}
 
-/* SIDEBAR */
-let openFolders={agenzia:true,riunioni:true,clienti:false};
+/* DOCK IN BASSO, BARRA IN ALTO */
+let openFolders={};
+const BRAIN=['file','piano','memoria','conferma','registro'];
+const secOf=r=>r==='home'?'home':(r==='clienti'||r.startsWith('cliente:'))?'clienti':(r==='scadenze'||r==='calendario')?'agenda':(BRAIN.includes(r)||r.startsWith('doc:'))?'brain':'';
 function drawNav(r){
-  r=r.startsWith('cliente:')?'clienti':r.startsWith('doc:')?'file':r==='registro'?'memoria':r;
-  const link=(href,ic,lbl,key,extra='')=>`<a href="${href}" data-r="${key}" class="${r===key?'on':''}"><span class="ic">${ic}</span><span class="lbl">${esc(lbl)}</span>${extra}</a>`;
-  const n=pendingN();
-  const folder=(k,name,ic,items)=>`<div class="folder ${openFolders[k]?'':'closed'}"><button data-folder="${k}"><span class="car">▼</span><span class="lbl">${ic} ${name}</span></button><div class="sub">${items}</div></div>`;
-  const y=$('#side .scroll').scrollTop;
-  $('#nav').innerHTML=`
-   <button id="searchBtn" class="searchbtn"><span class="ic">🔍</span><span class="lbl">Cerca…</span></button>
-   ${link('#/home','🏠','Home','home')}
-   <div class="navlabel">Lavoro</div>
-   ${link('#/clienti','👥','Clienti','clienti')}${link('#/scadenze','⏰','Scadenze','scadenze')}${link('#/calendario','🗓️','Calendario','calendario')}${link('#/piano','📝','Piano editoriale','piano')}
-   <div class="navlabel">Memoria</div>
-   ${link('#/memoria','🧠','Memoria','memoria')}
-   ${link('#/conferma','🕶️','Da controllare','conferma',n?`<span class="count">${n}</span>`:'')}
-   ${link('#/file','📄','Pagine','file')}`;
-  $('#side .scroll').scrollTop=y;
-  $('#searchBtn').onclick=openSearch;
-  $('#meBtn').innerHTML=`<span class="av ${S.me}">${PEOPLE[S.me].n[0]}</span>`;$('#meBtn').title=`Stai usando la piattaforma come ${PEOPLE[S.me].n}. Tocca per cambiare persona.`;
+  const sec=secOf(r);$$('#dock [data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===sec));
+  const n=pendingN();const c=$('#dcount');c.textContent=n||'';c.style.display=n?'':'none';
+  $('#meBtn').innerHTML=`<span class="av ${S.me}">${ini(S.me)}</span>`;$('#meBtn').title=`Stai usando la piattaforma come ${PEOPLE[S.me].n}. Tocca per cambiare persona.`;
 }
 $('#meBtn').onclick=()=>{S.me=S.me==='D'?'L':'D';save();render();toast(`Ora stai usando la piattaforma come <b>${PEOPLE[S.me].n}</b>. Quello che scrivi porta il suo nome.`)};
-function openSide(){$('#side').classList.add('open');$('#shade').classList.add('on')}
-function closeSide(){$('#side').classList.remove('open');$('#shade').classList.remove('on')}
-$('#menuBtn').onclick=openSide;$('#shade').onclick=closeSide;
+$('#searchBtn').onclick=e=>{e.stopPropagation();openSearch()};
+function closeSide(){}
+/* il dock si rimpicciolisce scorrendo giù e torna grande scorrendo su */
+let lastY=0;addEventListener('scroll',()=>{const y=scrollY,d=$('#dock');if(typeof guide!=='undefined'&&guide.on){d.classList.remove('mini');lastY=y;return}
+  if(y>lastY+6&&y>80)d.classList.add('mini');else if(y<lastY-6||y<80)d.classList.remove('mini');lastY=y},{passive:true});
+/* menu ⋯ */
+function openMore(btn){const m=$('#morePop');
+  const it=[['demo','🐇','Segui il coniglio bianco','Demo guidata · 2 minuti'],['intro','📖','Introduzione','Cos\'è Orbita, in tre schede'],['settings','⚙️','Impostazioni','Logo, colori, nome dell\'assistente'],['reset','↺','Ricomincia da capo','Torna ai dati di esempio']];
+  m.innerHTML=it.map(([k,ic,n,d])=>`<button class="mi" data-k="${k}"><span class="mic">${ic}</span><span>${n}<small>${d}</small></span></button>`).join('')+'<div class="powered"><span>con</span><img src="assets/rethink-logo-senza-sfondo.svg" alt="ReThink" height="24"></div>';
+  m.style.display='block';place(m,btn.getBoundingClientRect());
+  $$('#morePop .mi').forEach(x=>x.onclick=e=>{e.stopPropagation();m.style.display='none';({demo:guideStart,intro:()=>openTour(0),settings:openSettings,reset:resetDemo})[x.dataset.k]()})}
+$('#moreBtn').onclick=e=>{e.stopPropagation();const m=$('#morePop');if(m.style.display==='block'){m.style.display='none';return}openMore(e.currentTarget)};
+/* impostazioni finte: mostrano che il satellite si brandizza */
+const SW=[['#5b54e8','#eeedfd'],['#e0592a','#fdeee6'],['#1f8a70','#e3f4ee'],['#2b2926','#efedea'],['#d4357a','#fce8f1']];
+function openSettings(){const cur=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+  openModal(`<div class="inner" style="padding-top:24px"><h3>⚙️ Personalizza il satellite</h3><p>Ogni azienda vede Orbita con il suo marchio. Provate a cambiare nome e colore.</p>
+  <div class="field"><label>Nome</label><input id="stName" value="${esc($('#brandName').textContent)}" autocomplete="off"></div>
+  <div class="field"><label>Logo</label><div class="row"><span class="mark big" id="stMark">${esc($('#brandName').textContent[0]||'K')}</span><button class="btn sm" onclick="toast('Nella versione vera qui caricate il vostro logo.')">Carica il logo</button></div></div>
+  <div class="field"><label>Colore principale</label><div class="row" id="stSw">${SW.map(([c,soft])=>`<button class="sw ${c===cur?'on':''}" style="background:${c}" data-c="${c}" data-s="${soft}" aria-label="Colore ${c}"></button>`).join('')}</div></div>
+  <div class="field"><label>Nome dell'assistente</label><input value="Neo" disabled></div>
+  <p style="font-size:13px;color:var(--faint)">Prototipo: le modifiche valgono finché non ricaricate la pagina.</p>
+  <div class="mfoot"><span></span><button class="btn primary" onclick="closeModal()">Fatto</button></div></div>`);
+  $('#stName').oninput=e=>{const v=e.target.value||'Kore';$('#brandName').textContent=v;$$('.mark').forEach(m=>m.textContent=v[0].toUpperCase())};
+  $$('#stSw .sw').forEach(b=>b.onclick=()=>{document.documentElement.style.setProperty('--accent',b.dataset.c);document.documentElement.style.setProperty('--accent-soft',b.dataset.s);$$('#stSw .sw').forEach(x=>x.classList.toggle('on',x===b))})}
+
 
 /* RIGHE DI MEMORIA, SCADENZE */
 function memLine(m,showClient){
@@ -637,7 +711,7 @@ function bindEditor(doc){
   const markMine=(bl,b)=>{if(b.who===S.me&&b.o==='ut')return;const wasDed=b.o==='ded';b.who=S.me;b.o='ut';bl.className=`blk t-${b.type} o-ut ${b.checked?'checked':''}`;bl.querySelector('.bok')?.remove();bl.querySelector('.bwho').textContent=PEOPLE[S.me].n;if(wasDed)drawNav(curKey())};
   const title=$('#dtitle');
   if(title){
-    title.oninput=()=>{if(title.children.length)title.textContent=title.textContent;doc.title=title.textContent;touch(doc);const a=$(`#nav [data-r="doc:${doc.id}"] .lbl`);if(a)a.textContent=doc.title||'Senza titolo';$('#crumbs').innerHTML=`<span>Kore</span> / ${crumbsFor(doc)}`};
+    title.oninput=()=>{if(title.children.length)title.textContent=title.textContent;doc.title=title.textContent;touch(doc);const a=$(`#nav [data-r="doc:${doc.id}"] .lbl`);if(a)a.textContent=doc.title||'Senza titolo';$('#crumbs').innerHTML=`${crumbsFor(doc)}`};
     title.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const f=root.querySelector('.bt');if(f)setCaret(f,0);else addEnd()}};
     title.onpaste=e=>{e.preventDefault();document.execCommand('insertText',false,(e.clipboardData.getData('text/plain')||'').replace(/\s+/g,' '))};
   }
@@ -697,7 +771,7 @@ function place(el,r){const w=el.offsetWidth,h=el.offsetHeight;const x=Math.max(1
 function openAsk(btn,doc){
   const m=$('#menuPop');const opts=[
    ['extract','🕶️','Genera l\'estratto','Il riassunto della pagina in poche righe'],
-   ['decisions','🧭','Estrai le decisioni','Le porta nella Memoria, da confermare'],
+   ['decisions','🧭','Estrai le decisioni','Le porta nei Ricordi, da confermare'],
    ['next','☐','Proponi le prossime azioni','Le aggiunge in fondo alla pagina'],
    ['chat','💬','Apri la chat su questa pagina','Apre la chat su questa pagina']];
   m.innerHTML=opts.map(([k,ic,n,d])=>`<button class="mi" data-k="${k}"><span class="mic">${ic}</span><span>${n}<small>${d}</small></span></button>`).join('');
@@ -722,12 +796,12 @@ function claudeDecisions(id){const doc=docById(id);const found=doc.blocks.filter
   for(const b of found){if(S.memory.some(m=>m.srcBlock===b.id))continue;
     S.memory.push({id:Date.now()+n,c:doc.c||null,kind:'Decisione',t:b.text.replace(/^decisione:\s*/i,''),o:'ded',who:'C',d:TODAY_S,src:doc.id,srcBlock:b.id});n++}
   save();drawNav(curKey());
-  toast(n?`Neo ha estratto ${n} ${n===1?'decisione':'decisioni'} nella <a href="#/memoria" style="color:#fff">Memoria</a>, da confermare.`:(found.length?'Le decisioni di questa pagina sono già nella Memoria.':'Nessuna riga che inizia con "Decisione:" in questa pagina.'))}
+  toast(n?`Neo ha estratto ${n} ${n===1?'decisione':'decisioni'} nei <a href="#/memoria" style="color:#fff">Ricordi</a>, da confermare.`:(found.length?'Le decisioni di questa pagina sono già nei Ricordi.':'Nessuna riga che inizia con "Decisione:" in questa pagina.'))}
 function claudeNext(id){const doc=docById(id);const list=doc.next||['Rileggere la pagina e confermare le righe di Neo','Fissare il prossimo passo con una data'];
   const nb=[B('h2','Prossime azioni (proposte da Neo)','C','ded'),...list.map(t=>B('todo',t,'C','ded',{checked:false}))];
   doc.blocks.push(...nb);doc.next=null;doc.updated=TODAY_S;doc.by='C';save();drawNav(curKey());
   const root=$('#blocks');if(!root){render();return}
-  $('#docby').innerHTML=`<span class="writing"><i></i>Neo sta scrivendo…</span>`;
+  $('#docby').innerHTML=`<span class="writing">${ROCKET}Neo sta scrivendo…</span>`;
   let k=0;const next=()=>{if(k>=nb.length){const m=$('#docby');if(m)m.innerHTML=`Modificata da ${who('C')} · ${fd(TODAY_S)}`;const ex=$('#extract');if(ex){ex.outerHTML=extractHTML(doc);bindHelp()}return}
     const b=nb[k++];root.insertAdjacentHTML('beforeend',blockHTML({...b,text:''}));const bl=root.lastElementChild;bl.classList.add('typing');const el=bl.querySelector('.bt');
     const rc=bl.getBoundingClientRect();if(rc.bottom>innerHeight-20)bl.scrollIntoView({block:'end',behavior:'smooth'});
@@ -738,12 +812,17 @@ function docToMd(doc){
   const mark=b=>b.o==='ded'?' `ded`':b.o==='ok'?' `ded, confermato`':'';
   return fm+ex+doc.blocks.map(b=>({h2:'## ',h3:'### ',li:'- ',todo:b.checked?'- [x] ':'- [ ] ',callout:'> ',p:''}[b.type])+b.text+(b.text?mark(b):'')).join('\n')+'\n';
 }
-function crumbsFor(doc){if(doc.folder==='clienti')return `<a href="#/clienti">Clienti</a> / ${esc(doc.title)}`;return `<a href="#/file">Pagine</a> / ${esc(doc.title||'Senza titolo')}`}
+function crumbsFor(doc){if(doc.folder==='clienti')return `<a href="#/clienti">Clienti</a> / ${esc(doc.title)}`;return `<a href="#/file">Brain</a> / ${esc(doc.title||'Senza titolo')}`}
 function newDoc(folder){const d={id:'pagina-'+Date.now(),folder,icon:'📄',title:'',updated:TODAY_S,by:S.me,extract:null,blocks:[B('p','',S.me)]};S.docs.push(d);save();openFolders[folder]=true;closeSide();location.hash='#/doc/'+d.id;setTimeout(()=>{const t=$('#dtitle');t&&setCaret(t,0)},80)}
 
 /* VISTE */
 function fileCard(d){const href=d.folder==='clienti'&&d.c?'#/cliente/'+d.c:'#/doc/'+d.id;const ded=d.blocks.filter(b=>b.o==='ded').length;
   return `<a class="fcard" href="${href}"><div class="ft"><span class="fi">${d.icon}</span><span>${esc(d.title||'Senza titolo')}</span></div><div class="fe">${d.extract?esc(d.extract.t):'<span style="color:var(--faint)">Ancora nessun riassunto.</span>'}</div><div class="fm">${PEOPLE[d.by].n} · ${fd(d.updated)}${ded?` · <span style="color:var(--orange-t)">${ded} da controllare</span>`:''}</div></a>`}
+const AG=[['scadenze','Lista'],['calendario','Mese']];
+const BR=[['file','Pagine'],['piano','Piano editoriale'],['memoria','Ricordi'],['conferma','Da controllare'],['registro','Registro']];
+function secHead(title,sub,items,cur,hk){const n=pendingN();return `<h1>${title} ${help(hk)}</h1><p class="sub">${sub}</p><nav class="tabs subnav" id="subnav">${items.map(([k,l])=>`<a href="#/${k}" data-r="${k}" class="${k===cur?'on':''}">${l}${k==='conferma'&&n?`<span class="cnt">${n}</span>`:''}</a>`).join('')}</nav>`}
+const brainHead=(cur,hk)=>secHead('Brain','Tutto quello che sa la vostra agenzia: pagine, contenuti, ricordi.',BR,cur,hk);
+const BRC=k=>`<a href="#/file">Brain</a> / ${BR.find(x=>x[0]===k)[1]}`;
 const boxH=(ic,c,t,more='')=>`<div class="box-h"><span class="bi ${c}">${ic}</span><h3>${t}</h3>${more}</div>`;
 const VIEWS={
 home(){
@@ -800,7 +879,7 @@ cliente(id){
     <div class="fact"><div class="k">Contatto</div><div class="v">${esc(c.contatto)}</div></div>
     <div class="fact"><div class="k">Piano</div><div class="v">${esc(c.piano)}</div></div>
   </div>
-  <div class="tabs" id="ptabs"><button class="on" data-t="page">Pagina</button><button data-t="mem">Memoria · ${ms.length}</button><button data-t="task">Scadenze · ${ts.length}</button><button data-t="post">Contenuti · ${ps.length}</button>${pages.length?`<button data-t="docs">Altre pagine · ${pages.length}</button>`:''}</div>
+  <div class="tabs" id="ptabs"><button class="on" data-t="page">Pagina</button><button data-t="mem">Ricordi · ${ms.length}</button><button data-t="task">Scadenze · ${ts.length}</button><button data-t="post">Contenuti · ${ps.length}</button>${pages.length?`<button data-t="docs">Altre pagine · ${pages.length}</button>`:''}</div>
   <div id="ptab"></div>`,
   after(){const T={
       page:()=>{$('#ptab').innerHTML=`<div class="paper">${editorHTML(doc,false)}</div>`;bindEditor(doc)},
@@ -820,16 +899,16 @@ doc(id){
 },
 file(){
   const groups=[...FOLDERS,['clienti','Clienti','🗂️']];
-  return {crumbs:'Pagine',html:`
-  <h1>Pagine ${help('files')}</h1>
-  <p class="sub">Si scrivono come in Notion. Le scrivete voi, le scrive Neo.</p>
+  return {crumbs:BRC('file'),html:`
+  ${brainHead('file','files')}
+  <p class="sub2">Si scrivono come in Notion. Le scrivete voi, le scrive Neo.</p>
   ${groups.map(([k,n,ic])=>{const ds=S.docs.filter(d=>d.folder===k);return ds.length?`<h2>${ic} ${n}${k!=='clienti'?`<button class="btn sm ghost" style="margin-left:auto" onclick="newDoc('${k}')">＋ Nuova pagina</button>`:''}</h2><div class="cards">${ds.map(fileCard).join('')}</div>`:''}).join('')}`};
 },
 scadenze(){
   const open=S.tasks.filter(t=>!t.done).sort((a,b)=>a.d.localeCompare(b.d));
   const g=[['In ritardo','🔴','r',open.filter(t=>days(t.d)<0)],['Questa settimana','⏰','o',open.filter(t=>days(t.d)>=0&&days(t.d)<=7)],['Più avanti','📅','b',open.filter(t=>days(t.d)>7)],['Fatte','✓','g',S.tasks.filter(t=>t.done)]];
-  return {crumbs:'Scadenze',html:`
-  <h1>Scadenze ${help('scadenze')}</h1><p class="sub">${open.length} cose da fare.</p>
+  return {crumbs:'Agenda',html:`
+  ${secHead('Agenda',`${open.length} cose da fare.`,AG,'scadenze','scadenze')}
   <div class="toolbar"><input class="search" style="max-width:none" id="newtask" placeholder="＋ Aggiungi una scadenza e premi Invio" autocomplete="off"></div>
   ${g.filter(x=>x[3].length).map(([h,ic,c,l])=>`<div class="box">${boxH(ic,c,h,`<span class="more">${l.length}</span>`)}<div class="list">${l.map(t=>taskRow(t)).join('')}</div></div>`).join('')}`,
   after(){$('#newtask').onkeydown=e=>{if(e.key==='Enter'&&e.target.value.trim()){S.tasks.push({id:Date.now(),t:e.target.value.trim(),c:null,who:S.me,d:'2026-12-07',done:false});save();toast('Scadenza creata per lunedì 7. Nella versione vera Neo capisce data e cliente dalla frase.');render()}}}};
@@ -842,17 +921,16 @@ calendario(){
   const items=s=>[...S.events.filter(e=>e.d===s).map(e=>({t:e.t,k:e.k})),...S.tasks.filter(t=>t.d===s&&!t.done).map(t=>({t:'⏰ '+t.t,k:null}))];
   const ev=i=>`<span class="ev ${i.k?'c-'+i.k:''}" style="${i.k?'':'background:#fff;border:1px solid var(--line)'}" title="${esc(i.t)}">${esc(i.t)}</span>`;
   const agenda=cells.filter(c=>!c.out&&items(c.s).length).map(c=>`<div class="li" style="align-items:flex-start"><span class="date" style="min-width:64px;${c.n===1?'color:#fff;background:var(--accent)':''}">${GIORNI[pd(c.s).getDay()]} ${c.n}</span><div class="t">${items(c.s).map(ev).join('')}</div></div>`).join('');
-  return {crumbs:'Calendario',html:`
-  <h1>Dicembre 2026 ${help('calendario')}</h1>
-  <p class="sub">Shooting, call e appuntamenti del mese.</p>
+  return {crumbs:'Agenda',html:`
+  ${secHead('Agenda','Dicembre 2026 · shooting, call e appuntamenti.',AG,'calendario','calendario')}
   <div class="legend"><span class="pill c-orange">Shooting</span><span class="pill c-blue">Call</span><span class="pill c-purple">Montaggi</span><span class="pill c-green">Incontri</span></div>
   <div class="box calbox"><div class="cal">${['lun','mar','mer','gio','ven','sab','dom'].map(x=>`<div class="dh">${x}</div>`).join('')}
   ${cells.map(c=>c.out?`<div class="d out"><div class="num">${c.n}</div></div>`:`<div class="d ${c.n===1?'today':''}"><div class="num"><span>${c.n}</span></div>${items(c.s).map(ev).join('')}</div>`).join('')}</div>
   <div class="agenda list">${agenda}</div></div>`};
 },
 piano(){
-  return {crumbs:'Piano editoriale',html:`
-  <h1>Piano editoriale ${help('piano')}</h1><p class="sub">I contenuti di tutti i clienti. Trascina una scheda per cambiarle stato.</p>
+  return {crumbs:BRC('piano'),html:`
+  ${brainHead('piano','piano')}<p class="sub2">I contenuti di tutti i clienti. Trascina una scheda per cambiarle stato.</p>
   <div class="board">${COLS.map(([k,n,col])=>`<div class="col" data-s="${k}"><div class="colh">${pill(n,col)} <span>${S.posts.filter(p=>p.s===k).length}</span></div>
     ${S.posts.filter(p=>p.s===k).map(p=>`<div class="card" draggable="true" data-id="${p.id}"><b>${esc(p.t)}</b><div class="row"><span style="font-size:12px;color:var(--muted)">${cl(p.c)?.emoji||''} ${esc(cl(p.c)?.name||'—')}</span></div><div class="row" style="margin-top:8px">${pill(p.ch,p.ch==='TikTok'?'red':p.ch==='Facebook'?'blue':'purple')}<span class="date">${fd(p.d)}</span></div>
       <select data-move="${p.id}" aria-label="Sposta in">${COLS.map(([ck,cn])=>`<option value="${ck}" ${ck===k?'selected':''}>${cn}</option>`).join('')}</select></div>`).join('')}</div>`).join('')}</div>`,
@@ -864,26 +942,25 @@ piano(){
 },
 memoria(){
   const kinds=['Tutte','Decisione','Cosa ha funzionato','Cliente','Processo'];
-  return {crumbs:'Memoria',html:`
-  <h1>Memoria ${help('memoria')}</h1><p class="sub">Quello che l'agenzia ha imparato, e perché.</p>
-  <div class="tabs" id="mtabs">${kinds.map(k=>`<button class="${k===memKind?'on':''}" data-k="${k}">${k}</button>`).join('')}</div>
-  <div class="box" id="mlist"></div>
-  <p style="margin-top:20px"><a href="#/registro" style="color:var(--muted);font-size:14px;text-decoration:none">📒 Registro delle sessioni con Neo →</a></p>`,
+  return {crumbs:BRC('memoria'),html:`
+  ${brainHead('memoria','memoria')}<p class="sub2">Quello che l'agenzia ha imparato, e perché.</p>
+  <div class="chipsrow" id="mtabs">${kinds.map(k=>`<button class="${k===memKind?'on':''}" data-k="${k}">${k}</button>`).join('')}</div>
+  <div class="box" id="mlist"></div>`,
   after(){const draw=k=>{memKind=k;$('#mlist').innerHTML=S.memory.filter(m=>k==='Tutte'||m.kind===k).sort((a,b)=>b.d.localeCompare(a.d)).map(m=>memLine(m,true)).join('')||'<div class="empty">Ancora niente qui.</div>';bindHelp()};
     $$('#mtabs button').forEach(b=>b.onclick=()=>{$$('#mtabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');draw(b.dataset.k)});draw(memKind)}};
 },
 conferma(){
   const l=S.memory.filter(m=>m.o==='ded');
   const inDocs=S.docs.flatMap(d=>d.blocks.filter(b=>b.o==='ded').map(b=>({d,b})));
-  return {crumbs:'Da controllare',html:`
-  <h1>Da controllare ${help('conferma')}</h1><p class="sub">Neo le ha dedotte, nessuno le ha dette. Finché non le confermate restano ipotesi.</p>
-  ${l.length?`<div class="box">${boxH('🧠','g','Nella memoria')}${l.map(m=>memLine(m,true)).join('')}</div>`:''}
+  return {crumbs:BRC('conferma'),html:`
+  ${brainHead('conferma','conferma')}<p class="sub2">Neo le ha dedotte, nessuno le ha dette. Finché non le confermate restano ipotesi.</p>
+  ${l.length?`<div class="box">${boxH('💭','g','Nei ricordi')}${l.map(m=>memLine(m,true)).join('')}</div>`:''}
   ${inDocs.length?`<div class="box">${boxH('📄','b','Nelle pagine')}<div class="list">${inDocs.map(({d,b})=>`<a class="li click" href="${d.folder==='clienti'?'#/cliente/'+d.c:'#/doc/'+d.id}"><div class="t">${esc(b.text)}<small>${d.icon} ${esc(d.title)}</small></div><span class="btn sm">Apri →</span></a>`).join('')}</div></div>`:''}
   ${!l.length&&!inDocs.length?'<div class="callout"><span class="e">✅</span><div>Tutto confermato. Ogni riga ha una persona dietro.</div></div>':''}`};
 },
 registro(){
-  return {crumbs:'<a href="#/memoria">Memoria</a> / Registro',html:`
-  <h1>Registro ${help('registro')}</h1><p class="sub">Dicembre 2026 · una riga per ogni sessione di lavoro con Neo.</p>
+  return {crumbs:BRC('registro'),html:`
+  ${brainHead('registro','registro')}<p class="sub2">Dicembre 2026 · una riga per ogni sessione di lavoro con Neo.</p>
   <div class="box"><div class="list">${S.log.map(r=>`<div class="li" style="align-items:flex-start"><span class="date">${r.d.slice(8,10)}/${r.d.slice(5,7)}</span><div class="t" style="font-weight:400">${esc(r.t)}</div><span class="hide-m av ${r.who}" title="${PEOPLE[r.who].n}">${ini(r.who)}</span></div>`).join('')}</div></div>`};
 },
 };
@@ -900,7 +977,7 @@ function editMem(id){const m=S.memory.find(x=>x.id===id);
   <div class="mfoot"><button class="btn" onclick="closeModal()">Annulla</button><div class="row"><button class="btn" onclick="dropMem(${id})">Scarta</button><button class="btn primary" onclick="saveMem(${id})">Salva</button></div></div></div>`)}
 function saveMem(id){const m=S.memory.find(x=>x.id===id);m.t=$('#memtxt').value;m.o='ut';m.who=S.me;m.d=TODAY_S;delete m.from;save();closeModal();toast('Corretta: ora è una riga tua.');render()}
 function dropMem(id){S.memory=S.memory.filter(x=>x.id!==id);save();closeModal();toast('Scartata.');render()}
-function addMem(cid){openModal(`<div class="inner" style="padding-top:24px"><h3>Nuova riga di memoria</h3>
+function addMem(cid){openModal(`<div class="inner" style="padding-top:24px"><h3>Nuovo ricordo</h3>
   <div class="field"><label>Tipo</label><select id="mk"><option>Decisione</option><option>Cosa ha funzionato</option><option>Cliente</option><option>Processo</option></select></div>
   <div class="field"><label>Cosa volete ricordare</label><textarea id="mt" rows="3" placeholder="Es. Giulia preferisce le call il lunedì mattina"></textarea></div>
   <div class="mfoot"><button class="btn" onclick="closeModal()">Annulla</button><button class="btn primary" id="msave">Salva</button></div></div>`);
@@ -918,21 +995,22 @@ function openNewClient(){closeSide();
     S.clients.push({id,name:n,settore:$('#ns').value,stato:$('#nst').value,ref:$('#nr').value,contatto:$('#nc').value||'—',piano:'Da definire',da:'2026-12',emoji:'✨'});save();
     closeModal();toast(`Creato. Nella versione vera è il file <code>clienti/${esc(id)}.md</code> nel vostro Drive.`);location.hash='#/cliente/'+id}}
 function openSearch(){closeSide();
-  openModal(`<div class="inner" style="padding-top:20px"><div class="field" style="margin:0"><input id="sq" placeholder="Cerca clienti, pagine, memoria…" autocomplete="off"></div><div class="results" id="sres"></div></div>`);
+  openModal(`<div class="inner" style="padding-top:20px"><div class="field" style="margin:0"><input id="sq" placeholder="Cerca clienti, pagine, ricordi…" autocomplete="off"></div><div class="results" id="sres"></div></div>`);
   const draw=()=>{const q=$('#sq').value.toLowerCase().trim();const r=[];
     S.clients.forEach(c=>{if(!q||c.name.toLowerCase().includes(q))r.push([`#/cliente/${c.id}`,c.emoji,c.name,'Cliente'])});
     S.docs.filter(d=>d.folder!=='clienti').forEach(d=>{if(!q||d.title.toLowerCase().includes(q)||d.blocks.some(b=>b.text.toLowerCase().includes(q)))r.push([`#/doc/${d.id}`,d.icon,d.title||'Senza titolo','Pagina'])});
-    if(q)S.memory.forEach(m=>{if(m.t.toLowerCase().includes(q))r.push([m.c?`#/cliente/${m.c}`:'#/memoria','🧠',m.t,'Memoria'])});
+    if(q)S.memory.forEach(m=>{if(m.t.toLowerCase().includes(q))r.push([m.c?`#/cliente/${m.c}`:'#/memoria','💭',m.t,'Ricordo'])});
     $('#sres').innerHTML=r.slice(0,12).map(([h,ic,t,k])=>`<a class="li click" href="${h}"><span>${ic}</span><div class="t" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(t)}</div><span class="pill c-gray">${k}</span></a>`).join('')||'<p class="sub" style="padding:8px">Niente trovato.</p>'};
   $('#sq').oninput=draw;draw();setTimeout(()=>$('#sq').focus({preventScroll:true}),60)}
 
 /* TOUR */
 const TOUR=[
- {e:'orbit',h:'Benvenuti nel satellite di Kore',p:'<b>Orbita</b> è la piattaforma; ogni azienda ha il suo <b>satellite</b>. Dentro ci sono clienti, scadenze e contenuti, più la <b>memoria dell\'agenzia</b>: cosa avete deciso e cosa ha funzionato, cliente per cliente.'},
+ {e:'orbit',h:'Benvenuti nel satellite di Kore',p:'<b>Orbita</b> è la piattaforma; ogni azienda ha il suo <b>satellite</b>. Dentro ci sono clienti, scadenze e contenuti, più il <b>Brain</b>, la memoria dell\'agenzia</b>: cosa avete deciso e cosa ha funzionato, cliente per cliente.'},
  {e:'neo',h:'Voi raccontate, Neo scrive',p:'Neo è l\'assistente, quello con gli occhiali da sole. Ditegli com\'è andata una call. Lui scrive gli appunti, crea le scadenze e annota le decisioni. Quello che <b>deduce</b> da solo resta arancione finché non lo confermate voi.'},
  {e:'▶',h:'Proviamo insieme · 2 minuti',p:'Vi diciamo dove toccare, voi toccate. Se preferite solo guardare, scegliete la <b>modalità auto</b>.<br><br><span class="pill c-yellow">Dati finti: ricaricando la pagina si riparte da zero.</span>'},
 ];
 const NEO='<svg class="neo" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.2 9.2h19.6" stroke="#1d1b18" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M3 9.2h7.6v2.1a3.3 3.3 0 0 1-3.3 3.3H6.3A3.3 3.3 0 0 1 3 11.3z" fill="#1d1b18"/><path d="M13.4 9.2H21v2.1a3.3 3.3 0 0 1-3.3 3.3h-1A3.3 3.3 0 0 1 13.4 11.3z" fill="#1d1b18"/><path d="M4.6 10.4l1.6 0M15 10.4l1.6 0" stroke="#fff" stroke-width=".9" stroke-linecap="round" opacity=".7"/></svg>';
+const ROCKET='<span class="rocket"><span>🚀</span></span>';
 const ORBIT=`<video src="assets/rethink-animato.mp4" poster="assets/rethink-logo-trasparente.png" autoplay muted loop playsinline style="height:112px;display:block" aria-label="Logo ReThink animato"></video>`;
 function openTour(i){closeSide();const s=TOUR[i];const last=i===TOUR.length-1;const html=`<div class="hero" style="${s.e==='orbit'?'background:#fff;height:130px':''}">${s.e==='orbit'?ORBIT:s.e==='neo'?`<div class="cav" style="width:84px;height:84px;border-radius:24px">${NEO}</div>`:`<div style="font-size:52px">${s.e}</div>`}</div>
   <div class="inner"><div class="tourbody"><h3>${s.h}</h3><p>${s.p}</p></div>
@@ -950,7 +1028,7 @@ $('#modal').addEventListener('click',e=>{if(e.target.closest('a.li'))closeModal(
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!slash.open){closeModal();hidePops();closeSide()}});
 function bindHelp(){$$('.help').forEach(b=>b.onclick=e=>{e.stopPropagation();showPop(b)})}
 function showPop(b){const [t,txt]=HELP[b.dataset.help]||['',''];const p=$('#pop');p.innerHTML=`<b>${t}</b>${txt}`;p.style.display='block';place(p,b.getBoundingClientRect())}
-function hidePops(){$('#pop').style.display='none';if(!slash.open)$('#menuPop').style.display='none'}
+function hidePops(){$('#pop').style.display='none';$('#morePop').style.display='none';if(!slash.open)$('#menuPop').style.display='none'}
 document.addEventListener('click',e=>{if(!e.target.closest('.pop'))hidePops()});
 addEventListener('scroll',()=>{$('#pop').style.display='none';if(slash.open&&slash.anchor)place($('#menuPop'),slash.anchor.getBoundingClientRect());else $('#menuPop').style.display='none'},{passive:true});
 addEventListener('resize',()=>{hidePops();if(innerWidth>900)closeSide()});
@@ -965,7 +1043,7 @@ function render(force){
   if(!v.html)return;
   const changed=force===true||lastHash!==location.hash;const y=scrollY;
   closeSlash();hidePops();
-  $('#crumbs').innerHTML=`<span>Kore</span> / ${v.crumbs}`;
+  $('#crumbs').innerHTML=`${v.crumbs}`;
   $('#view').innerHTML=`<div class="page ${changed?'enter':''}">${v.html}</div>`;
   drawNav(curKey());
   if(v.after)v.after();
@@ -975,8 +1053,8 @@ function render(force){
 }
 addEventListener('hashchange',()=>{closeSide();closeModal();render()});
 render(true);
-openTour(0);
+setTimeout(()=>{$('#splash').classList.add('off');if(!(typeof guide!=='undefined'&&guide.on))openTour(0)},1100);
 </script>
-<script src="chat.js?v=11"></script>
+<script src="chat.js?v=12"></script>
 </body>
 </html>

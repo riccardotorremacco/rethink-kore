@@ -1,0 +1,1797 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zen Color · Orbita — demo di ReThink</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="../assets/rethink-logo-trasparente.png">
+<style>
+:root{
+  --bg:#f6f3ee; --card:#ffffff; --side:#fbf9f6; --hover:#f1ede6; --text:#2b2926; --muted:#7a756c; --faint:#b0aaa0;
+  --line:#ece7df; --accent:#0f527a; --accent-soft:#e6f0f5; --claude:#d97757; --claude-soft:#fdf1ea;
+  --gray:#f1efeb; --gray-t:#6f6a62; --brown:#f5ede8; --brown-t:#93644c; --orange:#fdeee2; --orange-t:#c0622a;
+  --yellow:#fcf4dc; --yellow-t:#a87b20; --green:#e8f4ec; --green-t:#3d7d55; --blue:#e6f0fb; --blue-t:#3a6fa8;
+  --purple:#f1ecfb; --purple-t:#7656b3; --red:#fdeaea; --red-t:#c2453d;
+  --radius:10px; --r-card:18px;
+  --shadow-card:0 1px 2px rgba(60,45,25,.04),0 6px 20px rgba(60,45,25,.05);
+  --shadow:0 0 0 1px rgba(40,30,15,.05),0 8px 24px rgba(40,30,15,.14),0 20px 48px rgba(40,30,15,.12);
+  --sidew:248px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scrollbar-gutter:stable}
+html,body{margin:0}
+body{font:15px/1.6 "Inter",ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(135,131,120,.15);color:#b4432f;padding:1px 5px;border-radius:4px}
+
+/* layout */
+.side{position:fixed;left:0;top:0;bottom:0;width:var(--sidew);background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:30}
+.app{margin-left:var(--sidew);min-height:100vh;min-height:100dvh;transition:margin .22s ease}
+.shade{display:none}
+.side .scroll{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:18px 14px 10px}
+.ws{display:flex;align-items:center;gap:10px;padding:2px 6px 16px}
+.ws .mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#6d66f0,#4a43d4);color:#fff;display:grid;place-items:center;font-weight:700;font-size:16px;flex:none;box-shadow:0 4px 10px rgba(91,84,232,.3)}
+.ws b{font-weight:700;font-size:16px;display:block;line-height:1.2}
+.ws small{display:block;color:var(--muted);font-size:12px;line-height:1.3}
+.me{margin-left:auto;border-radius:50%;padding:2px;flex:none}
+.me .av{width:30px;height:30px;font-size:13px}
+.me:hover{box-shadow:0 0 0 3px var(--hover)}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a,.nav button{display:flex;align-items:center;gap:12px;padding:8px 10px;min-height:40px;border-radius:var(--radius);text-decoration:none;color:#55514a;font-weight:500;text-align:left;width:100%;transition:background .15s,color .15s}
+.nav a:hover,.nav button:hover{background:var(--hover);color:var(--text)}
+.nav a.on{background:var(--card);color:var(--text);box-shadow:var(--shadow-card)}
+.nav a.on .ic{filter:none;opacity:1}
+.nav .ic{width:22px;text-align:center;flex:none;font-size:16px;opacity:.85}
+.nav .lbl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
+.nav .count{margin-left:auto;min-width:22px;text-align:center;background:var(--claude);color:#fff;font-size:11px;padding:1px 7px;border-radius:10px;font-weight:700}
+.navlabel{font-size:11px;color:var(--faint);font-weight:600;padding:18px 10px 6px;letter-spacing:.06em;text-transform:uppercase}
+.searchbtn{color:var(--muted)!important;background:var(--card)!important;border:1px solid var(--line);margin-bottom:6px;font-weight:400!important}
+.side .foot{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px}
+.demo-cta{display:flex;align-items:center;gap:10px;width:100%;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,#fff3ec,#f3efff);border:1px solid #efe4f5;text-align:left;font-weight:600;font-size:14px;transition:transform .15s}
+.demo-cta:hover{transform:translateY(-1px)}
+.demo-cta .pl{width:34px;height:34px;border-radius:50%;background:#fff;box-shadow:var(--shadow-card);display:grid;place-items:center;font-size:18px;flex:none}
+.demo-cta small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.footlinks{display:flex;gap:4px;justify-content:space-between;align-items:center;padding:2px 4px}
+.footlinks button{font-size:12px;color:var(--muted);padding:4px 6px;border-radius:6px}
+.footlinks button:hover{background:var(--hover);color:var(--text)}
+.powered{display:flex;align-items:center;gap:6px;color:var(--faint);font-size:11px;padding:0 6px}
+
+.top{position:sticky;top:0;z-index:20;background:rgba(246,243,238,.9);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);display:flex;align-items:center;gap:8px;padding:0 24px;height:52px;font-size:13px;color:var(--muted)}
+.top .crumbs{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
+.top .crumbs a{text-decoration:none}.top .crumbs a:hover{color:var(--text)}
+.top .sp{flex:1}
+.demo{background:var(--yellow);color:var(--yellow-t);border-radius:20px;padding:3px 12px;font-size:12px;font-weight:600;white-space:nowrap}
+.menu{display:none;width:38px;height:38px;border-radius:var(--radius);font-size:19px;flex:none}
+.menu:hover{background:var(--hover)}
+.page{max-width:980px;margin:0 auto;padding:28px 40px 140px}
+.page.enter{animation:fadein .2s ease}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+h1{font-size:32px;line-height:1.2;margin:0 0 6px;font-weight:700;letter-spacing:-.02em;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sub{color:var(--muted);margin:0 0 28px;font-size:15px}
+h2{font-size:17px;font-weight:650;margin:36px 0 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;letter-spacing:-.01em}
+
+/* riquadri */
+.box{background:var(--card);border-radius:var(--r-card);box-shadow:var(--shadow-card);padding:22px 24px;margin-bottom:20px;min-width:0}
+.box-h{display:flex;align-items:center;gap:12px;margin:0 0 14px}
+.box-h h3{margin:0;font-size:16px;font-weight:650;letter-spacing:-.01em}
+.box-h .more{margin-left:auto;font-size:13px;color:var(--muted);text-decoration:none;white-space:nowrap}
+.box-h .more:hover{color:var(--accent)}
+.bi{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:17px;flex:none}
+.bi.o{background:var(--orange)}.bi.b{background:var(--blue)}.bi.g{background:var(--green)}.bi.p{background:var(--purple)}.bi.y{background:var(--yellow)}.bi.r{background:var(--red)}.bi.c{background:var(--claude-soft)}
+.empty{color:var(--muted);font-size:14px;padding:6px 0}
+.box>.list:first-child,.box .list{border-top:0}
+
+/* aiuto: un solo ? per pagina, accanto al titolo */
+.help{display:none}
+h1 .help{display:inline-grid;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);color:var(--muted);font-size:12px;font-weight:700;place-items:center;flex:none;background:var(--card);padding:0}
+h1 .help:hover{background:var(--hover);color:var(--text)}
+.pop{position:fixed;z-index:50;width:max-content;max-width:min(320px,calc(100vw - 24px));background:#fff;border-radius:14px;box-shadow:var(--shadow);padding:14px 16px;font-size:14px;line-height:1.55;display:none}
+.pop b{display:block;margin-bottom:4px}
+.pop.menu-pop{padding:6px;min-width:260px}
+.mi{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:8px 10px;border-radius:10px}
+.mi:hover,.mi.sel{background:var(--hover)}
+.mi .mic{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;flex:none;background:var(--gray);font-size:14px}
+.mi small{display:block;color:var(--muted);font-size:12px;line-height:1.3}
+
+/* pillole */
+.pill{display:inline-block;padding:1px 10px;border-radius:20px;font-size:12px;line-height:20px;white-space:nowrap;font-weight:500}
+.c-gray{background:var(--gray);color:var(--gray-t)}.c-brown{background:var(--brown);color:var(--brown-t)}.c-orange{background:var(--orange);color:var(--orange-t)}.c-yellow{background:var(--yellow);color:var(--yellow-t)}.c-green{background:var(--green);color:var(--green-t)}.c-blue{background:var(--blue);color:var(--blue-t)}.c-purple{background:var(--purple);color:var(--purple-t)}.c-red{background:var(--red);color:var(--red-t)}
+.who{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);white-space:nowrap}
+.av{width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;font-size:11px;font-weight:700;color:#fff;flex:none}
+.av.D{background:#4f7fb8}.av.L{background:#4d8a64}.av.C{background:var(--claude)}
+.origin{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:1px 9px;border-radius:20px;line-height:20px;white-space:nowrap}
+.origin.ut{background:var(--gray);color:var(--gray-t)}.origin.ded{background:var(--claude-soft);color:var(--orange-t);font-weight:500}.origin.ok{background:var(--green);color:var(--green-t)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:7px 16px;min-height:40px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:14px;transition:background .15s,transform .15s,box-shadow .15s;white-space:nowrap}
+.btn:hover{background:var(--hover)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 4px 12px rgba(91,84,232,.25)}.btn.primary:hover{background:#4a43d4}
+.btn.sm{padding:4px 12px;min-height:34px;font-size:13px;border-radius:10px}
+.btn.claude{border-color:#f3d9c8;color:#b4542a;background:var(--claude-soft)}.btn.claude:hover{background:#fbe5d7}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--muted)}.btn.ghost:hover{background:var(--hover);color:var(--text)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+/* home */
+.welcome{position:relative;overflow:hidden;border-radius:22px;padding:28px 30px;margin:0 0 20px;background:linear-gradient(120deg,#fff1e8 0%,#fdf0f4 45%,#efedff 100%);display:flex;gap:20px;align-items:center}
+.welcome .wi{width:56px;height:56px;border-radius:16px;background:#fff;display:grid;place-items:center;font-size:26px;flex:none;box-shadow:var(--shadow-card)}
+.welcome h3{margin:0 0 4px;font-size:19px;letter-spacing:-.01em}
+.welcome p{margin:0 0 16px;color:#5f5a52;max-width:520px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 20px}
+.tile{background:var(--card);border-radius:var(--r-card);box-shadow:var(--shadow-card);padding:18px 20px;display:flex;align-items:center;gap:14px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.tile:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(60,45,25,.05),0 12px 28px rgba(60,45,25,.08)}
+.tile .n{font-size:28px;font-weight:700;line-height:1;letter-spacing:-.02em}
+.tile .l{color:var(--muted);font-size:13px;line-height:1.3;margin-top:4px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.grid2 .box{margin-bottom:0}
+
+/* liste */
+.list{display:flex;flex-direction:column}
+.li{display:flex;align-items:center;gap:14px;padding:12px 4px;border-bottom:1px solid var(--line);min-height:56px}
+.li:last-child{border-bottom:0}
+.li .t{flex:1;min-width:0;font-weight:500}
+.li .t small{display:block;color:var(--muted);font-size:13px;font-weight:400;margin-top:1px}
+.li a{text-decoration:none}
+.li.click{cursor:pointer;text-decoration:none;border-radius:10px;padding-left:10px;padding-right:10px;margin:0 -10px}
+.li.click:hover{background:#faf8f4}
+.date{font-size:12px;color:var(--muted);white-space:nowrap;text-align:center;background:var(--gray);border-radius:20px;padding:2px 10px;font-weight:500}
+.date.late{color:var(--red-t);background:var(--red);font-weight:600}.date.soon{color:var(--orange-t);background:var(--orange);font-weight:600}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);cursor:pointer;flex:none;margin:0}
+.done .t{text-decoration:line-through;color:var(--faint)}
+
+.toolbar{display:flex;gap:10px;align-items:center;margin:0 0 18px;flex-wrap:wrap}
+.tabs{display:inline-flex;gap:4px;background:#ece8e1;padding:4px;border-radius:14px;margin-bottom:20px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{padding:7px 14px;color:var(--muted);border-radius:10px;white-space:nowrap;flex:none;font-weight:500;font-size:14px;transition:background .15s,color .15s}
+.tabs button:hover{color:var(--text)}
+.tabs button.on{color:var(--text);background:#fff;box-shadow:0 1px 3px rgba(40,30,15,.1)}
+.search{border:1px solid var(--line);border-radius:12px;padding:9px 14px;min-width:0;flex:1;max-width:320px;background:#fff;min-height:42px}
+.tablewrap{overflow-x:auto;overscroll-behavior-x:contain}
+table{width:100%;border-collapse:collapse}
+th{font-weight:500;color:var(--faint);text-align:left;font-size:12px;padding:4px 12px 10px;white-space:nowrap;text-transform:uppercase;letter-spacing:.04em}
+td{padding:14px 12px;border-top:1px solid var(--line);vertical-align:middle}
+tr.click{cursor:pointer}
+tr.click:hover td{background:#faf8f4}
+td.name{font-weight:600;white-space:nowrap}
+td.name .em{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--gray);margin-right:10px;font-size:17px;vertical-align:middle}
+
+/* pagina cliente */
+.chero{display:flex;align-items:center;gap:18px;margin:0 0 20px}
+.chero .em{width:72px;height:72px;border-radius:20px;background:#fff;box-shadow:var(--shadow-card);display:grid;place-items:center;font-size:36px;flex:none}
+.chero h1{margin:0 0 6px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 24px}
+.fact{background:var(--card);border-radius:14px;box-shadow:var(--shadow-card);padding:12px 16px;min-width:0}
+.fact .k{font-size:12px;color:var(--faint);text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+.fact .v{margin-top:3px;font-weight:500;overflow:hidden;text-overflow:ellipsis}
+
+/* righe di memoria */
+.line{padding:16px 0;border-bottom:1px solid var(--line)}
+.line:last-child{border-bottom:0}
+.line .lt{display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.line .txt{font-size:15px;line-height:1.55}
+.line .src{font-size:13px;color:var(--muted);margin-top:6px}
+.line .src a{text-decoration:none;color:var(--muted)}.line .src a:hover{color:var(--accent)}
+.line .meta{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.line.pending{background:linear-gradient(90deg,#fff8f3,#fff 70%);margin:0 -24px;padding:16px 24px;border-left:3px solid var(--claude)}
+.callout{display:flex;gap:14px;background:var(--card);border-radius:var(--r-card);box-shadow:var(--shadow-card);padding:18px 20px;margin:12px 0;font-size:15px}
+.callout .e{font-size:22px;line-height:1.3}
+pre.file{background:#faf8f4;border-radius:12px;padding:16px 18px;font:12.5px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;overflow:auto;white-space:pre-wrap;word-break:break-word;margin:8px 0;border:1px solid var(--line)}
+
+/* estratti */
+.extract{border-radius:14px;background:var(--claude-soft);padding:14px 18px;margin:18px 0 10px}
+.extract .eh{display:flex;align-items:center;gap:8px;font-size:12px;color:#b4542a;font-weight:700;margin-bottom:6px;flex-wrap:wrap;text-transform:uppercase;letter-spacing:.04em}
+.extract .eh .sp{flex:1}
+.extract .eh .btn{text-transform:none;letter-spacing:0}
+.extract .et{font-size:15px;color:#4a4540;min-height:1.5em}
+.extract.stale .et{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.fcard{background:var(--card);border-radius:var(--r-card);box-shadow:var(--shadow-card);padding:18px 20px;text-decoration:none;display:block;transition:transform .15s,box-shadow .15s;min-width:0}
+.fcard:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(60,45,25,.05),0 12px 28px rgba(60,45,25,.08)}
+.fcard .ft{font-weight:650;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.fcard .ft .fi{width:32px;height:32px;border-radius:9px;background:var(--gray);display:grid;place-items:center;flex:none;font-size:15px}
+.fcard .fe{font-size:14px;color:#5f5a52;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.fcard .fm{font-size:12px;color:var(--faint);margin-top:12px}
+
+/* editor stile Notion, su un foglio */
+.paper{background:var(--card);border-radius:22px;box-shadow:var(--shadow-card);padding:36px 48px 28px}
+.doc-icon{font-size:52px;line-height:1}
+.dtitle{font-size:34px;font-weight:700;line-height:1.2;margin:12px 0 4px;outline:none;word-break:break-word;letter-spacing:-.02em}
+.dtitle:empty::before{content:'Senza titolo';color:var(--faint)}
+.docmeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin:8px 0 2px;min-height:34px}
+.docmeta .sp{flex:1}
+.blocks{margin-top:14px}
+.blk{position:relative;display:flex;align-items:flex-start;gap:8px;border-radius:8px;padding:2px 6px;margin:0 -6px}
+.blk .bt{flex:1;min-width:0;outline:none;padding:4px 2px;white-space:pre-wrap;word-break:break-word;min-height:1.6em;caret-color:var(--text);font-size:16px;line-height:1.65}
+.blk .bt:empty:focus::before{content:attr(data-ph);color:var(--faint);pointer-events:none}
+.t-h2 .bt{font-size:22px;font-weight:650;line-height:1.3;margin-top:22px;letter-spacing:-.01em}
+.t-h3 .bt{font-size:18px;font-weight:600;margin-top:10px}
+.t-li .bul{width:20px;text-align:center;padding-top:4px;flex:none;line-height:1.65;color:var(--muted)}
+.t-todo input{margin-top:8px}
+.t-todo.checked .bt{text-decoration:line-through;color:var(--faint)}
+.t-callout{background:var(--yellow);padding:12px 14px;margin:10px -6px;border-radius:12px}
+.t-callout .cic{padding-top:4px}
+.o-ded{background:var(--claude-soft);box-shadow:inset 3px 0 0 var(--claude)}
+.bwho{font-size:12px;color:var(--faint);white-space:nowrap;padding-top:8px;opacity:0;transition:opacity .15s;flex:none}
+.blk:hover .bwho,.blk:focus-within .bwho{opacity:1}
+.o-ded .bwho{opacity:1;color:var(--orange-t)}
+.bok{flex:none;margin-top:5px;font-size:12px;font-weight:600;border:1px solid #f3d9c8;background:#fff;color:#b4542a;border-radius:8px;padding:0 10px;line-height:26px}
+.bok:hover{background:#fbe5d7}
+.typing .bt::after,.extract.typing .et::after{content:'';display:inline-block;width:2px;height:1em;background:var(--claude);margin-left:1px;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.addline{color:var(--faint);padding:10px 2px;cursor:text;font-size:15px;min-height:60px}
+.writing{display:inline-flex;align-items:center;gap:6px;color:#b4542a;font-size:13px}
+.writing i{width:7px;height:7px;border-radius:50%;background:var(--claude);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.3}}
+
+/* kanban, calendario */
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,1fr);gap:14px;overflow-x:auto;overscroll-behavior-x:contain;padding-bottom:8px;scroll-snap-type:x proximity}
+.col{background:#efebe4;border-radius:16px;padding:12px;min-height:260px;transition:background .15s;scroll-snap-align:start}
+.col.over{background:var(--accent-soft)}
+.colh{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin:2px 2px 12px;font-weight:500}
+.card{background:#fff;border-radius:12px;box-shadow:0 1px 2px rgba(40,30,15,.06),0 3px 10px rgba(40,30,15,.05);padding:12px 14px;margin-bottom:10px;cursor:grab}
+.card.drag{opacity:.4}
+.card b{font-weight:600;display:block;margin-bottom:8px;line-height:1.4}
+.card .row{gap:6px}
+.card select{display:none}
+.calbox{padding:8px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal .dh{font-size:12px;color:var(--faint);padding:6px 8px;text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+.cal .d{min-height:104px;border-radius:10px;padding:6px;font-size:12px;min-width:0;background:#fbfaf7}
+.cal .d.out{background:transparent;color:var(--faint)}
+.cal .d .num{color:var(--muted);margin-bottom:4px;font-weight:500}
+.cal .d.today{background:var(--accent-soft)}
+.cal .d.today .num span{background:var(--accent);color:#fff;border-radius:20px;padding:1px 8px}
+.ev{display:block;border-radius:6px;padding:2px 7px;margin-bottom:3px;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+.agenda{display:none}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
+
+/* modali */
+.scrim{position:fixed;inset:0;background:rgba(30,24,16,.4);display:none;place-items:center;z-index:40;padding:16px}
+.scrim.on{display:grid;animation:fadein .2s ease}
+.modal{background:#fff;border-radius:24px;box-shadow:var(--shadow);width:min(560px,100%);max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;animation:pop .22s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes pop{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+.modal .hero{background:linear-gradient(120deg,#fff1e8,#efedff);height:140px;display:grid;place-items:center}
+.modal .inner{padding:12px 36px 28px}
+.modal h3{font-size:23px;margin:14px 0 8px;line-height:1.25;letter-spacing:-.01em}
+.modal p{color:#5f5a52;margin:0 0 12px;font-size:15px}
+.tourbody{min-height:150px}
+.steps{display:flex;gap:6px;justify-content:center;margin:16px 0 20px}
+.steps i{width:7px;height:7px;border-radius:4px;background:var(--line);transition:width .25s,background .25s}
+.steps i.on{width:22px;background:var(--accent)}
+.mfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;min-width:0}
+.field label{font-size:13px;color:var(--muted);font-weight:500}
+.field input,.field select,.field textarea{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;width:100%}
+.field input:focus,.field select:focus,.field textarea:focus,.search:focus{outline:3px solid var(--accent-soft);border-color:var(--accent)}
+.results{max-height:50vh;overflow:auto;margin-top:8px}
+.toast{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#2b2926;color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;z-index:60;width:max-content;max-width:min(520px,calc(100vw - 32px));box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1;pointer-events:auto}
+.toast code{background:rgba(255,255,255,.15);color:#fff}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* tablet e telefono */
+@media (max-width:900px){
+  .side{transform:translateX(-100%);transition:transform .22s ease;width:min(300px,86vw)}
+  .side.open{transform:none;box-shadow:var(--shadow)}
+  .shade{position:fixed;inset:0;background:rgba(30,24,16,.3);z-index:25;display:block;opacity:0;pointer-events:none;transition:opacity .22s}
+  .shade.on{opacity:1;pointer-events:auto}
+  .app{margin-left:0}
+  .menu{display:inline-grid;place-items:center}
+  .page{padding:16px 16px 110px}
+  .grid2{grid-template-columns:minmax(0,1fr)}
+  .grid2 .box{margin-bottom:0}
+  .paper{padding:26px 24px 20px}
+}
+@media (max-width:640px){
+  body{font-size:15px}
+  input,select,textarea,.bt,.dtitle{font-size:16px}
+  h1{font-size:26px}.dtitle{font-size:27px}.doc-icon{font-size:42px}
+  .sub{margin-bottom:20px}
+  .top{padding:0 10px}
+  .demo{font-size:11px;padding:2px 9px}
+  .box{padding:18px 18px;border-radius:16px}
+  .line.pending{margin:0 -18px;padding:16px 18px}
+  .welcome{flex-direction:column;align-items:flex-start;padding:22px 20px;gap:14px}
+  .welcome .wi{display:none}
+  .welcome .row .btn{flex:1 1 auto}
+  .tiles{gap:10px}
+  .tile{flex-direction:column;align-items:flex-start;gap:8px;padding:14px}
+  .tile .bi{width:30px;height:30px;font-size:14px}
+  .tile .n{font-size:24px}
+  .tile .l{font-size:12px}
+  .facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .chero .em{width:56px;height:56px;font-size:28px;border-radius:16px}
+  .hide-m{display:none}
+  .cal{display:none}.agenda{display:flex}
+  .calbox{padding:8px 18px}
+  .board{grid-auto-columns:84%}
+  .card{cursor:default}
+  .card select{display:block;width:100%;margin-top:10px;border:1px solid var(--line);border-radius:8px;padding:6px;background:#fff}
+  .scrim{place-items:end center;padding:0}
+  .modal{width:100%;border-radius:22px 22px 0 0;max-height:92dvh;padding-bottom:env(safe-area-inset-bottom)}
+  .modal .inner{padding:10px 22px 22px}
+  .paper{padding:22px 18px 16px;border-radius:18px}
+  .blk{flex-wrap:wrap}
+  .bwho{display:none}
+  .o-ded .bwho{display:block;order:5;width:100%;padding:0 0 4px 2px}
+  .t-h2 .bt{font-size:20px}
+  td{padding:12px 8px}
+  td.name .em{width:30px;height:30px;margin-right:8px}
+}
+
+/* ===== dock in basso, barra in alto (v12) ===== */
+.app{margin-left:0!important}
+.top{padding:0 20px;height:60px;gap:6px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);margin-right:10px;flex:none}
+.mark{width:34px;height:34px;border-radius:10px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700;font-size:16px;flex:none;box-shadow:0 4px 10px rgba(40,30,15,.15)}
+.mark.big{width:56px;height:56px;border-radius:16px;font-size:24px}
+.brand b{display:block;font-size:15px;line-height:1.15}
+.brand small{display:block;font-size:11px;color:var(--muted);line-height:1.2}
+.crumbs{border-left:1px solid var(--line);padding-left:14px}
+.tbtn{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--muted);flex:none;font-size:22px;line-height:1}
+.tbtn:hover{background:var(--hover);color:var(--text)}
+.tbtn.more{font-weight:700;letter-spacing:1px}
+.top .me{margin:0;padding:0;width:40px;height:40px;border-radius:12px;display:grid;place-items:center}
+.top .me:hover{box-shadow:none;background:var(--hover)}
+.top .me .av{width:28px;height:28px;font-size:12px}
+/* header: ogni simbolo sta in un quadrato da 40px, glifo da 24-28px, mai fuori dalla barra */
+.top .tbtn svg{width:24px;height:24px}
+.top .orbbtn svg{width:28px;height:28px}
+.top .brand .mark{width:32px;height:32px;border-radius:10px}
+.blogo{display:block;height:28px;width:auto;max-width:100%;object-fit:contain}
+.plogo{display:block;height:34px;width:auto;flex:none}
+.dock{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(500px,calc(100% - 24px));display:flex;align-items:flex-end;gap:2px;padding:6px;border-radius:34px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 10px 30px rgba(40,30,15,.18),0 0 0 .5px rgba(40,30,15,.1);z-index:34;transition:width .28s ease,padding .28s ease,left .22s ease}
+.dock a,.dock button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;border-radius:28px;color:var(--muted);text-decoration:none;font-size:11px;font-weight:600;transition:min-height .28s ease,background .2s,color .2s}
+.dock a:hover{color:var(--text)}
+.dock a.on{color:var(--text);background:rgba(43,41,38,.08)}
+.dock a.on .di{color:var(--accent)}
+.dock .di{position:relative;height:26px;display:flex;align-items:center}
+.dock .lb{display:block;max-height:16px;overflow:hidden;transition:max-height .28s ease,opacity .2s}
+.dock .dcount{position:absolute;top:-8px;left:15px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--claude);color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center;border:2px solid #fff;box-sizing:content-box}
+.dneo .dav{width:52px;height:52px;border-radius:18px;background:linear-gradient(135deg,#f0a07e,#d4694a);display:grid;place-items:center;margin-top:-22px;box-shadow:0 8px 18px rgba(212,105,74,.4);transition:transform .15s,width .28s,height .28s,margin .28s}
+.dneo .dav .neo{width:34px;height:34px}
+.dneo:hover .dav{transform:translateY(-2px)}
+.dneo{color:var(--orange-t)!important}
+.dock.mini{width:min(300px,calc(100% - 24px));padding:5px}
+.dock.mini a,.dock.mini button{min-height:44px}
+.dock.mini .lb{max-height:0;opacity:0}
+.dock.mini .dneo .dav{width:40px;height:40px;margin-top:0;border-radius:14px}
+.dock.mini .dneo .dav .neo{width:26px;height:26px}
+body.chat-open .dock{display:none}
+@media (min-width:1180px){body.chat-open .dock{display:flex;left:calc((100% - 390px)/2)}}
+.page{padding-bottom:150px}
+.toast{bottom:calc(110px + env(safe-area-inset-bottom))}
+
+
+
+/* sezioni con sotto-voci: Agenda, Brain */
+.subnav a{padding:7px 14px;color:var(--muted);border-radius:10px;white-space:nowrap;flex:none;font-weight:500;font-size:14px;text-decoration:none;transition:background .15s,color .15s}
+.subnav a:hover{color:var(--text)}
+.subnav a.on{color:var(--text);background:#fff;box-shadow:0 1px 3px rgba(40,30,15,.1)}
+.subnav .cnt{display:inline-block;min-width:18px;text-align:center;background:var(--claude);color:#fff;font-size:11px;padding:0 6px;border-radius:9px;font-weight:700;margin-left:4px}
+.chipsrow{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.chipsrow button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:5px 14px;font-size:13px;color:var(--muted);font-weight:500}
+.chipsrow button.on{background:var(--text);border-color:var(--text);color:#fff}
+.sub2{color:var(--muted);font-size:14px;margin:-6px 0 18px}
+/* impostazioni */
+.sw{width:38px;height:38px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.sw.on{box-shadow:0 0 0 2px var(--text)}
+.btn.primary:hover{background:var(--accent);filter:brightness(.92)}
+.btn.primary{box-shadow:0 4px 12px rgba(40,30,15,.18)}
+/* caricamento: logo ReThink all'avvio, razzo quando Neo genera */
+.splash{position:fixed;inset:0;z-index:90;background:var(--bg);display:grid;place-content:center;justify-items:center;gap:6px;transition:opacity .4s ease}
+.splash video{height:120px;display:block}
+.splash p{margin:0;color:var(--muted);font-size:14px}
+.splash.off{opacity:0;pointer-events:none}
+.rocket{display:inline-block;width:20px;height:20px;position:relative;overflow:hidden;vertical-align:-4px;flex:none}
+.rocket>span{position:absolute;left:1px;top:2px;font-size:14px;line-height:1;animation:launch 1.2s ease-in infinite}
+@keyframes launch{0%{transform:translate(-6px,10px);opacity:0}25%{transform:translate(0,1px);opacity:1}45%{transform:translate(0,1px)}100%{transform:translate(14px,-18px);opacity:0}}
+.extract.typing .eh::after{content:'🚀';display:inline-block;animation:bob .6s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(1px)}to{transform:translateY(-3px)}}
+@media (max-width:900px){.crumbs{display:none}}
+@media (max-width:640px){
+  .top{padding:0 10px;height:56px}
+  .brand .bn small{display:none}
+  .dock{width:calc(100% - 20px)}
+}
+@media (prefers-reduced-motion:reduce){.rocket>span{animation:none;opacity:1;transform:none}}
+
+
+/* ===== v15: pannello d'ingresso, orbita in alto a sinistra, nome al centro ===== */
+.top{position:sticky}
+.orbbtn{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--accent);flex:none;text-decoration:none;transition:background .15s}
+.orbbtn:hover{background:var(--hover)}
+.orbsvg{overflow:visible}
+.top .brand{position:absolute;left:50%;transform:translateX(-50%);margin:0;max-width:calc(100% - 220px)}
+.top .brand .bn{min-width:0}.top .brand b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .crumbs{max-width:calc(50% - 170px)}
+body.outside .orbbtn{color:#fff}body.outside .orbbtn:hover{background:rgba(255,255,255,.08)}
+body.panel .brand{display:none!important}
+.brand.orb{display:none}body.panel .brand.orb{display:flex!important}
+/* pannello */
+.pwrap{max-width:900px}
+.phero2{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:center;margin:8px 0 10px}
+.phero2 h1{font-size:clamp(40px,6vw,68px);line-height:1;margin-bottom:14px}
+.lead2{font-size:18px;line-height:1.55;color:#333;margin:0;max-width:28ch}
+#pOrbit{width:100%;height:auto;overflow:visible}
+.psat{display:flex;flex-wrap:wrap;align-items:center;gap:18px 40px}
+.psat .pstats{margin:0}
+.psat .pgo{margin-left:auto}
+.psat.add{display:flex;min-height:0;margin-top:12px;justify-content:flex-start;gap:10px;padding:16px 20px}
+@media (max-width:760px){.phero2{grid-template-columns:1fr}.psat .pgo{margin-left:0}}
+.phero{display:flex;align-items:center;gap:18px;margin-bottom:26px}
+.phero .otele{color:#fff}
+.ptitle{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#ffcf8a;margin:26px 0 12px}
+.psat{display:block;text-decoration:none;color:#fff;background:#1f1d40;border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:20px;transition:transform .15s,border-color .15s}
+.psat:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.22)}
+.psat .row{gap:12px}.psat b{font-size:17px}.psat small{display:block;color:#a9a7cc;font-size:12.5px}
+.pstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 14px}
+.pstats span{font-size:12.5px;color:#a9a7cc}.pstats b{display:block;font-size:20px;color:#fff}
+.pgo{color:#ffcf8a;font-weight:600;font-size:14px}
+.psat.add{display:grid;place-content:center;text-align:center;border-style:dashed;background:transparent;color:#a9a7cc;min-height:150px;font:inherit;cursor:pointer;width:100%}
+.psat.add b{color:#fff;font-size:15px}
+.poss{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.poss .osstease{margin:0}
+.ptools{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.ptool{display:flex;align-items:center;gap:12px;text-align:left;background:rgba(255,255,255,.05);border-radius:16px;padding:14px 16px;color:#fff;font:inherit;font-size:14.5px;font-weight:600;width:100%}
+.ptool:hover{background:rgba(255,255,255,.1)}
+.ptool .mic{font-size:20px;width:28px;text-align:center}
+.ptool small{display:block;color:#a9a7cc;font-weight:400;font-size:12.5px}
+.ppow{display:flex;align-items:center;gap:8px;color:#8d8bb0;font-size:12px;margin-top:28px}
+.ppow img{filter:brightness(0) invert(1);opacity:.7}
+/* Osservatorio: due schede */
+.otabs{display:inline-flex;gap:4px;background:rgba(255,255,255,.06);border-radius:14px;padding:4px;margin:18px 0 0}
+.otabs a{padding:8px 18px;border-radius:11px;color:#c9c7e6;text-decoration:none;font-weight:600;font-size:14.5px}
+.otabs a.on{background:#fff;color:#13122b}
+.otabs .cnt{display:inline-block;min-width:18px;text-align:center;background:var(--claude);color:#fff;font-size:11px;padding:0 6px;border-radius:9px;margin-left:6px}
+@media (max-width:640px){
+  .top .brand{max-width:calc(100% - 250px)}
+  .poss{grid-template-columns:1fr}
+  .blogo{height:24px}
+  .top .brand{position:static;transform:none;max-width:none;margin-left:4px;min-width:0}
+}
+
+/* ===== Osservatorio: fuori dal satellite, cielo di notte ===== */
+.brand.oss,.dock2{display:none}
+body.outside .brand.sat{display:none}
+body.panel #dock{display:none}
+body.outside .brand.oss{display:flex}
+body.outside .dock2{display:flex;width:min(330px,calc(100% - 24px))}
+body.chat-open .dock2{display:none!important}
+@media (min-width:1180px){body.outside.chat-open .dock2{display:flex!important;left:calc((100% - 390px)/2)}}
+.omark{background:linear-gradient(135deg,#2c2a5c,#4b3f8f)}
+body{transition:background-color .4s ease}
+body.outside{background:#13122b;color:#e9e8f5}
+body.outside::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.8;background-image:radial-gradient(1.3px 1.3px at 8% 14%,#fff,transparent 70%),radial-gradient(1px 1px at 22% 62%,#fffa,transparent 70%),radial-gradient(1.2px 1.2px at 37% 28%,#fffc,transparent 70%),radial-gradient(1px 1px at 51% 82%,#fff9,transparent 70%),radial-gradient(1.4px 1.4px at 66% 18%,#fff,transparent 70%),radial-gradient(1px 1px at 79% 48%,#fffa,transparent 70%),radial-gradient(1.2px 1.2px at 91% 76%,#fffc,transparent 70%),radial-gradient(1px 1px at 14% 90%,#fff8,transparent 70%),radial-gradient(1px 1px at 58% 44%,#fff8,transparent 70%),radial-gradient(1.2px 1.2px at 86% 8%,#fffb,transparent 70%);background-size:520px 520px}
+body.outside .app{position:relative;z-index:1}
+body.outside .top{background:rgba(19,18,43,.82);color:#a9a7cc}
+body.outside .brand{color:#fff}
+body.outside .brand small,body.outside .crumbs{color:#a9a7cc;border-color:rgba(255,255,255,.12)}
+body.outside .tbtn{color:#a9a7cc}body.outside .tbtn:hover{background:rgba(255,255,255,.08);color:#fff}
+body.outside #searchBtn,body.outside #meBtn{display:none}
+body.outside h1{color:#fff}
+body.outside .sub{color:#a9a7cc}
+body.outside h1 .help{background:transparent;border-color:rgba(255,255,255,.2);color:#a9a7cc}
+body.outside .dock{background:rgba(33,31,68,.82);box-shadow:0 10px 30px rgba(0,0,0,.4),0 0 0 .5px rgba(255,255,255,.08)}
+body.outside .dock a{color:#a9a7cc}body.outside .dock a:hover{color:#fff}
+body.outside .dock a.on{background:rgba(255,255,255,.1);color:#fff}
+body.outside .dock a.on .di{color:#ffcf8a}
+body.outside .chipsrow button{background:transparent;border-color:rgba(255,255,255,.16);color:#c9c7e6}
+body.outside .chipsrow button.on{background:#fff;border-color:#fff;color:#13122b}
+.ohero{display:flex;align-items:center;gap:18px;margin-bottom:6px}
+.ohero .sub{margin:0;max-width:620px}
+.otele{width:60px;height:60px;border-radius:18px;background:linear-gradient(135deg,#2c2a5c,#4b3f8f);color:#ffcf8a;display:grid;place-items:center;flex:none;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.oexample{display:inline-block;margin:16px 0 20px;font-size:12px;color:#ffcf8a;background:rgba(255,207,138,.1);border-radius:20px;padding:4px 12px}
+.ocard{display:block;background:#1f1d40;border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:20px 22px;color:#e9e8f5;text-decoration:none;transition:transform .15s,background .15s;min-width:0}
+.ocard:hover{background:#26244e;transform:translateY(-2px)}
+.ocard h3{margin:10px 0 6px;font-size:17px;line-height:1.35;color:#fff;letter-spacing:-.01em}
+.ocard p{margin:0;color:#b9b7d8;font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ocard.feat{padding:28px 30px;margin-bottom:16px;background:linear-gradient(135deg,#25225a,#1f1d40 60%);border-color:rgba(255,207,138,.18)}
+.ocard.feat h3{font-size:24px;margin-top:12px}
+.ocard.feat p{font-size:15.5px;-webkit-line-clamp:4}
+.olink{display:inline-block;margin-top:14px;color:#ffcf8a;font-weight:600;font-size:14px}
+.ogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.otype{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:20px;padding:2px 10px}
+.otype.t-n{background:rgba(143,182,255,.15);color:#9fc0ff}.otype.t-c{background:rgba(255,179,138,.15);color:#ffb88f}.otype.t-s{background:rgba(142,227,184,.15);color:#8ee3b8}
+.odate{font-size:12px;color:#8d8bb0}
+.oback{color:#a9a7cc;text-decoration:none;font-size:14px}.oback:hover{color:#fff}
+.otitle{font-size:32px;margin:12px 0 22px;max-width:760px;line-height:1.2}
+.olevels{display:inline-flex;gap:4px;background:rgba(255,255,255,.07);padding:4px;border-radius:14px;margin-bottom:22px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.olevels::-webkit-scrollbar{display:none}
+.olevels button{padding:7px 14px;border-radius:10px;color:#a9a7cc;font-weight:500;font-size:14px;white-space:nowrap;flex:none}
+.olevels button:hover{color:#fff}
+.olevels button.on{background:#fff;color:#13122b}
+.obody{max-width:720px;font-size:16.5px;line-height:1.7;color:#dddbf0}
+.obody p{margin:0 0 14px}
+.obody .obig{font-size:19px;line-height:1.6;color:#fff}
+.oqs{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.oq{text-align:left;background:#1f1d40;border:1px solid rgba(255,207,138,.25);color:#fff;border-radius:14px;padding:14px 16px;font-size:15px;transition:background .15s}
+.oq:hover{background:#2a2752}
+.onums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0;max-width:760px}
+.onums div{background:#1f1d40;border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:16px 18px}
+.onums b{display:block;font-size:26px;color:#ffcf8a;letter-spacing:-.02em;line-height:1.1}
+.onums span{display:block;font-size:13px;color:#b9b7d8;margin-top:6px;line-height:1.4}
+.opunto{max-width:720px;background:rgba(255,207,138,.08);border-left:3px solid #ffcf8a;border-radius:0 14px 14px 0;padding:14px 18px;color:#f3efe6;font-size:15.5px}
+.opunto .ok{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#ffcf8a;margin-bottom:4px}
+.oacts{margin:24px 0 10px}
+body.outside .btn:not(.primary){background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:#fff}
+body.outside .btn:not(.primary):hover{background:rgba(255,255,255,.14)}
+.chat,.modal,.pop{color:var(--text)}
+.onums b{white-space:nowrap}
+.ofonti{font-size:12.5px;color:#8d8bb0;max-width:720px}
+.ctele{background:linear-gradient(135deg,#3a2a5c,#7a4f8f)}
+.cwrap{max-width:680px}
+.cneo{display:flex;gap:12px;background:rgba(255,207,138,.08);border:1px solid rgba(255,207,138,.22);border-radius:18px;padding:16px 18px;margin-bottom:16px}
+.cneo a.btn{text-decoration:none}
+.cneo b{color:#fff}.cneo p{margin:4px 0 10px;color:#dddbf0;font-size:14.5px}
+.ccompose{background:#1f1d40;border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:16px;margin-bottom:20px}
+.ccompose textarea{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font:inherit;font-size:15.5px;resize:vertical;min-height:52px}
+.ccompose textarea::placeholder{color:#8d8bb0}
+.cfoot{justify-content:space-between;gap:10px;margin-top:10px;flex-wrap:wrap}
+.ctipi{display:flex;gap:6px;flex-wrap:wrap}
+.ctipi button{border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:4px 11px;font-size:13px;color:#c9c7e6}
+.ctipi button.on{background:#fff;color:#13122b;border-color:#fff}
+.cnote{display:block;color:#8d8bb0;font-size:12px;margin-top:10px}
+.cwarn{display:flex;gap:10px;margin-top:12px;background:rgba(217,119,87,.14);border:1px solid rgba(217,119,87,.4);border-radius:14px;padding:12px 14px;font-size:14px;color:#f3efe6}
+.cwarn .row{margin-top:8px;gap:8px}
+.cneo .cav,.cwarn .cav{width:30px;height:30px;border-radius:9px}
+.cpost{background:#1f1d40;border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:18px 20px;margin-bottom:14px}
+.chd{display:flex;align-items:center;gap:11px}
+.cwho{flex:1;min-width:0}.cwho b{color:#fff;font-size:15px}.cwho small{display:block;color:#8d8bb0;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cyou{font-size:10.5px;font-weight:700;background:var(--accent);color:#fff;border-radius:6px;padding:1px 6px;vertical-align:2px}
+.cav2{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:13.5px;flex:none}
+.ccomm .cav2,.ccompose .cav2{width:30px;height:30px;font-size:11.5px}
+.ctext{margin:12px 0 4px;color:#e9e8f5;font-size:15.5px;line-height:1.6}
+.otype.t-i{background:rgba(255,207,138,.15);color:#ffcf8a}.otype.t-o{background:rgba(143,182,255,.15);color:#9fc0ff}.otype.t-k{background:rgba(142,227,184,.15);color:#8ee3b8}
+.chd .otype{flex:none}
+.clink{display:flex;align-items:center;gap:12px;margin:10px 0 4px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.05);color:#fff;text-decoration:none;font-size:14px;font-weight:600}
+.clink:hover{background:rgba(255,255,255,.09)}
+.clink small{display:block;color:#ffcf8a;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.clink .otele{width:38px;height:38px;border-radius:11px;box-shadow:none}.clink .otele svg{width:20px;height:20px}
+.cacts{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.cbtn{border-radius:20px;padding:6px 12px;font-size:13.5px;color:#c9c7e6;background:rgba(255,255,255,.05)}
+.cbtn:hover{background:rgba(255,255,255,.1);color:#fff}.cbtn.on{background:rgba(255,207,138,.18);color:#ffcf8a}
+.ccomm{margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.07)}
+.cc{display:flex;gap:10px;margin-bottom:10px}.cc b{color:#fff;font-size:14px}.cc small{color:#8d8bb0;font-size:12px}.cc p{margin:2px 0 0;color:#dddbf0;font-size:14.5px}
+.creply{display:flex;gap:8px;margin-top:6px}
+.creply input{flex:1;min-width:0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:8px 12px;color:#fff;font:inherit;font-size:14px;outline:0}
+.costtease{background:#1d1338 radial-gradient(1px 1px at 15% 70%,#fff9,transparent 70%),radial-gradient(1.2px 1.2px at 60% 25%,#fffb,transparent 70%),radial-gradient(1px 1px at 90% 60%,#fff8,transparent 70%)}
+.costtease small{color:#f0b3d0!important}
+@media (max-width:640px){.cpost{padding:16px}.chd .otype{display:none}.cfoot .btn{width:100%}}
+
+.osstease{display:flex;align-items:center;gap:18px;margin:20px 0 0;padding:20px 22px;border-radius:20px;text-decoration:none;color:#fff;background:#13122b radial-gradient(1px 1px at 20% 30%,#fff9,transparent 70%),radial-gradient(1.2px 1.2px at 70% 20%,#fffb,transparent 70%),radial-gradient(1px 1px at 85% 75%,#fff8,transparent 70%),radial-gradient(1px 1px at 45% 80%,#fff8,transparent 70%);box-shadow:var(--shadow-card);transition:transform .15s}
+.osstease:hover{transform:translateY(-2px)}
+.osstease .otele{width:52px;height:52px;border-radius:15px}
+.osstease .otele svg{width:26px;height:26px}
+.osstease .ot{min-width:0}
+.osstease small{display:block;color:#ffcf8a;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.osstease b{display:block;font-size:16.5px;margin:3px 0;line-height:1.35}
+.osstease .ot>span{display:block;color:#a9a7cc;font-size:13px}
+@media (max-width:640px){
+  .otitle{font-size:25px}
+  .ocard.feat{padding:22px}.ocard.feat h3{font-size:20px}
+  .onums{grid-template-columns:minmax(0,1fr)}
+  .onums div{display:flex;align-items:baseline;gap:12px}
+  .onums span{margin:0}
+  .obody .obig{font-size:17.5px}
+  .otele{width:50px;height:50px;border-radius:15px}
+  .ohero{align-items:flex-start}
+}
+/* ===== v16 INCHIOSTRO: lo stile dei video su tutto Orbita (docs/stile-sito.md) =====
+   carta bianca, inchiostro, due grigi leggibili; il colore è solo dell'azienda;
+   niente gradienti, bagliori, ombre colorate, etichette maiuscole. */
+:root{--bg:#ffffff;--card:#ffffff;--side:#ffffff;--hover:#f3f3f3;--text:#111111;--muted:#5c5c5c;--faint:#767676;--line:#e6e6e6;
+  --shadow-card:none;--claude:#c2532f;--claude-soft:#fbefe9;--ink:#111111;--neo:#e0714f}
+body{background:#fff;color:#111}
+h1{font-weight:800;letter-spacing:-.035em;font-size:36px}
+h2{font-weight:700;letter-spacing:-.02em}
+.sub{color:var(--muted)}
+.top{background:rgba(255,255,255,.9)}
+/* riquadri: lo spazio separa, il tratto sottolinea; niente ombre */
+.box,.tile,.fcard,.fact,.callout,.paper,.card{box-shadow:none!important;border:1px solid var(--line)}
+.tile:hover,.fcard:hover{transform:none;border-color:#111;box-shadow:none}
+.paper{border:0;padding-left:0;padding-right:0}
+.bi{border:0;width:38px;height:38px;border-radius:12px}
+.bi.o{color:var(--orange-t)}.bi.p{color:var(--purple-t)}.bi.g{color:var(--green-t)}.bi.b{color:var(--blue-t)}.bi.y{color:var(--yellow-t)}.bi.r{color:var(--red-t)}.bi.c{background:var(--claude-soft);color:#a34a1c}
+.bi svg{width:18px;height:18px}
+/* il riquadro di Neo in Home: bordo d'inchiostro come la citazione dei video */
+.welcome{background:#fff!important;border:2px solid #111;box-shadow:none}
+.welcome .wi{background:var(--neo);box-shadow:none;border-radius:14px}
+.welcome p{color:var(--muted)}
+.btn.primary,.btn.primary:hover{box-shadow:none}
+.btn{border-radius:12px}
+.line.pending{background:#fbefe9}
+.modal .hero{background:#fff;border-bottom:1px solid var(--line)}
+.demo{background:#fff;color:#111;border:1.5px solid #111;font-weight:600;letter-spacing:.08em;font-size:11px}
+.demo-cta{background:#fff}
+/* Neo: un colore solo, niente bagliore */
+.dneo .dav,.cav,.av.C,.fab-old{background:var(--neo)!important;box-shadow:none!important}
+.dock{background:rgba(255,255,255,.94);box-shadow:0 1px 3px rgba(0,0,0,.1),0 0 0 1px var(--line)}
+.dock a.on{background:#f2f2f2}
+.mark{box-shadow:none}
+.writing i,.dots i{animation:none}
+.toast{background:#111}
+
+/* ===== fuori dal satellite: stessa carta, stelle d'inchiostro ===== */
+body.outside{background:#fff;color:#111}
+body.outside::before{opacity:.5;background-image:radial-gradient(1.4px 1.4px at 8% 14%,#111,transparent 70%),radial-gradient(1px 1px at 22% 62%,#111,transparent 70%),radial-gradient(1.2px 1.2px at 37% 28%,#111,transparent 70%),radial-gradient(1px 1px at 66% 18%,#111,transparent 70%),radial-gradient(1.2px 1.2px at 91% 76%,#111,transparent 70%),radial-gradient(1px 1px at 86% 8%,#111,transparent 70%);background-size:640px 640px}
+body.outside .top{background:rgba(255,255,255,.9);color:var(--muted)}
+body.outside .brand,body.outside h1,body.outside .orbbtn{color:#111}
+body.outside .orbbtn:hover{background:#f3f3f3}
+body.outside .brand small,body.outside .crumbs,body.outside .sub,body.outside .tbtn{color:var(--muted);border-color:var(--line)}
+body.outside .tbtn:hover{background:#f3f3f3;color:#111}
+body.outside h1 .help{border-color:var(--line);color:var(--muted)}
+body.outside .dock{background:rgba(255,255,255,.94);box-shadow:0 1px 3px rgba(0,0,0,.1),0 0 0 1px var(--line)}
+body.outside .dock a{color:var(--muted)}body.outside .dock a:hover{color:#111}
+body.outside .dock a.on{background:#f2f2f2;color:#111}body.outside .dock a.on .di{color:#111}
+body.outside .chipsrow button{border-color:var(--line);color:var(--muted)}
+body.outside .chipsrow button.on,.ctipi button.on,.olevels button.on,.otabs a.on{background:#111;border-color:#111;color:#fff}
+body.outside .btn:not(.primary){background:#fff;border-color:#d0d0d0;color:#111}
+body.outside .btn:not(.primary):hover{background:#f3f3f3}
+.omark,.otele,.ctele{background:#fff!important;color:#111!important;border:1.5px solid #111;box-shadow:none!important}
+.oexample{background:none;color:var(--muted);padding:0;font-size:13px}
+.ocard,.ocard.feat,.oq,.onums div,.ccompose,.cpost,.psat,.ptool{background:#fff;border:1px solid var(--line);color:#111}
+.ocard.feat{border:2px solid #111}
+.ocard:hover,.oq:hover,.psat:hover,.ptool:hover{background:#fafafa;border-color:#111;transform:none}
+.ocard h3,.obody .obig,.cneo b,.cwho b,.cc b,.clink,.psat b,.ptool,.pstats b{color:#111}
+.ocard p,.obody,.onums span,.cneo p,.cc p,.ctext{color:#333}
+.odate,.cwho small,.cc small,.cnote,.ofonti,.oback,.osstease .ot>span,.psat small,.ptool small,.pstats span,.ppow{color:var(--muted)}
+.oback:hover{color:#111}
+.olink,.pgo{color:#111;text-decoration:underline;text-underline-offset:3px}
+.onums b{color:#111}
+/* etichette: niente maiuscolo spaziato, niente pillole colorate */
+.otype,.otype.t-n,.otype.t-c,.otype.t-s,.otype.t-i,.otype.t-o,.otype.t-k{background:none!important;color:var(--muted)!important;text-transform:none;letter-spacing:0;font-size:13px;font-weight:600;padding:0}
+.osstease small,.clink small,.opunto .ok,.ptitle{text-transform:none!important;letter-spacing:0!important;font-size:13px!important;color:var(--muted)!important;font-weight:600}
+.ptitle{font-size:20px!important;color:#111!important;font-weight:800;letter-spacing:-.02em!important;margin:40px 0 14px}
+.opunto{background:none;border-left:2px solid #111;color:#111}
+.olevels,.otabs{background:#f2f2f2}
+.olevels button,.otabs a{color:var(--muted)}
+.ccompose textarea{color:#111}.ccompose textarea::placeholder{color:var(--faint)}
+.ctipi button{border-color:var(--line);color:var(--muted)}
+.cneo{background:#fff;border:2px solid #111}
+.cwarn{background:#fbefe9;border-color:var(--claude);color:#111}
+.cbtn{background:#f2f2f2;color:#333}.cbtn:hover{background:#e9e9e9;color:#111}.cbtn.on{background:#111;color:#fff}
+.ccomm{border-top-color:var(--line)}
+.creply input{background:#fff;border-color:#d0d0d0;color:#111}
+.clink{background:#f7f7f7}.clink:hover{background:#efefef}
+.cav2{background:#fff!important;color:#111!important;border:1.5px solid #111}
+.osstease,.costtease{background:#fff!important;color:#111;border:1px solid var(--line);box-shadow:none}
+.osstease:hover{border-color:#111;transform:none}
+.osstease b{color:#111}
+.psat.add{background:#fff;border:1.5px dashed #cfcfcf;color:var(--muted)}
+.psat.add b{color:#111}
+.ppow img{filter:none;opacity:1}
+.otabs .cnt,.subnav .cnt,.dock .dcount{background:var(--claude)}
+.psat{display:flex!important;flex-wrap:wrap;align-items:center;gap:16px 36px;padding:22px 24px}
+.psat .pstats{display:flex;gap:28px;margin:0}
+.psat .pgo{margin-left:auto;font-weight:700}
+.psat.add{min-height:0!important;margin-top:12px;justify-content:flex-start!important;gap:10px;padding:16px 22px;place-content:initial}
+.psat.add span{color:var(--muted)}
+@media (max-width:760px){.psat .pgo{margin-left:0}.psat .pstats{gap:20px}}
+:root{--orange-t:#a34a1c;--yellow-t:#7a5a12;--red-t:#a3362f;--green-t:#2f6a45;--blue-t:#2f5f94;--purple-t:#5f449a}
+.av.D{background:#3e6aa0}.av.L{background:#3b7352}
+
+/* ===== v17: stesso inchiostro, ma più colore, più bottoni, meno testo, caricamenti tra le cose ===== */
+.welcome{background:#fff8f3!important}
+.tiles .tile:nth-child(1){background:#fff7f1;border-color:#f6dfcf}
+.tiles .tile:nth-child(2){background:#f6f3fd;border-color:#e3dcf6}
+.tiles .tile:nth-child(3){background:#fdf3ee;border-color:#f3d9cc}
+.tile:hover{border-color:#111}
+.tile .n{font-size:32px;font-weight:800}
+/* azioni rapide in Home: quattro bottoni grandi invece di un paragrafo */
+.qa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.qa button{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:14px;border-radius:16px;background:#fff;border:1px solid var(--line);text-align:left;font-weight:600;font-size:14px;line-height:1.3;transition:transform .15s cubic-bezier(.22,.8,.26,1),border-color .15s}
+.qa button:hover{transform:translateY(-2px);border-color:#111}
+.qa .bi{width:34px;height:34px}
+@media (max-width:760px){.qa{grid-template-columns:repeat(2,minmax(0,1fr))}#pOrbit{max-height:190px}.phero2{gap:8px}}
+/* fuori dal satellite: notizie in blu, bacheca in viola */
+.otele,.omark{background:var(--blue)!important;color:var(--blue-t)!important;border:0!important}
+.ctele,.otele.ctele{background:var(--purple)!important;color:var(--purple-t)!important}
+.ocard.feat{background:#f5f9fe;border-color:#cfe0f3}
+.otype.t-n{color:var(--blue-t)!important}.otype.t-c{color:var(--orange-t)!important}.otype.t-s{color:var(--green-t)!important}
+.otype.t-i{color:var(--yellow-t)!important}.otype.t-o{color:var(--blue-t)!important}.otype.t-k{color:var(--green-t)!important}
+.cneo{background:#fff8f3}
+.psat:not(.add){background:var(--accent-soft);border-color:transparent}
+.psat:not(.add):hover{border-color:var(--accent)}
+.psat .pgo{background:var(--accent);color:#fff;text-decoration:none;padding:9px 18px;border-radius:12px}
+.ptool .bi{flex:none}
+.dock a.on .di,body.outside .dock a.on .di{color:var(--accent)}
+/* caricamento finto tra una pagina e l'altra: l'orbita che si disegna */
+#pload{position:fixed;left:0;right:0;top:60px;bottom:0;z-index:15;background:#fff;display:grid;place-content:center;justify-items:center;gap:10px;opacity:1;transition:opacity .2s ease}
+#pload.off{opacity:0;pointer-events:none}
+#pload p{margin:0;color:var(--muted);font-size:14.5px;font-weight:500}
+#pload svg{overflow:visible}
+#pload .ring{stroke-dasharray:260;stroke-dashoffset:260;animation:pdraw .6s cubic-bezier(.22,.8,.26,1) forwards}
+@keyframes pdraw{to{stroke-dashoffset:0}}
+/* e tra un riquadro e l'altro: prima la sagoma grigia, poi il contenuto */
+.sk{position:relative;border-color:transparent!important;background:#f2f2f2!important;overflow:hidden}
+.sk>*{visibility:hidden}
+.sk::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);transform:translateX(-100%);animation:shim .9s ease-in-out infinite}
+@keyframes shim{to{transform:translateX(100%)}}
+.unsk{animation:unsk .3s cubic-bezier(.22,.8,.26,1)}
+@keyframes unsk{from{opacity:.2;transform:translateY(6px)}}
+/* bottone che lavora: il razzo parte */
+.btn.busy{pointer-events:none;opacity:.85}
+@media (prefers-reduced-motion:reduce){#pload .ring{animation:none;stroke-dashoffset:0}.sk::after{animation:none}.unsk{animation:none}}
+/* contrasto: testo sempre almeno 4,5:1 (stile-sito.md §2) */
+/* l'orbita in alto: ferma; gira solo mentre Neo lavora */
+.orbbtn{color:#111}
+@media (max-width:640px){h1{font-size:28px}}
+
+
+/* v18 — Neo è un modulo: bottone che galleggia, solo se attivo */
+.fabneo{position:fixed;right:20px;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 84px);z-index:36;display:flex;flex-direction:column;align-items:center;gap:1px;width:60px;height:60px;border-radius:20px;background:var(--neo);color:#111;font-size:10.5px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.06);justify-content:center;transition:transform .15s}
+.fabneo:hover{transform:translateY(-2px)}
+.fabneo .neo{width:34px;height:34px}
+@media (min-width:900px){.fabneo{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 6px);right:24px}}
+body.chat-open .fabneo,body.no-neo .fabneo,body.panel .fabneo,body.nosat .fabneo{display:none}
+body.no-neo .neo-only{display:none!important}
+/* senza satellite: il dock mostra l'Osservatorio e il satellite chiuso, su invito */
+.dlock{display:none!important}
+body.nosat #dock a[data-r=home],body.nosat #dock a[data-r=clienti],body.nosat #dock a[data-r=agenda],body.nosat #dock a[data-r=brain]{display:none}
+body.nosat .dlock{display:flex!important;order:-1;color:var(--muted)}
+body.nosat #dock{width:min(320px,calc(100% - 24px))}
+.sat-only{}body.nosat .sat-only{display:none!important}
+.nosat-only{display:none!important}body.nosat .nosat-only{display:revert!important}
+/* Osservatorio: un feed solo, notizie e bacheca insieme */
+.ofeed{max-width:700px;display:flex;flex-direction:column;gap:14px}
+.ofeed .ocard{margin:0}
+.ofeed .cpost{margin:0}
+.perte{display:flex;gap:8px;align-items:flex-start;margin-top:12px;padding:10px 12px;border-radius:12px;background:#f5f9fe;color:#1d3b5c;font-size:13.5px;line-height:1.45}
+.perte b{font-weight:700;white-space:nowrap}
+.perte.gen{background:#f6f6f6;color:#444}
+.satbadge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:8px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+/* articolo: una pagina che scorre, niente schede */
+.osec{max-width:720px;margin-top:30px}
+.osec h2{font-size:15px;font-weight:700;margin:0 0 10px;color:#111}
+.osec p{font-size:16px;line-height:1.65;color:#333;margin:0 0 12px}
+.oneo{border:2px solid #111;border-radius:18px;padding:18px 20px}
+.lockbtn{opacity:.75}
+/* pannello: i moduli */
+.pmods{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.pmod{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;font:inherit;font-size:14.5px;font-weight:600;color:#111;text-align:left;width:100%}
+.pmod small{display:block;color:var(--muted);font-weight:400;font-size:12.5px}
+.pmod .sw{margin-left:auto;flex:none;width:40px;height:24px;border-radius:12px;background:#d6d6d6;position:relative;transition:background .2s}
+.pmod .sw::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .2s}
+.pmod.on .sw{background:var(--accent)}.pmod.on .sw::after{left:19px}
+.pmod .tag{white-space:nowrap;margin-left:auto;font-size:11.5px;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:2px 8px;font-weight:600}
+.pmod.soon{opacity:.7}
+.neopm{border-left:3px solid var(--neo-ink,#111)}
+.neopm li{margin:4px 0}
+
+/* v21 — dock come Instagram: una barra attaccata al fondo, parte della pagina, sempre presente */
+.dock,body.outside .dock{left:0!important;right:0;bottom:0!important;transform:none!important;width:auto!important;max-width:none;border-radius:0;padding:4px max(8px,calc((100% - 640px)/2)) calc(4px + env(safe-area-inset-bottom));gap:0;align-items:stretch;background:#fff!important;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none!important;border-top:1px solid var(--line);z-index:34}
+body.panel #dock{display:flex}
+.dock a,.dock button{min-height:54px!important;border-radius:12px;background:none!important;color:#8a8a8a;gap:3px}
+.dock a.on,.dock button.on{color:#111!important}
+.dock a.on .di svg{stroke-width:2.4}
+.dock a.on .lb{font-weight:700}
+.dock .lb{max-height:none!important;opacity:1!important;font-size:10.5px;white-space:nowrap;overflow:visible!important;letter-spacing:-.01em}
+.dock a.on .di,body.outside .dock a.on .di{color:#111!important}
+.dock.mini a,.dock.mini button{min-height:54px}
+.dneo .dav,.dock.mini .dneo .dav{width:30px;height:30px;margin:0!important;border-radius:9px;box-shadow:none!important}
+.dneo .dav .neo,.dock.mini .dneo .dav .neo{width:22px;height:22px}
+.dneo{color:#8a8a8a!important}.dneo .lb{color:inherit}
+.dnew{display:none!important}
+body.no-neo .dneo{display:none!important}
+body.no-neo .dnew{display:flex!important}
+.ddot{position:absolute;top:0;right:-4px;width:9px;height:9px;border-radius:50%;background:#ff3040;border:2px solid #fff;box-sizing:content-box;display:none}
+.ddot.on{display:block}
+.dock .dcount{background:#ff3040}
+.page{padding-bottom:110px}
+body.nosat .dneo,body.nosat .dnew{display:none!important}
+body.nosat #dock{width:auto!important}
+body.nosat #dock a[data-r=home],body.nosat #dock a[data-r=brain]{display:none}
+@media (min-width:1180px){body.chat-open .dock{right:390px;display:flex}}
+/* il pannello è anche lanciatore */
+.lsearch{display:flex;align-items:center;gap:10px;width:100%;border:1px solid var(--line);border-radius:14px;padding:13px 16px;background:#fff;color:var(--muted);font:inherit;font-size:15.5px;text-align:left;margin:4px 0 14px}
+.lsearch:hover{border-color:#111}
+.lgo{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.lgo a,.lgo button{display:flex;flex-direction:column;align-items:flex-start;gap:10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;color:#111;text-decoration:none;font:inherit;font-size:14.5px;font-weight:600;text-align:left;width:100%}
+.lgo a:hover,.lgo button:hover{border-color:#111}
+.lgo small{display:block;color:var(--muted);font-weight:400;font-size:12.5px;margin-top:2px}
+@media (max-width:420px){.dock,body.outside .dock{padding-left:2px;padding-right:2px}.dock .lb{font-size:10px;letter-spacing:-.02em}.dock a.on .lb{font-weight:600}}
+.dock>a,.dock>button{flex:1 1 0!important;min-width:0;padding:0;box-sizing:border-box}
+
+/* v22 — Cerca: niente scorrimento di lato, righe dentro la finestra */
+.modal{overflow-x:hidden}
+.results{overflow-x:hidden;overflow-y:auto;max-height:none}
+.srch .li.click{margin:0;padding:10px 8px;min-height:50px;border-radius:12px;gap:12px}
+.srch .li .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+.srch .li.late .pill{background:#ffe4e4;color:#b3261e}
+.srch .sic{width:28px;display:grid;place-items:center;flex:none}
+.sh{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 4px;font-size:13px;font-weight:600;color:var(--muted)}
+.sh a{font-weight:600;color:var(--text);text-decoration:none}
+.scs,.scpick{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.scpick[hidden]{display:none}
+.scpick{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.sc{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:20px;padding:7px 14px;font:inherit;font-size:14px;font-weight:500;color:#111;text-decoration:none}
+.sc svg{width:16px;height:16px}
+.sc:hover{border-color:#111}
+.sc.add{border-style:dashed;color:var(--muted)}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="chat.css?v=22">
+<script>
+/* aggiornamento automatico: se è uscita una versione nuova, il browser la carica invece di usare quella in memoria */
+const APP_V='22';
+fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();const u=new URL(location.href);
+  if(v&&v!==APP_V&&u.searchParams.get('v')!==v){u.searchParams.set('v',v);location.replace(u.toString())}}).catch(()=>{});
+</script>
+</head>
+<body>
+
+<div class="app">
+  <div class="top">
+    <a class="orbbtn" href="#/orbita" aria-label="Orbita: pannello d'ingresso" title="Orbita"><svg class="orbsvg" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><circle cx="16" cy="16" r="4.2" fill="currentColor"/><g transform="rotate(-24 16 16)"><ellipse cx="16" cy="16" rx="12.5" ry="5.2" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".55"/><circle r="2.4" fill="#ffcf8a" stroke="#13122b" stroke-width=".8"><animateMotion dur="6s" repeatCount="indefinite" path="M28.5 16a12.5 5.2 0 1 1 -25 0a12.5 5.2 0 1 1 25 0"/></circle></g></svg></a>
+    <a class="brand orb" href="#/orbita"><span class="bn"><b>Orbita</b></span></a>
+    <a class="brand oss" id="ossBrand" href="#/oss" aria-label="Osservatorio"><span class="mark omark"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 15.2 16.6 8.8l1.9 3.8-13.1 6.4z"/><path d="m16.6 8.8 3-1.5 1.9 3.8-3 1.5"/><path d="m10.5 15.6-3 5.4M11.6 15.1l3.1 5.9"/></svg></span><span class="bn"><b>Osservatorio</b><small>di ReThink</small></span></a>
+    <a class="brand sat" href="#/home" aria-label="Zen Color, vai alla Home"><span class="mark">Z</span><span class="bn"><b id="brandName">Zen Color</b><small>satellite</small></span></a>
+    <span class="crumbs" id="crumbs"></span>
+    <span class="sp"></span>
+    <span class="demo" title="Dati finti. Le modifiche si perdono quando chiudi o ricarichi la pagina.">DEMO</span>
+    <button class="tbtn" id="searchBtn" aria-label="Cerca"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    <button class="me" id="meBtn" title="Cambia persona, per provare il lavoro in squadra"></button>
+  </div>
+  <div id="view"></div>
+</div>
+
+<div class="pop" id="pop"></div>
+<div class="pop menu-pop" id="menuPop"></div>
+<div class="scrim" id="scrim"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+<nav class="dock" id="dock" aria-label="Orbita">
+  <a href="#/home" data-r="home"><span class="di"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span><span class="lb">Home</span></a>
+  <a href="#/orbita" data-r="cerca"><span class="di"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><span class="lb">Cerca</span></a>
+  <button class="dneo" id="fab" aria-label="Parla con Neo"><span class="dav"><svg class="neo" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.2 9.2h19.6" stroke="#1d1b18" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M3 9.2h7.6v2.1a3.3 3.3 0 0 1-3.3 3.3H6.3A3.3 3.3 0 0 1 3 11.3z" fill="#1d1b18"/><path d="M13.4 9.2H21v2.1a3.3 3.3 0 0 1-3.3 3.3h-1A3.3 3.3 0 0 1 13.4 11.3z" fill="#1d1b18"/><path d="M4.6 10.4l1.6 0M15 10.4l1.6 0" stroke="#fff" stroke-width=".9" stroke-linecap="round" opacity=".7"/></svg></span><span class="lb">Neo</span></button>
+  <button class="dnew" id="dnew" aria-label="Nuovo"><span class="di"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M12 8v8M8 12h8"/></svg></span><span class="lb">Nuovo</span></button>
+  <a href="#/file" data-r="brain"><span class="di"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="7" r="2.3"/><circle cx="18" cy="6" r="2.3"/><circle cx="12" cy="13" r="2.5"/><circle cx="6.5" cy="19" r="2"/><circle cx="18" cy="18.5" r="2"/><path d="M7.8 8.5l2.4 2.8M16.3 7.5l-2.8 3.6M10.4 14.9l-2.6 2.6M13.9 14.8l2.6 2.4"/></svg><span class="dcount" id="dcount"></span></span><span class="lb">Brain</span></a>
+  <a href="#/oss" data-r="oss"><span class="di"><i class="ddot" id="ossdot"></i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 15.2 16.6 8.8l1.9 3.8-13.1 6.4z"/><path d="m16.6 8.8 3-1.5 1.9 3.8-3 1.5"/><path d="m10.5 15.6-3 5.4M11.6 15.1l3.1 5.9"/></svg></span><span class="lb">Osservatorio</span></a>
+  <button class="dlock" id="dlock" aria-label="Il tuo satellite, su invito"><span class="di"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></span><span class="lb">Il tuo satellite</span></button>
+</nav>
+<div class="splash" id="splash"><video src="../assets/rethink-animato.mp4" poster="../assets/rethink-logo-trasparente.png" autoplay muted loop playsinline aria-label="Logo ReThink"></video><p>Entro in Orbita…</p></div>
+
+<aside class="chat" id="chat" aria-label="Chat con Neo">
+  <div class="chead"><div class="cav"><svg class="neo" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.2 9.2h19.6" stroke="#1d1b18" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M3 9.2h7.6v2.1a3.3 3.3 0 0 1-3.3 3.3H6.3A3.3 3.3 0 0 1 3 11.3z" fill="#1d1b18"/><path d="M13.4 9.2H21v2.1a3.3 3.3 0 0 1-3.3 3.3h-1A3.3 3.3 0 0 1 13.4 11.3z" fill="#1d1b18"/><path d="M4.6 10.4l1.6 0M15 10.4l1.6 0" stroke="#fff" stroke-width=".9" stroke-linecap="round" opacity=".7"/></svg></div><div><b>Neo</b><small>Assistente di Zen Color · metodo ReThink</small></div><button class="x" id="chatX" aria-label="Chiudi la chat">×</button></div>
+  <div class="cctx" id="cctx"></div>
+  <div class="cmsgs" id="cmsgs"></div>
+  <div class="chips" id="chips"></div>
+  <form class="cform" id="cform"><textarea id="cin" rows="1" placeholder="Scrivi a Neo…" aria-label="Messaggio per Neo"></textarea><button class="send" id="csend" aria-label="Invia">↑</button></form>
+  <div class="cnote">Prototipo: qui Neo è simulato, le risposte sono preparate.</div>
+</aside>
+<div class="spot" id="spot"></div>
+<div class="coach" id="coach"></div>
+
+<script>
+/* DATI FINTI — tutto inventato. Le modifiche si salvano solo in questo
+   browser. Ricaricare la pagina riparte sempre da zero. */
+const TODAY=new Date(2026,11,1);   // martedì 1 dicembre 2026
+const TODAY_S='2026-12-01';
+const PEOPLE={D:{n:'Salvatore'},L:{n:'Anna'},C:{n:'Neo'}};
+const STATI={attivo:['Attivo','green'],trattativa:['In trattativa','yellow'],nuovo:['Nuovo contatto','blue'],pausa:['In pausa','gray']};
+const SETTORI={Automotive:'blue',Marine:'green',Industry:'brown',Concessionaria:'purple'};
+const COLS=[['idea','Idea','gray'],['lavoro','In lavorazione','blue'],['approva','Da approvare','yellow'],['prog','Programmato','purple'],['pub','Pubblicato','green']];
+const FOLDERS=[['agenzia','Azienda','🏢'],['riunioni','Riunioni e visite','👥'],['osservatorio','Dall\'Osservatorio','🔭']];
+let _id=1000;const uid=()=>'b'+(++_id)+Math.random().toString(36).slice(2,6);
+const B=(type,text,who='D',o='ut',extra={})=>({id:uid(),type,text,who,o,...extra});
+
+function seed(){return{
+ v:3,me:'D',
+ clients:[
+  {id:'cortile',name:'Carrozzeria Russo',settore:'Automotive',stato:'attivo',ref:'D',contatto:'Ciro Russo',piano:'Cromax · ordine ogni lunedì',da:'2019-03',emoji:'🚗'},
+  {id:'marini',name:'Autocarrozzeria Del Golfo',settore:'Automotive',stato:'attivo',ref:'L',contatto:'Paolo Marino',piano:'Passaggio al ciclo acqua',da:'2022-09',emoji:'🚙'},
+  {id:'kinetic',name:'Cantiere Nautico Capo Miseno',settore:'Marine',stato:'trattativa',ref:'D',contatto:'Sara Conte',piano:'Proposta: fornitura per la stagione 2027',da:'—',emoji:'⛵'},
+  {id:'bellucci',name:'Carrozzeria Esposito',settore:'Automotive',stato:'attivo',ref:'L',contatto:'Gennaro Esposito',piano:'Cromax + corso di colorimetria',da:'2016-01',emoji:'🎨'},
+  {id:'ferraro',name:'Officine Ferraro',settore:'Industry',stato:'trattativa',ref:'D',contatto:'Ing. Ferraro',piano:'Proposta: vernici per carpenteria',da:'—',emoji:'🏭'},
+  {id:'querce',name:'Rimessaggio Le Querce',settore:'Marine',stato:'pausa',ref:'L',contatto:'Anna Bassi',piano:'Stagionale (riprende a marzo)',da:'2021-05',emoji:'⚓'},
+  {id:'centrale',name:'Vesuvio Auto',settore:'Concessionaria',stato:'attivo',ref:'L',contatto:'Enzo Amato',piano:'Carrozzeria interna · fatturazione centralizzata',da:'2023-06',emoji:'🏁'},
+  {id:'vigna',name:'Carrozzeria Nuova Partenope',settore:'Automotive',stato:'nuovo',ref:'D',contatto:'Fabio Neri',piano:'Prima visita da fissare',da:'—',emoji:'🔧'},
+ ],
+ tasks:[
+  {id:1,t:'Campioni antivegetativa',c:'kinetic',who:'L',d:'2026-11-28',done:true},
+  {id:2,t:'Richiamare per il preventivo',c:'ferraro',who:'D',d:'2026-11-30',done:false},
+  {id:3,t:'Confermare l\'ordine Cromax del lunedì',c:'cortile',who:'D',d:'2026-12-02',done:false},
+  {id:4,t:'Preventivo kit ciclo acqua',c:'marini',who:'L',d:'2026-12-03',done:false},
+  {id:5,t:'Prova colore con lo spettrofotometro',c:'cortile',who:'D',d:'2026-12-04',done:false},
+  {id:6,t:'Rinnovo accordo di fornitura',c:'centrale',who:'L',d:'2026-12-05',done:false},
+  {id:7,t:'Visita in cantiere',c:'kinetic',who:'D',d:'2026-12-09',done:false},
+  {id:8,t:'Corso di colorimetria digitale',c:'bellucci',who:'L',d:'2026-12-11',done:false},
+  {id:9,t:'Fissare la prima visita',c:'vigna',who:'D',d:'2026-12-14',done:false},
+  {id:10,t:'Riepilogo ordini di novembre',c:'cortile',who:'D',d:'2026-12-15',done:false},
+ ],
+ events:[
+  {d:'2026-12-02',t:'Visita Ciro (Russo)',k:'blue'},{d:'2026-12-04',t:'Consegna Carrozzeria Russo',k:'orange'},
+  {d:'2026-12-07',t:'Consegne della settimana',k:'orange'},{d:'2026-12-09',t:'Visita Capo Miseno',k:'blue'},
+  {d:'2026-12-10',t:'Consegna Esposito',k:'orange'},{d:'2026-12-11',t:'Corso colorimetria',k:'purple'},
+  {d:'2026-12-14',t:'Incontro Nuova Partenope',k:'green'},{d:'2026-12-18',t:'Riunione commerciale',k:'gray'},
+  {d:'2026-12-22',t:'Inventario di fine anno',k:'red'},
+ ],
+ posts:[
+  {id:1,t:'Reel: il tintometro che prepara il colore',c:'bellucci',ch:'Instagram',d:'2026-12-11',s:'lavoro'},
+  {id:2,t:'Carosello: verniciare ad acqua, cosa cambia',c:'marini',ch:'Instagram',d:'2026-12-06',s:'approva'},
+  {id:3,t:'Storia: dietro le quinte del magazzino',c:'cortile',ch:'Instagram',d:'2026-12-03',s:'prog'},
+  {id:4,t:'Post: la stagione nautica si prepara d\'inverno',c:'kinetic',ch:'LinkedIn',d:'2026-12-08',s:'idea'},
+  {id:5,t:'Auguri di Natale alle carrozzerie',c:'centrale',ch:'Facebook',d:'2026-12-19',s:'idea'},
+  {id:6,t:'Video: lucidatura in 60 secondi',c:'bellucci',ch:'Instagram',d:'2026-12-12',s:'lavoro'},
+  {id:7,t:'Corsi di gennaio: le date',c:'bellucci',ch:'LinkedIn',d:'2026-12-15',s:'approva'},
+  {id:8,t:'Prima e dopo: un parafango',c:'cortile',ch:'Instagram',d:'2026-11-27',s:'pub'},
+  {id:9,t:'Nuovi arrivi in magazzino',c:'marini',ch:'Facebook',d:'2026-11-25',s:'pub'},
+ ],
+ memory:[
+  {id:1,c:'cortile',kind:'Decisione',t:'Niente più sconto sul singolo ordine: a Ciro proponiamo un accordo annuale con consegna fissa il martedì.',o:'ut',who:'D',d:'2026-11-24',src:'riunione-24-11'},
+  {id:2,c:'cortile',kind:'Cliente',t:'Ciro decide su tutto, ma vuole provare il colore in carrozzeria prima di cambiare formula.',o:'ut',who:'D',d:'2026-10-12'},
+  {id:3,c:'cortile',kind:'Cosa ha funzionato',t:'Le prove colore fatte in carrozzeria chiudono l\'ordine molto più spesso delle schede tecniche mandate per mail.',o:'ded',who:'C',d:'2026-11-30',from:'Dedotto dalle visite di settembre-novembre'},
+  {id:4,c:'bellucci',kind:'Cosa ha funzionato',t:'Dopo il corso di colorimetria, Esposito ha ridotto i ritocchi e ordina più spesso le stesse formule.',o:'ded',who:'C',d:'2026-11-29',from:'Dedotto dagli ordini degli ultimi 3 mesi'},
+  {id:5,c:'kinetic',kind:'Decisione',t:'Al cantiere proponiamo la fornitura per tutta la stagione, non ordini sparsi: chiedono prezzi stabili.',o:'ut',who:'D',d:'2026-11-20'},
+  {id:6,c:'kinetic',kind:'Cliente',t:'Sara risponde solo su WhatsApp, mai alle mail.',o:'ok',who:'L',d:'2026-11-18',from:'Dedotto da Neo, confermato da Anna'},
+  {id:7,c:'marini',kind:'Cliente',t:'Paolo probabilmente passa al ciclo acqua solo se gli facciamo vedere i tempi di asciugatura in cabina.',o:'ded',who:'C',d:'2026-11-26',from:'Dedotto dalla visita del 26 novembre'},
+  {id:8,c:'ferraro',kind:'Decisione',t:'Per l\'industria mandiamo sempre la scheda di sicurezza insieme al preventivo.',o:'ut',who:'D',d:'2026-11-15'},
+  {id:9,c:'centrale',kind:'Cosa ha funzionato',t:'La fatturazione centralizzata è l\'argomento che ha convinto la concessionaria.',o:'ded',who:'C',d:'2026-11-28',from:'Dedotto da quello che ha raccontato Enzo il 28/11'},
+  {id:10,c:null,kind:'Processo',t:'Come prepariamo un corso: iscritti confermati 7 giorni prima, cabina prenotata, materiale pronto il giorno prima.',o:'ut',who:'L',d:'2026-10-02',src:'come-lavoriamo'},
+ ],
+ log:[
+  {d:'2026-12-01 09:40',who:'D',t:'Con Neo: visita alla Carrozzeria Russo; scritta la pagina, creata la scadenza della prova colore del 4/12.'},
+  {d:'2026-11-30 18:12',who:'C',t:'Riletti gli ordini di novembre: 2 righe nuove in "Cosa ha funzionato", da confermare.'},
+  {d:'2026-11-29 11:05',who:'L',t:'Con Neo: calendario dei corsi di gennaio.'},
+  {d:'2026-11-26 16:30',who:'L',t:'Con Neo: appunti della visita all\'Autocarrozzeria Del Golfo; aggiunta l\'ipotesi sul ciclo acqua.'},
+  {d:'2026-11-24 10:00',who:'D',t:'Riunione commerciale: accordo annuale per la Carrozzeria Russo; giro ordini ogni venerdì.'},
+ ],
+ docs:[
+  {id:'come-lavoriamo',folder:'agenzia',icon:'🧭',title:'Come lavoriamo',updated:'2026-11-20',by:'L',
+   extract:{t:'Tre momenti: carrozzeria nuova, ordini e consegne, formazione. Regola fissa: nessuna formula nuova senza prova colore. Neo ha notato un legame tra corsi fatti e ordini ripetuti: da confermare.',d:'2026-11-20'},
+   blocks:[B('p','Questa pagina spiega come lavoriamo, dalla prima visita all\'ordine che si ripete. Chi entra in squadra parte da qui. (Esempio inventato per la demo.)','D'),
+    B('h2','Con una carrozzeria nuova','D'),B('li','Prima visita di persona, in cabina, mai solo al telefono.','D'),B('li','Entro una settimana: prova colore e proposta, non un listino.','D'),B('li','Si apre la pagina del cliente qui dentro, con referente e prodotti.','L'),
+    B('h2','Ordini e consegne','L'),B('li','Gli ordini arrivano dal portale o al telefono.','L'),B('li','Consegna nei giorni concordati con ogni cliente.','L'),B('li','Ogni venerdì si guarda chi non ordina da un mese.','L'),
+    B('callout','Regola fissa: nessuna formula nuova senza prova colore.','D'),
+    B('p','Le carrozzerie che hanno fatto un corso ordinano più spesso le stesse linee di prodotto.','C','ded')]},
+  {id:'pacchetti',folder:'agenzia',icon:'📦',title:'Servizi',updated:'2026-11-02',by:'D',
+   extract:{t:'Tre servizi oltre alla fornitura: assistenza colore, formazione, passaggio al ciclo acqua. I prezzi non sono scritti qui.',d:'2026-11-02'},
+   blocks:[B('p','Quello che proponiamo oltre ai prodotti. In questa demo i prezzi non ci sono.','D'),
+    B('h2','Assistenza colore','D'),B('li','Formule, prove con lo spettrofotometro, supporto al telefono.','D'),
+    B('h2','Formazione','D'),B('li','Corsi su colorimetria, sfumatura, lucidatura, in sede o in carrozzeria.','D'),
+    B('h2','Passaggio al ciclo acqua','D'),B('li','Prove in cabina, tempi di asciugatura, formazione del personale.','D')]},
+  {id:'onboarding',folder:'agenzia',icon:'🚀',title:'Checklist carrozzeria nuova',updated:'2026-10-15',by:'L',
+   extract:{t:'Sei passi per far partire una carrozzeria, dall\'accesso al portale ordini al controllo dopo 30 giorni.',d:'2026-10-15'},
+   blocks:[B('todo','Accesso al portale ordini','L','ut',{checked:false}),B('todo','Formule colore più usate','L','ut',{checked:false}),B('todo','Pagina del cliente creata qui','L','ut',{checked:false}),
+    B('todo','Prima prova colore in calendario','L','ut',{checked:false}),B('todo','Giorni di consegna concordati','L','ut',{checked:false}),B('todo','Visita dopo 30 giorni','L','ut',{checked:false})]},
+  {id:'riunione-24-11',folder:'riunioni',icon:'👥',title:'Riunione commerciale · 24 novembre',updated:'2026-11-24',by:'D',
+   extract:{t:'Due decisioni: accordo annuale per la Carrozzeria Russo, e ogni venerdì il giro di chi non ordina da un mese. Aperto: chi segue la Nuova Partenope.',d:'2026-11-24'},
+   blocks:[B('p','Presenti: Salvatore, Anna.','D'),
+    B('h2','Carrozzeria Russo','D'),B('p','Lo sconto sul singolo ordine porta un ordine solo. Ciro vuole sapere quando arriva la merce.','D'),
+    B('li','Decisione: niente più sconto sul singolo ordine per la Carrozzeria Russo, proponiamo l\'accordo annuale.','D'),
+    B('h2','Organizzazione','L'),B('li','Decisione: ogni venerdì il giro di chi non ordina da un mese.','L'),
+    B('li','Da capire: chi segue la Carrozzeria Nuova Partenope.','L'),
+    B('h2','Cose da fare','D'),B('todo','Salvatore: dirlo a Ciro nella prossima visita','D','ut',{checked:true}),B('todo','Anna: mettere il venerdì in calendario','L','ut',{checked:false})],
+   next:['Decidere chi segue la Nuova Partenope entro venerdì','Controllare a fine dicembre se la Russo ha ordinato con l\'accordo']},
+  {id:'call-cortile-01-12',folder:'riunioni',c:'cortile',icon:'☎️',title:'Visita Carrozzeria Russo · 1 dicembre',updated:'2026-12-01',by:'D',
+   extract:null,
+   blocks:[B('p','Visita di 30 minuti con Ciro, in cabina.','D'),
+    B('li','La prova colore resta giovedì 4, alle 10.','D'),
+    B('li','Decisione: proviamo la formula nuova sul grigio metallizzato prima di cambiarla a tutti.','D'),
+    B('li','Ciro vuole mandare due ragazzi a un corso di sfumatura a gennaio.','D'),
+    B('p','Ciro sembra più interessato a consegne puntuali che al prezzo.','C','ded')],
+   next:['Mandare a Ciro le date dei corsi di gennaio','Preparare i campioni per la prova di giovedì']},
+  {id:'pagina-cortile',folder:'clienti',c:'cortile',icon:'🚗',title:'Carrozzeria Russo',updated:'2026-12-01',by:'D',
+   extract:{t:'Carrozzeria di famiglia, cliente dal 2019. Vuole consegne puntuali più che sconti. Decide Ciro, che vuole provare il colore prima. Prossimo passo: prova colore del 4 dicembre.',d:'2026-12-01'},
+   blocks:[B('h2','Chi sono','D'),B('p','Carrozzeria di famiglia, 6 persone, una cabina a forno. Ciro decide su acquisti e formazione.','D'),
+    B('h2','Cosa vogliono','D'),B('li','Consegne puntuali, il giorno concordato.','D'),B('li','Meno ritocchi: colore giusto al primo colpo.','D'),
+    B('h2','Come lavorarci','D'),B('li','Le formule nuove si provano in carrozzeria prima di ordinarle.','D'),B('li','Meglio passare il lunedì mattina, prima che entrino le auto.','C','ded')]},
+ ],
+}}
+
+const KEY='kore-demo-v3';
+/* niente salvataggi: chi apre il link parte sempre dai dati demo puliti */
+try{['kore-demo-v3','kore-tour'].forEach(k=>localStorage.removeItem(k))}catch(e){}
+let S=seed();
+/* MODULI: Neo si accende e si spegne; sat=false mostra Orbita a chi non ha ancora un satellite */
+const MOD={neo:true,sat:true};
+function applyMods(){document.body.classList.toggle('no-neo',!MOD.neo);document.body.classList.toggle('nosat',!MOD.sat)}
+function save(){}
+function resetDemo(){location.hash='#/orbita';location.reload()}
+
+/* TESTI DI AIUTO */
+const HELP={
+ home:['Home','Quello che serve oggi: scadenze vicine, cosa Neo aspetta che confermiate, gli estratti delle ultime pagine.'],
+ clienti:['Clienti','Ogni cliente è una pagina. Qui la vedi come tabella; dentro trovi la pagina scrivibile, la memoria, le scadenze e i contenuti.'],
+ scadenze:['Scadenze','Le cose da fare con una data. Le create qui, o le crea Neo mentre gli parlate («ricordami di mandare le date dei corsi a Ciro venerdì»).'],
+ calendario:['Calendario','Consegne, visite e corsi del mese. Sul telefono diventa un elenco giorno per giorno.'],
+ piano:['Piano editoriale','I contenuti di tutti i clienti, divisi per stato. Trascina una scheda per cambiarle stato; sul telefono usa il menù sotto la scheda.'],
+ oss:['Osservatorio','Il posto fuori dal satellite, un feed solo. Le notizie di ReThink, scelte e spiegate per il vostro lavoro, e la Bacheca: imprenditori e commercianti che si scambiano idee, opinioni, notizie e contatti. Filtrate con Tutto · Notizie · Bacheca. Una notizia utile la portate nel Brain con un tocco.'],
+ orbita:['Cerca','Il punto di partenza di Orbita: cerca in tutto, vai a Clienti, Agenda, Piano e Ricordi, entra nei satelliti, accendi i moduli (Neo è uno di questi). Ci arrivi da «Cerca» nel menu in basso o dall\'orbita in alto a sinistra.'],
+ cost:['Bacheca','La community di Orbita, dentro l\'Osservatorio: imprenditori e commercianti che si scambiano idee, opinioni, notizie e contatti. Esce dal satellite solo quello che scrivete qui. Neo vi segnala i post che toccano il vostro lavoro.'],
+ memoria:['Ricordi','Decisioni, cosa ha funzionato, com\'è ogni cliente. Molte righe sono estratte dalle pagine: cliccando la fonte risali a dove sono nate.'],
+ conferma:['Da controllare','Righe che Neo ha dedotto ma che nessuno ha detto. Restano arancioni finché una persona non le conferma o le corregge.'],
+ registro:['Registro','Una riga per ogni sessione di lavoro con Neo. Si divide per mese, così non diventa infinito.'],
+ origin:['Chi l\'ha scritto','Grigio: una persona. Arancione: dedotto da Neo, da confermare. Verde: dedotto da Neo e confermato da una persona.'],
+ files:['Pagine','Le pagine dell\'azienda: come lavorate, riunioni e visite, clienti. Si scrivono come in Notion, e le scrive anche Neo. Ogni scheda mostra l\'estratto: cosa c\'è dentro in tre righe.'],
+ editor:['Scrivere in una pagina','Clicca e scrivi. Invio = riga nuova. Scrivi / per scegliere il tipo di blocco, oppure inizia la riga con "# " (titolo), "- " (elenco), "[] " (da fare), "> " (riquadro). Le righe arancioni le ha scritte Neo: ✓ per confermarle, oppure correggile e diventano tue.'],
+ extract:['Estratto','Il riassunto della pagina in poche righe, scritto da Neo. Quando la pagina cambia, l\'estratto si segna come vecchio e "Aggiorna" lo riscrive.'],
+ claude:['Neo','Neo è un modulo: se è acceso, sta al centro del menu in basso, in ogni pagina. Si spegne da Cerca, in Moduli: al suo posto compare «Nuovo», e il satellite funziona lo stesso. raccontate, chiedete, fate riassumere. Neo scrive sulle stesse pagine che vedete, e quello che deduce resta da confermare. Nel prototipo le risposte sono simulate.'],
+ nuovo:['Nuovo cliente','Crea la pagina del cliente. Si può fare anche a voce con Neo: «abbiamo un nuovo cliente, la Carrozzeria Nuova Partenope, referente Fabio».'],
+};
+const help=k=>`<button class="help" data-help="${k}" aria-label="Aiuto">?</button>`;
+
+/* UTILITÀ */
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cl=id=>S.clients.find(c=>c.id===id);
+const docById=id=>S.docs.find(d=>d.id===id);
+const MESI=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
+const GIORNI=['dom','lun','mar','mer','gio','ven','sab'];
+const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const fd=s=>{const d=pd(s);return `${d.getDate()} ${MESI[d.getMonth()]}`};
+const days=s=>Math.round((pd(s)-TODAY)/864e5);
+function rel(s){const n=days(s);if(n===0)return'oggi';if(n===1)return'domani';if(n===-1)return'ieri';if(n<0)return`${-n} gg fa`;if(n<7)return GIORNI[pd(s).getDay()]+' '+pd(s).getDate();return fd(s)}
+const dateCls=t=>{if(t.done)return'';const n=days(t.d);return n<0?'late':n<=2?'soon':''};
+const ini=k=>k==='C'?NEO:PEOPLE[k].n[0];
+const who=k=>`<span class="who"><span class="av ${k}">${ini(k)}</span>${PEOPLE[k].n}</span>`;
+const pill=(t,c)=>`<span class="pill c-${c}">${esc(t)}</span>`;
+const stato=s=>pill(STATI[s][0],STATI[s][1]);
+const clientLink=id=>{const c=cl(id);return c?`<a href="#/cliente/${c.id}">${c.emoji} ${esc(c.name)}</a>`:'<span style="color:var(--muted)">Tutta l\'azienda</span>'};
+const kindColor=k=>({Decisione:'blue','Cosa ha funzionato':'green',Cliente:'purple',Processo:'brown'}[k]||'gray');
+function originChip(m){
+  if(m.o==='ut')return `<span class="origin ut">✍️ ${PEOPLE[m.who].n} · ${fd(m.d)}</span>`;
+  if(m.o==='ok')return `<span class="origin ok">✓ confermato · ${fd(m.d)}</span>`;
+  return `<span class="origin ded">🕶️ dedotto da Neo</span>`;
+}
+function toast(msg){const t=$('#toast');t.innerHTML=msg;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),4000)}
+const pendingN=()=>S.memory.filter(m=>m.o==='ded').length+S.docs.reduce((n,d)=>n+d.blocks.filter(b=>b.o==='ded').length,0);
+const clientDoc=id=>S.docs.find(d=>d.folder==='clienti'&&d.c===id);
+function ensureClientDoc(id){let d=clientDoc(id);if(!d){const c=cl(id);d={id:'pagina-'+id,folder:'clienti',c:id,icon:c.emoji,title:c.name,updated:TODAY_S,by:S.me,extract:null,blocks:[B('h2','Chi sono',S.me),B('p','',S.me)]};S.docs.push(d);save()}return d}
+
+/* DOCK IN BASSO, BARRA IN ALTO */
+let openFolders={};
+const BRAIN=['file','piano','memoria','conferma','registro'];
+const secOf=r=>r==='home'?'home':(r==='orbita'||r==='clienti'||r.startsWith('cliente:')||r==='scadenze'||r==='calendario')?'cerca':(BRAIN.includes(r)||r.startsWith('doc:'))?'brain':(r==='oss'||r==='bacheca')?'oss':'';
+function drawNav(r){
+  const sec=secOf(r);$$('#dock [data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===sec));const od=$('#ossdot');if(od)od.classList.toggle('on',MOD.sat&&MOD.neo&&costHint&&sec!=='oss');
+  const n=pendingN();const c=$('#dcount');c.textContent=n||'';c.style.display=n?'':'none';
+  $('#meBtn').innerHTML=`<span class="av ${S.me}">${ini(S.me)}</span>`;$('#meBtn').title=`Stai usando la piattaforma come ${PEOPLE[S.me].n}. Tocca per cambiare persona.`;
+}
+$('#meBtn').onclick=()=>{S.me=S.me==='D'?'L':'D';save();render();toast(`Ora stai usando la piattaforma come <b>${PEOPLE[S.me].n}</b>. Quello che scrivi porta il suo nome.`)};
+$('#searchBtn').onclick=e=>{e.stopPropagation();openSearch()};
+function closeSide(){}
+/* fuori dal satellite: il dock dice dove sei */
+function outsideNav(r){}
+/* il dock si rimpicciolisce scorrendo giù e torna grande scorrendo su */
+let lastY=0;addEventListener('scroll',()=>{const y=scrollY,d=$('#dock');if(typeof guide!=='undefined'&&guide.on){d.classList.remove('mini');lastY=y;return}
+  if(y>lastY+6&&y>80)d.classList.add('mini');else if(y<lastY-6||y<80)d.classList.remove('mini');lastY=y},{passive:true});
+/* impostazioni finte: mostrano che il satellite si brandizza */
+const SW=[['#5b54e8','#eeedfd'],['#e0592a','#fdeee6'],['#1f8a70','#e3f4ee'],['#2b2926','#efedea'],['#d4357a','#fce8f1']];
+function openSettings(){const cur=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+  openModal(`<div class="inner" style="padding-top:24px"><h3>⚙️ Personalizza il satellite</h3><p>Ogni azienda vede Orbita con il suo marchio. Provate a cambiare nome e colore.</p>
+  <div class="field"><label>Nome</label><input id="stName" value="${esc($('#brandName').textContent)}" autocomplete="off"></div>
+  <div class="field"><label>Logo</label><div class="row"><span class="mark big" id="stMark">${esc($('#brandName').textContent[0]||'K')}</span><button class="btn sm" onclick="toast('Nella versione vera qui caricate il vostro logo.')">Carica il logo</button></div></div>
+  <div class="field"><label>Colore principale</label><div class="row" id="stSw">${SW.map(([c,soft])=>`<button class="sw ${c===cur?'on':''}" style="background:${c}" data-c="${c}" data-s="${soft}" aria-label="Colore ${c}"></button>`).join('')}</div></div>
+  <div class="field"><label>Nome dell'assistente</label><input value="Neo" disabled></div>
+  <p style="font-size:13px;color:var(--faint)">Prototipo: le modifiche valgono finché non ricaricate la pagina.</p>
+  <div class="mfoot"><span></span><button class="btn primary" onclick="closeModal()">Fatto</button></div></div>`);
+  $('#stName').oninput=e=>{const v=e.target.value||'Zen Color';$('#brandName').textContent=v;$$('.mark:not(.omark)').forEach(m=>m.textContent=v[0].toUpperCase())};
+  $$('#stSw .sw').forEach(b=>b.onclick=()=>{document.documentElement.style.setProperty('--accent',b.dataset.c);document.documentElement.style.setProperty('--accent-soft',b.dataset.s);$$('#stSw .sw').forEach(x=>x.classList.toggle('on',x===b))})}
+
+
+/* RIGHE DI MEMORIA, SCADENZE */
+function memLine(m,showClient){
+  const ded=m.o==='ded';const sd=m.src&&docById(m.src);const parts=[];
+  if(showClient&&m.c)parts.push(clientLink(m.c));
+  if(sd)parts.push(`da <a href="${sd.folder==='clienti'?'#/cliente/'+sd.c:'#/doc/'+sd.id}">${sd.icon} ${esc(sd.title)}</a>`);
+  if(ded&&m.from)parts.push(esc(m.from));
+  if(!ded)parts.push(`${PEOPLE[m.who].n} · ${fd(m.d)}`);
+  return `<div class="line ${ded?'pending':''}" data-mem="${m.id}">
+    <div class="lt"><span class="pill c-${kindColor(m.kind)}">${m.kind}</span>${ded?'<span class="origin ded">🕶️ Ipotesi di Neo</span>':m.o==='ok'?'<span class="origin ok">✓ Confermata</span>':''}</div>
+    <div class="txt">${esc(m.t)}</div>
+    ${parts.length?`<div class="src">${parts.join(' · ')}</div>`:''}
+    ${ded?`<div class="meta"><button class="btn sm primary" onclick="confirmMem(${m.id})">✓ Conferma</button><button class="btn sm" onclick="editMem(${m.id})">Correggi</button></div>`:''}</div>`;
+}
+function taskRow(t,showClient=true){
+  return `<div class="li ${t.done?'done':''}" data-task="${t.id}">
+    <input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${t.id})" aria-label="Fatto">
+    <div class="t">${esc(t.t)}${showClient&&t.c?`<small>${clientLink(t.c)}</small>`:''}</div>
+    <span class="hide-m av ${t.who}" title="${PEOPLE[t.who].n}">${ini(t.who)}</span><span class="date ${dateCls(t)}">${rel(t.d)}</span></div>`;
+}
+
+/* EDITOR DI PAGINA (stile Notion) */
+const PH={p:'Scrivi qualcosa, oppure / per i comandi',h2:'Titolo',h3:'Sottotitolo',li:'Elenco',todo:'Da fare',callout:'Riquadro'};
+const SLASH=[['p','Testo','Un paragrafo normale','¶'],['h2','Titolo','Un titolo di sezione','H'],['li','Elenco puntato','Una lista semplice','•'],['todo','Da fare','Con la casella da spuntare','☐'],['callout','Riquadro','Per mettere in evidenza','💡']];
+function blockHTML(b){
+  const lab=b.o==='ded'?'🕶️ Neo · da confermare':b.o==='ok'?'✓ Neo, confermato':(PEOPLE[b.who]?.n||'');
+  return `<div class="blk t-${b.type} o-${b.o} ${b.checked?'checked':''}" data-id="${b.id}">`+
+    (b.type==='li'?'<span class="bul">•</span>':'')+
+    (b.type==='todo'?`<input type="checkbox" data-chk ${b.checked?'checked':''} aria-label="Fatto">`:'')+
+    (b.type==='callout'?'<span class="cic">💡</span>':'')+
+    `<div class="bt" contenteditable="true" spellcheck="false" data-ph="${PH[b.type]}">${esc(b.text)}</div>`+
+    (b.o==='ded'?`<button class="bok" data-ok title="Conferma: diventa un fatto">✓</button>`:'')+
+    `<span class="bwho">${lab}</span></div>`;
+}
+function caretOff(el){const s=getSelection();if(!s.rangeCount)return 0;const r=s.getRangeAt(0);if(!el.contains(r.endContainer))return 0;const pre=r.cloneRange();pre.selectNodeContents(el);pre.setEnd(r.endContainer,r.endOffset);return pre.toString().length}
+function setCaret(el,off){if(!el)return;el.focus({preventScroll:true});const r=document.createRange();const tn=el.firstChild;if(tn&&tn.nodeType===3)r.setStart(tn,Math.min(off,tn.textContent.length));else r.setStart(el,0);r.collapse(true);const s=getSelection();s.removeAllRanges();s.addRange(r);
+  const rc=el.getBoundingClientRect();if(rc.bottom>innerHeight-40||rc.top<60)el.scrollIntoView({block:'nearest'})}
+const extractStale=doc=>!!(doc.extract&&doc.updated>doc.extract.d);
+function extractHTML(doc){
+  if(!doc.extract)return `<div class="extract stale" id="extract"><div class="eh">🕶️ Estratto di Neo<span class="sp"></span><button class="btn sm claude" onclick="claudeExtract('${doc.id}')">Genera l\'estratto</button></div><div class="et">Ancora nessun riassunto di questa pagina.</div></div>`;
+  const st=extractStale(doc);
+  return `<div class="extract ${st?'stale':''}" id="extract"><div class="eh">🕶️ Estratto di Neo<span class="sp"></span>${st?`<button class="btn sm claude" onclick="claudeExtract('${doc.id}')">La pagina è cambiata · Aggiorna</button>`:''}</div><div class="et">${esc(doc.extract.t)}</div></div>`;
+}
+function editorHTML(doc,withTitle=true){
+  return `${withTitle?`<div class="doc-icon">${doc.icon}</div><div class="dtitle" contenteditable="true" spellcheck="false" id="dtitle">${esc(doc.title)}</div>`:''}
+   <div class="docmeta" id="docmeta"><span id="docby">Modificata da ${who(doc.by)} · ${fd(doc.updated)}</span><span class="sp"></span>
+   <button class="btn sm claude" id="askClaude">🕶️ Chiedi a Neo</button>
+   <button class="btn sm ghost" id="viewFile" title="Il file vero, come sta nel vostro Drive">📄 File</button></div>
+   ${extractHTML(doc)}
+   <div class="blocks" id="blocks">${doc.blocks.map(blockHTML).join('')}</div>
+   <div class="addline" id="addline">＋ Scrivi qui…</div>
+   <div id="srcbox"></div>`;
+}
+function touch(doc){doc.updated=TODAY_S;doc.by=S.me;save();
+  const m=$('#docby');if(m)m.innerHTML=`Modificata da ${who(doc.by)} · ${fd(doc.updated)}`;
+  const ex=$('#extract');if(ex&&!ex.classList.contains('typing')&&ex.classList.contains('stale')!==(!doc.extract||extractStale(doc))){ex.outerHTML=extractHTML(doc);bindHelp()}
+}
+function bindEditor(doc){
+  const root=$('#blocks');const get=bl=>doc.blocks.find(x=>x.id===bl.dataset.id);
+  const replace=(bl,b,off)=>{bl.outerHTML=blockHTML(b);setCaret(root.querySelector(`[data-id="${b.id}"] .bt`),off??b.text.length)};
+  const markMine=(bl,b)=>{if(b.who===S.me&&b.o==='ut')return;const wasDed=b.o==='ded';b.who=S.me;b.o='ut';bl.className=`blk t-${b.type} o-ut ${b.checked?'checked':''}`;bl.querySelector('.bok')?.remove();bl.querySelector('.bwho').textContent=PEOPLE[S.me].n;if(wasDed)drawNav(curKey())};
+  const title=$('#dtitle');
+  if(title){
+    title.oninput=()=>{if(title.children.length)title.textContent=title.textContent;doc.title=title.textContent;touch(doc);const a=$(`#nav [data-r="doc:${doc.id}"] .lbl`);if(a)a.textContent=doc.title||'Senza titolo';$('#crumbs').innerHTML=`${crumbsFor(doc)}`};
+    title.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const f=root.querySelector('.bt');if(f)setCaret(f,0);else addEnd()}};
+    title.onpaste=e=>{e.preventDefault();document.execCommand('insertText',false,(e.clipboardData.getData('text/plain')||'').replace(/\s+/g,' '))};
+  }
+  const addEnd=()=>{const last=doc.blocks[doc.blocks.length-1];if(last&&last.text===''&&last.type==='p'){setCaret(root.lastElementChild.querySelector('.bt'),0);return}
+    const nb=B('p','',S.me);doc.blocks.push(nb);root.insertAdjacentHTML('beforeend',blockHTML(nb));setCaret(root.lastElementChild.querySelector('.bt'),0);touch(doc)};
+  $('#addline').onclick=addEnd;
+  root.addEventListener('paste',e=>{if(!e.target.closest('.bt'))return;e.preventDefault();document.execCommand('insertText',false,(e.clipboardData.getData('text/plain')||'').replace(/\n+/g,' '))});
+  root.addEventListener('input',e=>{
+    const bt=e.target.closest('.bt');if(!bt)return;const bl=bt.closest('.blk');const b=get(bl);if(!b)return;
+    if(bt.querySelector('*')){const off=caretOff(bt);bt.textContent=bt.textContent;setCaret(bt,off)}
+    const t=bt.textContent.replace(/ /g,' ');
+    if(b.type==='p'){for(const [k,ty] of [['## ','h3'],['# ','h2'],['- ','li'],['* ','li'],['[] ','todo'],['> ','callout']]){
+      if(t.startsWith(k)){b.type=ty;b.text=t.slice(k.length);if(ty==='todo')b.checked=false;b.who=S.me;b.o='ut';replace(bl,b);touch(doc);return}}}
+    b.text=t;markMine(bl,b);
+    if(t==='/')openSlash(bt,b,bl,replace,doc);else closeSlash();
+    touch(doc);
+  });
+  root.addEventListener('keydown',e=>{
+    const bt=e.target.closest('.bt');if(!bt)return;const bl=bt.closest('.blk');const b=get(bl);if(!b)return;const idx=doc.blocks.indexOf(b);
+    if(slash.open){
+      if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();slash.sel=(slash.sel+(e.key==='ArrowDown'?1:SLASH.length-1))%SLASH.length;drawSlash();return}
+      if(e.key==='Enter'){e.preventDefault();slash.pick(SLASH[slash.sel][0]);return}
+      if(e.key==='Escape'){e.preventDefault();closeSlash();return}}
+    if(e.isComposing)return;
+    const off=caretOff(bt);const len=bt.textContent.length;const collapsed=getSelection().isCollapsed;
+    if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();
+      if(b.text===''&&b.type!=='p'){b.type='p';replace(bl,b,0);touch(doc);return}
+      const after=b.text.slice(off);b.text=b.text.slice(0,off);bt.textContent=b.text;
+      const nb=B(['li','todo'].includes(b.type)?b.type:'p',after,S.me,'ut',b.type==='todo'?{checked:false}:{});
+      doc.blocks.splice(idx+1,0,nb);bl.insertAdjacentHTML('afterend',blockHTML(nb));setCaret(bl.nextElementSibling.querySelector('.bt'),0);touch(doc);return}
+    if(e.key==='Backspace'&&off===0&&collapsed){
+      if(b.type!=='p'){e.preventDefault();b.type='p';replace(bl,b,0);touch(doc);return}
+      if(idx>0){e.preventDefault();const prev=doc.blocks[idx-1];const pl=prev.text.length;prev.text+=b.text;if(b.text){prev.who=S.me;prev.o='ut'}
+        doc.blocks.splice(idx,1);const pel=bl.previousElementSibling;bl.remove();replace(pel,prev,pl);touch(doc)}
+      return}
+    if(e.key==='ArrowUp'&&off===0&&bl.previousElementSibling){e.preventDefault();const p=bl.previousElementSibling.querySelector('.bt');setCaret(p,p.textContent.length)}
+    if(e.key==='ArrowDown'&&off===len&&bl.nextElementSibling){e.preventDefault();setCaret(bl.nextElementSibling.querySelector('.bt'),0)}
+  });
+  root.addEventListener('click',e=>{
+    const bl=e.target.closest('.blk');if(!bl)return;const b=get(bl);if(!b)return;
+    if(e.target.matches('[data-chk]')){b.checked=e.target.checked;bl.classList.toggle('checked',b.checked);touch(doc)}
+    if(e.target.matches('[data-ok]')){b.o='ok';bl.className=`blk t-${b.type} o-ok ${b.checked?'checked':''}`;e.target.remove();bl.querySelector('.bwho').textContent='✓ Neo, confermato';save();drawNav(curKey());learned()}
+  });
+  $('#askClaude').onclick=e=>{e.stopPropagation();openAsk(e.currentTarget,doc)};
+  $('#viewFile').onclick=()=>{const box=$('#srcbox');if(box.innerHTML){box.innerHTML='';return}
+    box.innerHTML=`<h2>📄 Il file nel vostro Drive</h2><p class="sub" style="margin:-8px 0 8px"><code>${doc.folder}/${doc.id}.md</code></p><pre class="file">${esc(docToMd(doc))}</pre>`;box.scrollIntoView({behavior:'smooth',block:'start'})};
+}
+/* menu "/" */
+const slash={open:false,sel:0};
+function openSlash(bt,b,bl,replace,doc){slash.open=true;slash.sel=0;slash.anchor=bt;slash.pick=ty=>{b.type=ty;b.text='';if(ty==='todo')b.checked=false;closeSlash();replace(bl,b,0);touch(doc)};drawSlash()}
+function drawSlash(){const m=$('#menuPop');m.innerHTML=`<div style="font-size:11px;color:var(--muted);padding:4px 8px">Tipo di blocco</div>`+SLASH.map(([k,n,d,ic],i)=>`<button class="mi ${i===slash.sel?'sel':''}" data-k="${k}"><span class="mic">${ic}</span><span>${n}<small>${d}</small></span></button>`).join('');
+  m.style.display='block';place(m,slash.anchor.getBoundingClientRect());$$('#menuPop .mi').forEach(x=>x.onmousedown=e=>{e.preventDefault();slash.pick(x.dataset.k)})}
+function closeSlash(){if(slash.open){slash.open=false;$('#menuPop').style.display='none'}}
+function place(el,r){const w=el.offsetWidth,h=el.offsetHeight;const x=Math.max(12,Math.min(r.left,innerWidth-w-12));let y=r.bottom+6;if(y+h>innerHeight-12)y=Math.max(12,r.top-h-6);el.style.left=x+'px';el.style.top=y+'px'}
+
+/* l'assistente che scrive (simulato) */
+function openAsk(btn,doc){
+  const m=$('#menuPop');const opts=[
+   ['extract','🕶️','Genera l\'estratto','Il riassunto della pagina in poche righe'],
+   ['decisions','🧭','Estrai le decisioni','Le porta nei Ricordi, da confermare'],
+   ['next','☐','Proponi le prossime azioni','Le aggiunge in fondo alla pagina'],
+   ['chat','💬','Apri la chat su questa pagina','Apre la chat su questa pagina']];
+  m.innerHTML=opts.map(([k,ic,n,d])=>`<button class="mi" data-k="${k}"><span class="mic">${ic}</span><span>${n}<small>${d}</small></span></button>`).join('');
+  m.style.display='block';place(m,btn.getBoundingClientRect());
+  $$('#menuPop .mi').forEach(x=>x.onclick=e=>{e.stopPropagation();m.style.display='none';({extract:claudeExtract,decisions:claudeDecisions,next:claudeNext,chat:()=>chatOpen()})[x.dataset.k](doc.id)});
+}
+function typeInto(el,text,done){let i=0;const step=()=>{if(!document.body.contains(el)){done&&done();return}i=Math.min(text.length,i+2);el.textContent=text.slice(0,i);if(i<text.length)setTimeout(step,14);else done&&done()};step()}
+function makeExtract(doc){
+  const txt=doc.blocks.filter(b=>b.type!=='h2'&&b.type!=='h3').map(b=>b.text).filter(Boolean);
+  const dec=doc.blocks.filter(b=>/^decisione:/i.test(b.text)).map(b=>b.text.replace(/^decisione:\s*/i,'').replace(/\.$/,''));
+  const open=doc.blocks.filter(b=>b.type==='todo'&&!b.checked).length;
+  const ded=doc.blocks.filter(b=>b.o==='ded').length;
+  const first=(txt[0]||'Pagina ancora vuota.').split(/(?<=\.)\s/)[0];
+  const s=first+(dec.length?` ${dec.length===1?'Una decisione':dec.length+' decisioni'}: ${dec.join('; ')}.`:'')+(open?` ${open===1?'Una cosa da fare aperta':open+' cose da fare aperte'}.`:'')+(ded?` ${ded===1?'Una riga':ded+' righe'} di Neo da confermare.`:'');
+  return s.length>320?s.slice(0,317)+'…':s;
+}
+function claudeExtract(id){const doc=docById(id);doc.extract={t:makeExtract(doc),d:TODAY_S};save();
+  const ex=$('#extract');if(!ex){render();return}
+  ex.outerHTML=extractHTML(doc);bindHelp();const box=$('#extract');const et=box.querySelector('.et');const t=et.textContent;et.textContent='';box.classList.add('typing');
+  typeInto(et,t,()=>box.classList.remove('typing'));toast('Neo ha scritto l\'estratto. Lo trovate anche tra i file e in Home.')}
+function claudeDecisions(id){const doc=docById(id);const found=doc.blocks.filter(b=>/^decisione:/i.test(b.text));let n=0;
+  for(const b of found){if(S.memory.some(m=>m.srcBlock===b.id))continue;
+    S.memory.push({id:Date.now()+n,c:doc.c||null,kind:'Decisione',t:b.text.replace(/^decisione:\s*/i,''),o:'ded',who:'C',d:TODAY_S,src:doc.id,srcBlock:b.id});n++}
+  save();drawNav(curKey());
+  toast(n?`Neo ha estratto ${n} ${n===1?'decisione':'decisioni'} nei <a href="#/memoria" style="color:#fff">Ricordi</a>, da confermare.`:(found.length?'Le decisioni di questa pagina sono già nei Ricordi.':'Nessuna riga che inizia con "Decisione:" in questa pagina.'))}
+function claudeNext(id){const doc=docById(id);const list=doc.next||['Rileggere la pagina e confermare le righe di Neo','Fissare il prossimo passo con una data'];
+  const nb=[B('h2','Prossime azioni (proposte da Neo)','C','ded'),...list.map(t=>B('todo',t,'C','ded',{checked:false}))];
+  doc.blocks.push(...nb);doc.next=null;doc.updated=TODAY_S;doc.by='C';save();drawNav(curKey());
+  const root=$('#blocks');if(!root){render();return}
+  $('#docby').innerHTML=`<span class="writing">${ROCKET}Neo sta scrivendo…</span>`;
+  let k=0;const next=()=>{if(k>=nb.length){const m=$('#docby');if(m)m.innerHTML=`Modificata da ${who('C')} · ${fd(TODAY_S)}`;const ex=$('#extract');if(ex){ex.outerHTML=extractHTML(doc);bindHelp()}return}
+    const b=nb[k++];root.insertAdjacentHTML('beforeend',blockHTML({...b,text:''}));const bl=root.lastElementChild;bl.classList.add('typing');const el=bl.querySelector('.bt');
+    const rc=bl.getBoundingClientRect();if(rc.bottom>innerHeight-20)bl.scrollIntoView({block:'end',behavior:'smooth'});
+    typeInto(el,b.text,()=>{bl.classList.remove('typing');setTimeout(next,120)})};next()}
+function docToMd(doc){
+  const fm=`---\ntype:     pagina\ntitolo:   ${doc.title}\ncartella: ${doc.folder}${doc.c?`\ncliente:  ${doc.c}`:''}\nmodificata: ${doc.updated} (${PEOPLE[doc.by].n})\n---\n\n# ${doc.title}\n\n`;
+  const ex=doc.extract?`> [!estratto] ${doc.extract.t} \`Neo ${doc.extract.d}\`\n\n`:'';
+  const mark=b=>b.o==='ded'?' `ded`':b.o==='ok'?' `ded, confermato`':'';
+  return fm+ex+doc.blocks.map(b=>({h2:'## ',h3:'### ',li:'- ',todo:b.checked?'- [x] ':'- [ ] ',callout:'> ',p:''}[b.type])+b.text+(b.text?mark(b):'')).join('\n')+'\n';
+}
+function crumbsFor(doc){if(doc.folder==='clienti')return `<a href="#/clienti">Clienti</a> / ${esc(doc.title)}`;return `<a href="#/file">Brain</a> / ${esc(doc.title||'Senza titolo')}`}
+function newDoc(folder){const d={id:'pagina-'+Date.now(),folder,icon:'📄',title:'',updated:TODAY_S,by:S.me,extract:null,blocks:[B('p','',S.me)]};S.docs.push(d);save();openFolders[folder]=true;closeSide();location.hash='#/doc/'+d.id;setTimeout(()=>{const t=$('#dtitle');t&&setCaret(t,0)},80)}
+
+/* VISTE */
+function fileCard(d){const href=d.folder==='clienti'&&d.c?'#/cliente/'+d.c:'#/doc/'+d.id;const ded=d.blocks.filter(b=>b.o==='ded').length;
+  return `<a class="fcard" href="${href}"><div class="ft"><span class="fi">${d.icon}</span><span>${esc(d.title||'Senza titolo')}</span></div><div class="fe">${d.extract?esc(d.extract.t):'<span style="color:var(--faint)">Ancora nessun riassunto.</span>'}</div><div class="fm">${PEOPLE[d.by].n} · ${fd(d.updated)}${ded?` · <span style="color:var(--orange-t)">${ded} da controllare</span>`:''}</div></a>`}
+const ORB_ICON='<svg class="orbsvg big" viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><circle cx="16" cy="16" r="4.2" fill="currentColor"/><g transform="rotate(-24 16 16)"><ellipse cx="16" cy="16" rx="12.5" ry="5.2" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".55"/><circle r="2.4" fill="#ffcf8a" stroke="#13122b" stroke-width=".8"><animateMotion dur="6s" repeatCount="indefinite" path="M28.5 16a12.5 5.2 0 1 1 -25 0a12.5 5.2 0 1 1 25 0"/></circle></g></svg>';
+const ICON_TELE='<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 15.2 16.6 8.8l1.9 3.8-13.1 6.4z"/><path d="m16.6 8.8 3-1.5 1.9 3.8-3 1.5"/><path d="m10.5 15.6-3 5.4M11.6 15.1l3.1 5.9"/></svg>';
+/* OSSERVATORIO — fuori dal satellite. Pezzi D'ESEMPIO: titoli, numeri e fonti
+   sono inventati per mostrare il formato; nessuna azienda reale citata. */
+const OSS=[
+ {id:'ai-risponde-ai-clienti',tipo:'notizia',d:'2026-11-30',titolo:'Le carrozzerie iniziano a usare l\'AI per stimare i danni dalle foto',
+  breve:'Il cliente manda le foto dell\'auto, un assistente AI propone una prima stima. Il carrozziere la controlla e risponde in minuti invece che in giorni.',
+  quadro:'Fino a poco tempo fa la stima voleva dire far venire il cliente in carrozzeria. Oggi diversi strumenti leggono le foto e propongono pezzi, ore di lavoro e vernice. Non sostituiscono il perito, ma fanno arrivare prima il preventivo, e chi risponde prima prende il lavoro.',
+  appro:['Cosa cambia: il primo contatto si chiude dal telefono, in carrozzeria arriva chi ha già accettato.','Cosa resta umano: il colore. La stima della vernice dalle foto è ancora approssimativa.','Per un distributore: le carrozzerie che stimano prima ordinano prima, e vogliono sapere subito se il prodotto è in magazzino.'],
+  numeri:[['1 su 4','carrozzerie del campione che prova una stima dalle foto'],['−70%','tempo medio per il primo preventivo'],['3 su 10','stime ancora corrette a mano sul colore']],
+  punto:'La stima dalle foto rende più veloce la carrozzeria. Il colore giusto al primo colpo resta il lavoro di chi conosce le formule.',
+  neo:[['Cosa vuol dire per i nostri clienti?','Guardando il vostro satellite: la Carrozzeria Russo e la Esposito sono quelle con più lavoro, ed è lì che una stima più veloce porta più ordini. Nei Ricordi c\'è che Ciro vuole provare il colore prima: la stima dalle foto non glielo toglie.'],['Spiegamelo in due righe','Il cliente manda le foto, l\'AI fa una prima stima, il carrozziere controlla. Il colore resta il punto debole: lì servite voi.']]},
+ {id:'reel-battono-foto',tipo:'notizia',d:'2026-11-28',titolo:'Verniciare ad acqua: cosa cambia davvero per una carrozzeria piccola',
+  breve:'Meno solventi, aria più pulita in cabina, regole che spingono in quella direzione. Il passaggio chiede prove e un po\' di formazione, non una cabina nuova.',
+  quadro:'Molte carrozzerie piccole rimandano il ciclo acqua perché temono tempi di asciugatura più lunghi. Con la cabina giusta e qualche accorgimento la differenza si riduce, e i vantaggi su salute e regole restano. Chi lo fa per primo lo racconta ai clienti come scelta di qualità.',
+  appro:['Cosa serve: prove in cabina, regolare flusso d\'aria e temperatura, formare chi vernicia.','Cosa non serve: rifare l\'impianto da zero, nella maggior parte dei casi.','Il rischio: passare senza prove e trovarsi con tempi più lunghi nel periodo di lavoro pieno.'],
+  numeri:[['−80%','solventi nell\'aria, nei cicli ad acqua dell\'esempio'],['2 giorni','di prove in cabina prima del passaggio'],['1 corso','basta di solito per chi vernicia']],
+  punto:'Il ciclo acqua si vende con le prove in cabina, non con la scheda tecnica.',
+  neo:[['Quali clienti sono pronti per il ciclo acqua?','L\'Autocarrozzeria Del Golfo: nel piano c\'è già «Passaggio al ciclo acqua», e nei Ricordi c\'è l\'ipotesi che Paolo passi solo se vede i tempi in cabina. La Esposito ha già fatto il corso di colorimetria: è la seconda candidata.'],['Spiegamelo in due righe','Ad acqua si respira meglio e si rispettano le regole. Si passa con due giorni di prove e un corso, senza rifare la cabina.']]},
+ {id:'tre-modi-assistente-agenzia',tipo:'confronto',d:'2026-11-25',titolo:'Tre modi di usare un assistente AI in un\'azienda di distribuzione',
+  breve:'Abbonamenti sparsi, un account di squadra, o un assistente collegato ai file dell\'azienda. Il terzo costa poco di più e ricorda tutto.',
+  quadro:'Molti commerciali usano già l\'AI, ognuno col suo account: le conversazioni restano nel telefono di chi le ha fatte. Un account di squadra mette ordine nei costi, non nella memoria. Collegare l\'assistente ai file dell\'azienda vuol dire che quello che sa uno lo trovano tutti.',
+  appro:['Abbonamenti sparsi: costo basso, nessuna memoria comune.','Account di squadra: costi chiari, ma ogni conversazione riparte da zero.','Assistente sui file dell\'azienda: legge clienti, ordini, visite; risponde con quello che sapete voi.'],
+  numeri:[['A','abbonamenti sparsi · memoria: nessuna'],['B','account di squadra · memoria: per conversazione'],['C','collegato ai file · memoria: di tutta l\'azienda']],
+  punto:'È il motivo per cui esiste Orbita: il punto non è avere l\'AI, è che l\'AI ricordi quello che l\'azienda sa.',
+  neo:[['E per noi?','Siete in due a seguire 8 clienti, e quello che sa Salvatore di Ciro non lo sa Anna. Con il satellite, la visita di Salvatore la ritrova Anna quando prepara il corso.'],['Spiegamelo in due righe','L\'AI di ognuno dimentica. L\'AI collegata ai vostri file ricorda per tutti.']]},
+ {id:'impresa-su-assistente-5-passi',tipo:'strumento',d:'2026-11-18',titolo:'Gli ordini dal telefono in 5 passi, senza perdere il cliente abituale',
+  breve:'Un portale ordini funziona se il cliente ci arriva in due tocchi e trova le formule di sempre. Ecco come farlo usare davvero.',
+  quadro:'Il portale c\'è, ma molte carrozzerie continuano a telefonare. Non è pigrizia: al telefono qualcuno si ricorda cosa ordinano di solito. Il portale deve fare la stessa cosa.',
+  appro:['1. Le formule e i prodotti abituali del cliente in cima.','2. Ripeti l\'ultimo ordine con un tocco.','3. Data di consegna chiara prima di confermare.','4. Un messaggio quando parte la merce.','5. Al telefono si risponde lo stesso: il portale è una comodità, non un muro.'],
+  numeri:[['2 tocchi','per ripetere un ordine'],['5 passi','per farlo usare'],['0','telefonate tolte a chi preferisce chiamare']],
+  punto:'Il portale vince quando ricorda come il telefono. È lo stesso principio del satellite.',
+  neo:[['Chi dei nostri clienti lo userebbe?','La Carrozzeria Russo ordina ogni lunedì le stesse cose: è il caso perfetto per «ripeti l\'ultimo ordine». La concessionaria Vesuvio Auto ha la fatturazione centralizzata, quindi ordina già in modo ordinato.'],['Spiegamelo in due righe','Il cliente ritrova i suoi prodotti, ripete l\'ordine con un tocco, sa quando arriva. E chi vuole telefonare telefona.']]},
+];
+const PERTE={
+ 'ai-risponde-ai-clienti':'Le carrozzerie che servite: chi stima prima, ordina prima.',
+ 'reel-battono-foto':'L\'Autocarrozzeria Del Golfo ha già in piano il passaggio al ciclo acqua.',
+ 'tre-modi-assistente-agenzia':'Siete in due a seguire 8 clienti: è il vostro caso.',
+ 'impresa-su-assistente-5-passi':'Avete un portale ordini: qui c\'è come farlo usare di più.'};
+const perte=p=>MOD.sat?`<div class="perte"><b>Per voi</b><span>${esc(PERTE[p.id]||'')}</span></div>`:`<div class="perte gen"><span>Con un satellite, qui leggi perché questa notizia tocca i <b>tuoi</b> clienti.</span></div>`;
+const OTIPI={notizia:['Notizia','n'],confronto:['Confronto','c'],strumento:['Guida','s']};
+const LIVELLI=[['breve','In breve'],['quadro','Il quadro'],['appro','Approfondimento'],['neo','Chiedi a Neo']];
+let ossFilter='tutto',ossLevel={},ossSaved=new Set();
+const ossById=id=>OSS.find(p=>p.id===id);
+const otype=p=>`<span class="otype t-${OTIPI[p.tipo][1]}">${OTIPI[p.tipo][0]}</span>`;
+function ossCard(p){return `<a class="ocard" href="#/oss/${p.id}"><div class="row" style="gap:8px">${otype(p)}<span class="odate">${fd(p.d)} · ReThink</span>${ossSaved.has(p.id)?'<span class="odate">· nel Brain ✓</span>':''}</div><h3>${esc(p.titolo)}</h3><p>${esc(p.breve)}</p>${perte(p)}</a>`}
+let ossKind='tutto';
+function ossFeed(){
+  const news=ossKind==='bacheca'?[]:OSS.map(p=>({k:'n',d:p.d,p}));
+  const posts=ossKind==='notizie'?[]:COST.filter(p=>costFilter==='tutto'||p.tipo===costFilter).map(p=>({k:'c',d:p.d,p}));
+  const items=[...news,...posts].sort((x,y)=>y.d.localeCompare(x.d)||(x.k==='n'?-1:1));
+  const lead=COST.find(p=>p.id==='p1');
+  return {crumbs:'Osservatorio',html:`
+  <div class="ohero"><div class="otele">${ICON_TELE}</div><div><h1>Osservatorio ${help('oss')}</h1><p class="sub">Le notizie di ReThink e quello che si dicono le imprese su Orbita, in un feed solo.</p></div></div>
+  <div class="oexample">Esempio: notizie, persone e attività inventate.</div>
+  <div class="chipsrow" id="okind">${[['tutto','Tutto'],['notizie','Notizie'],['bacheca','Bacheca']].map(([k,l])=>`<button class="${k===ossKind?'on':''}" data-k="${k}">${l}</button>`).join('')}</div>
+  <div class="ofeed">
+  ${ossKind!=='notizie'&&MOD.sat&&MOD.neo&&costHint?`<div class="cneo"><span class="cav">${NEO}</span><div><b>Neo ha notato una cosa per voi</b><p>${esc(cp(lead.who).n)} cerca un corso sul ciclo acqua a Pozzuoli. Voi fate formazione: Anna ha in calendario il corso di colorimetria dell\'11 dicembre.</p><div class="row"><button class="btn primary sm" id="cgoto">Vedi il post</button><button class="btn sm" id="cnohint">Non ora</button></div></div></div>`:''}
+  ${ossKind!=='notizie'?`<form class="ccompose" id="ccomp">
+    <div class="row" style="gap:10px;align-items:flex-start">${cav(S.me)}<textarea id="ctxt" rows="2" placeholder="Cosa vuoi dire alle altre imprese su Orbita?">${esc(costDraft.t)}</textarea></div>
+    ${costWarn?`<div class="cwarn"><span class="cav">${NEO}</span><div>Stai nominando <b>${esc(costWarn)}</b>, un vostro cliente. Quello che pubblichi qui esce dal satellite e lo leggono tutti.<div class="row"><button type="button" class="btn sm" id="cfix">Togli il nome</button><button type="button" class="btn sm ghost" id="cgo">Pubblica così</button></div></div></div>`:''}
+    <div class="row cfoot"><div class="ctipi" id="ctipi">${Object.entries(CTIPI).map(([k,[l,,ic]])=>`<button type="button" class="${k===costDraft.tipo?'on':''}" data-k="${k}">${ic} ${l}</button>`).join('')}</div><button class="btn primary" id="cpub">Pubblica</button></div>
+    <small class="cnote">Esce dal satellite solo quello che scrivi qui. Clienti, pagine e Ricordi restano vostri.</small>
+  </form>`:''}
+  ${ossKind==='bacheca'?`<div class="chipsrow" id="cfil" style="margin:0">${[['tutto','Tutto'],['idea','Idee'],['opinione','Opinioni'],['notizia','Notizie'],['contatto','Contatti']].map(([k,l])=>`<button class="${k===costFilter?'on':''}" data-k="${k}">${l}</button>`).join('')}</div>`:''}
+  ${items.map(x=>x.k==='n'?ossCard(x.p):costPost(x.p)).join('')||'<div class="empty">Ancora niente qui.</div>'}
+  </div>`,
+  after(){
+    $$('#okind button').forEach(b=>b.onclick=()=>{ossKind=b.dataset.k;costFilter='tutto';render()});
+    $$('#cfil button').forEach(b=>b.onclick=()=>{costFilter=b.dataset.k;render()});
+    const cf=$('#ccomp');if(cf){
+      $$('#ctipi button').forEach(b=>b.onclick=()=>{costDraft.t=$('#ctxt').value;costDraft.tipo=b.dataset.k;render()});
+      $('#ctxt').oninput=e=>{costDraft.t=e.target.value};
+      cf.onsubmit=e=>{e.preventDefault();busy($('#cpub'),'Pubblico…',800,()=>costPublish(false))};
+      const fx=$('#cfix');if(fx)fx.onclick=()=>{costDraft.t=costDraft.t.split(costWarn).join('un nostro cliente');costWarn=null;render()};
+      const go=$('#cgo');if(go)go.onclick=()=>busy(go,'Pubblico…',800,()=>costPublish(true));}
+    const nh=$('#cnohint');if(nh)nh.onclick=()=>{costHint=false;render()};
+    const gt=$('#cgoto');if(gt)gt.onclick=()=>{costOpen.add('p1');render();document.getElementById('cp-p1').scrollIntoView({block:'center'})};
+    $$('[data-u]').forEach(b=>b.onclick=()=>{const id=b.dataset.u;costUtile.has(id)?costUtile.delete(id):costUtile.add(id);render()});
+    $$('[data-c]').forEach(b=>b.onclick=()=>{const id=b.dataset.c;costOpen.has(id)?costOpen.delete(id):costOpen.add(id);render()});
+    $$('[data-w]').forEach(b=>b.onclick=()=>{const p=COST.find(x=>x.id===b.dataset.w);toast(`✉️ Messaggio a <b>${esc(cp(p.who).n)}</b> partito.`+(MOD.sat?' Se risponde, il contatto finisce nel vostro Brain.':''))});
+    $$('.creply').forEach(f=>f.onsubmit=e=>{e.preventDefault();const v=f.querySelector('input').value.trim();if(!v)return;COST.find(x=>x.id===f.dataset.r).comm.push({who:S.me,t:v});render()});
+  }};
+}
+function ossArticle(p){
+  const neoSec=!MOD.neo?'':MOD.sat?`<section class="osec oneo"><h2>Chiedi a Neo</h2><p>Neo legge il pezzo con gli occhi del vostro satellite: clienti, ricordi, piano.</p><div class="oqs">${p.neo.map(([q],i)=>`<button class="oq" data-i="${i}">🕶️ ${esc(q)}</button>`).join('')}</div></section>`
+    :`<section class="osec oneo"><h2>Cosa vuol dire per la tua azienda?</h2><p>Neo te lo dice guardando i tuoi clienti e il tuo lavoro. Serve un satellite.</p><button class="btn lockbtn" id="olock2">🔒 Apri il tuo satellite</button></section>`;
+  return {crumbs:`<a href="#/oss">Osservatorio</a> / ${OTIPI[p.tipo][0]}`,html:`
+  <a class="oback" href="#/oss">← Osservatorio</a>
+  <div class="row" style="gap:8px;margin-top:18px">${otype(p)}<span class="odate">${fd(p.d)} · pezzo di esempio</span></div>
+  <h1 class="otitle">${esc(p.titolo)}</h1>
+  <p class="obig" style="max-width:720px">${esc(p.breve)}</p>
+  ${perte(p)}
+  <div class="onums">${p.numeri.map(([n,l])=>`<div><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join('')}</div>
+  <section class="osec"><h2>Il quadro</h2><p>${esc(p.quadro)}</p></section>
+  <section class="osec"><div class="opunto"><div class="ok">Il punto di ReThink</div>${esc(p.punto)}</div></section>
+  <section class="osec"><h2>Approfondimento</h2>${p.appro.map(x=>`<p>${esc(x)}</p>`).join('')}</section>
+  ${neoSec}
+  <div class="row oacts" style="margin-top:24px">${ossSaved.has(p.id)?`<a class="btn" href="#/doc/oss-${p.id}">✓ Nel Brain · Apri</a>`:MOD.sat?`<button class="btn primary" id="osave">＋ Porta nel Brain</button>`:`<button class="btn lockbtn" id="olock">🔒 Porta nel Brain</button>`}</div>
+  <p class="ofonti">Fonti: in questo esempio non ci sono. Nel prodotto ogni pezzo ha almeno due fonti con la data.</p>`,
+  after(){
+    $$('.oq').forEach(b=>b.onclick=()=>ossAsk(p,+b.dataset.i));
+    [$('#olock'),$('#olock2')].forEach(b=>b&&(b.onclick=()=>satLock('Il Brain')));
+    const sv=$('#osave');if(sv)sv.onclick=()=>busy(sv,'Lo porto nel Brain…',900,()=>ossSave(p));
+  }};
+}
+function ossAsk(p,i){const [q,a]=p.neo[i];chatOpen();if(chat.busy)return;$('#cin').value=q;send(q)}
+function ossSave(p){
+  const d={id:'oss-'+p.id,folder:'osservatorio',icon:'🔭',title:p.titolo,updated:TODAY_S,by:S.me,extract:{t:p.breve,d:TODAY_S},
+    blocks:[B('callout',`Dall'Osservatorio di ReThink · ${fd(p.d)}`,S.me),B('p',p.quadro,S.me),B('h2','I numeri',S.me),...p.numeri.map(([n,l])=>B('li',`${n}: ${l}`,S.me)),B('h2','Il punto di ReThink',S.me),B('p',p.punto,S.me),B('h2','Cosa ne facciamo noi',S.me),B('p','',S.me)]};
+  S.docs.push(d);ossSaved.add(p.id);logLine(`Dall'Osservatorio: portato nel Brain «${p.titolo}».`);save();
+  toast(`🕶️ Neo: «Ora lo so.» Il pezzo è nel <a href="#/doc/${d.id}" style="color:#fff">Brain</a>, tra le pagine.`);render()}
+/* Neo dentro l'Osservatorio */
+const ossNow=()=>{const [,r,arg]=(location.hash||'').split('/');return r==='oss'?(arg?ossById(arg)||'feed':'feed'):null};
+function ossChips(){if(costNow())return costChips();const o=ossNow();if(!o)return null;
+  if(o==='feed')return [['🔭 Cosa c\'è di nuovo?','Cosa c\'è di nuovo nell\'Osservatorio?'],['🧭 Cosa conviene leggere a noi?','Quale pezzo conviene leggere a noi?']];
+  return o.neo.map(([q])=>['🕶️ '+q,q])}
+function ossReply(text){if(costNow())return costReply(text);const o=ossNow();if(!o)return null;const t=text.toLowerCase();
+  if(o!=='feed'){const hit=o.neo.find(([q])=>q.toLowerCase()===t);if(hit)return {t:hit[1],refresh:false}}
+  if(/nuovo|novit/.test(t))return {t:'Questa settimana nell\'Osservatorio:\n'+OSS.slice(0,3).map(p=>'• '+p.titolo).join('\n'),acts:OSS.slice(0,3).map(p=>({ic:'🔭',t:p.titolo,s:OTIPI[p.tipo][0]+' · '+fd(p.d),href:'#/oss/'+p.id})),refresh:false};
+  if(/conviene|leggere|noi/.test(t)){const p=ossById('reel-battono-foto');return {t:'Per voi il più utile è quello sul ciclo acqua: l\'Autocarrozzeria Del Golfo ce l\'ha già nel piano, e nei Ricordi c\'è che Paolo vuole vedere i tempi in cabina.',acts:[{ic:'🔭',t:p.titolo,s:'Notizia · '+fd(p.d),href:'#/oss/'+p.id}],refresh:false}}
+  return null}
+/* BACHECA dell'Osservatorio: la community di Orbita, fuori dal satellite. Post di esempio, persone inventate. */
+const ICON_COST='<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6.5l1 2.2 2.2 1-2.2 1-1 2.2-1-2.2-2.2-1 2.2-1z" fill="currentColor" stroke-width="1"/><path d="M18 3.5l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z" fill="currentColor" stroke-width="1"/><path d="M15.5 15.5l1 2.2 2.2 1-2.2 1-1 2.2-1-2.2-2.2-1 2.2-1z" fill="currentColor" stroke-width="1"/><path d="M7.6 8.6l8.5-2.4M6.4 12l7.6 5.2M17.6 8.6l-1.6 5.4" stroke-dasharray="1.5 2.2" stroke-width="1.3"/></svg>';
+const CTIPI={idea:['Idea','i',''],opinione:['Opinione','o',''],notizia:['Notizia','n',''],contatto:['Contatto','k','']};
+const CPEOPLE={
+ ch:{sat:1,n:'Chiara Fontana',b:'Pasticceria Fontana',c:'Reggio Emilia',col:'#c06c84'},
+ gi:{n:'Giorgio Gatti',b:'Ferramenta Gatti',c:'Caserta',col:'#6c8ebf'},
+ el:{n:'Elena Ricci',b:'Carrozzeria Ricci',c:'Pozzuoli',col:'#5aa58a'},
+ an:{sat:1,n:'Andrea Costa',b:'Bar del Teatro',c:'Napoli',col:'#d08b3e'},
+ ma:{n:'Martina Serra',b:'Libreria Il Segnalibro',c:'Avellino',col:'#8a6cc0'},
+ pa:{n:'Paolo De Santis',b:'Officina De Santis',c:'Nola',col:'#4f8a9c'},
+ ro:{sat:1,n:'Roberta Villa',b:'Agriturismo Ca\' Nova',c:'Cilento',col:'#7f9b4a'},
+ D:{n:'Salvatore',b:'Zen Color',c:'Napoli',col:'#0f527a',me:1},L:{n:'Anna',b:'Zen Color',c:'Napoli',col:'#3f9c8f',me:1}};
+let COST=[
+ {id:'p1',who:'el',tipo:'contatto',d:'2026-12-01',ora:'9:40',t:'Cerco qualcuno che faccia un corso sulla verniciatura ad acqua per due ragazzi della carrozzeria, zona Pozzuoli. Meglio se pratico, in cabina. Chi mi consigliate?',utile:6,comm:[{who:'pa',t:'Io l\'ho fatto l\'anno scorso con il distributore, ti mando il contatto in privato.'}]},
+ {id:'p2',who:'ch',tipo:'idea',d:'2026-11-30',ora:'18:12',t:'Abbiamo messo un QR sul sacchetto del pane che porta alla ricetta del mese. In tre settimane 120 persone si sono iscritte alla newsletter. Costo: zero, solo la stampa dell\'adesivo.',utile:24,comm:[{who:'an',t:'Lo copio domani sui sottobicchieri 😄'},{who:'ma',t:'E cosa gli mandate dopo? Io la newsletter la apro e non so mai cosa scriverci.'},{who:'ch',t:'Una ricetta, una foto del laboratorio e basta. Due minuti a settimana.'}]},
+ {id:'p3',who:'an',tipo:'notizia',d:'2026-11-30',ora:'11:05',oss:'ai-risponde-ai-clienti',t:'Avete visto il pezzo dell\'Osservatorio sulle risposte scritte dall\'AI? Io le sto provando su Google: le rileggo tutte, ma la sera non devo più stare al telefono.',utile:11,comm:[{who:'gi',t:'Io ho paura che si capisca. I miei clienti mi conoscono da trent\'anni.'},{who:'an',t:'Si capisce se non le tocchi. Io cambio sempre la prima riga.'}]},
+ {id:'p4',who:'gi',tipo:'opinione',d:'2026-11-29',ora:'20:47',t:'Secondo me le recensioni su Google contano più del sito. Il mio sito non lo aggiorno da due anni e nessuno se n\'è accorto, le recensioni invece me le chiedono tutti. Sbaglio?',utile:17,comm:[{who:'ma',t:'Per me no. Però le recensioni ti portano in negozio, il sito ti fa trovare gli orari giusti.'},{who:'D',t:'Non sbagli, ma vanno insieme: le recensioni convincono, il sito risponde alle domande. Se il sito dice orari vecchi, le recensioni ne risentono.'}]},
+ {id:'p5',who:'pa',tipo:'contatto',d:'2026-11-28',ora:'15:30',t:'Offro: un pomeriggio al mese per spiegare ad altri commercianti come usare WhatsApp Business (catalogo, risposte rapide, etichette). Gratis, in cambio di un caffè e di una cosa che sapete fare voi.',utile:31,comm:[{who:'ro',t:'Ci sono! Io in cambio insegno a fare le prenotazioni di gruppo senza impazzire.'}]},
+ {id:'p6',who:'ma',tipo:'opinione',d:'2026-11-27',ora:'10:02',t:'Gli eventi in negozio battono i post 10 a 1. Ogni presentazione porta 30 persone vere, il post sull\'evento prende 4 like. Il post serve solo a ricordarlo a chi c\'era già.',utile:19,comm:[]},
+ {id:'p7',who:'ro',tipo:'idea',d:'2026-11-26',ora:'08:15',t:'Con altri quattro agriturismi della valle abbiamo messo in comune un calendario: se uno è pieno, gira la richiesta agli altri. Nessuno perde il cliente, e ai gruppi grandi possiamo dire di sì.',utile:22,comm:[{who:'ch',t:'Questa è bellissima. Si potrebbe fare anche tra pasticcerie per le torte delle feste.'}]},
+];
+let costFilter='tutto',costUtile=new Set(),costOpen=new Set(),costDraft={t:'',tipo:'idea'},costWarn=null,costHint=true;
+const cp=k=>CPEOPLE[k];
+const cav=(k,big)=>`<span class="cav2 ${big?'big':''}" style="background:${cp(k).col}">${cp(k).n.split(' ').map(x=>x[0]).join('').slice(0,2)}</span>`;
+const ctype=p=>`<span class="otype t-${CTIPI[p.tipo][1]}">${CTIPI[p.tipo][2]} ${CTIPI[p.tipo][0]}</span>`;
+const cwhen=p=>p.d===TODAY_S?'oggi, '+p.ora:fd(p.d);
+function costPost(p){
+  const w=cp(p.who),on=costUtile.has(p.id),open=costOpen.has(p.id),o=p.oss&&ossById(p.oss);
+  return `<article class="cpost" id="cp-${p.id}">
+   <div class="chd">${cav(p.who)}<div class="cwho"><b>${esc(w.n)}${w.me?' <span class="cyou">Zen Color</span>':''}${w.sat||w.me?'<span class="satbadge" title="Usa un satellite su Orbita">◉ satellite</span>':''}</b><small>${esc(w.b)} · ${esc(w.c)} · ${cwhen(p)}</small></div>${ctype(p)}</div>
+   <p class="ctext">${esc(p.t)}</p>
+   ${o?`<a class="clink" href="#/oss/${o.id}"><span class="otele">${ICON_TELE}</span><span><small>Dall'Osservatorio</small>${esc(o.titolo)}</span></a>`:''}
+   <div class="cacts"><button class="cbtn ${on?'on':''}" data-u="${p.id}">Utile · ${p.utile+(on?1:0)}</button><button class="cbtn" data-c="${p.id}">${p.comm.length?p.comm.length+' rispost'+(p.comm.length===1?'a':'e'):'Rispondi'}</button>${p.tipo==='contatto'&&!cp(p.who).me?`<button class="cbtn" data-w="${p.id}">Scrivigli</button>`:''}</div>
+   ${open?`<div class="ccomm">${p.comm.map(c=>`<div class="cc">${cav(c.who)}<div><b>${esc(cp(c.who).n)}</b> <small>${esc(cp(c.who).b)}</small><p>${esc(c.t)}</p></div></div>`).join('')}
+     <form class="creply" data-r="${p.id}"><input placeholder="Rispondi come ${PEOPLE[S.me].n} di Zen Color…" aria-label="Risposta"><button class="btn primary sm">Invia</button></form></div>`:''}
+  </article>`}
+function costPublish(force){
+  const t=($('#ctxt')?$('#ctxt').value:costDraft.t).trim();costDraft.t=t;
+  if(!t){toast('Scrivi qualcosa prima di pubblicare.');return}
+  if(!force){const last=c=>c.name.split(' ').slice(-1)[0];
+    const c=S.clients.find(c=>t.toLowerCase().includes(c.name.toLowerCase())||t.includes(last(c)));
+    if(c){costWarn=t.toLowerCase().includes(c.name.toLowerCase())?t.substr(t.toLowerCase().indexOf(c.name.toLowerCase()),c.name.length):last(c);render();return}}
+  COST.unshift({id:'n'+Date.now(),who:S.me,tipo:costDraft.tipo,d:TODAY_S,ora:new Date().toTimeString().slice(0,5),t,utile:0,comm:[]});
+  costDraft={t:'',tipo:'idea'};costWarn=null;costFilter='tutto';if(ossKind==='notizie')ossKind='tutto';render();toast('✨ Pubblicato in Bacheca. Lo leggono tutti su Orbita.')}
+/* Neo dentro la Bacheca */
+const costNow=()=>ossNow()==='feed'&&ossKind==='bacheca';
+function costChips(){return [['🤝 Chi cerca qualcosa che facciamo noi?','Chi cerca qualcosa che facciamo noi?'],['📰 Cosa si dice questa settimana?','Cosa si dice questa settimana in Bacheca?']]}
+function costReply(text){const t=text.toLowerCase();
+  if(/cerca|facciamo/.test(t)){const p=COST.find(x=>x.id==='p1');return {t:`${cp(p.who).n} (${cp(p.who).b}, ${cp(p.who).c}) cerca un corso sulla verniciatura ad acqua per due ragazzi, pratico, in cabina.\n\nÈ il vostro lavoro: nei Servizi c\'è «Passaggio al ciclo acqua», con prove in cabina e formazione. Le scriverei proponendo una giornata di prova.`,acts:[{ic:'🤝',t:'Il post di '+cp(p.who).n,s:'Contatto · oggi',href:'#/bacheca'}],refresh:false}}
+  if(/dice|settimana|nuovo|novit/.test(t)){const top=[...COST].sort((a,b)=>b.utile-a.utile).slice(0,3);return {t:'I post più utili della settimana:\n'+top.map(p=>`• ${cp(p.who).n}: ${p.t.split('.')[0]}.`).join('\n'),refresh:false}}
+  return null}
+
+/* SENZA SATELLITE: si vede cosa manca, e si entra solo su invito */
+function satLock(what){openModal(`<div class="inner" style="padding-top:24px"><h3>🔒 ${esc(what)} è nel satellite</h3>
+  <p>Il satellite è lo spazio di lavoro della tua azienda: clienti, agenda, Brain e Neo che ti fa da PM.</p>
+  <p>Si entra <b>su invito</b>: te lo apre chi lo usa già, oppure ReThink. Intanto l'Osservatorio è tuo, gratis.</p>
+  <div class="row" style="justify-content:flex-end;gap:8px;margin-top:16px"><button class="btn" onclick="closeModal()">Resto nell'Osservatorio</button><button class="btn primary" onclick="closeModal();toast('Richiesta mandata. Nel prototipo non parte niente.')">Chiedi un invito</button></div></div>`)}
+$('#dlock').onclick=()=>satLock('Il lavoro');
+function openNew(){openModal(`<div class="inner" style="padding-top:24px"><h3>Cosa vuoi creare?</h3><div class="lgo" style="margin-top:14px">
+  <button onclick="closeModal();newDoc('riunioni')"><span class="bi c">${IC['📄']}</span>Pagina<small>Appunti, call, idee</small></button>
+  <button onclick="closeModal();location.hash='#/scadenze';setTimeout(()=>{const i=$('#newtask');if(i)i.focus()},700)"><span class="bi o">${IC['⏰']}</span>Scadenza<small>Una cosa da fare con una data</small></button>
+  <button onclick="closeModal();openNewClient()"><span class="bi b">${SV('<circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.8-3.6 3.4-5.5 6.5-5.5 1.6 0 3 .5 4.2 1.4M18 14v6M15 17h6"/>')}</span>Cliente<small>La sua pagina, con referente e piano</small></button>
+  </div><div class="row" style="justify-content:flex-end;margin-top:16px"><button class="btn" onclick="closeModal()">Chiudi</button></div></div>`)}
+$('#dnew').onclick=openNew;
+function setMod(k,v){MOD[k]=v;applyMods();if(k==='neo'&&!v&&typeof chatClose==='function')chatClose();
+  if(k==='sat'){location.hash=v?'#/home':'#/oss';toast(v?'Sei tornato nel satellite di Zen Color.':'Ora vedi Orbita come chi non ha ancora un satellite.')}
+  else{toast(v?'🕶️ Neo è acceso: lo trovi al centro del menu in basso.':'Neo è spento. Al suo posto c\'è «Nuovo»: scrivete voi, oppure col vostro Claude.');render()}}
+/* NEO DA PM: cosa è in ritardo, chi ha cosa, cosa è rimasto aperto */
+function neoPM(open,week){const late=open.filter(t=>days(t.d)<0);const per=Object.keys(PEOPLE).filter(k=>k!=='C').map(k=>`${PEOPLE[k].n} ${week.filter(t=>t.who===k).length}`).join(' · ');
+  return `<div class="box neopm">${boxH('🕶️','c','Neo, da PM','<button class="more" onclick="quick(\'Fammi il punto della settimana\')" style="background:none;border:0;font:inherit;cursor:pointer">Fammi il punto →</button>')}
+  <ul style="margin:0;padding-left:20px;font-size:15px">
+   ${late.length?`<li><b>${late.length} in ritardo:</b> «${esc(late[0].t)}» per ${esc(cl(late[0].c)?.name||'')}, era per ${rel(late[0].d)}. Lo segue ${PEOPLE[late[0].who].n}.</li>`:''}
+   <li><b>Questa settimana:</b> ${per} cose a testa.</li>
+   <li><b>Rimasto aperto</b> dalla <a href="#/doc/riunione-24-11">riunione del 24/11</a>: chi segue la Carrozzeria Nuova Partenope. L'incontro è il 14 dicembre.</li>
+  </ul></div>`}
+/* PANNELLO D'INGRESSO: Orbita, fuori da tutti i satelliti */
+function orbitaPanel(){
+  const open=S.tasks.filter(t=>!t.done);const week=open.filter(t=>days(t.d)<=7);const n=pendingN();const name=$('#brandName').textContent;
+  const tools=[...(MOD.sat?[['demo','🐇','Guarda come funziona','Una demo guidata di due minuti']]:[]),[MOD.sat?'nosat':'sat','🔭',MOD.sat?'Orbita senza satellite':'Torna al satellite di Zen Color',MOD.sat?'Come la vede chi entra dalla community':'Esci dalla prova senza satellite'],['intro','📖','Cos\'è Orbita','Tre schede, un minuto'],['settings','⚙️','Il vostro marchio','Nome, colore, nome dell\'assistente'],['reset','↺','Ricomincia da capo','Torna ai dati di esempio']];
+  const TI={demo:SV('<path d="M8 4c1.5 0 2.5 2.5 2.5 6M15 3.5c1.5 0 2 3 1.5 7"/><circle cx="12" cy="15.5" r="5"/>'),intro:IC['📄'],settings:SV('<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>'),reset:SV('<path d="M4 4v6h6"/><path d="M4.5 10A8 8 0 1 1 6 17"/>')};TI.nosat=TI.sat=ICON_TELE.replace(/width="30" height="30"/,'width="18" height="18"');
+  return {crumbs:'',html:`<div class="pwrap">
+  <div class="phero2"><div><h1>Ciao ${PEOPLE[S.me].n}.</h1>${MOD.sat?`<p class="lead2">Hai <b>un satellite</b> e <b>${n} righe</b> che Neo aspetta tu controlli.</p>`:`<p class="lead2">Sei nell'<b>Osservatorio</b>: notizie scelte per le imprese e la Bacheca di chi usa Orbita.</p>`}</div><svg id="pOrbit" viewBox="0 0 460 300" aria-hidden="true"></svg></div>
+  ${MOD.sat?`<button class="lsearch" id="lsearch">${SV('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>')} Cerca clienti, pagine, scadenze…</button>
+  <h2 class="ptitle">Vai a</h2>
+  <div class="lgo">
+    <a href="#/clienti"><span class="bi b">${SV('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M15.5 4.8a3.3 3.3 0 0 1 0 6.4M17.5 14.7c2 .7 3.4 2.4 4 5.3"/>')}</span><span>Clienti<small>${S.clients.length} clienti</small></span></a>
+    <a href="#/scadenze"><span class="bi o">${IC['⏰']}</span><span>Agenda<small>${week.length} cose questa settimana</small></span></a>
+    <a href="#/piano"><span class="bi p">${IC['📝']}</span><span>Piano editoriale<small>${S.posts.filter(p=>p.s==='approva').length} da approvare</small></span></a>
+    <a href="#/memoria"><span class="bi g">${SV('<path d="M12 3a6 6 0 0 0-3.5 10.9V17h7v-3.1A6 6 0 0 0 12 3z"/><path d="M9.5 20.5h5"/>')}</span><span>Ricordi<small>Decisioni e cosa ha funzionato</small></span></a>
+  </div>`:''}
+  <h2 class="ptitle">I tuoi satelliti</h2>
+  ${MOD.sat?`<a class="psat" href="#/home"><div class="row"><span class="mark">${esc(name[0]||'Z')}</span><span><b>${esc(name)}</b><small>Vernici per carrozzeria, nautica e industria · Napoli</small></span></div>
+    <div class="pstats"><span><b>${S.clients.length}</b>clienti</span><span><b>${week.length}</b>cose da fare</span><span><b>${n}</b>da controllare</span></div>
+    <span class="pgo">Entra →</span></a>
+  <button class="psat add" id="padd"><b>＋ Nuovo satellite</b><span>per un'altra azienda</span></button>`:`<button class="psat add" id="plock"><b>🔒 Il tuo satellite</b><span>Su invito: te lo apre chi lo usa già, o ReThink</span></button>`}
+  <h2 class="ptitle">Fuori dal satellite</h2>
+  <div class="poss">
+    <a class="osstease" href="#/oss/${OSS[0].id}"><span class="otele">${ICON_TELE}</span><span class="ot"><small>Notizie di ReThink</small><b>${esc(OSS[0].titolo)}</b><span>Leggi in 30 secondi →</span></span></a>
+    <a class="osstease" href="#/bacheca"><span class="otele ctele">${ICON_COST}</span><span class="ot"><small>Bacheca</small><b>${esc(cp(COST[0].who).n)} cerca un corso sul ciclo acqua</b><span>Neo pensa che vi interessi →</span></span></a>
+  </div>
+  <h2 class="ptitle">Moduli</h2>
+  <div class="pmods">
+    <button class="pmod ${MOD.neo?'on':''}" id="pneo"><span class="bi c">${IC['🕶️']}</span><span>Neo<small>${MOD.neo?'Assistente e PM: acceso':'Spento: usate il vostro Claude'}</small></span><span class="sw"></span></button>
+    <div class="pmod"><span class="bi b">${ICON_TELE.replace(/width="30" height="30"/,'width="18" height="18"')}</span><span>Osservatorio<small>Notizie e Bacheca</small></span><span class="tag">Incluso</span></div>
+    ${[['Posta','Le mail dei clienti nel satellite','o'],['Progetti','Task e sprint da altri strumenti','p'],['Video AI','Reel e foto generati','g'],['Su misura','Un componente per il vostro lavoro','c']].map(([t,d,c])=>`<div class="pmod soon"><span class="bi ${c}">${SV('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/>')}</span><span>${t}<small>${d}</small></span><span class="tag">${t==='Su misura'?'Parliamone':'In arrivo'}</span></div>`).join('')}
+  </div>
+  <h2 class="ptitle">Strumenti</h2>
+  <div class="ptools">${tools.map(([k,ic,t,d])=>`<button class="ptool" data-k="${k}"><span class="bi ${({demo:'c',intro:'b',settings:'p',reset:'g',nosat:'b',sat:'b'})[k]}">${TI[k]}</span><span>${t}<small>${d}</small></span></button>`).join('')}</div>
+  <div class="ppow"><span>Orbita è un prodotto di</span><img src="../assets/rethink-logo-senza-sfondo.svg" alt="ReThink" height="34"></div>
+  </div>`,
+  after(){const pa=$('#padd');if(pa)pa.onclick=()=>toast('Nel prototipo c\'è un satellite solo. Ogni azienda avrà il suo.');
+    $$('.ptool').forEach(b=>b.onclick=()=>({demo:guideStart,intro:()=>openTour(0),settings:openSettings,reset:resetDemo,nosat:()=>setMod('sat',false),sat:()=>setMod('sat',true)})[b.dataset.k]());
+    $('#pneo').onclick=()=>setMod('neo',!MOD.neo);const ls=$('#lsearch');if(ls)ls.onclick=e=>{e.stopPropagation();openSearch()};const pl=$('#plock');if(pl)pl.onclick=()=>satLock('Il lavoro');
+    drawPanelOrbit(name)}};
+}
+/* l'orbita del pannello, come nei video: spessa e scura ai lati, sottile e grigia al centro */
+function drawPanelOrbit(name){const svg=$('#pOrbit');if(!svg)return;const NS='http://www.w3.org/2000/svg';
+  const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e};
+  const cx=230,cy=150,rx=200,ry=70,rot=24.5*Math.PI/180,P=a=>{const x=rx*Math.cos(a),y=ry*Math.sin(a);return [cx+x*Math.cos(rot)-y*Math.sin(rot),cy+x*Math.sin(rot)+y*Math.cos(rot)]};
+  for(let i=0;i<26;i++)el('circle',{cx:Math.random()*460,cy:Math.random()*300,r:.8+Math.random()*1.4,fill:'#111',opacity:.25});
+  el('circle',{cx,cy,r:30,fill:'#111'});
+  const N=180,RM=matchMedia('(prefers-reduced-motion: reduce)').matches,segs=[];
+  for(let i=0;i<N;i++){const a0=Math.PI+i/N*2*Math.PI,a1=Math.PI+(i+1.2)/N*2*Math.PI,k=Math.pow(Math.abs(Math.cos((a0+a1)/2)),2.2),g=Math.round(155-138*k);
+    const [x0,y0]=P(a0),[x1,y1]=P(a1);segs.push(el('line',{x1:x0,y1:y0,x2:x1,y2:y1,stroke:`rgb(${g},${g},${g})`,'stroke-width':1.3+3.4*k,'stroke-linecap':'round',opacity:RM?1:0}))}
+  const done=()=>{const [kx,ky]=P(Math.PI*1.2);const c=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#5b54e8';
+    const g=el('g',{style:'cursor:pointer'});g.onclick=()=>location.hash='#/home';
+    const d=document.createElementNS(NS,'circle');for(const [k,v] of Object.entries({cx:kx,cy:ky,r:15,fill:c,stroke:'#fff','stroke-width':4}))d.setAttribute(k,v);g.appendChild(d);
+    const t=document.createElementNS(NS,'text');t.setAttribute('x',kx-22);t.setAttribute('y',ky-24);t.setAttribute('font-size','14');t.setAttribute('font-weight','700');t.textContent=name;g.appendChild(t);
+    const [ex,ey]=P(Math.PI*.15);el('circle',{cx:ex,cy:ey,r:11,fill:'#fff',stroke:'#9b9b9b','stroke-width':1.5,'stroke-dasharray':'3 4'})};
+  if(RM){done();return}const t0=performance.now();const step=now=>{const t=Math.max(0,Math.min(1,(now-t0)/900)),e=1-Math.pow(1-t,3),k=Math.floor(e*N);segs.forEach((l,i)=>l.setAttribute('opacity',i<k?1:0));t<1?requestAnimationFrame(step):done()};requestAnimationFrame(step)}
+
+/* CARICAMENTI FINTI: tra una pagina e l'altra l'orbita si disegna con una frase;
+   dentro la pagina i riquadri arrivano uno alla volta. Saltati durante la demo guidata. */
+const LOADMSG={orbita:'Torno in orbita…',home:'Accendo il satellite…',clienti:'Raduno i clienti…',cliente:'Apro la scheda del cliente…',scadenze:'Sfoglio l\'agenda…',calendario:'Sfoglio l\'agenda…',file:'Apro il Brain…',piano:'Sistemo il piano editoriale…',memoria:'Rileggo i ricordi…',conferma:'Raccolgo le righe da controllare…',registro:'Apro il registro…',doc:'Apro la pagina…',oss:'Punto il telescopio…',bacheca:'Leggo la Bacheca…'};
+const RMOT=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let firstPaint=true,skT=[];
+function fakeLoad(r){
+  skT.forEach(clearTimeout);skT=[];
+  if(firstPaint||RMOT||(typeof guide!=='undefined'&&guide.on)){firstPaint=false;return}
+  let o=$('#pload');if(!o){o=document.createElement('div');o.id='pload';document.body.appendChild(o)}
+  o.innerHTML=`<svg width="120" height="70" viewBox="0 0 120 70" aria-hidden="true"><ellipse class="ring" cx="60" cy="35" rx="52" ry="17" transform="rotate(24.5 60 35)" fill="none" stroke="#111" stroke-width="2.2"/><circle cx="60" cy="35" r="9" fill="#111"/><circle r="5" fill="${getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#5b54e8'}" stroke="#fff" stroke-width="2"><animateMotion dur="1.1s" repeatCount="indefinite" path="M112 35a52 17 0 1 1 -104 0a52 17 0 1 1 104 0" rotate="0" transform="rotate(24.5 60 35)"/></circle></svg><p>${LOADMSG[r]||'Un attimo…'}</p>`;
+  o.querySelector('animateMotion').parentNode.setAttribute('transform','rotate(24.5 60 35)');
+  o.classList.remove('off');
+  const blocks=$$('#view .welcome,#view .tile,#view .box,#view .fcard,#view .ocard,#view .cpost,#view .cneo,#view .ccompose,#view .psat,#view .osstease,#view .ptool,#view .qa button,#view .callout,#view .fact,#view .onums div').slice(0,24);
+  blocks.forEach(b=>b.classList.add('sk'));
+  skT.push(setTimeout(()=>{o.classList.add('off');
+    blocks.forEach((b,i)=>skT.push(setTimeout(()=>{b.classList.remove('sk');b.classList.add('unsk')},180+i*110)))},650));
+}
+/* un bottone che lavora: dentro parte il razzo, poi fa la sua cosa */
+function busy(btn,label,ms,fn){if(!btn||RMOT){fn();return}const h=btn.innerHTML;btn.classList.add('busy');btn.innerHTML=ROCKET+' '+label;setTimeout(()=>{btn.classList.remove('busy');btn.innerHTML=h;fn()},ms)}
+
+const AG=[['scadenze','Lista'],['calendario','Mese']];
+const BR=[['file','Pagine'],['piano','Piano editoriale'],['memoria','Ricordi'],['conferma','Da controllare'],['registro','Registro']];
+function secHead(title,sub,items,cur,hk){const n=pendingN();return `<h1>${title} ${help(hk)}</h1><p class="sub">${sub}</p><nav class="tabs subnav" id="subnav">${items.map(([k,l])=>`<a href="#/${k}" data-r="${k}" class="${k===cur?'on':''}">${l}${k==='conferma'&&n?`<span class="cnt">${n}</span>`:''}</a>`).join('')}</nav>`}
+const brainHead=(cur,hk)=>secHead('Brain','Tutto quello che sa la vostra azienda: pagine, contenuti, ricordi.',BR,cur,hk);
+const BRC=k=>`<a href="#/file">Brain</a> / ${BR.find(x=>x[0]===k)[1]}`;
+/* icone a linea al posto delle emoji nei comandi (stile-sito.md §4) */
+const SV=d=>`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const IC={'⏰':SV('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M5 3.5 2.5 6M19 3.5 21.5 6"/>'),
+  '📝':SV('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>'),
+  '🕶️':SV('<path d="M2.5 9h19"/><path d="M3.5 9h7v2.2a3 3 0 0 1-3 3h-1a3 3 0 0 1-3-3zM13.5 9h7v2.2a3 3 0 0 1-3 3h-1a3 3 0 0 1-3-3z" fill="currentColor"/>'),
+  '🧠':SV('<circle cx="6" cy="7" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="13" r="2.3"/><circle cx="7" cy="19" r="1.8"/><circle cx="18" cy="18" r="1.8"/><path d="M7.5 8.5l3 3M16.5 7.5l-3 4M10.5 14.7l-2.3 2.6M13.8 14.6l2.6 2.3"/>'),
+  '💭':SV('<path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4 4v-4h0A2 2 0 0 1 4 14z"/>'),
+  '📄':SV('<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>')};
+const ico=e=>IC[e]||e;
+/* azione rapida: apre Neo con la frase già cominciata */
+function quick(t){chatOpen();setTimeout(()=>{const i=$('#cin');if(i){i.value=t;i.focus();i.setSelectionRange(t.length,t.length)}},120)}
+const boxH=(ic,c,t,more='')=>`<div class="box-h"><span class="bi ${c}">${ico(ic)}</span><h3>${t}</h3>${more}</div>`;
+const VIEWS={
+home(){
+  const open=S.tasks.filter(t=>!t.done).sort((a,b)=>a.d.localeCompare(b.d));const week=open.filter(t=>days(t.d)<=7);
+  const n=pendingN();
+  const recent=[...S.docs].sort((a,b)=>b.updated.localeCompare(a.updated)).slice(0,3);
+  return {crumbs:'Home',html:`
+  <h1>Buongiorno, ${PEOPLE[S.me].n} ${help('home')}</h1>
+  <p class="sub">Martedì 1 dicembre</p>
+  ${MOD.neo?`  <div class="welcome"><div class="wi">${NEO}</div><div>
+    <h3>Hai sentito un cliente? Raccontalo a Neo.</h3>
+    <p>Lui scrive, tu controlli.</p>
+    <div class="qa">
+      <button onclick="quick('Ho sentito ')"><span class="bi c">${SV('<path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>')}</span>Racconta una call</button>
+      <button onclick="quick('Ricordami di ')"><span class="bi o">${IC['⏰']}</span>Crea una scadenza</button>
+      <button onclick="quick('Nuovo cliente: ')"><span class="bi b">${SV('<circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.8-3.6 3.4-5.5 6.5-5.5 1.6 0 3 .5 4.2 1.4M18 14v6M15 17h6"/>')}</span>Nuovo cliente</button>
+      <button onclick="quick('Cosa so di ')"><span class="bi g">${SV('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>')}</span>Chiedi a Neo</button>
+    </div></div></div>`:`<div class="welcome"><div><h3>Cosa fai adesso?</h3><p>Scrivete voi qui, oppure col vostro Claude: le pagine sono le stesse.</p>
+    <div class="qa"><button onclick="newDoc('riunioni')"><span class="bi c">${IC['📄']}</span>Nuova pagina</button><button onclick="location.hash='#/scadenze'"><span class="bi o">${IC['⏰']}</span>Le scadenze</button><button onclick="openNewClient()"><span class="bi b">${SV('<circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.8-3.6 3.4-5.5 6.5-5.5 1.6 0 3 .5 4.2 1.4M18 14v6M15 17h6"/>')}</span>Nuovo cliente</button><button onclick="openSearch()"><span class="bi g">${SV('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>')}</span>Cerca</button></div></div></div>`}
+  ${MOD.neo?neoPM(open,week):''}
+  <div class="tiles">
+    <a class="tile" href="#/scadenze"><span class="bi o">${IC['⏰']}</span><div><div class="n">${week.length}</div><div class="l">cose da fare questa settimana</div></div></a>
+    <a class="tile" href="#/piano"><span class="bi p">${IC['📝']}</span><div><div class="n">${S.posts.filter(p=>p.s==='approva').length}</div><div class="l">contenuti da approvare</div></div></a>
+    <a class="tile" href="#/conferma"><span class="bi c">${IC['🕶️']}</span><div><div class="n">${n}</div><div class="l">righe di Neo da controllare</div></div></a>
+  </div>
+  <div class="box">${boxH('⏰','o','Da fare questa settimana','<a class="more" href="#/scadenze">Tutte →</a>')}
+    <div class="list">${week.slice(0,4).map(t=>taskRow(t)).join('')||'<div class="empty">Niente in scadenza.</div>'}</div></div>
+  <a class="osstease" href="#/bacheca"><span class="otele ctele">${ICON_COST}</span><span class="ot"><small>Fuori dal satellite, in Bacheca</small><b>${esc(cp(COST[0].who).n)} cerca un corso sul ciclo acqua</b><span>Neo pensa che vi interessi →</span></span></a>
+  <h2>Pagine aggiornate di recente</h2>
+  <div class="cards">${recent.map(fileCard).join('')}</div>`};
+},
+clienti(){
+  return {crumbs:'Clienti',html:`
+  <h1>Clienti ${help('clienti')}</h1>
+  <p class="sub">${S.clients.length} clienti. Tocca un nome per aprire la sua pagina.</p>
+  <div class="toolbar"><div class="tabs" id="ctabs" style="margin:0"><button class="on" data-f="tutti">Tutti</button><button data-f="attivo">Attivi</button><button data-f="trattativa">In trattativa</button><button data-f="mine">I miei</button></div>
+    <span style="flex:1"></span><button class="btn primary" onclick="openNewClient()">＋ Nuovo cliente</button></div>
+  <div class="box" style="padding:14px 12px 6px">
+    <div style="padding:0 12px 12px"><input class="search" id="csearch" placeholder="🔍  Cerca un cliente…" autocomplete="off" style="max-width:none;width:100%"></div>
+    <div class="tablewrap"><table><thead><tr><th>Cliente</th><th>Stato</th><th class="hide-m">Referente</th><th>Prossima cosa</th></tr></thead><tbody id="ctbody"></tbody></table></div></div>`,
+  after(){let f='tutti';
+    const draw=()=>{const q=$('#csearch').value.toLowerCase();
+      const rows=S.clients.filter(c=>(f==='tutti'||(f==='mine'?c.ref===S.me:c.stato===f))&&c.name.toLowerCase().includes(q));
+      $('#ctbody').innerHTML=rows.map(c=>{const next=S.tasks.filter(t=>t.c===c.id&&!t.done).sort((a,b)=>a.d.localeCompare(b.d))[0];
+        return `<tr class="click" onclick="location.hash='#/cliente/${c.id}'"><td class="name"><span class="em">${c.emoji}</span>${esc(c.name)}</td><td>${stato(c.stato)}</td><td class="hide-m">${who(c.ref)}</td>
+        <td>${next?`<span class="date ${dateCls(next)}">${rel(next.d)}</span> <span class="hide-m" style="color:var(--muted);font-size:13px;margin-left:6px">${esc(next.t)}</span>`:'<span style="color:var(--faint)">—</span>'}</td></tr>`}).join('')||`<tr><td colspan="4" style="color:var(--muted)">Nessun cliente trovato.</td></tr>`};
+    $('#csearch').oninput=draw;
+    $$('#ctabs button').forEach(b=>b.onclick=()=>{$$('#ctabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');f=b.dataset.f;draw()});draw()}};
+},
+cliente(id){
+  const c=cl(id);if(!c)return VIEWS.clienti();const doc=ensureClientDoc(id);
+  const ts=S.tasks.filter(t=>t.c===id).sort((a,b)=>a.d.localeCompare(b.d));const ps=S.posts.filter(p=>p.c===id);
+  const ms=S.memory.filter(m=>m.c===id);const pages=S.docs.filter(d=>d.c===id&&d.folder!=='clienti');
+  return {crumbs:`<a href="#/clienti">Clienti</a> / ${esc(c.name)}`,html:`
+  <div class="chero"><div class="em">${c.emoji}</div><div><h1>${esc(c.name)}</h1><div class="row" style="gap:6px">${stato(c.stato)}${pill(c.settore,SETTORI[c.settore]||'gray')}</div></div></div>
+  <div class="facts">
+    <div class="fact"><div class="k">Referente</div><div class="v">${who(c.ref)}</div></div>
+    <div class="fact"><div class="k">Contatto</div><div class="v">${esc(c.contatto)}</div></div>
+    <div class="fact"><div class="k">Piano</div><div class="v">${esc(c.piano)}</div></div>
+  </div>
+  <div class="tabs" id="ptabs"><button class="on" data-t="page">Pagina</button><button data-t="mem">Ricordi · ${ms.length}</button><button data-t="task">Scadenze · ${ts.length}</button><button data-t="post">Contenuti · ${ps.length}</button>${pages.length?`<button data-t="docs">Altre pagine · ${pages.length}</button>`:''}</div>
+  <div id="ptab"></div>`,
+  after(){const T={
+      page:()=>{$('#ptab').innerHTML=`<div class="paper">${editorHTML(doc,false)}</div>`;bindEditor(doc)},
+      mem:()=>{$('#ptab').innerHTML=`<div class="box">${boxH('🧠','g','Cosa sappiamo di questo cliente',`<button class="btn sm" style="margin-left:auto" onclick="addMem('${id}')">＋ Aggiungi</button>`)}${ms.map(m=>memLine(m)).join('')||'<div class="empty">Ancora niente.</div>'}</div>`},
+      task:()=>{$('#ptab').innerHTML=`<div class="box">${boxH('⏰','o','Scadenze')}<div class="list">${ts.map(t=>taskRow(t,false)).join('')||'<div class="empty">Nessuna scadenza.</div>'}</div></div>`},
+      post:()=>{$('#ptab').innerHTML=`<div class="box">${boxH('📝','p','Contenuti')}<div class="list">${ps.map(p=>{const col=COLS.find(x=>x[0]===p.s);return `<div class="li"><div class="t">${esc(p.t)}<small>${p.ch}</small></div>${pill(col[1],col[2])}<span class="date">${fd(p.d)}</span></div>`}).join('')||'<div class="empty">Nessun contenuto.</div>'}</div></div>`},
+      docs:()=>{$('#ptab').innerHTML=`<div class="cards">${pages.map(fileCard).join('')}</div>`},
+    };
+    const show=k=>{closeSlash();T[k]();bindHelp();tabState[id]=k};
+    $$('#ptabs button').forEach(b=>b.onclick=()=>{$$('#ptabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');show(b.dataset.t)});
+    const k=tabState[id]||'page';$$('#ptabs button').forEach(x=>x.classList.toggle('on',x.dataset.t===k));show(k)}};
+},
+doc(id){
+  const doc=docById(id);if(!doc)return VIEWS.file();
+  if(doc.folder==='clienti'&&doc.c){setTimeout(()=>location.replace('#/cliente/'+doc.c));return {crumbs:'',html:''}}
+  return {crumbs:crumbsFor(doc),html:`<div class="paper">${editorHTML(doc)}</div>`,after(){bindEditor(doc);if(typeof pendingType!=='undefined'&&pendingType.has(doc.id)){pendingType.delete(doc.id);animateDoc(doc)}}};
+},
+file(){
+  const groups=[...FOLDERS,['clienti','Clienti','🗂️']];
+  return {crumbs:BRC('file'),html:`
+  ${brainHead('file','files')}
+  <p class="sub2">Si scrivono come in Notion. Le scrivete voi, le scrive Neo.</p>
+  ${groups.map(([k,n,ic])=>{const ds=S.docs.filter(d=>d.folder===k);return ds.length?`<h2>${ic} ${n}${k!=='clienti'&&k!=='osservatorio'?`<button class="btn sm ghost" style="margin-left:auto" onclick="newDoc('${k}')">＋ Nuova pagina</button>`:''}</h2><div class="cards">${ds.map(fileCard).join('')}</div>`:''}).join('')}`};
+},
+scadenze(){
+  const open=S.tasks.filter(t=>!t.done).sort((a,b)=>a.d.localeCompare(b.d));
+  const g=[['In ritardo','🔴','r',open.filter(t=>days(t.d)<0)],['Questa settimana','⏰','o',open.filter(t=>days(t.d)>=0&&days(t.d)<=7)],['Più avanti','📅','b',open.filter(t=>days(t.d)>7)],['Fatte','✓','g',S.tasks.filter(t=>t.done)]];
+  return {crumbs:'Agenda',html:`
+  ${secHead('Agenda',`${open.length} cose da fare.`,AG,'scadenze','scadenze')}
+  <div class="toolbar"><input class="search" style="max-width:none" id="newtask" placeholder="＋ Aggiungi una scadenza e premi Invio" autocomplete="off"></div>
+  ${g.filter(x=>x[3].length).map(([h,ic,c,l])=>`<div class="box">${boxH(ic,c,h,`<span class="more">${l.length}</span>`)}<div class="list">${l.map(t=>taskRow(t)).join('')}</div></div>`).join('')}`,
+  after(){$('#newtask').onkeydown=e=>{if(e.key==='Enter'&&e.target.value.trim()){S.tasks.push({id:Date.now(),t:e.target.value.trim(),c:null,who:S.me,d:'2026-12-07',done:false});save();toast('Scadenza creata per lunedì 7. Nella versione vera Neo capisce data e cliente dalla frase.');render()}}}};
+},
+calendario(){
+  const lead=(new Date(2026,11,1).getDay()+6)%7;const cells=[];
+  for(let i=0;i<lead;i++)cells.push({out:true,n:30-lead+1+i});
+  for(let d=1;d<=31;d++)cells.push({n:d,s:`2026-12-${String(d).padStart(2,'0')}`});
+  while(cells.length%7)cells.push({out:true,n:cells.length-lead-30});
+  const items=s=>[...S.events.filter(e=>e.d===s).map(e=>({t:e.t,k:e.k})),...S.tasks.filter(t=>t.d===s&&!t.done).map(t=>({t:'⏰ '+t.t,k:null}))];
+  const ev=i=>`<span class="ev ${i.k?'c-'+i.k:''}" style="${i.k?'':'background:#fff;border:1px solid var(--line)'}" title="${esc(i.t)}">${esc(i.t)}</span>`;
+  const agenda=cells.filter(c=>!c.out&&items(c.s).length).map(c=>`<div class="li" style="align-items:flex-start"><span class="date" style="min-width:64px;${c.n===1?'color:#fff;background:var(--accent)':''}">${GIORNI[pd(c.s).getDay()]} ${c.n}</span><div class="t">${items(c.s).map(ev).join('')}</div></div>`).join('');
+  return {crumbs:'Agenda',html:`
+  ${secHead('Agenda','Dicembre 2026 · consegne, visite e corsi.',AG,'calendario','calendario')}
+  <div class="legend"><span class="pill c-orange">Consegne</span><span class="pill c-blue">Visite</span><span class="pill c-purple">Corsi</span><span class="pill c-green">Incontri</span></div>
+  <div class="box calbox"><div class="cal">${['lun','mar','mer','gio','ven','sab','dom'].map(x=>`<div class="dh">${x}</div>`).join('')}
+  ${cells.map(c=>c.out?`<div class="d out"><div class="num">${c.n}</div></div>`:`<div class="d ${c.n===1?'today':''}"><div class="num"><span>${c.n}</span></div>${items(c.s).map(ev).join('')}</div>`).join('')}</div>
+  <div class="agenda list">${agenda}</div></div>`};
+},
+piano(){
+  return {crumbs:BRC('piano'),html:`
+  ${brainHead('piano','piano')}<p class="sub2">I contenuti di tutti i clienti. Trascina una scheda per cambiarle stato.</p>
+  <div class="board">${COLS.map(([k,n,col])=>`<div class="col" data-s="${k}"><div class="colh">${pill(n,col)} <span>${S.posts.filter(p=>p.s===k).length}</span></div>
+    ${S.posts.filter(p=>p.s===k).map(p=>`<div class="card" draggable="true" data-id="${p.id}"><b>${esc(p.t)}</b><div class="row"><span style="font-size:12px;color:var(--muted)">${cl(p.c)?.emoji||''} ${esc(cl(p.c)?.name||'—')}</span></div><div class="row" style="margin-top:8px">${pill(p.ch,p.ch==='TikTok'?'red':p.ch==='Facebook'?'blue':'purple')}<span class="date">${fd(p.d)}</span></div>
+      <select data-move="${p.id}" aria-label="Sposta in">${COLS.map(([ck,cn])=>`<option value="${ck}" ${ck===k?'selected':''}>${cn}</option>`).join('')}</select></div>`).join('')}</div>`).join('')}</div>`,
+  after(){const board=$('.board');const sx=boardScroll;board.scrollLeft=sx;
+    const move=(id,s)=>{const p=S.posts.find(x=>x.id==id);boardScroll=board.scrollLeft;if(p&&p.s!==s){p.s=s;save();toast(`«${esc(p.t)}» → ${COLS.find(x=>x[0]===s)[1]}`)}render()};
+    $$('.card').forEach(c=>{c.ondragstart=e=>{e.dataTransfer.setData('text',c.dataset.id);c.classList.add('drag')};c.ondragend=()=>c.classList.remove('drag')});
+    $$('.col').forEach(col=>{col.ondragover=e=>{e.preventDefault();col.classList.add('over')};col.ondragleave=()=>col.classList.remove('over');col.ondrop=e=>{e.preventDefault();move(e.dataTransfer.getData('text'),col.dataset.s)}});
+    $$('[data-move]').forEach(s=>s.onchange=()=>move(s.dataset.move,s.value))}};
+},
+memoria(){
+  const kinds=['Tutte','Decisione','Cosa ha funzionato','Cliente','Processo'];
+  return {crumbs:BRC('memoria'),html:`
+  ${brainHead('memoria','memoria')}<p class="sub2">Quello che l'azienda ha imparato, e perché.</p>
+  <div class="chipsrow" id="mtabs">${kinds.map(k=>`<button class="${k===memKind?'on':''}" data-k="${k}">${k}</button>`).join('')}</div>
+  <div class="box" id="mlist"></div>`,
+  after(){const draw=k=>{memKind=k;$('#mlist').innerHTML=S.memory.filter(m=>k==='Tutte'||m.kind===k).sort((a,b)=>b.d.localeCompare(a.d)).map(m=>memLine(m,true)).join('')||'<div class="empty">Ancora niente qui.</div>';bindHelp()};
+    $$('#mtabs button').forEach(b=>b.onclick=()=>{$$('#mtabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');draw(b.dataset.k)});draw(memKind)}};
+},
+conferma(){
+  const l=S.memory.filter(m=>m.o==='ded');
+  const inDocs=S.docs.flatMap(d=>d.blocks.filter(b=>b.o==='ded').map(b=>({d,b})));
+  return {crumbs:BRC('conferma'),html:`
+  ${brainHead('conferma','conferma')}<p class="sub2">Neo le ha dedotte, nessuno le ha dette. Finché non le confermate restano ipotesi.</p>
+  ${l.length?`<div class="box">${boxH('💭','g','Nei ricordi')}${l.map(m=>memLine(m,true)).join('')}</div>`:''}
+  ${inDocs.length?`<div class="box">${boxH('📄','b','Nelle pagine')}<div class="list">${inDocs.map(({d,b})=>`<a class="li click" href="${d.folder==='clienti'?'#/cliente/'+d.c:'#/doc/'+d.id}"><div class="t">${esc(b.text)}<small>${d.icon} ${esc(d.title)}</small></div><span class="btn sm">Apri →</span></a>`).join('')}</div></div>`:''}
+  ${!l.length&&!inDocs.length?'<div class="callout"><span class="e">✅</span><div>Tutto confermato. Ogni riga ha una persona dietro.</div></div>':''}`};
+},
+registro(){
+  return {crumbs:BRC('registro'),html:`
+  ${brainHead('registro','registro')}<p class="sub2">Dicembre 2026 · una riga per ogni sessione di lavoro con Neo.</p>
+  <div class="box"><div class="list">${S.log.map(r=>`<div class="li" style="align-items:flex-start"><span class="date">${r.d.slice(8,10)}/${r.d.slice(5,7)}</span><div class="t" style="font-weight:400">${esc(r.t)}</div><span class="hide-m av ${r.who}" title="${PEOPLE[r.who].n}">${ini(r.who)}</span></div>`).join('')}</div></div>`};
+},
+};
+let tabState={},memKind='Tutte',boardScroll=0;
+
+/* AZIONI */
+function toggleTask(id){const t=S.tasks.find(x=>x.id===id);t.done=!t.done;save();if(t.done)toast('Fatto ✓');setTimeout(render,200)}
+let pillTaken=false;
+function learned(){if(!pillTaken){pillTaken=true;toast('💊 Pillola rossa presa. Neo: «Ora lo so.» Da adesso vale come un fatto, con il tuo nome sopra.')}else toast('🕶️ Neo: «Ora lo so.» Confermata, con il tuo nome sopra.')}
+function confirmMem(id){const m=S.memory.find(x=>x.id===id);m.o='ok';m.from=`Dedotto da Neo, confermato da ${PEOPLE[S.me].n}`;m.d=TODAY_S;save();learned();render()}
+function editMem(id){const m=S.memory.find(x=>x.id===id);
+  openModal(`<div class="inner" style="padding-top:24px"><h3>Correggi la riga</h3><p>Quello che scrivi diventa tuo: la riga passa da "dedotta da Neo" a "scritta da ${PEOPLE[S.me].n}".</p>
+  <div class="field"><textarea id="memtxt" rows="4">${esc(m.t)}</textarea></div>
+  <div class="mfoot"><button class="btn" onclick="closeModal()">Annulla</button><div class="row"><button class="btn" onclick="dropMem(${id})">Scarta</button><button class="btn primary" onclick="saveMem(${id})">Salva</button></div></div></div>`)}
+function saveMem(id){const m=S.memory.find(x=>x.id===id);m.t=$('#memtxt').value;m.o='ut';m.who=S.me;m.d=TODAY_S;delete m.from;save();closeModal();toast('Corretta: ora è una riga tua.');render()}
+function dropMem(id){S.memory=S.memory.filter(x=>x.id!==id);save();closeModal();toast('Scartata.');render()}
+function addMem(cid){openModal(`<div class="inner" style="padding-top:24px"><h3>Nuovo ricordo</h3>
+  <div class="field"><label>Tipo</label><select id="mk"><option>Decisione</option><option>Cosa ha funzionato</option><option>Cliente</option><option>Processo</option></select></div>
+  <div class="field"><label>Cosa volete ricordare</label><textarea id="mt" rows="3" placeholder="Es. Ciro preferisce le visite il lunedì mattina"></textarea></div>
+  <div class="mfoot"><button class="btn" onclick="closeModal()">Annulla</button><button class="btn primary" id="msave">Salva</button></div></div>`);
+  $('#msave').onclick=()=>{const t=$('#mt').value.trim();if(!t)return;S.memory.push({id:Date.now(),c:cid,kind:$('#mk').value,t,o:'ut',who:S.me,d:TODAY_S});save();closeModal();toast('🕶️ Neo: «Ora lo so.» Aggiunta, con il tuo nome.');render()}}
+function openNewClient(){closeSide();
+  openModal(`<div class="inner" style="padding-top:24px"><h3>Nuovo cliente</h3><p>Diventa una pagina nel vostro Drive. Si può anche dire a Neo, a voce.</p>
+  <div class="field"><label>Nome</label><input id="nn" placeholder="Es. Gelateria Polare" autocomplete="off"></div>
+  <div class="row" style="gap:12px;align-items:flex-start"><div class="field" style="flex:1 1 140px"><label>Settore</label><select id="ns">${Object.keys(SETTORI).map(s=>`<option>${s}</option>`).join('')}</select></div>
+  <div class="field" style="flex:1 1 140px"><label>Stato</label><select id="nst">${Object.entries(STATI).map(([k,v])=>`<option value="${k}" ${k==='nuovo'?'selected':''}>${v[0]}</option>`).join('')}</select></div></div>
+  <div class="row" style="gap:12px;align-items:flex-start"><div class="field" style="flex:1 1 140px"><label>Referente</label><select id="nr"><option value="D" ${S.me==='D'?'selected':''}>Salvatore</option><option value="L" ${S.me==='L'?'selected':''}>Anna</option></select></div>
+  <div class="field" style="flex:1 1 140px"><label>Contatto</label><input id="nc" placeholder="Nome e cognome" autocomplete="off"></div></div>
+  <div class="mfoot"><button class="btn" onclick="closeModal()">Annulla</button><button class="btn primary" id="nsave">Crea cliente</button></div></div>`);
+  $('#nsave').onclick=()=>{const n=$('#nn').value.trim();if(!n){$('#nn').focus();return}
+    let id=n.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||('c'+Date.now());if(cl(id))id+='-'+Date.now();
+    S.clients.push({id,name:n,settore:$('#ns').value,stato:$('#nst').value,ref:$('#nr').value,contatto:$('#nc').value||'—',piano:'Da definire',da:'2026-12',emoji:'✨'});save();
+    closeModal();toast(`Creato. Nella versione vera è il file <code>clienti/${esc(id)}.md</code> nel vostro Drive.`);location.hash='#/cliente/'+id}}
+/* CERCA: a vuoto pochi elementi — 3 clienti, la cosa più urgente, le tue scorciatoie */
+const SC_ALL=[['#/scadenze','⏰','Agenda'],['#/calendario','📅','Calendario'],['#/piano','📝','Piano editoriale'],['#/memoria','💡','Ricordi'],['#/conferma','🕶️','Da controllare'],['#/doc/come-lavoriamo','🧭','Come lavoriamo'],['#/doc/pacchetti','📦','Pacchetti']];
+let SC=[];
+function openSearch(){closeSide();
+  openModal(`<div class="inner srch" style="padding-top:20px"><div class="field" style="margin:0"><input id="sq" placeholder="Cerca clienti, pagine, ricordi…" autocomplete="off"></div><div class="results" id="sres"></div></div>`);
+  const row=(h,ic,t,k,cls='')=>`<a class="li click ${cls}" href="${h}"><span class="sic">${ic}</span><div class="t">${esc(t)}</div>${k?`<span class="pill c-gray">${k}</span>`:''}</a>`;
+  const empty=()=>{
+    const open=S.tasks.filter(t=>!t.done).sort((a,b)=>a.d.localeCompare(b.d));const urg=open[0];
+    const near=c=>{const t=open.find(t=>t.c===c.id);return t?t.d:'9999'};
+    const cls=[...S.clients].filter(c=>c.stato!=='pausa').sort((a,b)=>near(a).localeCompare(near(b))).slice(0,3);
+    const free=SC_ALL.filter(x=>!SC.includes(x[0]));
+    return `<h4 class="sh">Clienti <a href="#/clienti">Tutti →</a></h4>${cls.map(c=>row(`#/cliente/${c.id}`,c.emoji,c.name,'')).join('')}
+    ${urg?`<h4 class="sh">Da fare per primo</h4>${row('#/scadenze',ico('⏰'),urg.t+(urg.c?' · '+cl(urg.c).name:''),rel(urg.d),days(urg.d)<0?'late':'')}`:''}
+    <h4 class="sh">Scorciatoie</h4>
+    <div class="scs">${SC.map(h=>{const x=SC_ALL.find(y=>y[0]===h);return `<a class="sc" href="${x[0]}">${ico(x[1])} ${x[2]}</a>`}).join('')}${free.length?`<button class="sc add" id="scadd" aria-label="Aggiungi una scorciatoia">＋${SC.length?'':' Aggiungi una scorciatoia'}</button>`:''}</div>
+    <div class="scpick" id="scpick" hidden>${free.map(x=>`<button class="sc" data-h="${x[0]}">${ico(x[1])} ${x[2]}</button>`).join('')}</div>`};
+  const draw=()=>{const q=$('#sq').value.toLowerCase().trim();
+    if(!q){$('#sres').innerHTML=empty();
+      const ad=$('#scadd');if(ad)ad.onclick=()=>{const pk=$('#scpick');pk.hidden=!pk.hidden};
+      $$('#scpick [data-h]').forEach(b=>b.onclick=()=>{SC.push(b.dataset.h);toast('Scorciatoia aggiunta.');draw()});return}
+    const r=[];
+    S.clients.forEach(c=>{if(c.name.toLowerCase().includes(q))r.push([`#/cliente/${c.id}`,c.emoji,c.name,'Cliente'])});
+    S.tasks.forEach(t=>{if(!t.done&&t.t.toLowerCase().includes(q))r.push(['#/scadenze',ico('⏰'),t.t,'Da fare'])});
+    S.docs.filter(d=>d.folder!=='clienti').forEach(d=>{if((d.title||'').toLowerCase().includes(q)||d.blocks.some(b=>b.text.toLowerCase().includes(q)))r.push([`#/doc/${d.id}`,d.icon,d.title||'Senza titolo','Pagina'])});
+    S.memory.forEach(m=>{if(m.t.toLowerCase().includes(q))r.push([m.c?`#/cliente/${m.c}`:'#/memoria','💭',m.t,'Ricordo'])});
+    $('#sres').innerHTML=r.slice(0,10).map(x=>row(...x)).join('')||'<p class="sub" style="padding:8px">Niente trovato.</p>'};
+  $('#sq').oninput=draw;draw();setTimeout(()=>$('#sq').focus({preventScroll:true}),60)}
+
+/* TOUR */
+const TOUR=[
+ {e:'orbit',h:'Benvenuti nel satellite di Zen Color',p:'<span class="pill c-yellow">Demo preparata da ReThink per Zen Color: clienti, persone e numeri sono inventati.</span><br><br><b>Orbita</b> è la piattaforma; ogni azienda ha il suo <b>satellite</b>. Dentro ci sono clienti, scadenze e contenuti, più il <b>Brain</b>, la memoria dell\'azienda</b>: cosa avete deciso e cosa ha funzionato, carrozzeria per carrozzeria.'},
+ {e:'neo',h:'Voi raccontate, Neo scrive',p:'Neo è l\'assistente, quello con gli occhiali da sole. Ditegli com\'è andata una call. Lui scrive gli appunti, crea le scadenze e annota le decisioni. Quello che <b>deduce</b> da solo resta arancione finché non lo confermate voi.'},
+ {e:'▶',h:'Proviamo insieme · 2 minuti',p:'Vi diciamo dove toccare, voi toccate. Se preferite solo guardare, scegliete la <b>modalità auto</b>.<br><br><span class="pill c-yellow">Dati finti: ricaricando la pagina si riparte da zero.</span>'},
+];
+const NEO='<svg class="neo" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.2 9.2h19.6" stroke="#1d1b18" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M3 9.2h7.6v2.1a3.3 3.3 0 0 1-3.3 3.3H6.3A3.3 3.3 0 0 1 3 11.3z" fill="#1d1b18"/><path d="M13.4 9.2H21v2.1a3.3 3.3 0 0 1-3.3 3.3h-1A3.3 3.3 0 0 1 13.4 11.3z" fill="#1d1b18"/><path d="M4.6 10.4l1.6 0M15 10.4l1.6 0" stroke="#fff" stroke-width=".9" stroke-linecap="round" opacity=".7"/></svg>';
+const ROCKET='<span class="rocket"><span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2c3 2.5 4 6 4 10v4H8v-4c0-4 1-7.5 4-10z"/><path d="M8 13l-3 4h3M16 13l3 4h-3M10 20h4"/></svg></span></span>';
+const ORBIT=`<video src="../assets/rethink-animato.mp4" poster="../assets/rethink-logo-trasparente.png" autoplay muted loop playsinline style="height:112px;display:block" aria-label="Logo ReThink animato"></video>`;
+function openTour(i){closeSide();const s=TOUR[i];const last=i===TOUR.length-1;const html=`<div class="hero" style="${s.e==='orbit'?'background:#fff;height:130px':''}">${s.e==='orbit'?ORBIT:s.e==='neo'?`<div class="cav" style="width:84px;height:84px;border-radius:24px">${NEO}</div>`:`<div style="font-size:52px">${s.e}</div>`}</div>
+  <div class="inner"><div class="tourbody"><h3>${s.h}</h3><p>${s.p}</p></div>
+  <div class="steps">${TOUR.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div>
+  <div class="mfoot"><button class="btn ghost" onclick="closeTour()">Salta</button><div class="row">${i?`<button class="btn" onclick="openTour(${i-1})">Indietro</button>`:''}
+  <button class="btn primary" onclick="${last?'guideStart()':`openTour(${i+1})`}">${last?'▶ Avvia la demo':'Continua'}</button></div></div></div>`;
+  if($('#scrim').classList.contains('on')&&$('#scrim').dataset.tour){$('#modal').innerHTML=html}else openModal(html,true)}
+function closeTour(){closeModal()}
+
+/* MODALI, POPOVER */
+function openModal(html,tour){const m=$('#modal');m.innerHTML=html;$('#scrim').classList.add('on');$('#scrim').dataset.tour=tour?'1':'';document.documentElement.style.overflow='hidden';bindHelp()}
+function closeModal(){$('#scrim').classList.remove('on');document.documentElement.style.overflow=''}
+$('#scrim').onclick=e=>{if(e.target.id==='scrim'){$('#scrim').dataset.tour?closeTour():closeModal()}};
+$('#modal').addEventListener('click',e=>{if(e.target.closest('a.li'))closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!slash.open){closeModal();hidePops();closeSide()}});
+function bindHelp(){$$('.help').forEach(b=>b.onclick=e=>{e.stopPropagation();showPop(b)})}
+function showPop(b){const [t,txt]=HELP[b.dataset.help]||['',''];const p=$('#pop');p.innerHTML=`<b>${t}</b>${txt}`;p.style.display='block';place(p,b.getBoundingClientRect())}
+function hidePops(){$('#pop').style.display='none';if(!slash.open)$('#menuPop').style.display='none'}
+document.addEventListener('click',e=>{if(!e.target.closest('.pop'))hidePops()});
+addEventListener('scroll',()=>{$('#pop').style.display='none';if(slash.open&&slash.anchor)place($('#menuPop'),slash.anchor.getBoundingClientRect());else $('#menuPop').style.display='none'},{passive:true});
+addEventListener('resize',()=>{hidePops();if(innerWidth>900)closeSide()});
+
+/* ROUTER: animazione e scroll in cima solo quando cambia pagina;
+   quando cambia un dato si ridisegna sul posto, senza saltare. */
+function curKey(){const [,r='orbita',arg]=(location.hash||'#/orbita').split('/');return r==='cliente'?'cliente:'+arg:r==='doc'?'doc:'+arg:r}
+let lastHash=null;
+function render(force){
+  let [,r='orbita',arg]=(location.hash||'#/orbita').split('/');if(r==='cost'||r==='bacheca'){ossKind='bacheca';location.replace('#/oss');return}
+  applyMods();if(!MOD.sat&&!['oss','orbita'].includes(r)){location.replace('#/oss');return}
+  const v=r==='cliente'?VIEWS.cliente(arg):r==='doc'?VIEWS.doc(arg):r==='oss'?(arg&&ossById(arg)?ossArticle(ossById(arg)):ossFeed()):r==='bacheca'?costFeed():r==='orbita'?orbitaPanel():(VIEWS[r]||VIEWS.home)();
+  document.body.classList.toggle('outside',['oss','orbita'].includes(r));document.body.classList.toggle('panel',r==='orbita');outsideNav(r);
+  if(!v.html)return;
+  const changed=force===true||lastHash!==location.hash;const y=scrollY;
+  closeSlash();hidePops();
+  $('#crumbs').innerHTML=`${v.crumbs}`;
+  $('#view').innerHTML=`<div class="page ${changed?'enter':''}">${v.html}</div>`;
+  drawNav(curKey());
+  if(v.after)v.after();
+  bindHelp();
+  if(changed)fakeLoad(r);
+  scrollTo(0,changed?0:y);
+  lastHash=location.hash;
+}
+addEventListener('hashchange',()=>{closeSide();closeModal();render()});
+{const o=document.querySelector('.orbbtn svg');if(o&&o.pauseAnimations){o.pauseAnimations();new MutationObserver(()=>{document.querySelector('.writing')?o.unpauseAnimations():o.pauseAnimations()}).observe(document.body,{childList:true,subtree:true})}}
+render(true);
+setTimeout(()=>{$('#splash').classList.add('off');if(!(typeof guide!=='undefined'&&guide.on))openTour(0)},1100);
+</script>
+<script src="chat.js?v=22"></script>
+</body>
+</html>

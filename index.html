@@ -794,13 +794,30 @@ body.nosat #dock a[data-r=home],body.nosat #dock a[data-r=brain]{display:none}
 .lgo small{display:block;color:var(--muted);font-weight:400;font-size:12.5px;margin-top:2px}
 @media (max-width:420px){.dock,body.outside .dock{padding-left:2px;padding-right:2px}.dock .lb{font-size:10px;letter-spacing:-.02em}.dock a.on .lb{font-weight:600}}
 .dock>a,.dock>button{flex:1 1 0!important;min-width:0;padding:0;box-sizing:border-box}
+
+/* v22 — Cerca: niente scorrimento di lato, righe dentro la finestra */
+.modal{overflow-x:hidden}
+.results{overflow-x:hidden;overflow-y:auto;max-height:none}
+.srch .li.click{margin:0;padding:10px 8px;min-height:50px;border-radius:12px;gap:12px}
+.srch .li .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+.srch .li.late .pill{background:#ffe4e4;color:#b3261e}
+.srch .sic{width:28px;display:grid;place-items:center;flex:none}
+.sh{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 4px;font-size:13px;font-weight:600;color:var(--muted)}
+.sh a{font-weight:600;color:var(--text);text-decoration:none}
+.scs,.scpick{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.scpick[hidden]{display:none}
+.scpick{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.sc{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:20px;padding:7px 14px;font:inherit;font-size:14px;font-weight:500;color:#111;text-decoration:none}
+.sc svg{width:16px;height:16px}
+.sc:hover{border-color:#111}
+.sc.add{border-style:dashed;color:var(--muted)}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="chat.css?v=21">
+<link rel="stylesheet" href="chat.css?v=22">
 <script>
 /* aggiornamento automatico: se è uscita una versione nuova, il browser la carica invece di usare quella in memoria */
-const APP_V='21';
+const APP_V='22';
 fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();const u=new URL(location.href);
   if(v&&v!==APP_V&&u.searchParams.get('v')!==v){u.searchParams.set('v',v);location.replace(u.toString())}}).catch(()=>{});
 </script>
@@ -1706,13 +1723,32 @@ function openNewClient(){closeSide();
     let id=n.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||('c'+Date.now());if(cl(id))id+='-'+Date.now();
     S.clients.push({id,name:n,settore:$('#ns').value,stato:$('#nst').value,ref:$('#nr').value,contatto:$('#nc').value||'—',piano:'Da definire',da:'2026-12',emoji:'✨'});save();
     closeModal();toast(`Creato. Nella versione vera è il file <code>clienti/${esc(id)}.md</code> nel vostro Drive.`);location.hash='#/cliente/'+id}}
+/* CERCA: a vuoto pochi elementi — 3 clienti, la cosa più urgente, le tue scorciatoie */
+const SC_ALL=[['#/scadenze','⏰','Agenda'],['#/calendario','📅','Calendario'],['#/piano','📝','Piano editoriale'],['#/memoria','💡','Ricordi'],['#/conferma','🕶️','Da controllare'],['#/doc/come-lavoriamo','🧭','Come lavoriamo'],['#/doc/pacchetti','📦','Pacchetti']];
+let SC=[];
 function openSearch(){closeSide();
-  openModal(`<div class="inner" style="padding-top:20px"><div class="field" style="margin:0"><input id="sq" placeholder="Cerca clienti, pagine, ricordi…" autocomplete="off"></div><div class="results" id="sres"></div></div>`);
-  const draw=()=>{const q=$('#sq').value.toLowerCase().trim();const r=[];
-    S.clients.forEach(c=>{if(!q||c.name.toLowerCase().includes(q))r.push([`#/cliente/${c.id}`,c.emoji,c.name,'Cliente'])});
-    S.docs.filter(d=>d.folder!=='clienti').forEach(d=>{if(!q||d.title.toLowerCase().includes(q)||d.blocks.some(b=>b.text.toLowerCase().includes(q)))r.push([`#/doc/${d.id}`,d.icon,d.title||'Senza titolo','Pagina'])});
-    if(q)S.memory.forEach(m=>{if(m.t.toLowerCase().includes(q))r.push([m.c?`#/cliente/${m.c}`:'#/memoria','💭',m.t,'Ricordo'])});
-    $('#sres').innerHTML=r.slice(0,12).map(([h,ic,t,k])=>`<a class="li click" href="${h}"><span>${ic}</span><div class="t" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(t)}</div><span class="pill c-gray">${k}</span></a>`).join('')||'<p class="sub" style="padding:8px">Niente trovato.</p>'};
+  openModal(`<div class="inner srch" style="padding-top:20px"><div class="field" style="margin:0"><input id="sq" placeholder="Cerca clienti, pagine, ricordi…" autocomplete="off"></div><div class="results" id="sres"></div></div>`);
+  const row=(h,ic,t,k,cls='')=>`<a class="li click ${cls}" href="${h}"><span class="sic">${ic}</span><div class="t">${esc(t)}</div>${k?`<span class="pill c-gray">${k}</span>`:''}</a>`;
+  const empty=()=>{
+    const open=S.tasks.filter(t=>!t.done).sort((a,b)=>a.d.localeCompare(b.d));const urg=open[0];
+    const near=c=>{const t=open.find(t=>t.c===c.id);return t?t.d:'9999'};
+    const cls=[...S.clients].filter(c=>c.stato!=='pausa').sort((a,b)=>near(a).localeCompare(near(b))).slice(0,3);
+    const free=SC_ALL.filter(x=>!SC.includes(x[0]));
+    return `<h4 class="sh">Clienti <a href="#/clienti">Tutti →</a></h4>${cls.map(c=>row(`#/cliente/${c.id}`,c.emoji,c.name,'')).join('')}
+    ${urg?`<h4 class="sh">Da fare per primo</h4>${row('#/scadenze',ico('⏰'),urg.t+(urg.c?' · '+cl(urg.c).name:''),rel(urg.d),days(urg.d)<0?'late':'')}`:''}
+    <h4 class="sh">Scorciatoie</h4>
+    <div class="scs">${SC.map(h=>{const x=SC_ALL.find(y=>y[0]===h);return `<a class="sc" href="${x[0]}">${ico(x[1])} ${x[2]}</a>`}).join('')}${free.length?`<button class="sc add" id="scadd" aria-label="Aggiungi una scorciatoia">＋${SC.length?'':' Aggiungi una scorciatoia'}</button>`:''}</div>
+    <div class="scpick" id="scpick" hidden>${free.map(x=>`<button class="sc" data-h="${x[0]}">${ico(x[1])} ${x[2]}</button>`).join('')}</div>`};
+  const draw=()=>{const q=$('#sq').value.toLowerCase().trim();
+    if(!q){$('#sres').innerHTML=empty();
+      const ad=$('#scadd');if(ad)ad.onclick=()=>{const pk=$('#scpick');pk.hidden=!pk.hidden};
+      $$('#scpick [data-h]').forEach(b=>b.onclick=()=>{SC.push(b.dataset.h);toast('Scorciatoia aggiunta.');draw()});return}
+    const r=[];
+    S.clients.forEach(c=>{if(c.name.toLowerCase().includes(q))r.push([`#/cliente/${c.id}`,c.emoji,c.name,'Cliente'])});
+    S.tasks.forEach(t=>{if(!t.done&&t.t.toLowerCase().includes(q))r.push(['#/scadenze',ico('⏰'),t.t,'Da fare'])});
+    S.docs.filter(d=>d.folder!=='clienti').forEach(d=>{if((d.title||'').toLowerCase().includes(q)||d.blocks.some(b=>b.text.toLowerCase().includes(q)))r.push([`#/doc/${d.id}`,d.icon,d.title||'Senza titolo','Pagina'])});
+    S.memory.forEach(m=>{if(m.t.toLowerCase().includes(q))r.push([m.c?`#/cliente/${m.c}`:'#/memoria','💭',m.t,'Ricordo'])});
+    $('#sres').innerHTML=r.slice(0,10).map(x=>row(...x)).join('')||'<p class="sub" style="padding:8px">Niente trovato.</p>'};
   $('#sq').oninput=draw;draw();setTimeout(()=>$('#sq').focus({preventScroll:true}),60)}
 
 /* TOUR */
@@ -1771,6 +1807,6 @@ addEventListener('hashchange',()=>{closeSide();closeModal();render()});
 render(true);
 setTimeout(()=>{$('#splash').classList.add('off');if(!(typeof guide!=='undefined'&&guide.on))openTour(0)},1100);
 </script>
-<script src="chat.js?v=21"></script>
+<script src="chat.js?v=22"></script>
 </body>
 </html>

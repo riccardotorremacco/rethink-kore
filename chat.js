@@ -182,7 +182,7 @@ const inBrain=()=>BRAIN.includes((location.hash||'').split('/')[1]);
 const brainTarget=k=>()=>inBrain()?$(`#subnav [data-r="${k}"]`):navTarget('brain');
 const brainText=(name)=>()=>inBrain()?`Ora toccate «${name}», qui in alto.`:`Toccate «Brain» nel menu in basso.`;
 const GUIDE=[
- {go:'#/home',target:'#fab',h:'Chiamate Neo',p:'Toccate Neo, quello con gli occhiali, in basso a destra. È sempre lì, in ogni pagina, se il modulo è acceso.',
+ {go:'#/home',target:'#fab',h:'Chiamate Neo',p:'Toccate Neo, quello con gli occhiali, al centro del menu in basso. È sempre lì, in ogni pagina, se il modulo è acceso.',
   done:chatIsOpen,auto:()=>chatOpen()},
  {target:'#csend',before:async()=>{if(!chatIsOpen())chatOpen();await sleep(250);const ta=$('#cin');for(let i=0;i<=TOURMSG.length;i+=5){ta.value=TOURMSG.slice(0,i);autosize();await sleep(8)}ta.value=TOURMSG;autosize()},
   h:'Mandate il racconto della call',p:'Abbiamo scritto noi quello che Domenico direbbe dopo aver sentito Mario del Forno Bellucci. Toccate la freccia per inviarlo.',

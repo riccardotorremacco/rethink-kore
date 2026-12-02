@@ -760,13 +760,47 @@ body.nosat #dock{width:min(320px,calc(100% - 24px))}
 .pmod.soon{opacity:.7}
 .neopm{border-left:3px solid var(--neo-ink,#111)}
 .neopm li{margin:4px 0}
+
+/* v21 — dock come Instagram: una barra attaccata al fondo, parte della pagina, sempre presente */
+.dock,body.outside .dock{left:0!important;right:0;bottom:0!important;transform:none!important;width:auto!important;max-width:none;border-radius:0;padding:4px max(8px,calc((100% - 640px)/2)) calc(4px + env(safe-area-inset-bottom));gap:0;align-items:stretch;background:#fff!important;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none!important;border-top:1px solid var(--line);z-index:34}
+body.panel #dock{display:flex}
+.dock a,.dock button{min-height:54px!important;border-radius:12px;background:none!important;color:#8a8a8a;gap:3px}
+.dock a.on,.dock button.on{color:#111!important}
+.dock a.on .di svg{stroke-width:2.4}
+.dock a.on .lb{font-weight:700}
+.dock .lb{max-height:none!important;opacity:1!important;font-size:10.5px;white-space:nowrap;overflow:visible!important;letter-spacing:-.01em}
+.dock a.on .di,body.outside .dock a.on .di{color:#111!important}
+.dock.mini a,.dock.mini button{min-height:54px}
+.dneo .dav,.dock.mini .dneo .dav{width:30px;height:30px;margin:0!important;border-radius:9px;box-shadow:none!important}
+.dneo .dav .neo,.dock.mini .dneo .dav .neo{width:22px;height:22px}
+.dneo{color:#8a8a8a!important}.dneo .lb{color:inherit}
+.dnew{display:none!important}
+body.no-neo .dneo{display:none!important}
+body.no-neo .dnew{display:flex!important}
+.ddot{position:absolute;top:0;right:-4px;width:9px;height:9px;border-radius:50%;background:#ff3040;border:2px solid #fff;box-sizing:content-box;display:none}
+.ddot.on{display:block}
+.dock .dcount{background:#ff3040}
+.page{padding-bottom:110px}
+body.nosat .dneo,body.nosat .dnew{display:none!important}
+body.nosat #dock{width:auto!important}
+body.nosat #dock a[data-r=home],body.nosat #dock a[data-r=brain]{display:none}
+@media (min-width:1180px){body.chat-open .dock{right:390px;display:flex}}
+/* il pannello è anche lanciatore */
+.lsearch{display:flex;align-items:center;gap:10px;width:100%;border:1px solid var(--line);border-radius:14px;padding:13px 16px;background:#fff;color:var(--muted);font:inherit;font-size:15.5px;text-align:left;margin:4px 0 14px}
+.lsearch:hover{border-color:#111}
+.lgo{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.lgo a,.lgo button{display:flex;flex-direction:column;align-items:flex-start;gap:10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;color:#111;text-decoration:none;font:inherit;font-size:14.5px;font-weight:600;text-align:left;width:100%}
+.lgo a:hover,.lgo button:hover{border-color:#111}
+.lgo small{display:block;color:var(--muted);font-weight:400;font-size:12.5px;margin-top:2px}
+@media (max-width:420px){.dock,body.outside .dock{padding-left:2px;padding-right:2px}.dock .lb{font-size:10px;letter-spacing:-.02em}.dock a.on .lb{font-weight:600}}
+.dock>a,.dock>button{flex:1 1 0!important;min-width:0;padding:0;box-sizing:border-box}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="chat.css?v=20">
+<link rel="stylesheet" href="chat.css?v=21">
 <script>
 /* aggiornamento automatico: se è uscita una versione nuova, il browser la carica invece di usare quella in memoria */
-const APP_V='20';
+const APP_V='21';
 fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();const u=new URL(location.href);
   if(v&&v!==APP_V&&u.searchParams.get('v')!==v){u.searchParams.set('v',v);location.replace(u.toString())}}).catch(()=>{});
 </script>
@@ -792,15 +826,15 @@ fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').
 <div class="pop menu-pop" id="menuPop"></div>
 <div class="scrim" id="scrim"><div class="modal" id="modal"></div></div>
 <div class="toast" id="toast"></div>
-<nav class="dock" id="dock" aria-label="Sezioni">
+<nav class="dock" id="dock" aria-label="Orbita">
   <a href="#/home" data-r="home"><span class="di"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span><span class="lb">Home</span></a>
-  <a href="#/clienti" data-r="clienti"><span class="di"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M15.5 4.8a3.3 3.3 0 0 1 0 6.4M17.5 14.7c2 .7 3.4 2.4 4 5.3"/></svg></span><span class="lb">Clienti</span></a>
-  <a href="#/scadenze" data-r="agenda"><span class="di"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span class="lb">Agenda</span></a>
+  <a href="#/orbita" data-r="cerca"><span class="di"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><span class="lb">Cerca</span></a>
+  <button class="dneo" id="fab" aria-label="Parla con Neo"><span class="dav"><svg class="neo" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.2 9.2h19.6" stroke="#1d1b18" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M3 9.2h7.6v2.1a3.3 3.3 0 0 1-3.3 3.3H6.3A3.3 3.3 0 0 1 3 11.3z" fill="#1d1b18"/><path d="M13.4 9.2H21v2.1a3.3 3.3 0 0 1-3.3 3.3h-1A3.3 3.3 0 0 1 13.4 11.3z" fill="#1d1b18"/><path d="M4.6 10.4l1.6 0M15 10.4l1.6 0" stroke="#fff" stroke-width=".9" stroke-linecap="round" opacity=".7"/></svg></span><span class="lb">Neo</span></button>
+  <button class="dnew" id="dnew" aria-label="Nuovo"><span class="di"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M12 8v8M8 12h8"/></svg></span><span class="lb">Nuovo</span></button>
   <a href="#/file" data-r="brain"><span class="di"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="7" r="2.3"/><circle cx="18" cy="6" r="2.3"/><circle cx="12" cy="13" r="2.5"/><circle cx="6.5" cy="19" r="2"/><circle cx="18" cy="18.5" r="2"/><path d="M7.8 8.5l2.4 2.8M16.3 7.5l-2.8 3.6M10.4 14.9l-2.6 2.6M13.9 14.8l2.6 2.4"/></svg><span class="dcount" id="dcount"></span></span><span class="lb">Brain</span></a>
-  <a href="#/oss" data-r="oss"><span class="di"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 15.2 16.6 8.8l1.9 3.8-13.1 6.4z"/><path d="m16.6 8.8 3-1.5 1.9 3.8-3 1.5"/><path d="m10.5 15.6-3 5.4M11.6 15.1l3.1 5.9"/></svg></span><span class="lb">Osservatorio</span></a>
+  <a href="#/oss" data-r="oss"><span class="di"><i class="ddot" id="ossdot"></i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 15.2 16.6 8.8l1.9 3.8-13.1 6.4z"/><path d="m16.6 8.8 3-1.5 1.9 3.8-3 1.5"/><path d="m10.5 15.6-3 5.4M11.6 15.1l3.1 5.9"/></svg></span><span class="lb">Osservatorio</span></a>
   <button class="dlock" id="dlock" aria-label="Il tuo satellite, su invito"><span class="di"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></span><span class="lb">Il tuo satellite</span></button>
 </nav>
-<button class="fabneo" id="fab" aria-label="Parla con Neo"><svg class="neo" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.2 9.2h19.6" stroke="#1d1b18" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M3 9.2h7.6v2.1a3.3 3.3 0 0 1-3.3 3.3H6.3A3.3 3.3 0 0 1 3 11.3z" fill="#1d1b18"/><path d="M13.4 9.2H21v2.1a3.3 3.3 0 0 1-3.3 3.3h-1A3.3 3.3 0 0 1 13.4 11.3z" fill="#1d1b18"/><path d="M4.6 10.4l1.6 0M15 10.4l1.6 0" stroke="#fff" stroke-width=".9" stroke-linecap="round" opacity=".7"/></svg><span>Neo</span></button>
 <div class="splash" id="splash"><video src="assets/rethink-animato.mp4" poster="assets/rethink-logo-trasparente.png" autoplay muted loop playsinline aria-label="Logo ReThink"></video><p>Entro in Orbita…</p></div>
 
 <aside class="chat" id="chat" aria-label="Chat con Neo">
@@ -949,7 +983,7 @@ const HELP={
  calendario:['Calendario','Shooting, call e appuntamenti del mese. Sul telefono diventa un elenco giorno per giorno.'],
  piano:['Piano editoriale','I contenuti di tutti i clienti, divisi per stato. Trascina una scheda per cambiarle stato; sul telefono usa il menù sotto la scheda.'],
  oss:['Osservatorio','Il posto fuori dal satellite, un feed solo. Le notizie di ReThink, scelte e spiegate per il vostro lavoro, e la Bacheca: imprenditori e commercianti che si scambiano idee, opinioni, notizie e contatti. Filtrate con Tutto · Notizie · Bacheca. Una notizia utile la portate nel Brain con un tocco.'],
- orbita:['Orbita','Il pannello d\'ingresso: i vostri satelliti, l\'Osservatorio, i moduli da accendere (Neo è uno di questi) e gli strumenti. Ci tornate sempre toccando l\'orbita in alto a sinistra.'],
+ orbita:['Cerca','Il punto di partenza di Orbita: cerca in tutto, vai a Clienti, Agenda, Piano e Ricordi, entra nei satelliti, accendi i moduli (Neo è uno di questi). Ci arrivi da «Cerca» nel menu in basso o dall\'orbita in alto a sinistra.'],
  cost:['Bacheca','La community di Orbita, dentro l\'Osservatorio: imprenditori e commercianti che si scambiano idee, opinioni, notizie e contatti. Esce dal satellite solo quello che scrivete qui. Neo vi segnala i post che toccano il vostro lavoro.'],
  memoria:['Ricordi','Decisioni, cosa ha funzionato, com\'è ogni cliente. Molte righe sono estratte dalle pagine: cliccando la fonte risali a dove sono nate.'],
  conferma:['Da controllare','Righe che Neo ha dedotto ma che nessuno ha detto. Restano arancioni finché una persona non le conferma o le corregge.'],
@@ -958,7 +992,7 @@ const HELP={
  files:['Pagine','Le pagine dell\'agenzia: come lavorate, riunioni, clienti. Si scrivono come in Notion, e le scrive anche Neo. Ogni scheda mostra l\'estratto: cosa c\'è dentro in tre righe.'],
  editor:['Scrivere in una pagina','Clicca e scrivi. Invio = riga nuova. Scrivi / per scegliere il tipo di blocco, oppure inizia la riga con "# " (titolo), "- " (elenco), "[] " (da fare), "> " (riquadro). Le righe arancioni le ha scritte Neo: ✓ per confermarle, oppure correggile e diventano tue.'],
  extract:['Estratto','Il riassunto della pagina in poche righe, scritto da Neo. Quando la pagina cambia, l\'estratto si segna come vecchio e "Aggiorna" lo riscrive.'],
- claude:['Neo','Neo è un modulo: se è acceso, lo trovate in basso a destra in ogni pagina. Si spegne dal pannello d\'ingresso, e il satellite funziona lo stesso. raccontate, chiedete, fate riassumere. Neo scrive sulle stesse pagine che vedete, e quello che deduce resta da confermare. Nel prototipo le risposte sono simulate.'],
+ claude:['Neo','Neo è un modulo: se è acceso, sta al centro del menu in basso, in ogni pagina. Si spegne da Cerca, in Moduli: al suo posto compare «Nuovo», e il satellite funziona lo stesso. raccontate, chiedete, fate riassumere. Neo scrive sulle stesse pagine che vedete, e quello che deduce resta da confermare. Nel prototipo le risposte sono simulate.'],
  nuovo:['Nuovo cliente','Crea la pagina del cliente. Si può fare anche a voce con Neo: «abbiamo un nuovo cliente, la Cantina Vigna Alta, referente Fabio».'],
 };
 const help=k=>`<button class="help" data-help="${k}" aria-label="Aiuto">?</button>`;
@@ -995,9 +1029,9 @@ function ensureClientDoc(id){let d=clientDoc(id);if(!d){const c=cl(id);d={id:'pa
 /* DOCK IN BASSO, BARRA IN ALTO */
 let openFolders={};
 const BRAIN=['file','piano','memoria','conferma','registro'];
-const secOf=r=>r==='home'?'home':(r==='clienti'||r.startsWith('cliente:'))?'clienti':(r==='scadenze'||r==='calendario')?'agenda':(BRAIN.includes(r)||r.startsWith('doc:'))?'brain':(r==='oss'||r==='bacheca')?'oss':'';
+const secOf=r=>r==='home'?'home':(r==='orbita'||r==='clienti'||r.startsWith('cliente:')||r==='scadenze'||r==='calendario')?'cerca':(BRAIN.includes(r)||r.startsWith('doc:'))?'brain':(r==='oss'||r==='bacheca')?'oss':'';
 function drawNav(r){
-  const sec=secOf(r);$$('#dock [data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===sec));
+  const sec=secOf(r);$$('#dock [data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===sec));const od=$('#ossdot');if(od)od.classList.toggle('on',MOD.sat&&MOD.neo&&costHint&&sec!=='oss');
   const n=pendingN();const c=$('#dcount');c.textContent=n||'';c.style.display=n?'':'none';
   $('#meBtn').innerHTML=`<span class="av ${S.me}">${ini(S.me)}</span>`;$('#meBtn').title=`Stai usando la piattaforma come ${PEOPLE[S.me].n}. Tocca per cambiare persona.`;
 }
@@ -1388,9 +1422,15 @@ function satLock(what){openModal(`<div class="inner" style="padding-top:24px"><h
   <p>Si entra <b>su invito</b>: te lo apre chi lo usa già, oppure ReThink. Intanto l'Osservatorio è tuo, gratis.</p>
   <div class="row" style="justify-content:flex-end;gap:8px;margin-top:16px"><button class="btn" onclick="closeModal()">Resto nell'Osservatorio</button><button class="btn primary" onclick="closeModal();toast('Richiesta mandata. Nel prototipo non parte niente.')">Chiedi un invito</button></div></div>`)}
 $('#dlock').onclick=()=>satLock('Il lavoro');
+function openNew(){openModal(`<div class="inner" style="padding-top:24px"><h3>Cosa vuoi creare?</h3><div class="lgo" style="margin-top:14px">
+  <button onclick="closeModal();newDoc('riunioni')"><span class="bi c">${IC['📄']}</span>Pagina<small>Appunti, call, idee</small></button>
+  <button onclick="closeModal();location.hash='#/scadenze';setTimeout(()=>{const i=$('#newtask');if(i)i.focus()},700)"><span class="bi o">${IC['⏰']}</span>Scadenza<small>Una cosa da fare con una data</small></button>
+  <button onclick="closeModal();openNewClient()"><span class="bi b">${SV('<circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.8-3.6 3.4-5.5 6.5-5.5 1.6 0 3 .5 4.2 1.4M18 14v6M15 17h6"/>')}</span>Cliente<small>La sua pagina, con referente e piano</small></button>
+  </div><div class="row" style="justify-content:flex-end;margin-top:16px"><button class="btn" onclick="closeModal()">Chiudi</button></div></div>`)}
+$('#dnew').onclick=openNew;
 function setMod(k,v){MOD[k]=v;applyMods();if(k==='neo'&&!v&&typeof chatClose==='function')chatClose();
   if(k==='sat'){location.hash=v?'#/home':'#/oss';toast(v?'Sei tornato nel satellite di Kore.':'Ora vedi Orbita come chi non ha ancora un satellite.')}
-  else{toast(v?'🕶️ Neo è acceso: lo trovi in basso a destra.':'Neo è spento. Il satellite funziona lo stesso: scrivete voi, oppure col vostro Claude.');render()}}
+  else{toast(v?'🕶️ Neo è acceso: lo trovi al centro del menu in basso.':'Neo è spento. Al suo posto c\'è «Nuovo»: scrivete voi, oppure col vostro Claude.');render()}}
 /* NEO DA PM: cosa è in ritardo, chi ha cosa, cosa è rimasto aperto */
 function neoPM(open,week){const late=open.filter(t=>days(t.d)<0);const per=Object.keys(PEOPLE).filter(k=>k!=='C').map(k=>`${PEOPLE[k].n} ${week.filter(t=>t.who===k).length}`).join(' · ');
   return `<div class="box neopm">${boxH('🕶️','c','Neo, da PM','<button class="more" onclick="quick(\'Fammi il punto della settimana\')" style="background:none;border:0;font:inherit;cursor:pointer">Fammi il punto →</button>')}
@@ -1406,6 +1446,14 @@ function orbitaPanel(){
   const TI={demo:SV('<path d="M8 4c1.5 0 2.5 2.5 2.5 6M15 3.5c1.5 0 2 3 1.5 7"/><circle cx="12" cy="15.5" r="5"/>'),intro:IC['📄'],settings:SV('<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>'),reset:SV('<path d="M4 4v6h6"/><path d="M4.5 10A8 8 0 1 1 6 17"/>')};TI.nosat=TI.sat=ICON_TELE.replace(/width="30" height="30"/,'width="18" height="18"');
   return {crumbs:'',html:`<div class="pwrap">
   <div class="phero2"><div><h1>Ciao ${PEOPLE[S.me].n}.</h1>${MOD.sat?`<p class="lead2">Hai <b>un satellite</b> e <b>${n} righe</b> che Neo aspetta tu controlli.</p>`:`<p class="lead2">Sei nell'<b>Osservatorio</b>: notizie scelte per le imprese e la Bacheca di chi usa Orbita.</p>`}</div><svg id="pOrbit" viewBox="0 0 460 300" aria-hidden="true"></svg></div>
+  ${MOD.sat?`<button class="lsearch" id="lsearch">${SV('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>')} Cerca clienti, pagine, scadenze…</button>
+  <h2 class="ptitle">Vai a</h2>
+  <div class="lgo">
+    <a href="#/clienti"><span class="bi b">${SV('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M15.5 4.8a3.3 3.3 0 0 1 0 6.4M17.5 14.7c2 .7 3.4 2.4 4 5.3"/>')}</span><span>Clienti<small>${S.clients.length} clienti</small></span></a>
+    <a href="#/scadenze"><span class="bi o">${IC['⏰']}</span><span>Agenda<small>${week.length} cose questa settimana</small></span></a>
+    <a href="#/piano"><span class="bi p">${IC['📝']}</span><span>Piano editoriale<small>${S.posts.filter(p=>p.s==='approva').length} da approvare</small></span></a>
+    <a href="#/memoria"><span class="bi g">${SV('<path d="M12 3a6 6 0 0 0-3.5 10.9V17h7v-3.1A6 6 0 0 0 12 3z"/><path d="M9.5 20.5h5"/>')}</span><span>Ricordi<small>Decisioni e cosa ha funzionato</small></span></a>
+  </div>`:''}
   <h2 class="ptitle">I tuoi satelliti</h2>
   ${MOD.sat?`<a class="psat" href="#/home"><div class="row"><img class="plogo" src="assets/kore-logo.png" alt="${esc(name)}" width="284" height="96"><span><small>Agenzia di comunicazione</small></span></div>
     <div class="pstats"><span><b>${S.clients.length}</b>clienti</span><span><b>${week.length}</b>cose da fare</span><span><b>${n}</b>da controllare</span></div>
@@ -1428,7 +1476,7 @@ function orbitaPanel(){
   </div>`,
   after(){const pa=$('#padd');if(pa)pa.onclick=()=>toast('Nel prototipo c\'è un satellite solo. Ogni azienda avrà il suo, e chi ne segue più di una li trova tutti qui.');
     $$('.ptool').forEach(b=>b.onclick=()=>({demo:guideStart,intro:()=>openTour(0),settings:openSettings,reset:resetDemo,nosat:()=>setMod('sat',false),sat:()=>setMod('sat',true)})[b.dataset.k]());
-    $('#pneo').onclick=()=>setMod('neo',!MOD.neo);const pl=$('#plock');if(pl)pl.onclick=()=>satLock('Il lavoro');
+    $('#pneo').onclick=()=>setMod('neo',!MOD.neo);const ls=$('#lsearch');if(ls)ls.onclick=e=>{e.stopPropagation();openSearch()};const pl=$('#plock');if(pl)pl.onclick=()=>satLock('Il lavoro');
     drawPanelOrbit(name)}};
 }
 /* l'orbita del pannello, come nei video: spessa e scura ai lati, sottile e grigia al centro */
@@ -1723,6 +1771,6 @@ addEventListener('hashchange',()=>{closeSide();closeModal();render()});
 render(true);
 setTimeout(()=>{$('#splash').classList.add('off');if(!(typeof guide!=='undefined'&&guide.on))openTour(0)},1100);
 </script>
-<script src="chat.js?v=20"></script>
+<script src="chat.js?v=21"></script>
 </body>
 </html>

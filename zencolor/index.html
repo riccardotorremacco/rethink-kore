@@ -871,7 +871,7 @@ fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').
    browser. Ricaricare la pagina riparte sempre da zero. */
 const TODAY=new Date(2026,11,1);   // martedì 1 dicembre 2026
 const TODAY_S='2026-12-01';
-const PEOPLE={D:{n:'Salvatore'},L:{n:'Anna'},C:{n:'Neo'}};
+const PEOPLE={D:{n:'Giuseppe'},L:{n:'Anna'},C:{n:'Neo'}};
 const STATI={attivo:['Attivo','green'],trattativa:['In trattativa','yellow'],nuovo:['Nuovo contatto','blue'],pausa:['In pausa','gray']};
 const SETTORI={Automotive:'blue',Marine:'green',Industry:'brown',Concessionaria:'purple'};
 const COLS=[['idea','Idea','gray'],['lavoro','In lavorazione','blue'],['approva','Da approvare','yellow'],['prog','Programmato','purple'],['pub','Pubblicato','green']];
@@ -960,12 +960,12 @@ function seed(){return{
     B('todo','Prima prova colore in calendario','L','ut',{checked:false}),B('todo','Giorni di consegna concordati','L','ut',{checked:false}),B('todo','Visita dopo 30 giorni','L','ut',{checked:false})]},
   {id:'riunione-24-11',folder:'riunioni',icon:'👥',title:'Riunione commerciale · 24 novembre',updated:'2026-11-24',by:'D',
    extract:{t:'Due decisioni: accordo annuale per la Carrozzeria Russo, e ogni venerdì il giro di chi non ordina da un mese. Aperto: chi segue la Nuova Partenope.',d:'2026-11-24'},
-   blocks:[B('p','Presenti: Salvatore, Anna.','D'),
+   blocks:[B('p','Presenti: Giuseppe, Anna.','D'),
     B('h2','Carrozzeria Russo','D'),B('p','Lo sconto sul singolo ordine porta un ordine solo. Ciro vuole sapere quando arriva la merce.','D'),
     B('li','Decisione: niente più sconto sul singolo ordine per la Carrozzeria Russo, proponiamo l\'accordo annuale.','D'),
     B('h2','Organizzazione','L'),B('li','Decisione: ogni venerdì il giro di chi non ordina da un mese.','L'),
     B('li','Da capire: chi segue la Carrozzeria Nuova Partenope.','L'),
-    B('h2','Cose da fare','D'),B('todo','Salvatore: dirlo a Ciro nella prossima visita','D','ut',{checked:true}),B('todo','Anna: mettere il venerdì in calendario','L','ut',{checked:false})],
+    B('h2','Cose da fare','D'),B('todo','Giuseppe: dirlo a Ciro nella prossima visita','D','ut',{checked:true}),B('todo','Anna: mettere il venerdì in calendario','L','ut',{checked:false})],
    next:['Decidere chi segue la Nuova Partenope entro venerdì','Controllare a fine dicembre se la Russo ha ordinato con l\'accordo']},
   {id:'call-cortile-01-12',folder:'riunioni',c:'cortile',icon:'☎️',title:'Visita Carrozzeria Russo · 1 dicembre',updated:'2026-12-01',by:'D',
    extract:null,
@@ -1269,7 +1269,7 @@ const OSS=[
   appro:['Abbonamenti sparsi: costo basso, nessuna memoria comune.','Account di squadra: costi chiari, ma ogni conversazione riparte da zero.','Assistente sui file dell\'azienda: legge clienti, ordini, visite; risponde con quello che sapete voi.'],
   numeri:[['A','abbonamenti sparsi · memoria: nessuna'],['B','account di squadra · memoria: per conversazione'],['C','collegato ai file · memoria: di tutta l\'azienda']],
   punto:'È il motivo per cui esiste Orbita: il punto non è avere l\'AI, è che l\'AI ricordi quello che l\'azienda sa.',
-  neo:[['E per noi?','Siete in due a seguire 8 clienti, e quello che sa Salvatore di Ciro non lo sa Anna. Con il satellite, la visita di Salvatore la ritrova Anna quando prepara il corso.'],['Spiegamelo in due righe','L\'AI di ognuno dimentica. L\'AI collegata ai vostri file ricorda per tutti.']]},
+  neo:[['E per noi?','Siete in due a seguire 8 clienti, e quello che sa Giuseppe di Ciro non lo sa Anna. Con il satellite, la visita di Giuseppe la ritrova Anna quando prepara il corso.'],['Spiegamelo in due righe','L\'AI di ognuno dimentica. L\'AI collegata ai vostri file ricorda per tutti.']]},
  {id:'impresa-su-assistente-5-passi',tipo:'strumento',d:'2026-11-18',titolo:'Gli ordini dal telefono in 5 passi, senza perdere il cliente abituale',
   breve:'Un portale ordini funziona se il cliente ci arriva in due tocchi e trova le formule di sempre. Ecco come farlo usare davvero.',
   quadro:'Il portale c\'è, ma molte carrozzerie continuano a telefonare. Non è pigrizia: al telefono qualcuno si ricorda cosa ordinano di solito. Il portale deve fare la stessa cosa.',
@@ -1377,7 +1377,7 @@ const CPEOPLE={
  ma:{n:'Martina Serra',b:'Libreria Il Segnalibro',c:'Avellino',col:'#8a6cc0'},
  pa:{n:'Paolo De Santis',b:'Officina De Santis',c:'Nola',col:'#4f8a9c'},
  ro:{sat:1,n:'Roberta Villa',b:'Agriturismo Ca\' Nova',c:'Cilento',col:'#7f9b4a'},
- D:{n:'Salvatore',b:'Zen Color',c:'Napoli',col:'#0f527a',me:1},L:{n:'Anna',b:'Zen Color',c:'Napoli',col:'#3f9c8f',me:1}};
+ D:{n:'Giuseppe',b:'Zen Color',c:'Napoli',col:'#0f527a',me:1},L:{n:'Anna',b:'Zen Color',c:'Napoli',col:'#3f9c8f',me:1}};
 let COST=[
  {id:'p1',who:'el',tipo:'contatto',d:'2026-12-01',ora:'9:40',t:'Cerco qualcuno che faccia un corso sulla verniciatura ad acqua per due ragazzi della carrozzeria, zona Pozzuoli. Meglio se pratico, in cabina. Chi mi consigliate?',utile:6,comm:[{who:'pa',t:'Io l\'ho fatto l\'anno scorso con il distributore, ti mando il contatto in privato.'}]},
  {id:'p2',who:'ch',tipo:'idea',d:'2026-11-30',ora:'18:12',t:'Abbiamo messo un QR sul sacchetto del pane che porta alla ricetta del mese. In tre settimane 120 persone si sono iscritte alla newsletter. Costo: zero, solo la stampa dell\'adesivo.',utile:24,comm:[{who:'an',t:'Lo copio domani sui sottobicchieri 😄'},{who:'ma',t:'E cosa gli mandate dopo? Io la newsletter la apro e non so mai cosa scriverci.'},{who:'ch',t:'Una ricetta, una foto del laboratorio e basta. Due minuti a settimana.'}]},
@@ -1701,7 +1701,7 @@ function openNewClient(){closeSide();
   <div class="field"><label>Nome</label><input id="nn" placeholder="Es. Gelateria Polare" autocomplete="off"></div>
   <div class="row" style="gap:12px;align-items:flex-start"><div class="field" style="flex:1 1 140px"><label>Settore</label><select id="ns">${Object.keys(SETTORI).map(s=>`<option>${s}</option>`).join('')}</select></div>
   <div class="field" style="flex:1 1 140px"><label>Stato</label><select id="nst">${Object.entries(STATI).map(([k,v])=>`<option value="${k}" ${k==='nuovo'?'selected':''}>${v[0]}</option>`).join('')}</select></div></div>
-  <div class="row" style="gap:12px;align-items:flex-start"><div class="field" style="flex:1 1 140px"><label>Referente</label><select id="nr"><option value="D" ${S.me==='D'?'selected':''}>Salvatore</option><option value="L" ${S.me==='L'?'selected':''}>Anna</option></select></div>
+  <div class="row" style="gap:12px;align-items:flex-start"><div class="field" style="flex:1 1 140px"><label>Referente</label><select id="nr"><option value="D" ${S.me==='D'?'selected':''}>Giuseppe</option><option value="L" ${S.me==='L'?'selected':''}>Anna</option></select></div>
   <div class="field" style="flex:1 1 140px"><label>Contatto</label><input id="nc" placeholder="Nome e cognome" autocomplete="off"></div></div>
   <div class="mfoot"><button class="btn" onclick="closeModal()">Annulla</button><button class="btn primary" id="nsave">Crea cliente</button></div></div>`);
   $('#nsave').onclick=()=>{const n=$('#nn').value.trim();if(!n){$('#nn').focus();return}

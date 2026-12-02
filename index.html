@@ -333,7 +333,14 @@ pre.file{background:#faf8f4;border-radius:12px;padding:16px 18px;font:12.5px/1.6
 .tbtn{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--muted);flex:none;font-size:22px;line-height:1}
 .tbtn:hover{background:var(--hover);color:var(--text)}
 .tbtn.more{font-weight:700;letter-spacing:1px}
-.top .me{margin:0 2px}
+.top .me{margin:0;padding:0;width:40px;height:40px;border-radius:12px;display:grid;place-items:center}
+.top .me:hover{box-shadow:none;background:var(--hover)}
+.top .me .av{width:28px;height:28px;font-size:12px}
+/* header: ogni simbolo sta in un quadrato da 40px, glifo da 24-28px, mai fuori dalla barra */
+.top .tbtn svg{width:24px;height:24px}
+.top .orbbtn svg{width:28px;height:28px}
+.top .brand .mark{width:32px;height:32px;border-radius:10px}
+.blogo{display:block;height:28px;width:auto;max-width:100%;object-fit:contain}
 .dock{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(500px,calc(100% - 24px));display:flex;align-items:flex-end;gap:2px;padding:6px;border-radius:34px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 10px 30px rgba(40,30,15,.18),0 0 0 .5px rgba(40,30,15,.1);z-index:34;transition:width .28s ease,padding .28s ease,left .22s ease}
 .dock a,.dock button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;border-radius:28px;color:var(--muted);text-decoration:none;font-size:11px;font-weight:600;transition:min-height .28s ease,background .2s,color .2s}
 .dock a:hover{color:var(--text)}
@@ -386,7 +393,6 @@ body.chat-open .dock{display:none}
 @media (max-width:640px){
   .top{padding:0 10px;height:56px}
   .brand .bn small{display:none}
-  .tbtn{width:38px;height:38px}
   .dock{width:calc(100% - 20px)}
 }
 @media (prefers-reduced-motion:reduce){.rocket>span{animation:none;opacity:1;transform:none}}
@@ -394,7 +400,7 @@ body.chat-open .dock{display:none}
 
 /* ===== v15: pannello d'ingresso, orbita in alto a sinistra, nome al centro ===== */
 .top{position:sticky}
-.orbbtn{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:var(--accent);flex:none;text-decoration:none;transition:background .15s}
+.orbbtn{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--accent);flex:none;text-decoration:none;transition:background .15s}
 .orbbtn:hover{background:var(--hover)}
 .orbsvg{overflow:visible}
 .top .brand{position:absolute;left:50%;transform:translateX(-50%);margin:0;max-width:calc(100% - 220px)}
@@ -441,9 +447,9 @@ body.panel .brand{display:none!important}
 .otabs .cnt{display:inline-block;min-width:18px;text-align:center;background:var(--claude);color:#fff;font-size:11px;padding:0 6px;border-radius:9px;margin-left:6px}
 @media (max-width:640px){
   .top .brand{max-width:calc(100% - 250px)}
-  .top .brand .mark{width:30px;height:30px;font-size:14px}
   .poss{grid-template-columns:1fr}
-  .orbbtn{width:40px;height:40px}
+  .blogo{height:24px}
+  .top .brand{position:static;transform:none;max-width:none;margin-left:4px;min-width:0}
 }
 
 /* ===== Osservatorio: fuori dal satellite, cielo di notte ===== */
@@ -715,10 +721,10 @@ body.outside .btn:not(.primary):hover{background:#f3f3f3}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="chat.css?v=17">
+<link rel="stylesheet" href="chat.css?v=18">
 <script>
 /* aggiornamento automatico: se è uscita una versione nuova, il browser la carica invece di usare quella in memoria */
-const APP_V='17';
+const APP_V='18';
 fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();const u=new URL(location.href);
   if(v&&v!==APP_V&&u.searchParams.get('v')!==v){u.searchParams.set('v',v);location.replace(u.toString())}}).catch(()=>{});
 </script>
@@ -730,7 +736,7 @@ fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').
     <a class="orbbtn" href="#/orbita" aria-label="Orbita: pannello d'ingresso" title="Orbita"><svg class="orbsvg" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><circle cx="16" cy="16" r="4.2" fill="currentColor"/><g transform="rotate(-24 16 16)"><ellipse cx="16" cy="16" rx="12.5" ry="5.2" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".55"/><circle r="2.4" fill="#ffcf8a" stroke="#13122b" stroke-width=".8"><animateMotion dur="6s" repeatCount="indefinite" path="M28.5 16a12.5 5.2 0 1 1 -25 0a12.5 5.2 0 1 1 25 0"/></circle></g></svg></a>
     <a class="brand orb" href="#/orbita"><span class="bn"><b>Orbita</b></span></a>
     <a class="brand oss" id="ossBrand" href="#/oss" aria-label="Osservatorio"><span class="mark omark"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 15.2 16.6 8.8l1.9 3.8-13.1 6.4z"/><path d="m16.6 8.8 3-1.5 1.9 3.8-3 1.5"/><path d="m10.5 15.6-3 5.4M11.6 15.1l3.1 5.9"/></svg></span><span class="bn"><b>Osservatorio</b><small>di ReThink</small></span></a>
-    <a class="brand sat" href="#/home" aria-label="Home"><span class="mark">K</span><span class="bn"><b id="brandName">Kore</b><small>satellite</small></span></a>
+    <a class="brand sat" href="#/home" aria-label="Kore Studio, vai alla Home"><img class="blogo" src="assets/kore-logo.png" alt="Kore Studio" width="284" height="96"><span id="brandName" hidden>Kore</span></a>
     <span class="crumbs" id="crumbs"></span>
     <span class="sp"></span>
     <span class="demo" title="Dati finti. Le modifiche si perdono quando chiudi o ricarichi la pagina.">DEMO</span>
@@ -1646,6 +1652,6 @@ addEventListener('hashchange',()=>{closeSide();closeModal();render()});
 render(true);
 setTimeout(()=>{$('#splash').classList.add('off');if(!(typeof guide!=='undefined'&&guide.on))openTour(0)},1100);
 </script>
-<script src="chat.js?v=17"></script>
+<script src="chat.js?v=18"></script>
 </body>
 </html>

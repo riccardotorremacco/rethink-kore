@@ -811,13 +811,33 @@ body.nosat #dock a[data-r=home],body.nosat #dock a[data-r=brain]{display:none}
 .sc svg{width:16px;height:16px}
 .sc:hover{border-color:#111}
 .sc.add{border-style:dashed;color:var(--muted)}
+
+/* v23 — Home con ricerca e scorciatoie; Brain a griglia; Pagine con ricerca e cartelle */
+.hsc{margin-bottom:18px}
+.hsc a,.hadd{flex-direction:row!important;align-items:center!important;gap:12px!important;padding:12px 14px!important}
+.hadd{display:flex;background:#fff;border:1.5px dashed #cfcfcf;border-radius:16px;font:inherit;font-size:14.5px;font-weight:600;color:#111;text-align:left;width:100%;cursor:pointer}
+.hadd small{display:block;color:var(--muted);font-weight:400;font-size:12.5px}
+.lsearch{appearance:none}
+input.lsearch{color:#111;outline:none}input.lsearch:focus{border-color:#111}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:4px}
+.btile{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;min-height:118px;padding:16px;border-radius:18px;background:#fff;border:1px solid var(--line);color:#111;text-decoration:none}
+.btile:hover{border-color:#111}
+.btile .bi{position:absolute;top:14px;left:14px}
+.btile b{font-size:15.5px}.btile small{color:var(--muted);font-size:12.5px}
+.btile.big{grid-column:span 2;background:var(--accent-soft);border-color:transparent}
+.bbadge{position:absolute;top:14px;right:14px;min-width:22px;height:22px;padding:0 7px;border-radius:11px;background:#ff3040;color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
+@media (max-width:420px){.bgrid{grid-template-columns:1fr 1fr}}
+.fchips a{border:1px solid var(--line);background:#fff;border-radius:20px;padding:5px 14px;font-size:13px;color:var(--muted);font-weight:500;text-decoration:none}
+.fchips a.on{background:#111;border-color:#111;color:#fff}
+.orow{display:flex;align-items:center;gap:14px;margin-top:22px;padding:16px 18px;border:1px solid var(--line);border-radius:18px;color:#111;text-decoration:none;background:#fff}
+.orow:hover{border-color:#111}.orow small{display:block;color:var(--muted);font-size:12.5px}.orow .more{margin-left:auto}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="chat.css?v=22">
+<link rel="stylesheet" href="chat.css?v=23">
 <script>
 /* aggiornamento automatico: se è uscita una versione nuova, il browser la carica invece di usare quella in memoria */
-const APP_V='22';
+const APP_V='23';
 fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();const u=new URL(location.href);
   if(v&&v!==APP_V&&u.searchParams.get('v')!==v){u.searchParams.set('v',v);location.replace(u.toString())}}).catch(()=>{});
 </script>
@@ -845,10 +865,10 @@ fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').
 <div class="toast" id="toast"></div>
 <nav class="dock" id="dock" aria-label="Orbita">
   <a href="#/home" data-r="home"><span class="di"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span><span class="lb">Home</span></a>
-  <a href="#/orbita" data-r="cerca"><span class="di"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><span class="lb">Cerca</span></a>
+  <a href="#/scadenze" data-r="agenda"><span class="di"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="m7.5 9 1.5 1.5L12 7.5M7.5 15.5 9 17l3-3M14.5 9h3M14.5 15.5h3"/></svg></span><span class="lb">Da fare</span></a>
   <button class="dneo" id="fab" aria-label="Parla con Neo"><span class="dav"><svg class="neo" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.2 9.2h19.6" stroke="#1d1b18" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M3 9.2h7.6v2.1a3.3 3.3 0 0 1-3.3 3.3H6.3A3.3 3.3 0 0 1 3 11.3z" fill="#1d1b18"/><path d="M13.4 9.2H21v2.1a3.3 3.3 0 0 1-3.3 3.3h-1A3.3 3.3 0 0 1 13.4 11.3z" fill="#1d1b18"/><path d="M4.6 10.4l1.6 0M15 10.4l1.6 0" stroke="#fff" stroke-width=".9" stroke-linecap="round" opacity=".7"/></svg></span><span class="lb">Neo</span></button>
   <button class="dnew" id="dnew" aria-label="Nuovo"><span class="di"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M12 8v8M8 12h8"/></svg></span><span class="lb">Nuovo</span></button>
-  <a href="#/file" data-r="brain"><span class="di"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="7" r="2.3"/><circle cx="18" cy="6" r="2.3"/><circle cx="12" cy="13" r="2.5"/><circle cx="6.5" cy="19" r="2"/><circle cx="18" cy="18.5" r="2"/><path d="M7.8 8.5l2.4 2.8M16.3 7.5l-2.8 3.6M10.4 14.9l-2.6 2.6M13.9 14.8l2.6 2.4"/></svg><span class="dcount" id="dcount"></span></span><span class="lb">Brain</span></a>
+  <a href="#/brain" data-r="brain"><span class="di"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="7" r="2.3"/><circle cx="18" cy="6" r="2.3"/><circle cx="12" cy="13" r="2.5"/><circle cx="6.5" cy="19" r="2"/><circle cx="18" cy="18.5" r="2"/><path d="M7.8 8.5l2.4 2.8M16.3 7.5l-2.8 3.6M10.4 14.9l-2.6 2.6M13.9 14.8l2.6 2.4"/></svg><span class="dcount" id="dcount"></span></span><span class="lb">Brain</span></a>
   <a href="#/oss" data-r="oss"><span class="di"><i class="ddot" id="ossdot"></i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 15.2 16.6 8.8l1.9 3.8-13.1 6.4z"/><path d="m16.6 8.8 3-1.5 1.9 3.8-3 1.5"/><path d="m10.5 15.6-3 5.4M11.6 15.1l3.1 5.9"/></svg></span><span class="lb">Osservatorio</span></a>
   <button class="dlock" id="dlock" aria-label="Il tuo satellite, su invito"><span class="di"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></span><span class="lb">Il tuo satellite</span></button>
 </nav>
@@ -994,9 +1014,9 @@ function resetDemo(){location.hash='#/orbita';location.reload()}
 
 /* TESTI DI AIUTO */
 const HELP={
- home:['Home','Quello che serve oggi: scadenze vicine, cosa Neo aspetta che confermiate, gli estratti delle ultime pagine.'],
+ home:['Home','Da qui cercate e partite: le scorciatoie (aggiungete le vostre con «Aggiungi»), cosa c\'è da fare, cosa Neo aspetta che confermiate, le ultime pagine. In fondo, Orbita: satelliti, moduli e strumenti.'],
  clienti:['Clienti','Ogni cliente è una pagina. Qui la vedi come tabella; dentro trovi la pagina scrivibile, la memoria, le scadenze e i contenuti.'],
- scadenze:['Scadenze','Le cose da fare con una data. Le create qui, o le crea Neo mentre gli parlate («ricordami di mandare il piano a Giulia venerdì»).'],
+ scadenze:['Da fare','Le cose da fare con una data. Le create qui, o le crea Neo mentre gli parlate («ricordami di mandare il piano a Giulia venerdì»).'],
  calendario:['Calendario','Shooting, call e appuntamenti del mese. Sul telefono diventa un elenco giorno per giorno.'],
  piano:['Piano editoriale','I contenuti di tutti i clienti, divisi per stato. Trascina una scheda per cambiarle stato; sul telefono usa il menù sotto la scheda.'],
  oss:['Osservatorio','Il posto fuori dal satellite, un feed solo. Le notizie di ReThink, scelte e spiegate per il vostro lavoro, e la Bacheca: imprenditori e commercianti che si scambiano idee, opinioni, notizie e contatti. Filtrate con Tutto · Notizie · Bacheca. Una notizia utile la portate nel Brain con un tocco.'],
@@ -1006,7 +1026,7 @@ const HELP={
  conferma:['Da controllare','Righe che Neo ha dedotto ma che nessuno ha detto. Restano arancioni finché una persona non le conferma o le corregge.'],
  registro:['Registro','Una riga per ogni sessione di lavoro con Neo. Si divide per mese, così non diventa infinito.'],
  origin:['Chi l\'ha scritto','Grigio: una persona. Arancione: dedotto da Neo, da confermare. Verde: dedotto da Neo e confermato da una persona.'],
- files:['Pagine','Le pagine dell\'agenzia: come lavorate, riunioni, clienti. Si scrivono come in Notion, e le scrive anche Neo. Ogni scheda mostra l\'estratto: cosa c\'è dentro in tre righe.'],
+ files:['Brain','Il Brain è tutto quello che sa il satellite. In cima cercate; sotto, i riquadri portano a pagine, cartelle, piano, ricordi. Le pagine dell\'agenzia: come lavorate, riunioni, clienti. Si scrivono come in Notion, e le scrive anche Neo. Ogni scheda mostra l\'estratto: cosa c\'è dentro in tre righe.'],
  editor:['Scrivere in una pagina','Clicca e scrivi. Invio = riga nuova. Scrivi / per scegliere il tipo di blocco, oppure inizia la riga con "# " (titolo), "- " (elenco), "[] " (da fare), "> " (riquadro). Le righe arancioni le ha scritte Neo: ✓ per confermarle, oppure correggile e diventano tue.'],
  extract:['Estratto','Il riassunto della pagina in poche righe, scritto da Neo. Quando la pagina cambia, l\'estratto si segna come vecchio e "Aggiorna" lo riscrive.'],
  claude:['Neo','Neo è un modulo: se è acceso, sta al centro del menu in basso, in ogni pagina. Si spegne da Cerca, in Moduli: al suo posto compare «Nuovo», e il satellite funziona lo stesso. raccontate, chiedete, fate riassumere. Neo scrive sulle stesse pagine che vedete, e quello che deduce resta da confermare. Nel prototipo le risposte sono simulate.'],
@@ -1045,8 +1065,9 @@ function ensureClientDoc(id){let d=clientDoc(id);if(!d){const c=cl(id);d={id:'pa
 
 /* DOCK IN BASSO, BARRA IN ALTO */
 let openFolders={};
-const BRAIN=['file','piano','memoria','conferma','registro'];
-const secOf=r=>r==='home'?'home':(r==='orbita'||r==='clienti'||r.startsWith('cliente:')||r==='scadenze'||r==='calendario')?'cerca':(BRAIN.includes(r)||r.startsWith('doc:'))?'brain':(r==='oss'||r==='bacheca')?'oss':'';
+let pageQ='',pageMore=12,taskWho='tutti';
+const BRAIN=['brain','file','piano','memoria','conferma','registro'];
+const secOf=r=>(r==='home'||r==='clienti'||r.startsWith('cliente:'))?'home':(r==='scadenze'||r==='calendario')?'agenda':(BRAIN.includes(r)||r.startsWith('doc:'))?'brain':(r==='oss'||r==='bacheca')?'oss':'';
 function drawNav(r){
   const sec=secOf(r);$$('#dock [data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===sec));const od=$('#ossdot');if(od)od.classList.toggle('on',MOD.sat&&MOD.neo&&costHint&&sec!=='oss');
   const n=pendingN();const c=$('#dcount');c.textContent=n||'';c.style.display=n?'':'none';
@@ -1463,14 +1484,6 @@ function orbitaPanel(){
   const TI={demo:SV('<path d="M8 4c1.5 0 2.5 2.5 2.5 6M15 3.5c1.5 0 2 3 1.5 7"/><circle cx="12" cy="15.5" r="5"/>'),intro:IC['📄'],settings:SV('<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>'),reset:SV('<path d="M4 4v6h6"/><path d="M4.5 10A8 8 0 1 1 6 17"/>')};TI.nosat=TI.sat=ICON_TELE.replace(/width="30" height="30"/,'width="18" height="18"');
   return {crumbs:'',html:`<div class="pwrap">
   <div class="phero2"><div><h1>Ciao ${PEOPLE[S.me].n}.</h1>${MOD.sat?`<p class="lead2">Hai <b>un satellite</b> e <b>${n} righe</b> che Neo aspetta tu controlli.</p>`:`<p class="lead2">Sei nell'<b>Osservatorio</b>: notizie scelte per le imprese e la Bacheca di chi usa Orbita.</p>`}</div><svg id="pOrbit" viewBox="0 0 460 300" aria-hidden="true"></svg></div>
-  ${MOD.sat?`<button class="lsearch" id="lsearch">${SV('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>')} Cerca clienti, pagine, scadenze…</button>
-  <h2 class="ptitle">Vai a</h2>
-  <div class="lgo">
-    <a href="#/clienti"><span class="bi b">${SV('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M15.5 4.8a3.3 3.3 0 0 1 0 6.4M17.5 14.7c2 .7 3.4 2.4 4 5.3"/>')}</span><span>Clienti<small>${S.clients.length} clienti</small></span></a>
-    <a href="#/scadenze"><span class="bi o">${IC['⏰']}</span><span>Agenda<small>${week.length} cose questa settimana</small></span></a>
-    <a href="#/piano"><span class="bi p">${IC['📝']}</span><span>Piano editoriale<small>${S.posts.filter(p=>p.s==='approva').length} da approvare</small></span></a>
-    <a href="#/memoria"><span class="bi g">${SV('<path d="M12 3a6 6 0 0 0-3.5 10.9V17h7v-3.1A6 6 0 0 0 12 3z"/><path d="M9.5 20.5h5"/>')}</span><span>Ricordi<small>Decisioni e cosa ha funzionato</small></span></a>
-  </div>`:''}
   <h2 class="ptitle">I tuoi satelliti</h2>
   ${MOD.sat?`<a class="psat" href="#/home"><div class="row"><img class="plogo" src="assets/kore-logo.png" alt="${esc(name)}" width="284" height="96"><span><small>Agenzia di comunicazione</small></span></div>
     <div class="pstats"><span><b>${S.clients.length}</b>clienti</span><span><b>${week.length}</b>cose da fare</span><span><b>${n}</b>da controllare</span></div>
@@ -1493,7 +1506,7 @@ function orbitaPanel(){
   </div>`,
   after(){const pa=$('#padd');if(pa)pa.onclick=()=>toast('Nel prototipo c\'è un satellite solo. Ogni azienda avrà il suo, e chi ne segue più di una li trova tutti qui.');
     $$('.ptool').forEach(b=>b.onclick=()=>({demo:guideStart,intro:()=>openTour(0),settings:openSettings,reset:resetDemo,nosat:()=>setMod('sat',false),sat:()=>setMod('sat',true)})[b.dataset.k]());
-    $('#pneo').onclick=()=>setMod('neo',!MOD.neo);const ls=$('#lsearch');if(ls)ls.onclick=e=>{e.stopPropagation();openSearch()};const pl=$('#plock');if(pl)pl.onclick=()=>satLock('Il lavoro');
+    $('#pneo').onclick=()=>setMod('neo',!MOD.neo);const pl=$('#plock');if(pl)pl.onclick=()=>satLock('Il lavoro');
     drawPanelOrbit(name)}};
 }
 /* l'orbita del pannello, come nei video: spessa e scura ai lati, sottile e grigia al centro */
@@ -1514,7 +1527,7 @@ function drawPanelOrbit(name){const svg=$('#pOrbit');if(!svg)return;const NS='ht
 
 /* CARICAMENTI FINTI: tra una pagina e l'altra l'orbita si disegna con una frase;
    dentro la pagina i riquadri arrivano uno alla volta. Saltati durante la demo guidata. */
-const LOADMSG={orbita:'Torno in orbita…',home:'Accendo il satellite…',clienti:'Raduno i clienti…',cliente:'Apro la scheda del cliente…',scadenze:'Sfoglio l\'agenda…',calendario:'Sfoglio l\'agenda…',file:'Apro il Brain…',piano:'Sistemo il piano editoriale…',memoria:'Rileggo i ricordi…',conferma:'Raccolgo le righe da controllare…',registro:'Apro il registro…',doc:'Apro la pagina…',oss:'Punto il telescopio…',bacheca:'Leggo la Bacheca…'};
+const LOADMSG={brain:'Apro il Brain…',orbita:'Torno in orbita…',home:'Accendo il satellite…',clienti:'Raduno i clienti…',cliente:'Apro la scheda del cliente…',scadenze:'Sfoglio l\'agenda…',calendario:'Sfoglio l\'agenda…',file:'Apro il Brain…',piano:'Sistemo il piano editoriale…',memoria:'Rileggo i ricordi…',conferma:'Raccolgo le righe da controllare…',registro:'Apro il registro…',doc:'Apro la pagina…',oss:'Punto il telescopio…',bacheca:'Leggo la Bacheca…'};
 const RMOT=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let firstPaint=true,skT=[];
 function fakeLoad(r){
@@ -1535,8 +1548,9 @@ function busy(btn,label,ms,fn){if(!btn||RMOT){fn();return}const h=btn.innerHTML;
 const AG=[['scadenze','Lista'],['calendario','Mese']];
 const BR=[['file','Pagine'],['piano','Piano editoriale'],['memoria','Ricordi'],['conferma','Da controllare'],['registro','Registro']];
 function secHead(title,sub,items,cur,hk){const n=pendingN();return `<h1>${title} ${help(hk)}</h1><p class="sub">${sub}</p><nav class="tabs subnav" id="subnav">${items.map(([k,l])=>`<a href="#/${k}" data-r="${k}" class="${k===cur?'on':''}">${l}${k==='conferma'&&n?`<span class="cnt">${n}</span>`:''}</a>`).join('')}</nav>`}
-const brainHead=(cur,hk)=>secHead('Brain','Tutto quello che sa la vostra agenzia: pagine, contenuti, ricordi.',BR,cur,hk);
-const BRC=k=>`<a href="#/file">Brain</a> / ${BR.find(x=>x[0]===k)[1]}`;
+const brainHead=(cur,hk,title)=>`<a class="oback" href="#/brain">← Brain</a><h1 style="margin-top:10px">${title||BR.find(x=>x[0]===cur)[1]} ${help(hk)}</h1>`;
+const BRAIN_SUB='Tutto quello che sa la vostra agenzia: pagine, contenuti, ricordi.';
+const BRC=k=>`<a href="#/brain">Brain</a> / ${BR.find(x=>x[0]===k)[1]}`;
 /* icone a linea al posto delle emoji nei comandi (stile-sito.md §4) */
 const SV=d=>`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const IC={'⏰':SV('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M5 3.5 2.5 6M19 3.5 21.5 6"/>'),
@@ -1552,32 +1566,33 @@ const boxH=(ic,c,t,more='')=>`<div class="box-h"><span class="bi ${c}">${ico(ic)
 const VIEWS={
 home(){
   const open=S.tasks.filter(t=>!t.done).sort((a,b)=>a.d.localeCompare(b.d));const week=open.filter(t=>days(t.d)<=7);
-  const n=pendingN();
-  const recent=[...S.docs].sort((a,b)=>b.updated.localeCompare(a.updated)).slice(0,3);
+  const n=pendingN();const recent=[...S.docs].sort((a,b)=>b.updated.localeCompare(a.updated)).slice(0,4);
+  const scs=[...HOME_SC,...SC.filter(h=>!HOME_SC.includes(h))].map(h=>SC_ALL.find(x=>x[0]===h)).filter(Boolean);
+  const scSub={'#/clienti':`${S.clients.length} clienti`,'#/calendario':'Il mese','#/piano':`${S.posts.filter(p=>p.s==='approva').length} da approvare`,'#/memoria':`${S.memory.length} ricordi`,'#/conferma':`${n} da controllare`,'#/scadenze':`${week.length} questa settimana`};
   return {crumbs:'Home',html:`
   <h1>Buongiorno, ${PEOPLE[S.me].n} ${help('home')}</h1>
   <p class="sub">Martedì 1 dicembre</p>
-  ${MOD.neo?`  <div class="welcome"><div class="wi">${NEO}</div><div>
+  <button class="lsearch" id="hsearch">${SV('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>')} Cerca clienti, pagine, scadenze…</button>
+  <div class="lgo hsc">${scs.map(([h,ic,t])=>`<a href="${h}"><span class="bi ${({'#/clienti':'b','#/calendario':'o','#/piano':'p','#/memoria':'g'})[h]||'c'}">${ico(ic)}</span><span>${t}<small>${scSub[h]||'Scorciatoia'}</small></span></a>`).join('')}<button class="hadd" id="hadd"><span class="bi g">${SV('<path d="M12 6v12M6 12h12"/>')}</span><span>Aggiungi<small>una scorciatoia</small></span></button></div>
+  ${MOD.neo?`<div class="welcome"><div class="wi">${NEO}</div><div>
     <h3>Hai sentito un cliente? Raccontalo a Neo.</h3>
     <p>Lui scrive, tu controlli.</p>
     <div class="qa">
       <button onclick="quick('Ho sentito ')"><span class="bi c">${SV('<path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>')}</span>Racconta una call</button>
       <button onclick="quick('Ricordami di ')"><span class="bi o">${IC['⏰']}</span>Crea una scadenza</button>
-      <button onclick="quick('Nuovo cliente: ')"><span class="bi b">${SV('<circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.8-3.6 3.4-5.5 6.5-5.5 1.6 0 3 .5 4.2 1.4M18 14v6M15 17h6"/>')}</span>Nuovo cliente</button>
-      <button onclick="quick('Cosa so di ')"><span class="bi g">${SV('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>')}</span>Chiedi a Neo</button>
-    </div></div></div>`:`<div class="welcome"><div><h3>Cosa fai adesso?</h3><p>Scrivete voi qui, oppure col vostro Claude: le pagine sono le stesse.</p>
-    <div class="qa"><button onclick="newDoc('riunioni')"><span class="bi c">${IC['📄']}</span>Nuova pagina</button><button onclick="location.hash='#/scadenze'"><span class="bi o">${IC['⏰']}</span>Le scadenze</button><button onclick="openNewClient()"><span class="bi b">${SV('<circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.8-3.6 3.4-5.5 6.5-5.5 1.6 0 3 .5 4.2 1.4M18 14v6M15 17h6"/>')}</span>Nuovo cliente</button><button onclick="openSearch()"><span class="bi g">${SV('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>')}</span>Cerca</button></div></div></div>`}
-  ${MOD.neo?neoPM(open,week):''}
+    </div></div></div>${neoPM(open,week)}`:''}
   <div class="tiles">
     <a class="tile" href="#/scadenze"><span class="bi o">${IC['⏰']}</span><div><div class="n">${week.length}</div><div class="l">cose da fare questa settimana</div></div></a>
     <a class="tile" href="#/piano"><span class="bi p">${IC['📝']}</span><div><div class="n">${S.posts.filter(p=>p.s==='approva').length}</div><div class="l">contenuti da approvare</div></div></a>
     <a class="tile" href="#/conferma"><span class="bi c">${IC['🕶️']}</span><div><div class="n">${n}</div><div class="l">righe di Neo da controllare</div></div></a>
   </div>
   <div class="box">${boxH('⏰','o','Da fare questa settimana','<a class="more" href="#/scadenze">Tutte →</a>')}
-    <div class="list">${week.slice(0,4).map(t=>taskRow(t)).join('')||'<div class="empty">Niente in scadenza.</div>'}</div></div>
+    <div class="list">${week.slice(0,3).map(t=>taskRow(t)).join('')||'<div class="empty">Niente in scadenza.</div>'}</div></div>
   <a class="osstease" href="#/bacheca"><span class="otele ctele">${ICON_COST}</span><span class="ot"><small>Fuori dal satellite, in Bacheca</small><b>${esc(cp(COST[0].who).n)} cerca un fotografo a Parma</b><span>Neo pensa che vi interessi →</span></span></a>
   <h2>Pagine aggiornate di recente</h2>
-  <div class="cards">${recent.map(fileCard).join('')}</div>`};
+  <div class="cards">${recent.map(fileCard).join('')}</div>
+  <a class="orow" href="#/orbita">${ORB_ICON}<span><b>Orbita</b><small>Satelliti, moduli e strumenti</small></span><span class="more">→</span></a>`,
+  after(){$('#hsearch').onclick=e=>{e.stopPropagation();openSearch()};$('#hadd').onclick=pickShortcut}};
 },
 clienti(){
   return {crumbs:'Clienti',html:`
@@ -1626,21 +1641,55 @@ doc(id){
   if(doc.folder==='clienti'&&doc.c){setTimeout(()=>location.replace('#/cliente/'+doc.c));return {crumbs:'',html:''}}
   return {crumbs:crumbsFor(doc),html:`<div class="paper">${editorHTML(doc)}</div>`,after(){bindEditor(doc);if(typeof pendingType!=='undefined'&&pendingType.has(doc.id)){pendingType.delete(doc.id);animateDoc(doc)}}};
 },
-file(){
-  const groups=[...FOLDERS,['clienti','Clienti','🗂️']];
-  return {crumbs:BRC('file'),html:`
-  ${brainHead('file','files')}
-  <p class="sub2">Si scrivono come in Notion. Le scrivete voi, le scrive Neo.</p>
-  ${groups.map(([k,n,ic])=>{const ds=S.docs.filter(d=>d.folder===k);return ds.length?`<h2>${ic} ${n}${k!=='clienti'&&k!=='osservatorio'?`<button class="btn sm ghost" style="margin-left:auto" onclick="newDoc('${k}')">＋ Nuova pagina</button>`:''}</h2><div class="cards">${ds.map(fileCard).join('')}</div>`:''}).join('')}`};
+brain(){
+  const n=pendingN();const cnt=f=>S.docs.filter(d=>d.folder===f).length;const pg=k=>`${k} pagin${k===1?'a':'e'}`;
+  const bulb=SV('<path d="M12 3a6 6 0 0 0-3.5 10.9V17h7v-3.1A6 6 0 0 0 12 3z"/><path d="M9.5 20.5h5"/>');
+  const folder=SV('<path d="M3.5 7a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/>');
+  const T=[['#/file','file','Pagine',pg(S.docs.length),'c',IC['📄'],1],
+    ['#/file/clienti','','Clienti',pg(cnt('clienti')),'b',folder],
+    ...FOLDERS.map(([k,l])=>[`#/file/${k}`,'',l,pg(cnt(k)),k==='osservatorio'?'b':'p',folder]),
+    ['#/piano','piano','Piano editoriale',`${S.posts.filter(p=>p.s!=='pub').length} contenuti in corso`,'p',IC['📝']],
+    ['#/memoria','memoria','Ricordi',`${S.memory.length} ricordi`,'g',bulb],
+    ['#/conferma','conferma','Da controllare',`${n} righe di Neo`,'o',IC['🕶️'],0,n],
+    ['#/registro','registro','Registro',`${S.log.length} sessioni con Neo`,'g',IC['⏰']]];
+  return {crumbs:'Brain',html:`
+  <h1>Brain ${help('files')}</h1><p class="sub">${BRAIN_SUB}</p>
+  <input class="lsearch" id="bq" placeholder="Cerca nel Brain: pagine, ricordi…" autocomplete="off">
+  <div id="bres"></div>
+  <div class="bgrid" id="bgrid">${T.map(([h,r,t,d,c,ic,big,badge])=>`<a class="btile ${big?'big':''}" href="${h}" data-r="${r}"><span class="bi ${c}">${ic}</span>${badge?`<span class="bbadge">${badge}</span>`:''}<b>${t}</b><small>${d}</small></a>`).join('')}</div>`,
+  after(){$('#bq').oninput=e=>{const q=e.target.value.toLowerCase().trim();$('#bgrid').style.display=q?'none':'';
+    if(!q){$('#bres').innerHTML='';return}
+    const r=[];S.docs.forEach(d=>{if((d.title||'').toLowerCase().includes(q)||d.blocks.some(b=>b.text.toLowerCase().includes(q)))r.push(fileCard(d))});
+    const m=S.memory.filter(x=>x.t.toLowerCase().includes(q));
+    $('#bres').innerHTML=(r.length?`<div class="cards">${r.slice(0,12).join('')}</div>`:'')+(m.length?`<h2>Ricordi</h2><div class="box"><div class="list">${m.slice(0,8).map(x=>memLine(x,true)).join('')}</div></div>`:'')||'<div class="empty">Niente trovato nel Brain.</div>'}}};
+},
+file(f){
+  const groups=[['clienti','Clienti','🗂️'],...FOLDERS];const g=groups.find(x=>x[0]===f);
+  const all=S.docs.filter(d=>!g||d.folder===f).sort((a,b)=>b.updated.localeCompare(a.updated));
+  return {crumbs:g?`<a href="#/brain">Brain</a> / <a href="#/file">Pagine</a> / ${g[1]}`:BRC('file'),html:`
+  ${brainHead('file','files',g?g[1]:'Pagine')}
+  <p class="sub2">${all.length} pagine${g?'':', le più recenti prima'}. Le scrivete voi, le scrive Neo.</p>
+  <input class="lsearch" id="pq" placeholder="Cerca fra ${g?'queste ':'le '}pagine…" value="${esc(pageQ)}" autocomplete="off">
+  <div class="chipsrow fchips"><a href="#/file" class="${g?'':'on'}">Tutte</a>${groups.map(([k,n])=>`<a href="#/file/${k}" class="${k===f?'on':''}">${n} · ${S.docs.filter(d=>d.folder===k).length}</a>`).join('')}</div>
+  <div id="plist"></div>
+  ${!g||(f!=='clienti'&&f!=='osservatorio')?`<button class="btn" style="margin-top:14px" onclick="newDoc('${g?f:'riunioni'}')">＋ Nuova pagina</button>`:''}`,
+  after(){const draw=()=>{const q=pageQ.toLowerCase().trim();
+      const l=all.filter(d=>!q||(d.title||'').toLowerCase().includes(q)||d.blocks.some(b=>b.text.toLowerCase().includes(q)));
+      $('#plist').innerHTML=(l.length?`<div class="cards">${l.slice(0,pageMore).map(fileCard).join('')}</div>`:'<div class="empty">Nessuna pagina trovata.</div>')+(l.length>pageMore?`<button class="btn ghost" id="pmore" style="margin-top:12px">Mostra altre ${l.length-pageMore}</button>`:'');
+      const m=$('#pmore');if(m)m.onclick=()=>{pageMore+=12;draw()}};
+    $('#pq').oninput=e=>{pageQ=e.target.value;pageMore=12;draw()};draw()}};
 },
 scadenze(){
   const open=S.tasks.filter(t=>!t.done).sort((a,b)=>a.d.localeCompare(b.d));
   const g=[['In ritardo','🔴','r',open.filter(t=>days(t.d)<0)],['Questa settimana','⏰','o',open.filter(t=>days(t.d)>=0&&days(t.d)<=7)],['Più avanti','📅','b',open.filter(t=>days(t.d)>7)],['Fatte','✓','g',S.tasks.filter(t=>t.done)]];
-  return {crumbs:'Agenda',html:`
-  ${secHead('Agenda',`${open.length} cose da fare.`,AG,'scadenze','scadenze')}
+  const mine=x=>taskWho==='tutti'||x.who===taskWho;
+  g.forEach(x=>x[3]=x[3].filter(mine));
+  return {crumbs:'Da fare',html:`
+  ${secHead('Da fare',`${open.filter(mine).length} cose da fare.`,AG,'scadenze','scadenze')}
+  <div class="chipsrow" id="twho">${[['tutti','Tutti'],...Object.keys(PEOPLE).filter(k=>k!=='C').map(k=>[k,k===S.me?'I miei':PEOPLE[k].n])].map(([k,l])=>`<button class="${k===taskWho?'on':''}" data-k="${k}">${l}</button>`).join('')}</div>
   <div class="toolbar"><input class="search" style="max-width:none" id="newtask" placeholder="＋ Aggiungi una scadenza e premi Invio" autocomplete="off"></div>
   ${g.filter(x=>x[3].length).map(([h,ic,c,l])=>`<div class="box">${boxH(ic,c,h,`<span class="more">${l.length}</span>`)}<div class="list">${l.map(t=>taskRow(t)).join('')}</div></div>`).join('')}`,
-  after(){$('#newtask').onkeydown=e=>{if(e.key==='Enter'&&e.target.value.trim()){S.tasks.push({id:Date.now(),t:e.target.value.trim(),c:null,who:S.me,d:'2026-12-07',done:false});save();toast('Scadenza creata per lunedì 7. Nella versione vera Neo capisce data e cliente dalla frase.');render()}}}};
+  after(){$$('#twho button').forEach(b=>b.onclick=()=>{taskWho=b.dataset.k;render()});$('#newtask').onkeydown=e=>{if(e.key==='Enter'&&e.target.value.trim()){S.tasks.push({id:Date.now(),t:e.target.value.trim(),c:null,who:S.me,d:'2026-12-07',done:false});save();toast('Scadenza creata per lunedì 7. Nella versione vera Neo capisce data e cliente dalla frase.');render()}}}};
 },
 calendario(){
   const lead=(new Date(2026,11,1).getDay()+6)%7;const cells=[];
@@ -1650,8 +1699,8 @@ calendario(){
   const items=s=>[...S.events.filter(e=>e.d===s).map(e=>({t:e.t,k:e.k})),...S.tasks.filter(t=>t.d===s&&!t.done).map(t=>({t:'⏰ '+t.t,k:null}))];
   const ev=i=>`<span class="ev ${i.k?'c-'+i.k:''}" style="${i.k?'':'background:#fff;border:1px solid var(--line)'}" title="${esc(i.t)}">${esc(i.t)}</span>`;
   const agenda=cells.filter(c=>!c.out&&items(c.s).length).map(c=>`<div class="li" style="align-items:flex-start"><span class="date" style="min-width:64px;${c.n===1?'color:#fff;background:var(--accent)':''}">${GIORNI[pd(c.s).getDay()]} ${c.n}</span><div class="t">${items(c.s).map(ev).join('')}</div></div>`).join('');
-  return {crumbs:'Agenda',html:`
-  ${secHead('Agenda','Dicembre 2026 · shooting, call e appuntamenti.',AG,'calendario','calendario')}
+  return {crumbs:'Da fare',html:`
+  ${secHead('Da fare','Dicembre 2026 · shooting, call e appuntamenti.',AG,'calendario','calendario')}
   <div class="legend"><span class="pill c-orange">Shooting</span><span class="pill c-blue">Call</span><span class="pill c-purple">Montaggi</span><span class="pill c-green">Incontri</span></div>
   <div class="box calbox"><div class="cal">${['lun','mar','mer','gio','ven','sab','dom'].map(x=>`<div class="dh">${x}</div>`).join('')}
   ${cells.map(c=>c.out?`<div class="d out"><div class="num">${c.n}</div></div>`:`<div class="d ${c.n===1?'today':''}"><div class="num"><span>${c.n}</span></div>${items(c.s).map(ev).join('')}</div>`).join('')}</div>
@@ -1724,8 +1773,13 @@ function openNewClient(){closeSide();
     S.clients.push({id,name:n,settore:$('#ns').value,stato:$('#nst').value,ref:$('#nr').value,contatto:$('#nc').value||'—',piano:'Da definire',da:'2026-12',emoji:'✨'});save();
     closeModal();toast(`Creato. Nella versione vera è il file <code>clienti/${esc(id)}.md</code> nel vostro Drive.`);location.hash='#/cliente/'+id}}
 /* CERCA: a vuoto pochi elementi — 3 clienti, la cosa più urgente, le tue scorciatoie */
-const SC_ALL=[['#/scadenze','⏰','Agenda'],['#/calendario','📅','Calendario'],['#/piano','📝','Piano editoriale'],['#/memoria','💡','Ricordi'],['#/conferma','🕶️','Da controllare'],['#/doc/come-lavoriamo','🧭','Come lavoriamo'],['#/doc/pacchetti','📦','Pacchetti']];
+const HOME_SC=['#/clienti','#/calendario','#/piano'];
+const SC_ALL=[['#/clienti','👥','Clienti'],['#/scadenze','⏰','Da fare'],['#/calendario','📅','Calendario'],['#/piano','📝','Piano editoriale'],['#/memoria','💡','Ricordi'],['#/conferma','🕶️','Da controllare'],['#/doc/come-lavoriamo','🧭','Come lavoriamo'],['#/doc/pacchetti','📦','Pacchetti']];
 let SC=[];
+function pickShortcut(){const have=[...HOME_SC,...SC];const free=SC_ALL.filter(x=>!have.includes(x[0]));
+  if(!free.length){toast('Hai già tutte le scorciatoie.');return}
+  openModal(`<div class="inner" style="padding-top:24px"><h3>Aggiungi una scorciatoia</h3><p>Compare in Home, sotto la ricerca.</p><div class="scs" style="margin-top:12px">${free.map(x=>`<button class="sc" data-h="${x[0]}">${ico(x[1])} ${x[2]}</button>`).join('')}</div><div class="row" style="justify-content:flex-end;margin-top:16px"><button class="btn" onclick="closeModal()">Chiudi</button></div></div>`);
+  $$('#modal [data-h]').forEach(b=>b.onclick=()=>{SC.push(b.dataset.h);closeModal();toast('Scorciatoia aggiunta.');render()})}
 function openSearch(){closeSide();
   openModal(`<div class="inner srch" style="padding-top:20px"><div class="field" style="margin:0"><input id="sq" placeholder="Cerca clienti, pagine, ricordi…" autocomplete="off"></div><div class="results" id="sres"></div></div>`);
   const row=(h,ic,t,k,cls='')=>`<a class="li click ${cls}" href="${h}"><span class="sic">${ic}</span><div class="t">${esc(t)}</div>${k?`<span class="pill c-gray">${k}</span>`:''}</a>`;
@@ -1733,11 +1787,11 @@ function openSearch(){closeSide();
     const open=S.tasks.filter(t=>!t.done).sort((a,b)=>a.d.localeCompare(b.d));const urg=open[0];
     const near=c=>{const t=open.find(t=>t.c===c.id);return t?t.d:'9999'};
     const cls=[...S.clients].filter(c=>c.stato!=='pausa').sort((a,b)=>near(a).localeCompare(near(b))).slice(0,3);
-    const free=SC_ALL.filter(x=>!SC.includes(x[0]));
+    const free=SC_ALL.filter(x=>!SC.includes(x[0])&&!HOME_SC.includes(x[0]));
     return `<h4 class="sh">Clienti <a href="#/clienti">Tutti →</a></h4>${cls.map(c=>row(`#/cliente/${c.id}`,c.emoji,c.name,'')).join('')}
     ${urg?`<h4 class="sh">Da fare per primo</h4>${row('#/scadenze',ico('⏰'),urg.t+(urg.c?' · '+cl(urg.c).name:''),rel(urg.d),days(urg.d)<0?'late':'')}`:''}
     <h4 class="sh">Scorciatoie</h4>
-    <div class="scs">${SC.map(h=>{const x=SC_ALL.find(y=>y[0]===h);return `<a class="sc" href="${x[0]}">${ico(x[1])} ${x[2]}</a>`}).join('')}${free.length?`<button class="sc add" id="scadd" aria-label="Aggiungi una scorciatoia">＋${SC.length?'':' Aggiungi una scorciatoia'}</button>`:''}</div>
+    <div class="scs">${[...HOME_SC,...SC].map(h=>{const x=SC_ALL.find(y=>y[0]===h);return x&&`<a class="sc" href="${x[0]}">${ico(x[1])} ${x[2]}</a>`}).join('')}${free.length?`<button class="sc add" id="scadd" aria-label="Aggiungi una scorciatoia">＋${SC.length?'':' Aggiungi una scorciatoia'}</button>`:''}</div>
     <div class="scpick" id="scpick" hidden>${free.map(x=>`<button class="sc" data-h="${x[0]}">${ico(x[1])} ${x[2]}</button>`).join('')}</div>`};
   const draw=()=>{const q=$('#sq').value.toLowerCase().trim();
     if(!q){$('#sres').innerHTML=empty();
@@ -1788,7 +1842,7 @@ let lastHash=null;
 function render(force){
   let [,r='orbita',arg]=(location.hash||'#/orbita').split('/');if(r==='cost'||r==='bacheca'){ossKind='bacheca';location.replace('#/oss');return}
   applyMods();if(!MOD.sat&&!['oss','orbita'].includes(r)){location.replace('#/oss');return}
-  const v=r==='cliente'?VIEWS.cliente(arg):r==='doc'?VIEWS.doc(arg):r==='oss'?(arg&&ossById(arg)?ossArticle(ossById(arg)):ossFeed()):r==='bacheca'?costFeed():r==='orbita'?orbitaPanel():(VIEWS[r]||VIEWS.home)();
+  const v=r==='cliente'?VIEWS.cliente(arg):r==='doc'?VIEWS.doc(arg):r==='oss'?(arg&&ossById(arg)?ossArticle(ossById(arg)):ossFeed()):r==='bacheca'?costFeed():r==='orbita'?orbitaPanel():(VIEWS[r]||VIEWS.home)(arg);
   document.body.classList.toggle('outside',['oss','orbita'].includes(r));document.body.classList.toggle('panel',r==='orbita');outsideNav(r);
   if(!v.html)return;
   const changed=force===true||lastHash!==location.hash;const y=scrollY;
@@ -1807,6 +1861,6 @@ addEventListener('hashchange',()=>{closeSide();closeModal();render()});
 render(true);
 setTimeout(()=>{$('#splash').classList.add('off');if(!(typeof guide!=='undefined'&&guide.on))openTour(0)},1100);
 </script>
-<script src="chat.js?v=22"></script>
+<script src="chat.js?v=23"></script>
 </body>
 </html>

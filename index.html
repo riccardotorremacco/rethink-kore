@@ -470,7 +470,7 @@ body.outside .top{background:rgba(19,18,43,.82);color:#a9a7cc}
 body.outside .brand{color:#fff}
 body.outside .brand small,body.outside .crumbs{color:#a9a7cc;border-color:rgba(255,255,255,.12)}
 body.outside .tbtn{color:#a9a7cc}body.outside .tbtn:hover{background:rgba(255,255,255,.08);color:#fff}
-body.outside #searchBtn,body.outside #meBtn{display:none}
+body.outside #searchBtn{display:none}
 body.outside h1{color:#fff}
 body.outside .sub{color:#a9a7cc}
 body.outside h1 .help{background:transparent;border-color:rgba(255,255,255,.2);color:#a9a7cc}
@@ -922,14 +922,71 @@ a.plink{color:inherit;text-decoration:none}a.plink:hover{text-decoration:underli
 .tgl::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s}
 .tgl.on{background:#1f8a70}.tgl.on::after{left:21px}
 .sheet .ppow{margin-top:18px}
+/* v25 — il ☰ sempre in alto a destra, la sidebar come Facebook */
+.me svg{width:26px;height:26px}.me{color:#111}
+body.outside .me{color:#e9e8f5}
+.sidescrim{position:fixed;inset:0;background:rgba(20,18,30,.35);z-index:90;opacity:0;pointer-events:none;transition:opacity .2s}
+body.side-on .sidescrim{opacity:1;pointer-events:auto}
+.oside{box-sizing:border-box;overflow-x:hidden;position:fixed;top:0;right:0;left:auto;bottom:0;width:min(430px,100vw);background:#f2f1ee;color:#111;z-index:91;transform:translateX(102%);transition:transform .25s ease;overflow-y:auto;overscroll-behavior:contain;padding:14px 16px 40px;box-shadow:-10px 0 40px rgba(0,0,0,.12)}
+body.side-on .oside{transform:none}
+@media (prefers-reduced-motion:reduce){.oside,.sidescrim{transition:none}}
+.stop{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px}
+.stop b{font-size:24px;letter-spacing:-.02em}
+.sclose{width:40px;height:40px;border-radius:50%;border:0;background:#e4e1dc;font-size:16px;cursor:pointer;color:#111}
+.shead{display:flex;align-items:center;gap:10px;background:#fff;border-radius:18px;padding:12px 14px;box-shadow:0 1px 3px rgba(40,30,15,.08)}
+.sme{display:flex;align-items:center;gap:12px;flex:1;min-width:0;color:#111;text-decoration:none}
+.sme b{display:block;font-size:17px}.sme small{color:var(--muted);font-size:13px}
+.slogo{width:52px;height:52px;border-radius:50%;background:#fff;border:1px solid #e4e1dc;display:grid;place-items:center;overflow:hidden;flex:none}
+.slogo img{width:44px}.slogo svg{width:34px;height:34px}
+.sswitch{display:flex;align-items:center;gap:4px;border:0;background:#ece8e1;border-radius:20px;padding:4px 8px 4px 4px;cursor:pointer}
+.sswitch .av{width:30px;height:30px;font-size:12px}
+.schev{display:grid;place-items:center;color:#555;transition:transform .15s}.schev svg{width:18px;height:18px}
+.ssec.open .schev{transform:rotate(180deg)}
+.sswl{background:#fff;border-radius:16px;padding:6px 12px;margin-top:8px}
+.sswl>small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--faint);margin:10px 0 2px}
+.sh2{font-size:17px;margin:20px 0 10px}
+.squick{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.squick::-webkit-scrollbar{display:none}
+.sq{flex:none;width:86px;display:flex;flex-direction:column;gap:6px;color:#111;text-decoration:none;background:none;border:0;padding:0;font:inherit;cursor:pointer;text-align:left}
+.sqi{width:86px;height:86px;border-radius:16px;background:#fff;border:1px solid #e4e1dc;display:grid;place-items:center;font-size:36px;overflow:hidden}
+.sqi img{width:74px}.sqi.add{font-size:26px;color:var(--muted);border-style:dashed}
+.sq small{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spick{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.spick button{border:1px solid #d6d2cb;background:#fff;border-radius:18px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.spick button.on{background:#111;border-color:#111;color:#fff}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.sgrid.small{margin-top:10px}
+.stile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:14px;background:#fff;border:1px solid #e4e1dc;border-radius:14px;color:#111;text-decoration:none;font:inherit;text-align:left;cursor:pointer;min-height:92px}
+.stile b{font-size:15.5px}
+.stile.sm{min-height:0;padding:12px 14px}
+.stile.mod{border:1.5px solid var(--accent)}
+.stile .bbadge{top:12px;right:12px}
+.stag{position:absolute;top:14px;right:12px;font-size:11px;font-weight:600;color:var(--muted);background:#f0ede8;border-radius:8px;padding:2px 7px}
+.smore{display:block;width:100%;margin:12px 0 14px;border:0;background:#e4e1dc;border-radius:12px;padding:12px;font:inherit;font-size:15.5px;font-weight:600;cursor:pointer;color:#111}
+.ssec{border-top:1px solid #dedad3}
+.ssech{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:16px 2px;font:inherit;font-size:16.5px;color:#111;cursor:pointer;text-align:left}
+.ssech b{flex:1;font-weight:600}
+.sic2{display:grid;place-items:center}.sic2 svg{width:24px;height:24px}
+.ssub{padding:0 0 12px}
+.ssubh{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--faint);margin:12px 0 2px}
+.srow{display:flex;align-items:center;gap:12px;width:100%;padding:10px 4px;border:0;background:none;font:inherit;font-size:15px;font-weight:600;color:#111;text-align:left;cursor:pointer}
+.srow>span:nth-child(2){flex:1;min-width:0}
+.srow small{display:block;font-weight:400;font-size:12.5px;color:var(--muted)}
+.srow.soon{cursor:default;opacity:.8}
+.srow .tag{font-size:11.5px;font-weight:600;color:var(--muted);background:#e9e6e0;border-radius:8px;padding:3px 8px}
+.srow .av{width:34px;height:34px;font-size:13px;flex:none}
+.sgo{color:var(--muted);font-size:18px;display:flex;align-items:center}
+.sgo .tgl{display:block}
+.oside{scrollbar-width:none}.oside::-webkit-scrollbar{display:none}
+.oside .ppow{margin-top:20px}
 
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="chat.css?v=24">
+<link rel="stylesheet" href="chat.css?v=25">
 <script>
 /* aggiornamento automatico: se è uscita una versione nuova, il browser la carica invece di usare quella in memoria */
-const APP_V='24';
+const APP_V='25';
 fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();const u=new URL(location.href);
   if(v&&v!==APP_V&&u.searchParams.get('v')!==v){u.searchParams.set('v',v);location.replace(u.toString())}}).catch(()=>{});
 </script>
@@ -955,6 +1012,8 @@ fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').
 <div class="pop menu-pop" id="menuPop"></div>
 <div class="scrim" id="scrim"><div class="modal" id="modal"></div></div>
 <div class="toast" id="toast"></div>
+<div class="sidescrim" id="sidescrim" onclick="closeSide()"></div>
+<aside class="oside" id="side" aria-label="Menu"></aside>
 <nav class="dock" id="dock" aria-label="Orbita">
   <a href="#/home" data-r="home"><span class="di"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span><span class="lb">Home</span></a>
   <a href="#/scadenze" data-r="agenda"><span class="di"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="m7.5 9 1.5 1.5L12 7.5M7.5 15.5 9 17l3-3M14.5 9h3M14.5 15.5h3"/></svg></span><span class="lb">Da fare</span></a>
@@ -1133,8 +1192,8 @@ function resetDemo(){location.hash='#/home';location.reload()}
 
 /* TESTI DI AIUTO */
 const HELP={
- profilo:['Profilo','È la faccia pubblica del satellite: chi siete, cosa fate, i vostri post in Bacheca. La vede chi è su Orbita. Clienti, Brain e Da fare restano privati. Il ☰ in alto apre impostazioni, moduli, persone e satelliti.'],
- home:['Home','Una Home sola: in alto chi è in orbita con voi, poi ricerca e scorciatoie, cosa c\'è da fare, Neo, e cosa succede fuori dal satellite. Impostazioni e moduli stanno nel ☰ del profilo, in alto a destra.'],
+ profilo:['Profilo','È la faccia pubblica del satellite: chi siete, cosa fate, i vostri post in Bacheca. La vede chi è su Orbita. Clienti, Brain e Da fare restano privati. Impostazioni, moduli, persone e satelliti stanno nel ☰ in alto a destra.'],
+ home:['Home','Una Home sola: in alto chi è in orbita con voi, poi ricerca, cosa c\'è da fare, Neo, e cosa succede fuori dal satellite. Tutto il resto sta nel ☰ in alto a destra, in ogni pagina: collegamenti rapidi, clienti, calendario, moduli, impostazioni.'],
  clienti:['Clienti','Lista o pipeline. Nella pipeline trascinate un cliente da una fase all\'altra. Dentro ogni cliente c\'è lo storico: chiamate, mail, preventivi, in ordine di tempo.'],
  scadenze:['Da fare','Le cose da fare con una data. Le create qui, o le crea Neo mentre gli parlate («ricordami di mandare il piano a Giulia venerdì»).'],
  calendario:['Calendario','Shooting, call e appuntamenti del mese. Sul telefono diventa un elenco giorno per giorno.'],
@@ -1191,12 +1250,12 @@ const secOf=r=>(r==='home'||r==='clienti'||r.startsWith('cliente:'))?'home':(r==
 function drawNav(r){
   const sec=secOf(r);$$('#dock [data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===sec));const od=$('#ossdot');if(od)od.classList.toggle('on',MOD.sat&&MOD.neo&&costHint&&sec!=='oss');
   const n=pendingN();const c=$('#dcount');c.textContent=n||'';c.style.display=n?'':'none';
-  $('#meBtn').innerHTML=`<span class="av ${S.me}">${ini(S.me)}</span>`;$('#meBtn').title=`Il profilo di Kore Studio e le impostazioni. Stai usando Orbita come ${PEOPLE[S.me].n}.`;
+  $('#meBtn').innerHTML=BURGER;$('#meBtn').title='Menu';$('#meBtn').setAttribute('aria-label','Menu');
 }
-$('#meBtn').onclick=()=>{location.hash='#/profilo'};
+$('#meBtn').onclick=()=>{document.body.classList.contains('side-on')?closeSide():openSide()};
 function switchMe(k){S.me=k;save();closeModal();render();toast(`Ora stai usando Orbita come <b>${PEOPLE[S.me].n}</b>. Quello che scrivi porta il suo nome.`)}
 $('#searchBtn').onclick=e=>{e.stopPropagation();openSearch()};
-function closeSide(){}
+function closeSide(){document.body.classList.remove('side-on')}
 /* fuori dal satellite: il dock dice dove sei */
 function outsideNav(r){}
 /* il dock si rimpicciolisce scorrendo giù e torna grande scorrendo su */
@@ -1729,21 +1788,85 @@ function storiesRow(){const seen=new Set(),ppl=[];
   [...COST].sort((a,b)=>b.d.localeCompare(a.d)).forEach(p=>{if(!cp(p.who).me&&!seen.has(p.who)){seen.add(p.who);ppl.push(p.who)}});
   return `<div class="stories" aria-label="In orbita con voi"><a class="story" href="#/profilo"><span class="ring own"><img src="assets/kore-logo.png" alt=""></span><small>Il profilo</small></a>${ppl.slice(0,8).map(k=>{const c=S.clients.some(x=>x.rete===k);return `<a class="story" href="#/profilo/${k}"><span class="ring ${c?'cli':''}">${cav(k,true)}</span><small>${esc(cp(k).n.split(' ')[0])}${c?'<i>cliente</i>':''}</small></a>`}).join('')}<button class="story" onclick="toast('Inviti pronti. Nel prototipo non parte niente.')"><span class="ring add">＋</span><small>Invita</small></button></div>`}
 
-/* v24 — il ☰ del profilo: tutto quello che prima stava nel pannello Orbita */
-function openMenu(){const tools=[['demo','Guarda come funziona','Una demo guidata di due minuti','▶'],['intro','Cos\'è Orbita','Tre schede, un minuto','?'],['nosat','Orbita senza satellite','Come la vede chi entra dalla community','◎'],['reset','Ricomincia da capo','Torna ai dati di esempio','↺']];
-  const plus=SV('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/>');
-  openModal(`<div class="inner sheet" style="padding-top:22px"><h3>Impostazioni</h3>
-  <div class="mgroup"><small>Il satellite</small><button class="mrow" data-k="settings"><span class="bi p">${SV('<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/>')}</span><span>Il vostro marchio<small>Nome, logo, colore</small></span><span class="mgo">›</span></button></div>
-  <div class="mgroup"><small>Moduli</small>
-    <button class="mrow" id="mneo"><span class="bi c">${IC['🕶️']}</span><span>Neo<small>${MOD.neo?'Assistente e PM: acceso':'Spento: usate il vostro Claude'}</small></span><span class="tgl ${MOD.neo?'on':''}"></span></button>
-    ${[['Osservatorio','Notizie e Bacheca','Incluso'],['Posta','Le mail dei clienti nello storico','In arrivo'],['Progetti','Task da altri strumenti','In arrivo'],['Su misura','Un componente per il vostro lavoro','Parliamone']].map(([t,d,g])=>`<div class="mrow ${g==='Incluso'?'':'soon'}"><span class="bi b">${plus}</span><span>${t}<small>${d}</small></span><span class="tag">${g}</span></div>`).join('')}</div>
-  <div class="mgroup"><small>Chi sta usando Orbita</small>${Object.keys(PEOPLE).filter(k=>k!=='C').map(k=>`<button class="mrow" onclick="switchMe('${k}')"><span class="av ${k}">${ini(k)}</span><span>${PEOPLE[k].n}<small>Kore Studio</small></span><span class="mgo">${k===S.me?'✓':''}</span></button>`).join('')}</div>
-  <div class="mgroup"><small>I vostri satelliti</small><a class="mrow" href="#/home"><span class="bi b">◉</span><span>Kore Studio<small>Agenzia di comunicazione</small></span><span class="mgo">✓</span></a><button class="mrow" onclick="toast('Nel prototipo c\\'è un satellite solo. Chi segue più aziende le trova tutte qui.')"><span class="bi g">＋</span><span>Nuovo satellite<small>per un'altra azienda</small></span><span class="mgo">›</span></button></div>
-  <div class="mgroup"><small>Orbita</small>${tools.map(([k,t,d,i])=>`<button class="mrow" data-k="${k}"><span class="bi g">${i}</span><span>${t}<small>${d}</small></span><span class="mgo">›</span></button>`).join('')}</div>
-  <div class="ppow"><span>Orbita è un prodotto di</span><img src="assets/rethink-logo-senza-sfondo.svg" alt="ReThink" height="30"></div>
-  <div class="mfoot"><span></span><button class="btn" onclick="closeModal()">Chiudi</button></div></div>`);
-  $('#mneo').onclick=()=>{setMod('neo',!MOD.neo);openMenu()};
-  $$('.sheet .mrow[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;closeModal();({settings:openSettings,demo:guideStart,intro:()=>openTour(0),nosat:()=>setMod('sat',false),reset:resetDemo})[k]()})}
+/* v25 — il ☰ in alto a destra, in ogni pagina: la sidebar come quella di Facebook.
+   Intestazione con profilo e cambio satellite/persona, collegamenti rapidi,
+   griglia di tutto quello che non sta nel dock (ogni modulo acceso aggiunge un
+   riquadro), sezioni che si aprono: Aiuto, Impostazioni, ReThink. */
+let PINS=['bellucci','cortile','kinetic'],sideMore=false,sideOpen={};
+const MOD2={posta:false,progetti:false};
+const MODN={posta:'Posta',progetti:'Progetti'};
+const SBI={
+ users:SV('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.8c1.6.7 2.6 2.4 3 5.2"/>'),
+ cal:SV('<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'),
+ bulb:SV('<path d="M12 3a6 6 0 0 0-3.5 10.9V17h7v-3.1A6 6 0 0 0 12 3z"/><path d="M9.5 20.5h5"/>'),
+ save:SV('<path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/>'),
+ mail:SV('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/>'),
+ proj:SV('<rect x="3.5" y="4" width="17" height="16" rx="3"/><path d="M9 4v16M15 4v16"/>'),
+ help:SV('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/>'),
+ gear:SV('<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>'),
+ star:SV('<path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4l-5.3 3 1.2-6L3.4 9.3l6-.7z"/>'),
+ chev:SV('<path d="m6 9 6 6 6-6"/>'),
+ lock:SV('<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>')};
+const BURGER=SV('<path d="M4 7h16M4 12h16M4 17h16"/>');
+function sideHTML(){
+  const tile=(h,ic,c,t,badge,cls='')=>`<a class="stile ${cls}" href="${h}"><span class="bi ${c}">${ic}</span><b>${t}</b>${badge?`<span class="bbadge">${badge}</span>`:''}</a>`;
+  const act=(a,ic,c,t,sub,arg='',right='›')=>`<button class="srow" data-act="${a}" data-arg="${arg}"><span class="bi ${c}">${ic}</span><span>${t}${sub?`<small>${sub}</small>`:''}</span><span class="sgo">${right}</span></button>`;
+  const sec=(k,ic,t,body)=>`<div class="ssec ${sideOpen[k]?'open':''}"><button class="ssech" data-sec="${k}"><span class="sic2">${ic}</span><b>${t}</b><span class="schev">${SBI.chev}</span></button>${sideOpen[k]?`<div class="ssub">${body}</div>`:''}</div>`;
+  const top=`<div class="stop"><b>Menu</b><button class="sclose" data-act="close" aria-label="Chiudi il menu">✕</button></div>`;
+  const foot=`<div class="ppow"><span>Orbita è un prodotto di</span><img src="assets/rethink-logo-senza-sfondo.svg" alt="ReThink" height="30"></div>`;
+  if(!MOD.sat)return `${top}
+  <div class="shead"><span class="sme"><span class="slogo">${ORB_ICON}</span><span><b>Orbita</b><small>Senza satellite, per ora</small></span></span></div>
+  <div class="sgrid">${tile('#/oss',ICON_TELE.replace(/width="30" height="30"/,'width="20" height="20"'),'b','Notizie')}${tile('#/bacheca',ICON_COST.replace(/width="30" height="30"/,'width="20" height="20"'),'p','Bacheca')}
+    <button class="stile" data-act="lock"><span class="bi g">${SBI.lock}</span><b>Il tuo satellite</b><small class="stag">su invito</small></button></div>
+  ${sec('aiuto',SBI.help,'Aiuto',act('intro',SBI.help,'b','Cos\'è Orbita','Tre schede, un minuto'))}
+  ${sec('rethink',SBI.star,'ReThink',act('sat',SBI.lock,'b','Torna al satellite di Kore','Esci dalla prova senza satellite')+act('reset','↺','g','Ricomincia da capo','Torna ai dati di esempio'))}
+  ${foot}`;
+  const n=pendingN();
+  const grid=[tile('#/clienti',SBI.users,'b','Clienti'),tile('#/calendario',SBI.cal,'o','Calendario'),tile('#/piano',IC['📝'],'p','Piano editoriale'),tile('#/memoria',SBI.bulb,'g','Ricordi'),tile('#/conferma',IC['🕶️'],'o','Da controllare',n),tile('#/file/osservatorio',SBI.save,'b','Salvati')];
+  Object.keys(MOD2).filter(k=>MOD2[k]).forEach(k=>grid.push(`<button class="stile mod" data-act="modtile" data-arg="${k}"><span class="bi c">${k==='posta'?SBI.mail:SBI.proj}</span><b>${MODN[k]}</b><small class="stag">modulo</small></button>`));
+  const more=[['#/brain','Brain'],['#/file','Pagine'],['#/scadenze','Da fare'],['#/bacheca','Bacheca'],['#/registro','Registro'],['#/oss','Notizie']];
+  return `${top}
+  <div class="shead"><a class="sme" href="#/profilo"><span class="slogo"><img src="assets/kore-logo.png" alt=""></span><span><b>Kore Studio</b><small>Vedi il profilo</small></span></a>
+    <button class="sswitch" data-act="sw" aria-label="Cambia satellite o persona"><span class="av ${S.me}">${ini(S.me)}</span><span class="schev">${SBI.chev}</span></button></div>
+  ${sideOpen.sw?`<div class="sswl"><small>I vostri satelliti</small>${act('home','◉','b','Kore Studio','Agenzia di comunicazione','','✓')}${act('newsat','＋','g','Nuovo satellite','per un\'altra azienda')}
+    <small>Chi sta usando Orbita</small>${Object.keys(PEOPLE).filter(k=>k!=='C').map(k=>`<button class="srow" data-act="me" data-arg="${k}"><span class="av ${k}">${ini(k)}</span><span>${PEOPLE[k].n}<small>Kore Studio</small></span><span class="sgo">${k===S.me?'✓':''}</span></button>`).join('')}</div>`:''}
+  <h4 class="sh2">I tuoi collegamenti rapidi</h4>
+  <div class="squick"><a class="sq" href="#/home"><span class="sqi"><img src="assets/kore-logo.png" alt=""></span><small>Kore Studio</small></a>
+    ${PINS.map(cl).filter(Boolean).map(c=>`<a class="sq" href="#/cliente/${c.id}"><span class="sqi">${c.emoji}</span><small>${esc(c.name)}</small></a>`).join('')}
+    <button class="sq" data-act="pick"><span class="sqi add">＋</span><small>Fissa un cliente</small></button></div>
+  ${sideOpen.pick?`<div class="spick">${S.clients.map(c=>`<button class="${PINS.includes(c.id)?'on':''}" data-act="pin" data-arg="${c.id}">${c.emoji} ${esc(c.name)}</button>`).join('')}</div>`:''}
+  <div class="sgrid">${grid.join('')}</div>
+  ${sideMore?`<div class="sgrid small">${more.map(([h,t])=>`<a class="stile sm" href="${h}"><b>${t}</b></a>`).join('')}</div>`:''}
+  <button class="smore" data-act="more">${sideMore?'Meno':'Altro…'}</button>
+  ${sec('aiuto',SBI.help,'Aiuto e demo',act('demo','▶','c','Guarda come funziona','Una demo guidata di due minuti')+act('intro',SBI.help,'b','Cos\'è Orbita','Tre schede, un minuto'))}
+  ${sec('imp',SBI.gear,'Impostazioni',act('brand',SBI.gear,'p','Il vostro marchio','Nome, logo, colore')+`<div class="ssubh">Moduli</div>`
+    +act('neo',IC['🕶️'],'c','Neo',MOD.neo?'Assistente e PM: acceso':'Spento: usate il vostro Claude','',`<span class="tgl ${MOD.neo?'on':''}"></span>`)
+    +act('mod',SBI.mail,'b','Posta','Le mail dei clienti nello storico','posta',`<span class="tgl ${MOD2.posta?'on':''}"></span>`)
+    +act('mod',SBI.proj,'b','Progetti','Task da Jira, Trello, GitHub','progetti',`<span class="tgl ${MOD2.progetti?'on':''}"></span>`)
+    +`<div class="srow soon"><span class="bi b">${ICON_TELE.replace(/width="30" height="30"/,'width="18" height="18"')}</span><span>Osservatorio<small>Notizie e Bacheca</small></span><span class="tag">Incluso</span></div>`
+    +`<div class="srow soon"><span class="bi g">▶</span><span>Video AI<small>Reel e foto generati</small></span><span class="tag">In arrivo</span></div>`)}
+  ${sec('rethink',SBI.star,'ReThink',act('su',SBI.star,'c','Un componente su misura','Parliamone')+act('nosat','◎','b','Orbita senza satellite','Come la vede chi entra dalla community')+act('reset','↺','g','Ricomincia da capo','Torna ai dati di esempio'))}
+  ${foot}`}
+const SIDEACT={
+ close:()=>closeSide(),home:()=>{closeSide();location.hash='#/home'},
+ demo:()=>{closeSide();guideStart()},intro:()=>{closeSide();openTour(0)},brand:()=>{closeSide();openSettings()},lock:()=>{closeSide();satLock('Il lavoro')},
+ neo:()=>{setMod('neo',!MOD.neo);redrawSide()},
+ mod:k=>{MOD2[k]=!MOD2[k];toast(MOD2[k]?`${MODN[k]} è acceso: ha il suo riquadro nella griglia del menu.`:`${MODN[k]} è spento: il riquadro sparisce.`);redrawSide()},
+ modtile:k=>toast(k==='posta'?'Posta, in arrivo: le mail dei clienti entrano da sole nello storico del cliente.':'Progetti, in arrivo: i task di Jira, Trello o GitHub arrivano in Da fare.'),
+ su:()=>toast('Raccontateci come lavorate: un componente su misura lo costruiamo con voi.'),
+ nosat:()=>{closeSide();setMod('sat',false)},sat:()=>{closeSide();setMod('sat',true)},reset:()=>resetDemo(),
+ sw:()=>{sideOpen.sw=!sideOpen.sw;redrawSide()},me:k=>{switchMe(k);redrawSide()},
+ newsat:()=>toast('Nel prototipo c\'è un satellite solo. Chi segue più aziende le trova tutte qui.'),
+ pick:()=>{sideOpen.pick=!sideOpen.pick;redrawSide()},
+ pin:id=>{PINS=PINS.includes(id)?PINS.filter(x=>x!==id):[...PINS,id];redrawSide()},
+ more:()=>{sideMore=!sideMore;redrawSide()}};
+function bindSide(){const s=$('#side');
+  s.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>closeSide()));
+  s.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>{sideOpen[b.dataset.sec]=!sideOpen[b.dataset.sec];redrawSide()});
+  s.querySelectorAll('[data-act]').forEach(b=>b.onclick=e=>{e.stopPropagation();SIDEACT[b.dataset.act](b.dataset.arg)})}
+function redrawSide(){const s=$('#side'),y=s.scrollTop;s.innerHTML=sideHTML();bindSide();s.scrollTop=y}
+function openSide(){if(typeof chatClose==='function'&&!WIDE_SIDE())chatClose();hidePops();redrawSide();$('#side').scrollTop=0;document.body.classList.add('side-on')}
+const WIDE_SIDE=()=>innerWidth>1180;
 
 const VIEWS={
 home(){
@@ -1756,7 +1879,6 @@ home(){
   <p class="sub">Martedì 1 dicembre</p>
   ${storiesRow()}
   <button class="lsearch" id="hsearch">${SV('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>')} Cerca clienti, pagine, scadenze…</button>
-  <div class="lgo hsc">${scs.map(([h,ic,t])=>`<a href="${h}"><span class="bi ${({'#/clienti':'b','#/calendario':'o','#/piano':'p','#/memoria':'g'})[h]||'c'}">${ico(ic)}</span><span>${t}<small>${scSub[h]||'Scorciatoia'}</small></span></a>`).join('')}<button class="hadd" id="hadd"><span class="bi g">${SV('<path d="M12 6v12M6 12h12"/>')}</span><span>Aggiungi<small>una scorciatoia</small></span></button></div>
   ${MOD.neo?`<div class="welcome"><div class="wi">${NEO}</div><div>
     <h3>Hai sentito un cliente? Raccontalo a Neo.</h3>
     <p>Lui scrive, tu controlli.</p>
@@ -1777,7 +1899,7 @@ home(){
   <h2>Pagine aggiornate di recente</h2>
   <div class="cards">${recent.map(fileCard).join('')}</div>
 `,
-  after(){$('#hsearch').onclick=e=>{e.stopPropagation();openSearch()};$('#hadd').onclick=pickShortcut}};
+  after(){$('#hsearch').onclick=e=>{e.stopPropagation();openSearch()}}};
 },
 clienti(){
   const tot=k=>S.clients.filter(c=>c.stato===k).reduce((n,c)=>n+(c.val||0),0);
@@ -1861,7 +1983,7 @@ profilo(arg){
   const pr=PROFILI.me;const name='Kore Studio';
   const people=[...new Set(COST.filter(p=>!cp(p.who).me&&(p.comm.some(x=>cp(x.who).me)||costUtile.has(p.id))).map(p=>p.who))];
   return {crumbs:'Profilo',html:`
-  <div class="profbar"><span>@korestudio</span><button class="burger" id="burger" aria-label="Impostazioni, moduli e satelliti">${SV('<path d="M4 7h16M4 12h16M4 17h16"/>')}</button></div>
+  <div class="profbar"><span>@korestudio</span></div>
   <div class="profhead"><span class="proflogo"><img src="assets/kore-logo.png" alt="${name}" width="284" height="96"></span>
     <div class="profstats"><span><b>${posts.length}</b>post</span><span><b>${pr.rete}</b>in rete</span><span><b>${inRete.length}</b>clienti su Orbita</span></div></div>
   <div class="profname"><b>${name}</b> <span class="satbadge">◉ satellite</span><p>${esc(pr.bio)}</p></div>
@@ -1878,7 +2000,7 @@ profilo(arg){
         ${people.length?`<div class="box">${boxH('💬','p','Con cui avete parlato in Bacheca')}<div class="list">${people.map(k=>`<a class="li click" href="#/profilo/${k}">${cav(k)}<div class="t">${esc(cp(k).n)}<small>${esc(cp(k).b)} · ${esc(cp(k).c)}</small></div><span class="btn sm">Profilo →</span></a>`).join('')}</div></div>`:''}`};
     const show=k=>{profTab=k;$('#proftab').innerHTML=T[k]();$$('#proftabs button').forEach(x=>x.classList.toggle('on',x.dataset.t===k));const pi=$('#pinv');if(pi)pi.onclick=()=>{toast('Inviti pronti. Nel prototipo non parte niente.');pi.textContent='Invitati ✓';pi.disabled=true}};
     $$('#proftabs button').forEach(b=>b.onclick=()=>show(b.dataset.t));show(profTab);
-    $('#burger').onclick=openMenu;$('#pedit').onclick=openSettings;$('#pshare').onclick=()=>toast('Link al profilo copiato. Nel prototipo non parte niente.')}};
+    $('#pedit').onclick=openSettings;$('#pshare').onclick=()=>toast('Link al profilo copiato. Nel prototipo non parte niente.')}};
 },
 doc(id){
   const doc=docById(id);if(!doc)return VIEWS.file();
@@ -2033,10 +2155,7 @@ function openSearch(){closeSide();
     const cls=[...S.clients].filter(c=>c.stato!=='pausa').sort((a,b)=>near(a).localeCompare(near(b))).slice(0,3);
     const free=SC_ALL.filter(x=>!SC.includes(x[0])&&!HOME_SC.includes(x[0]));
     return `<h4 class="sh">Clienti <a href="#/clienti">Tutti →</a></h4>${cls.map(c=>row(`#/cliente/${c.id}`,c.emoji,c.name,'')).join('')}
-    ${urg?`<h4 class="sh">Da fare per primo</h4>${row('#/scadenze',ico('⏰'),urg.t+(urg.c?' · '+cl(urg.c).name:''),rel(urg.d),days(urg.d)<0?'late':'')}`:''}
-    <h4 class="sh">Scorciatoie</h4>
-    <div class="scs">${[...HOME_SC,...SC].map(h=>{const x=SC_ALL.find(y=>y[0]===h);return x&&`<a class="sc" href="${x[0]}">${ico(x[1])} ${x[2]}</a>`}).join('')}${free.length?`<button class="sc add" id="scadd" aria-label="Aggiungi una scorciatoia">＋${SC.length?'':' Aggiungi una scorciatoia'}</button>`:''}</div>
-    <div class="scpick" id="scpick" hidden>${free.map(x=>`<button class="sc" data-h="${x[0]}">${ico(x[1])} ${x[2]}</button>`).join('')}</div>`};
+    ${urg?`<h4 class="sh">Da fare per primo</h4>${row('#/scadenze',ico('⏰'),urg.t+(urg.c?' · '+cl(urg.c).name:''),rel(urg.d),days(urg.d)<0?'late':'')}`:''}`};
   const draw=()=>{const q=$('#sq').value.toLowerCase().trim();
     if(!q){$('#sres').innerHTML=empty();
       const ad=$('#scadd');if(ad)ad.onclick=()=>{const pk=$('#scpick');pk.hidden=!pk.hidden};
@@ -2107,6 +2226,6 @@ addEventListener('hashchange',()=>{closeSide();closeModal();render()});
 render(true);
 setTimeout(()=>{$('#splash').classList.add('off');if(!(typeof guide!=='undefined'&&guide.on))openTour(0)},1100);
 </script>
-<script src="chat.js?v=24"></script>
+<script src="chat.js?v=25"></script>
 </body>
 </html>

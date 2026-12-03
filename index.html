@@ -925,10 +925,11 @@ a.plink{color:inherit;text-decoration:none}a.plink:hover{text-decoration:underli
 /* v25 — il ☰ sempre in alto a destra, la sidebar come Facebook */
 .me svg{width:26px;height:26px}.me{color:#111}
 body.outside .me{color:#111}
+.top .me{margin:0 2px 0 -6px!important}
 .sidescrim{position:fixed;inset:0;background:rgba(20,18,30,.35);z-index:90;opacity:0;pointer-events:none;transition:opacity .2s}
 body.side-on .sidescrim{opacity:1;pointer-events:auto}
-.oside{box-sizing:border-box;overflow-x:hidden;position:fixed;top:0;right:0;left:auto;bottom:0;width:min(430px,100vw);background:#f2f1ee;color:#111;z-index:91;transform:translateX(102%);transition:transform .25s ease;overflow-y:auto;overscroll-behavior:contain;padding:14px 16px 40px;box-shadow:-10px 0 40px rgba(0,0,0,.12)}
-body.side-on .oside{transform:none}
+.oside{box-sizing:border-box;overflow-x:hidden;position:fixed;top:0;left:0;right:auto;bottom:0;width:min(430px,100vw);background:#f2f1ee;color:#111;z-index:91;transform:translateX(-102%);transition:transform .25s ease;overflow-y:auto;overscroll-behavior:contain;padding:14px 16px 40px;box-shadow:none}
+body.side-on .oside{transform:none;box-shadow:10px 0 40px rgba(0,0,0,.12)}
 @media (prefers-reduced-motion:reduce){.oside,.sidescrim{transition:none}}
 .stop{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px}
 .stop b{font-size:24px;letter-spacing:-.02em}
@@ -1005,10 +1006,10 @@ body.side-on .oside{transform:none}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="chat.css?v=26">
+<link rel="stylesheet" href="chat.css?v=27">
 <script>
 /* aggiornamento automatico: se è uscita una versione nuova, il browser la carica invece di usare quella in memoria */
-const APP_V='26';
+const APP_V='27';
 fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();const u=new URL(location.href);
   if(v&&v!==APP_V&&u.searchParams.get('v')!==v){u.searchParams.set('v',v);location.replace(u.toString())}}).catch(()=>{});
 </script>
@@ -1017,6 +1018,7 @@ fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').
 
 <div class="app">
   <div class="top">
+    <button class="me" id="meBtn" title="Menu" aria-label="Menu"></button>
     <a class="orbbtn" href="#/home" aria-label="Orbita: pannello d'ingresso" title="Orbita"><svg class="orbsvg" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><circle cx="16" cy="16" r="4.2" fill="currentColor"/><g transform="rotate(-24 16 16)"><ellipse cx="16" cy="16" rx="12.5" ry="5.2" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".55"/><circle r="2.4" fill="#ffcf8a" stroke="#13122b" stroke-width=".8"><animateMotion dur="6s" repeatCount="indefinite" path="M28.5 16a12.5 5.2 0 1 1 -25 0a12.5 5.2 0 1 1 25 0"/></circle></g></svg></a>
     <a class="brand orb" href="#/home"><span class="bn"><b>Orbita</b></span></a>
     <a class="brand oss" id="ossBrand" href="#/oss" aria-label="Osservatorio"><span class="mark omark"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 15.2 16.6 8.8l1.9 3.8-13.1 6.4z"/><path d="m16.6 8.8 3-1.5 1.9 3.8-3 1.5"/><path d="m10.5 15.6-3 5.4M11.6 15.1l3.1 5.9"/></svg></span><span class="bn"><b>Osservatorio</b><small>di ReThink</small></span></a>
@@ -1025,7 +1027,6 @@ fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').
     <span class="sp"></span>
     <span class="demo" title="Dati finti. Le modifiche si perdono quando chiudi o ricarichi la pagina.">DEMO</span>
     <button class="tbtn" id="searchBtn" aria-label="Cerca"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
-    <button class="me" id="meBtn" title="Cambia persona, per provare il lavoro in squadra"></button>
   </div>
   <div id="view"></div>
 </div>
@@ -2248,6 +2249,6 @@ addEventListener('hashchange',()=>{closeSide();closeModal();render()});
 render(true);
 setTimeout(()=>{$('#splash').classList.add('off');if(!(typeof guide!=='undefined'&&guide.on))openTour(0)},1100);
 </script>
-<script src="chat.js?v=26"></script>
+<script src="chat.js?v=27"></script>
 </body>
 </html>

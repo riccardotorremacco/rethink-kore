@@ -924,7 +924,7 @@ a.plink{color:inherit;text-decoration:none}a.plink:hover{text-decoration:underli
 .sheet .ppow{margin-top:18px}
 /* v25 — il ☰ sempre in alto a destra, la sidebar come Facebook */
 .me svg{width:26px;height:26px}.me{color:#111}
-body.outside .me{color:#e9e8f5}
+body.outside .me{color:#111}
 .sidescrim{position:fixed;inset:0;background:rgba(20,18,30,.35);z-index:90;opacity:0;pointer-events:none;transition:opacity .2s}
 body.side-on .sidescrim{opacity:1;pointer-events:auto}
 .oside{box-sizing:border-box;overflow-x:hidden;position:fixed;top:0;right:0;left:auto;bottom:0;width:min(430px,100vw);background:#f2f1ee;color:#111;z-index:91;transform:translateX(102%);transition:transform .25s ease;overflow-y:auto;overscroll-behavior:contain;padding:14px 16px 40px;box-shadow:-10px 0 40px rgba(0,0,0,.12)}
@@ -978,15 +978,37 @@ body.side-on .oside{transform:none}
 .sgo{color:var(--muted);font-size:18px;display:flex;align-items:center}
 .sgo .tgl{display:block}
 .oside{scrollbar-width:none}.oside::-webkit-scrollbar{display:none}
+/* v26 — Osservatorio: un header solo; notizie su universo scuro, post bianchi col contorno di chi scrive */
+.okind{align-items:center;margin-top:4px}.okhelp{margin-left:auto}
+.ofeed .ocard.news,.news{position:relative;overflow:hidden;color:#e9e8f5;border:0;border-radius:20px;
+ background:radial-gradient(1.3px 1.3px at 12% 18%,#fff,transparent 70%),radial-gradient(1px 1px at 28% 72%,#fffa,transparent 70%),radial-gradient(1.2px 1.2px at 46% 30%,#fffc,transparent 70%),radial-gradient(1px 1px at 63% 82%,#fff9,transparent 70%),radial-gradient(1.4px 1.4px at 78% 22%,#fff,transparent 70%),radial-gradient(1px 1px at 91% 60%,#fffb,transparent 70%),radial-gradient(1px 1px at 6% 88%,#fff8,transparent 70%),radial-gradient(120% 90% at 85% -10%,#3a2f86 0%,transparent 55%),radial-gradient(90% 80% at -10% 110%,#5a2a5e 0%,transparent 55%),#13122b}
+.ofeed .ocard.news.withimg,.news.withimg{background:linear-gradient(180deg,rgba(19,18,43,.35),rgba(19,18,43,.92) 70%),var(--img) center/cover,#13122b}
+.ofeed .ocard.news{padding:22px 22px 20px}
+.ofeed .ocard.news:hover{transform:translateY(-2px);background-color:#13122b}
+.ocard.news h3{color:#fff;font-size:19px;margin:12px 0 8px}
+.ocard.news p{color:#cfcde6}
+.nlabel{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;letter-spacing:.02em;color:#ffcf8a}
+.nlabel svg{color:#ffcf8a}
+.news .perte{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:#e9e8f5}
+.news .perte b{color:#ffcf8a}.news .perte span{color:#e9e8f5}
+.nhero{padding:26px 24px;margin:16px 0 18px}
+.nhero .otitle{color:#fff;margin:12px 0 10px}
+.nhero .obig{color:#dddbf0;max-width:720px;margin:0}
+.ofeed .cpost.pc{background:color-mix(in srgb,var(--pc) 5%,#fff);border:2px solid var(--pc);border-radius:20px}
+.ccompose:not(.open) .cfoot,.ccompose:not(.open) .cnote{display:none}
+.ccompose:not(.open){padding-top:12px;padding-bottom:12px}
+.ccompose.open textarea{min-height:64px}
+.cpost.pc .otype{background:color-mix(in srgb,var(--pc) 14%,#fff);color:#111}
+
 .oside .ppow{margin-top:20px}
 
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="chat.css?v=25">
+<link rel="stylesheet" href="chat.css?v=26">
 <script>
 /* aggiornamento automatico: se è uscita una versione nuova, il browser la carica invece di usare quella in memoria */
-const APP_V='25';
+const APP_V='26';
 fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();const u=new URL(location.href);
   if(v&&v!==APP_V&&u.searchParams.get('v')!==v){u.searchParams.set('v',v);location.replace(u.toString())}}).catch(()=>{});
 </script>
@@ -1505,21 +1527,21 @@ const LIVELLI=[['breve','In breve'],['quadro','Il quadro'],['appro','Approfondim
 let ossFilter='tutto',ossLevel={},ossSaved=new Set();
 const ossById=id=>OSS.find(p=>p.id===id);
 const otype=p=>`<span class="otype t-${OTIPI[p.tipo][1]}">${OTIPI[p.tipo][0]}</span>`;
-function ossCard(p){return `<a class="ocard" href="#/oss/${p.id}"><div class="row" style="gap:8px">${otype(p)}<span class="odate">${fd(p.d)} · ReThink</span>${ossSaved.has(p.id)?'<span class="odate">· nel Brain ✓</span>':''}</div><h3>${esc(p.titolo)}</h3><p>${esc(p.breve)}</p>${perte(p)}</a>`}
+const newsBg=p=>p.img?` style="--img:url('${p.img}')"`:'';
+function ossCard(p){return `<a class="ocard news ${p.img?'withimg':''}" href="#/oss/${p.id}"${newsBg(p)}><div class="nlabel">${ICON_TELE.replace(/width="30" height="30"/,'width="16" height="16"')} ${OTIPI[p.tipo][0]} · ReThink · ${fd(p.d)}${ossSaved.has(p.id)?' · nel Brain ✓':''}</div><h3>${esc(p.titolo)}</h3><p>${esc(p.breve)}</p>${perte(p)}</a>`}
 let ossKind='tutto';
 function ossFeed(){
   const news=ossKind==='bacheca'?[]:OSS.map(p=>({k:'n',d:p.d,p}));
   const posts=ossKind==='notizie'?[]:COST.filter(p=>costFilter==='tutto'||p.tipo===costFilter).map(p=>({k:'c',d:p.d,p}));
   const items=[...news,...posts].sort((x,y)=>y.d.localeCompare(x.d)||(x.k==='n'?-1:1));
   const lead=COST.find(p=>p.id==='p1');
-  return {crumbs:'Osservatorio',html:`
-  <div class="ohero"><div class="otele">${ICON_TELE}</div><div><h1>Osservatorio ${help('oss')}</h1><p class="sub">Le notizie di ReThink e quello che si dicono le imprese su Orbita, in un feed solo.</p></div></div>
+  return {crumbs:'',html:`
+  <div class="chipsrow okind" id="okind">${[['tutto','Tutto'],['notizie','Notizie'],['bacheca','Post']].map(([k,l])=>`<button class="${k===ossKind?'on':''}" data-k="${k}">${l}</button>`).join('')}<span class="okhelp">${help('oss')}</span></div>
   <div class="oexample">Esempio: notizie, persone e attività inventate.</div>
-  <div class="chipsrow" id="okind">${[['tutto','Tutto'],['notizie','Notizie'],['bacheca','Bacheca']].map(([k,l])=>`<button class="${k===ossKind?'on':''}" data-k="${k}">${l}</button>`).join('')}</div>
   <div class="ofeed">
   ${ossKind!=='notizie'&&MOD.sat&&MOD.neo&&costHint?`<div class="cneo"><span class="cav">${NEO}</span><div><b>Neo ha notato una cosa per voi</b><p>${esc(cp(lead.who).n)} cerca un fotografo a Parma. Voi fate shooting: è il pacchetto «Social + shooting mensile» di Trattoria Il Cortile.</p><div class="row"><button class="btn primary sm" id="cgoto">Vedi il post</button><button class="btn sm" id="cnohint">Non ora</button></div></div></div>`:''}
-  ${ossKind!=='notizie'?`<form class="ccompose" id="ccomp">
-    <div class="row" style="gap:10px;align-items:flex-start">${cav(S.me)}<textarea id="ctxt" rows="2" placeholder="Cosa vuoi dire alle altre imprese su Orbita?">${esc(costDraft.t)}</textarea></div>
+  ${ossKind!=='notizie'?`<form class="ccompose ${costDraft.t||costWarn?'open':''}" id="ccomp">
+    <div class="row" style="gap:10px;align-items:flex-start">${cav(S.me)}<textarea id="ctxt" rows="1" placeholder="Scrivi un post per le imprese su Orbita…">${esc(costDraft.t)}</textarea></div>
     ${costWarn?`<div class="cwarn"><span class="cav">${NEO}</span><div>Stai nominando <b>${esc(costWarn)}</b>, un vostro cliente. Quello che pubblichi qui esce dal satellite e lo leggono tutti.<div class="row"><button type="button" class="btn sm" id="cfix">Togli il nome</button><button type="button" class="btn sm ghost" id="cgo">Pubblica così</button></div></div></div>`:''}
     <div class="row cfoot"><div class="ctipi" id="ctipi">${Object.entries(CTIPI).map(([k,[l,,ic]])=>`<button type="button" class="${k===costDraft.tipo?'on':''}" data-k="${k}">${ic} ${l}</button>`).join('')}</div><button class="btn primary" id="cpub">Pubblica</button></div>
     <small class="cnote">Esce dal satellite solo quello che scrivi qui. Clienti, pagine e Ricordi restano vostri.</small>
@@ -1532,7 +1554,7 @@ function ossFeed(){
     $$('#cfil button').forEach(b=>b.onclick=()=>{costFilter=b.dataset.k;render()});
     const cf=$('#ccomp');if(cf){
       $$('#ctipi button').forEach(b=>b.onclick=()=>{costDraft.t=$('#ctxt').value;costDraft.tipo=b.dataset.k;render()});
-      $('#ctxt').oninput=e=>{costDraft.t=e.target.value};
+      $('#ctxt').oninput=e=>{costDraft.t=e.target.value};$('#ctxt').onfocus=()=>cf.classList.add('open');
       cf.onsubmit=e=>{e.preventDefault();busy($('#cpub'),'Pubblico…',800,()=>costPublish(false))};
       const fx=$('#cfix');if(fx)fx.onclick=()=>{costDraft.t=costDraft.t.split(costWarn).join('un nostro cliente');costWarn=null;render()};
       const go=$('#cgo');if(go)go.onclick=()=>busy(go,'Pubblico…',800,()=>costPublish(true));}
@@ -1547,11 +1569,11 @@ function ossFeed(){
 function ossArticle(p){
   const neoSec=!MOD.neo?'':MOD.sat?`<section class="osec oneo"><h2>Chiedi a Neo</h2><p>Neo legge il pezzo con gli occhi del vostro satellite: clienti, ricordi, piano.</p><div class="oqs">${p.neo.map(([q],i)=>`<button class="oq" data-i="${i}">🕶️ ${esc(q)}</button>`).join('')}</div></section>`
     :`<section class="osec oneo"><h2>Cosa vuol dire per la tua azienda?</h2><p>Neo te lo dice guardando i tuoi clienti e il tuo lavoro. Serve un satellite.</p><button class="btn lockbtn" id="olock2">🔒 Apri il tuo satellite</button></section>`;
-  return {crumbs:`<a href="#/oss">Osservatorio</a> / ${OTIPI[p.tipo][0]}`,html:`
+  return {crumbs:'',html:`
   <a class="oback" href="#/oss">← Osservatorio</a>
-  <div class="row" style="gap:8px;margin-top:18px">${otype(p)}<span class="odate">${fd(p.d)} · pezzo di esempio</span></div>
+  <div class="news nhero ${p.img?'withimg':''}"${newsBg(p)}><div class="nlabel">${ICON_TELE.replace(/width="30" height="30"/,'width="16" height="16"')} ${OTIPI[p.tipo][0]} · ReThink · ${fd(p.d)} · pezzo di esempio</div>
   <h1 class="otitle">${esc(p.titolo)}</h1>
-  <p class="obig" style="max-width:720px">${esc(p.breve)}</p>
+  <p class="obig">${esc(p.breve)}</p></div>
   ${perte(p)}
   <div class="onums">${p.numeri.map(([n,l])=>`<div><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join('')}</div>
   <section class="osec"><h2>Il quadro</h2><p>${esc(p.quadro)}</p></section>
@@ -1614,7 +1636,7 @@ const ctype=p=>`<span class="otype t-${CTIPI[p.tipo][1]}">${CTIPI[p.tipo][2]} ${
 const cwhen=p=>p.d===TODAY_S?'oggi, '+p.ora:fd(p.d);
 function costPost(p){
   const w=cp(p.who),on=costUtile.has(p.id),open=costOpen.has(p.id),o=p.oss&&ossById(p.oss);
-  return `<article class="cpost" id="cp-${p.id}">
+  return `<article class="cpost pc" id="cp-${p.id}" style="--pc:${w.col}">
    <div class="chd">${cav(p.who)}<div class="cwho"><b><a class="plink" href="#/profilo/${p.who}">${esc(w.n)}</a>${S.clients.some(c=>c.rete===p.who)?' <span class="cyou cli">vostro cliente</span>':''}${w.me?' <span class="cyou">Kore</span>':''}${w.sat||w.me?'<span class="satbadge" title="Usa un satellite su Orbita">◉ satellite</span>':''}</b><small>${esc(w.b)} · ${esc(w.c)} · ${cwhen(p)}</small></div>${ctype(p)}</div>
    <p class="ctext">${esc(p.t)}</p>
    ${o?`<a class="clink" href="#/oss/${o.id}"><span class="otele">${ICON_TELE}</span><span><small>Dall'Osservatorio</small>${esc(o.titolo)}</span></a>`:''}
@@ -2226,6 +2248,6 @@ addEventListener('hashchange',()=>{closeSide();closeModal();render()});
 render(true);
 setTimeout(()=>{$('#splash').classList.add('off');if(!(typeof guide!=='undefined'&&guide.on))openTour(0)},1100);
 </script>
-<script src="chat.js?v=25"></script>
+<script src="chat.js?v=26"></script>
 </body>
 </html>

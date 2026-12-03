@@ -1031,16 +1031,47 @@ body.side-on .oside{transform:none;box-shadow:10px 0 40px rgba(0,0,0,.12)}
 }
 
 .cpost.pc .otype{background:color-mix(in srgb,var(--pc) 14%,#fff);color:#111}
+/* v29 — brief, piani, inserzioni */
+.bstrip{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line,#e6e6e6);border-radius:16px;background:#fff;color:inherit;text-decoration:none;margin-bottom:12px}
+.bstrip>span:nth-child(2){flex:1;font-size:14px;line-height:1.35}.bstrip small{display:block;color:var(--muted,#777);font-size:12.5px;margin-top:2px}
+.bstrip .sgo{color:var(--muted,#777);font-size:20px}
+.nhit{display:inline-block;margin-top:10px;padding:3px 9px;border-radius:99px;background:rgba(255,207,138,.16);color:#ffcf8a;font-size:12px;font-weight:600}
+.perte.pv{flex-wrap:wrap}.perte.pv>span:first-of-type{flex:1;min-width:60%}
+.pctool,.plock{flex-basis:100%;display:flex;gap:8px;align-items:center;font-size:12.5px;opacity:.95}
+.pctool b{font-weight:700}.plock svg{width:14px;height:14px;flex:none}
+.news .pctool b{color:#ffcf8a}.news .plock{color:#ffcf8a}
+.adcard{background:#fafafa;border:1px dashed #cfcfcf;border-radius:20px;padding:16px 18px}
+.adcard .adh{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#888;margin-bottom:8px}
+.adx{border:0;background:none;color:#555;text-decoration:underline;font-size:12px;cursor:pointer;padding:0}
+.adcard p{margin:4px 0 10px;color:#444}
+.fomo{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:20px;background:linear-gradient(135deg,#eef0ff,#fff4ea);border:1px solid #e3e3f3;margin-bottom:12px}
+.fomo .fav{display:flex;flex:none}.fomo .fav>*{margin-left:-8px;border:2px solid #fff;border-radius:50%}.fomo .fav>*:first-child{margin-left:0}
+.fomo p{margin:4px 0 10px;color:#555;font-size:14px}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.plan{border:1px solid #e4e4e4;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.plan.on{border:2px solid #111}.plan small{color:#777}.plan ul{margin:8px 0 12px;padding-left:18px;font-size:13.5px;line-height:1.5;flex:1}
+.pnow{font-size:12.5px;font-weight:700}
+@media(max-width:700px){.plans{grid-template-columns:1fr}}
+.brief{max-width:620px;margin:8px auto 40px}.brief h1{margin:6px 0 6px;font-size:26px}
+.bprog{display:flex;gap:6px;margin-bottom:14px}.bprog i{flex:1;height:4px;border-radius:4px;background:#e6e6e6}.bprog i.on{background:#111}
+.bstep{color:var(--muted,#777);font-size:12.5px;font-weight:600}
+.bopts{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+.bopts button{border:1px solid #d9d9d9;background:#fff;border-radius:99px;padding:10px 16px;font:inherit;font-size:15px;cursor:pointer}
+.bopts button.on{background:#111;color:#fff;border-color:#111}
+.bnav{justify-content:space-between;margin-top:8px}
+.bchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}.bchips span{padding:5px 11px;border-radius:99px;background:#f1f1f4;font-size:13px}
+.bwhere p{margin:6px 0;font-size:14px}
+
 
 .oside .ppow{margin-top:20px}
 
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="chat.css?v=28">
+<link rel="stylesheet" href="chat.css?v=29">
 <script>
 /* aggiornamento automatico: se è uscita una versione nuova, il browser la carica invece di usare quella in memoria */
-const APP_V='28';
+const APP_V='29';
 fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();const u=new URL(location.href);
   if(v&&v!==APP_V&&u.searchParams.get('v')!==v){u.searchParams.set('v',v);location.replace(u.toString())}}).catch(()=>{});
 </script>
@@ -1553,14 +1584,16 @@ const PERTE={
  'tre-modi-assistente-agenzia':'Siete un\'agenzia di 2 persone con 8 clienti: è il vostro caso.',
  'reel-a-mano-app-ai':'Avete 2 reel in lavorazione questo mese.',
  'impresa-su-assistente-5-passi':'Un servizio che potreste proporre a Ottica Marini, che deve rinnovare.'};
-const perte=p=>MOD.sat?`<div class="perte"><b>Per voi</b><span>${esc(PERTE[p.id]||'')}</span></div>`:`<div class="perte gen"><span>Con un satellite, qui leggi perché questa notizia tocca i <b>tuoi</b> clienti.</span></div>`;
+const perte=p=>{const c=CONSIGLI[p.id];if(!c)return '';
+  if(PLAN==='abbonato')return `<div class="perte pv"><b>Per voi</b><span>${esc(MOD.sat?PERTE[p.id]||c.v:c.v)}</span><span class="pctool"><b>Tool</b>${c.tool.map(esc).join(' · ')}</span></div>`;
+  return `<div class="perte pv"><b>Per voi</b><span>${esc(c.v)}</span><span class="plock">${SBI.lock} Quali tool e come si usano: con l'abbonamento</span></div>`};
 const OTIPI={notizia:['Notizia','n'],confronto:['Confronto','c'],strumento:['Guida','s']};
 const LIVELLI=[['breve','In breve'],['quadro','Il quadro'],['appro','Approfondimento'],['neo','Chiedi a Neo']];
 let ossFilter='tutto',ossLevel={},ossSaved=new Set();
 const ossById=id=>OSS.find(p=>p.id===id);
 const otype=p=>`<span class="otype t-${OTIPI[p.tipo][1]}">${OTIPI[p.tipo][0]}</span>`;
 const newsBg=p=>p.img?` style="--img:url('${p.img}')"`:'';
-function ossCard(p){return `<a class="ocard news ${p.img?'withimg':''}" href="#/oss/${p.id}"${newsBg(p)}><div class="nlabel">${ICON_TELE.replace(/width="30" height="30"/,'width="16" height="16"')} ${OTIPI[p.tipo][0]} · ReThink · ${fd(p.d)}${ossSaved.has(p.id)?' · nel Brain ✓':''}</div><h3>${esc(p.titolo)}</h3><p>${esc(p.breve)}</p>${perte(p)}</a>`}
+function ossCard(p){return `<a class="ocard news ${p.img?'withimg':''}" href="#/oss/${p.id}"${newsBg(p)}><div class="nlabel">${ICON_TELE.replace(/width="30" height="30"/,'width="16" height="16"')} ${OTIPI[p.tipo][0]} · ReThink · ${fd(p.d)}${ossSaved.has(p.id)?' · nel Brain ✓':''}</div>${briefHit(p)?`<span class="nhit">Dal vostro brief · ${esc(briefHit(p))}</span>`:''}<h3>${esc(p.titolo)}</h3><p>${esc(p.breve)}</p>${perte(p)}</a>`}
 let ossKind='tutto';
 function ossFeed(){
   const news=ossKind==='bacheca'?[]:OSS.map(p=>({k:'n',d:p.d,p}));
@@ -1571,6 +1604,8 @@ function ossFeed(){
   <div class="chipsrow okind" id="okind">${[['tutto','Tutto'],['notizie','Notizie'],['bacheca','Post']].map(([k,l])=>`<button class="${k===ossKind?'on':''}" data-k="${k}">${l}</button>`).join('')}<span class="okhelp">${help('oss')}</span></div>
   <div class="oexample">Esempio: notizie, persone e attività inventate.</div>
   <div class="ofeed">
+  ${briefStrip()}
+  ${!MOD.sat?fomoCard():''}
   ${ossKind!=='notizie'&&MOD.sat&&MOD.neo&&costHint?`<div class="cneo"><span class="cav">${NEO}</span><div><b>Neo ha notato una cosa per voi</b><p>${esc(cp(lead.who).n)} cerca un fotografo a Parma. Voi fate shooting: è il pacchetto «Social + shooting mensile» di Trattoria Il Cortile.</p><div class="row"><button class="btn primary sm" id="cgoto">Vedi il post</button><button class="btn sm" id="cnohint">Non ora</button></div></div></div>`:''}
   ${ossKind!=='notizie'?`<form class="ccompose ${costDraft.t||costWarn?'open':''}" id="ccomp">
     <div class="row" style="gap:10px;align-items:flex-start">${cav(S.me)}<textarea id="ctxt" rows="1" placeholder="Scrivi un post per le imprese su Orbita…">${esc(costDraft.t)}</textarea></div>
@@ -1579,7 +1614,7 @@ function ossFeed(){
     <small class="cnote">Esce dal satellite solo quello che scrivi qui. Clienti, pagine e Ricordi restano vostri.</small>
   </form>`:''}
   ${ossKind==='bacheca'?`<div class="chipsrow" id="cfil" style="margin:0">${[['tutto','Tutto'],['idea','Idee'],['opinione','Opinioni'],['notizia','Notizie'],['contatto','Contatti']].map(([k,l])=>`<button class="${k===costFilter?'on':''}" data-k="${k}">${l}</button>`).join('')}</div>`:''}
-  ${items.map(x=>x.k==='n'?ossCard(x.p):costPost(x.p)).join('')||'<div class="empty">Ancora niente qui.</div>'}
+  ${withAds(items.map(x=>x.k==='n'?ossCard(x.p):costPost(x.p))).join('')||'<div class="empty">Ancora niente qui.</div>'}
   </div>`,
   after(){
     $$('#okind button').forEach(b=>b.onclick=()=>{ossKind=b.dataset.k;costFilter='tutto';render()});
@@ -1592,7 +1627,8 @@ function ossFeed(){
       const go=$('#cgo');if(go)go.onclick=()=>busy(go,'Pubblico…',800,()=>costPublish(true));}
     const nh=$('#cnohint');if(nh)nh.onclick=()=>{costHint=false;render()};
     const gt=$('#cgoto');if(gt)gt.onclick=()=>{costOpen.add('p1');render();document.getElementById('cp-p1').scrollIntoView({block:'center'})};
-    $$('[data-u]').forEach(b=>b.onclick=()=>{const id=b.dataset.u;costUtile.has(id)?costUtile.delete(id):costUtile.add(id);render()});
+    $$('[data-u]').forEach(b=>b.onclick=()=>{const id=b.dataset.u;costUtile.has(id)?costUtile.delete(id):(costUtile.add(id),toast('Salvato. Lo ritrovate nei Salvati.'));render()});
+    $$('[data-plans]').forEach(b=>b.onclick=e=>{e.preventDefault();openPlans()});
     $$('[data-c]').forEach(b=>b.onclick=()=>{const id=b.dataset.c;costOpen.has(id)?costOpen.delete(id):costOpen.add(id);render()});
     $$('[data-w]').forEach(b=>b.onclick=()=>{const p=COST.find(x=>x.id===b.dataset.w);toast(`✉️ Messaggio a <b>${esc(cp(p.who).n)}</b> partito.`+(MOD.sat?' Se risponde, il contatto finisce nel vostro Brain.':''))});
     $$('.creply').forEach(f=>f.onsubmit=e=>{e.preventDefault();const v=f.querySelector('input').value.trim();if(!v)return;COST.find(x=>x.id===f.dataset.r).comm.push({who:S.me,t:v});render()});
@@ -1672,7 +1708,7 @@ function costPost(p){
    <div class="chd">${cav(p.who)}<div class="cwho"><b><a class="plink" href="#/profilo/${p.who}">${esc(w.n)}</a>${S.clients.some(c=>c.rete===p.who)?' <span class="cyou cli">vostro cliente</span>':''}${w.me?' <span class="cyou">Kore</span>':''}${w.sat||w.me?'<span class="satbadge" title="Usa un satellite su Orbita">◉ satellite</span>':''}</b><small>${esc(w.b)} · ${esc(w.c)} · ${cwhen(p)}</small></div>${ctype(p)}</div>
    <p class="ctext">${esc(p.t)}</p>
    ${o?`<a class="clink" href="#/oss/${o.id}"><span class="otele">${ICON_TELE}</span><span><small>Dall'Osservatorio</small>${esc(o.titolo)}</span></a>`:''}
-   <div class="cacts"><button class="cbtn ${on?'on':''}" data-u="${p.id}">Utile · ${p.utile+(on?1:0)}</button><button class="cbtn" data-c="${p.id}">${p.comm.length?p.comm.length+' rispost'+(p.comm.length===1?'a':'e'):'Rispondi'}</button>${p.tipo==='contatto'&&!cp(p.who).me?`<button class="cbtn" data-w="${p.id}">Scrivigli</button>`:''}</div>
+   <div class="cacts"><button class="cbtn ${on?'on':''}" data-u="${p.id}">${on?'Salvato ✓':'Salva'}</button><button class="cbtn" data-c="${p.id}">${p.comm.length?p.comm.length+' rispost'+(p.comm.length===1?'a':'e'):'Rispondi'}</button>${p.tipo==='contatto'&&!cp(p.who).me?`<button class="cbtn" data-w="${p.id}">Scrivigli</button>`:''}</div>
    ${open?`<div class="ccomm">${p.comm.map(c=>`<div class="cc">${cav(c.who)}<div><b>${esc(cp(c.who).n)}</b> <small>${esc(cp(c.who).b)}</small><p>${esc(c.t)}</p></div></div>`).join('')}
      <form class="creply" data-r="${p.id}"><input placeholder="Rispondi come ${PEOPLE[S.me].n} di Kore…" aria-label="Risposta"><button class="btn primary sm">Invia</button></form></div>`:''}
   </article>`}
@@ -1689,14 +1725,14 @@ const costNow=()=>ossNow()==='feed'&&ossKind==='bacheca';
 function costChips(){return [['🤝 Chi cerca qualcosa che facciamo noi?','Chi cerca qualcosa che facciamo noi?'],['📰 Cosa si dice questa settimana?','Cosa si dice questa settimana in Bacheca?']]}
 function costReply(text){const t=text.toLowerCase();
   if(/cerca|facciamo/.test(t)){const p=COST.find(x=>x.id==='p1');return {t:`${cp(p.who).n} (${cp(p.who).b}, ${cp(p.who).c}) cerca un fotografo: 10 foto per sito e Google, niente di patinato, budget piccolo.\n\nÈ il vostro mestiere: nel satellite il pacchetto «Social + shooting mensile» è quello di Trattoria Il Cortile. Le scriverei offrendo un solo shooting, senza abbonamento.`,acts:[{ic:'🤝',t:'Il post di '+cp(p.who).n,s:'Contatto · oggi',href:'#/bacheca'}],refresh:false}}
-  if(/dice|settimana|nuovo|novit/.test(t)){const top=[...COST].sort((a,b)=>b.utile-a.utile).slice(0,3);return {t:'I post più utili della settimana:\n'+top.map(p=>`• ${cp(p.who).n}: ${p.t.split('.')[0]}.`).join('\n'),refresh:false}}
+  if(/dice|settimana|nuovo|novit/.test(t)){const top=[...COST].sort((a,b)=>b.comm.length-a.comm.length).slice(0,3);return {t:'I post più discussi della settimana:\n'+top.map(p=>`• ${cp(p.who).n}: ${p.t.split('.')[0]}.`).join('\n'),refresh:false}}
   return null}
 
 /* SENZA SATELLITE: si vede cosa manca, e si entra solo su invito */
 function satLock(what){openModal(`<div class="inner" style="padding-top:24px"><h3>🔒 ${esc(what)} è nel satellite</h3>
   <p>Il satellite è lo spazio di lavoro della tua azienda: clienti, agenda, Brain e Neo che ti fa da PM.</p>
-  <p>Si entra <b>su invito</b>: te lo apre chi lo usa già, oppure ReThink. Intanto l'Osservatorio è tuo, gratis.</p>
-  <div class="row" style="justify-content:flex-end;gap:8px;margin-top:16px"><button class="btn" onclick="closeModal()">Resto nell'Osservatorio</button><button class="btn primary" onclick="closeModal();toast('Richiesta mandata. Nel prototipo non parte niente.')">Chiedi un invito</button></div></div>`)}
+  <p>Il vostro <b>brief</b> è già pronto: quando lo attivate diventa la Scheda azienda del Brain. Non si riparte da zero.</p>
+  <div class="row" style="justify-content:flex-end;gap:8px;margin-top:16px"><button class="btn" onclick="closeModal()">Resto su Orbita</button><button class="btn primary" onclick="openPlans()">Vedi i piani</button></div></div>`)}
 $('#dlock').onclick=()=>satLock('Il lavoro');
 function openNew(){openModal(`<div class="inner" style="padding-top:24px"><h3>Cosa vuoi creare?</h3><div class="lgo" style="margin-top:14px">
   <button onclick="closeModal();newDoc('riunioni')"><span class="bi c">${IC['📄']}</span>Pagina<small>Appunti, call, idee</small></button>
@@ -1704,7 +1740,7 @@ function openNew(){openModal(`<div class="inner" style="padding-top:24px"><h3>Co
   <button onclick="closeModal();openNewClient()"><span class="bi b">${SV('<circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.8-3.6 3.4-5.5 6.5-5.5 1.6 0 3 .5 4.2 1.4M18 14v6M15 17h6"/>')}</span>Cliente<small>La sua pagina, con referente e piano</small></button>
   </div><div class="row" style="justify-content:flex-end;margin-top:16px"><button class="btn" onclick="closeModal()">Chiudi</button></div></div>`)}
 $('#dnew').onclick=openNew;
-function setMod(k,v){MOD[k]=v;applyMods();if(k==='neo'&&!v&&typeof chatClose==='function')chatClose();
+function setMod(k,v){MOD[k]=v;if(k==='sat')PLAN=v?'abbonato':'gratis';applyMods();if(k==='neo'&&!v&&typeof chatClose==='function')chatClose();
   if(k==='sat'){location.hash=v?'#/home':'#/oss';toast(v?'Sei tornato nel satellite di Kore.':'Ora vedi Orbita come chi non ha ancora un satellite.')}
   else{toast(v?'🕶️ Neo è acceso: lo trovi al centro del menu in basso.':'Neo è spento. Al suo posto c\'è «Nuovo»: scrivete voi, oppure col vostro Claude.');render()}}
 /* NEO DA PM: cosa è in ritardo, chi ha cosa, cosa è rimasto aperto */
@@ -1770,7 +1806,7 @@ function drawPanelOrbit(name){const svg=$('#pOrbit');if(!svg)return;const NS='ht
 
 /* CARICAMENTI FINTI: tra una pagina e l'altra l'orbita si disegna con una frase;
    dentro la pagina i riquadri arrivano uno alla volta. Saltati durante la demo guidata. */
-const LOADMSG={giorno:'Apro la giornata…',settimana:'Apro la settimana…',profilo:'Apro il profilo…',brain:'Apro il Brain…',orbita:'Torno in orbita…',home:'Accendo il satellite…',clienti:'Raduno i clienti…',cliente:'Apro la scheda del cliente…',scadenze:'Sfoglio l\'agenda…',calendario:'Sfoglio l\'agenda…',file:'Apro il Brain…',piano:'Sistemo il piano editoriale…',memoria:'Rileggo i ricordi…',conferma:'Raccolgo le righe da controllare…',registro:'Apro il registro…',doc:'Apro la pagina…',oss:'Punto il telescopio…',bacheca:'Leggo la Bacheca…'};
+const LOADMSG={brief:'Apro il brief…',giorno:'Apro la giornata…',settimana:'Apro la settimana…',profilo:'Apro il profilo…',brain:'Apro il Brain…',orbita:'Torno in orbita…',home:'Accendo il satellite…',clienti:'Raduno i clienti…',cliente:'Apro la scheda del cliente…',scadenze:'Sfoglio l\'agenda…',calendario:'Sfoglio l\'agenda…',file:'Apro il Brain…',piano:'Sistemo il piano editoriale…',memoria:'Rileggo i ricordi…',conferma:'Raccolgo le righe da controllare…',registro:'Apro il registro…',doc:'Apro la pagina…',oss:'Punto il telescopio…',bacheca:'Leggo la Bacheca…'};
 const RMOT=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let firstPaint=true,skT=[];
 function fakeLoad(r){
@@ -1829,10 +1865,10 @@ const PROFILI={
  el:'Fisioterapia e riabilitazione sportiva. Due studi, sei persone.',ch:'Pasticceria artigianale, torte su ordinazione.',gi:'Ferramenta di quartiere dal 1979.',
  an:'Bar e aperitivi accanto al teatro.',ma:'Libreria indipendente, presentazioni ogni giovedì.',pa:'Officina meccanica, auto e furgoni.',
  ro:'Agriturismo con camere e ristorante, in rete con altri quattro della valle.',mb:'Pane a lievito madre dal 1987. Due negozi, colazioni e pasticceria secca.',gr:'Cucina emiliana, pranzi di lavoro e cene per gruppi.'};
-const profPost=p=>`<a class="ppost" href="#/bacheca">${ctype(p)}<p>${esc(p.t)}</p><small>${cwhen(p)} · Utile ${p.utile} · ${p.comm.length} rispost${p.comm.length===1?'a':'e'}</small></a>`;
+const profPost=p=>`<a class="ppost" href="#/bacheca">${ctype(p)}<p>${esc(p.t)}</p><small>${cwhen(p)} · ${p.comm.length} rispost${p.comm.length===1?'a':'e'}</small></a>`;
 function profiloAltro(k){const w=cp(k);const posts=COST.filter(p=>p.who===k);const c=S.clients.find(x=>x.rete===k);const bio=PROFILI[k]||`${w.b} a ${w.c}.`;
   return {crumbs:'Profilo',html:`<a class="oback2" href="javascript:history.back()">← Indietro</a>
-  <div class="profhead">${cav(k,true)}<div class="profstats"><span><b>${posts.length}</b>post</span><span><b>${posts.reduce((n,p)=>n+p.utile,0)}</b>«utile»</span><span><b>${w.sat?'◉':'—'}</b>${w.sat?'satellite':'senza satellite'}</span></div></div>
+  <div class="profhead">${cav(k,true)}<div class="profstats"><span><b>${posts.length}</b>post</span><span><b>${posts.reduce((n,p)=>n+p.comm.length,0)}</b>risposte</span><span><b>${w.sat?'◉':'—'}</b>${w.sat?'satellite':'senza satellite'}</span></div></div>
   <div class="profname"><b>${esc(w.n)}</b>${c?' <span class="cyou cli">vostro cliente</span>':''}<p><b>${esc(w.b)}</b> · ${esc(w.c)}</p><p>${esc(bio)}</p></div>
   <div class="profbtns">${c?`<a class="btn primary" href="#/cliente/${c.id}">Apri la scheda cliente</a>`:`<button class="btn primary" id="paddc">＋ Aggiungi ai clienti</button>`}<button class="btn" id="pwrite">Scrivigli</button></div>
   <div class="tsec" style="margin-top:22px">Post in Bacheca</div>${posts.map(profPost).join('')||'<div class="empty">Ancora nessun post.</div>'}`,
@@ -1869,8 +1905,9 @@ function sideHTML(){
   const foot=`<div class="ppow"><span>Orbita è un prodotto di</span><img src="assets/rethink-logo-senza-sfondo.svg" alt="ReThink" height="30"></div>`;
   if(!MOD.sat)return `${top}
   <div class="shead"><span class="sme"><span class="slogo">${ORB_ICON}</span><span><b>Orbita</b><small>Senza satellite, per ora</small></span></span></div>
-  <div class="sgrid">${tile('#/oss',ICON_TELE.replace(/width="30" height="30"/,'width="20" height="20"'),'b','Notizie')}${tile('#/bacheca',ICON_COST.replace(/width="30" height="30"/,'width="20" height="20"'),'p','Bacheca')}
-    <button class="stile" data-act="lock"><span class="bi g">${SBI.lock}</span><b>Il tuo satellite</b><small class="stag">su invito</small></button></div>
+  <div class="sgrid">${tile('#/oss',ICON_TELE.replace(/width="30" height="30"/,'width="20" height="20"'),'b','Notizie')}${tile('#/bacheca',ICON_COST.replace(/width="30" height="30"/,'width="20" height="20"'),'p','Bacheca')}${tile('#/brief',IC['📝'],'o','Il tuo brief')}
+    <button class="stile" data-act="lock"><span class="bi g">${SBI.lock}</span><b>Il tuo satellite</b><small class="stag">a pagamento</small></button></div>
+  ${act('plans',SBI.star,'c','Il tuo piano',PLAN==='gratis'?'Orbita gratis, con le inserzioni':'Abbonamento: niente inserzioni, i consigli sui tool','',`<span class="tgl ${PLAN==='abbonato'?'on':''}"></span>`)}
   ${sec('aiuto',SBI.help,'Aiuto',act('intro',SBI.help,'b','Cos\'è Orbita','Tre schede, un minuto'))}
   ${sec('rethink',SBI.star,'ReThink',act('sat',SBI.lock,'b','Torna al satellite di Kore','Esci dalla prova senza satellite')+act('reset','↺','g','Ricomincia da capo','Torna ai dati di esempio'))}
   ${foot}`;
@@ -1892,7 +1929,8 @@ function sideHTML(){
   ${sideMore?`<div class="sgrid small">${more.map(([h,t])=>`<a class="stile sm" href="${h}"><b>${t}</b></a>`).join('')}</div>`:''}
   <button class="smore" data-act="more">${sideMore?'Meno':'Altro…'}</button>
   ${sec('aiuto',SBI.help,'Aiuto e demo',act('demo','▶','c','Guarda come funziona','Una demo guidata di due minuti')+act('intro',SBI.help,'b','Cos\'è Orbita','Tre schede, un minuto'))}
-  ${sec('imp',SBI.gear,'Impostazioni',act('brand',SBI.gear,'p','Il vostro marchio','Nome, logo, colore')+`<div class="ssubh">Moduli</div>`
+  ${act('brief',IC['📝'],'o','Il vostro brief',`Del ${fd(BRIEF.d)} · rifatelo quando cambiano gli obiettivi`)}
+  ${sec('imp',SBI.gear,'Impostazioni',act('brand',SBI.gear,'p','Il vostro marchio','Nome, logo, colore')+act('plans',SBI.star,'c','Piano','Satellite: abbonamento, canone minimo più consumo')+`<div class="ssubh">Moduli</div>`
     +act('neo',IC['🕶️'],'c','Neo',MOD.neo?'Assistente e PM: acceso':'Spento: usate il vostro Claude','',`<span class="tgl ${MOD.neo?'on':''}"></span>`)
     +act('mod',SBI.mail,'b','Posta','Le mail dei clienti nello storico','posta',`<span class="tgl ${MOD2.posta?'on':''}"></span>`)
     +act('mod',SBI.proj,'b','Progetti','Task da Jira, Trello, GitHub','progetti',`<span class="tgl ${MOD2.progetti?'on':''}"></span>`)
@@ -1902,6 +1940,7 @@ function sideHTML(){
   ${foot}`}
 const SIDEACT={
  close:()=>closeSide(),home:()=>{closeSide();location.hash='#/home'},
+ brief:()=>{closeSide();location.hash='#/brief'},plans:()=>{closeSide();openPlans()},
  demo:()=>{closeSide();guideStart()},intro:()=>{closeSide();openTour(0)},brand:()=>{closeSide();openSettings()},lock:()=>{closeSide();satLock('Il lavoro')},
  neo:()=>{setMod('neo',!MOD.neo);redrawSide()},
  mod:k=>{MOD2[k]=!MOD2[k];toast(MOD2[k]?`${MODN[k]} è acceso: ha il suo riquadro nella griglia del menu.`:`${MODN[k]} è spento: il riquadro sparisce.`);redrawSide()},
@@ -1929,7 +1968,82 @@ const EVK={orange:'Shooting',blue:'Call',purple:'Montaggi',green:'Incontro',gray
 const isoD=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return isoD(d)};
 function agGo(s){agDay=s;location.hash='#/giorno'}
+
+/* v29 — il brief: il filo che lega profilo, feed, consigli e satellite.
+   Gratis e rifattibile. La parte pubblica va nel profilo, la privata sceglie
+   il feed e i consigli, e nel satellite diventa la Scheda azienda del Brain. */
+const BQ=[
+ {k:'settore',t:'Che impresa siete?',s:'Una risposta.',one:true,o:['Agenzia o studio creativo','Ristorante o bar','Negozio','Studio professionale','Artigiano o produttore','Altro'],pub:true},
+ {k:'persone',t:'Quanti siete?',s:'Una risposta.',one:true,o:['Da solo','2-5','6-20','Più di 20'],pub:true},
+ {k:'obiettivi',t:'Cosa volete ottenere nei prossimi 3 mesi?',s:'Fino a tre. Restano privati: scelgono le notizie e i consigli.',max:3,o:['Trovare clienti nuovi','Farvi conoscere online','Risparmiare tempo con l\'AI','Organizzare il lavoro','Trovare fornitori e partner','Assumere qualcuno']},
+ {k:'cerca',t:'Cosa cercate su Orbita?',s:'Va nel profilo pubblico: chi lo legge sa perché scrivervi.',o:['Notizie sul mio settore','Idee da altre imprese','Collaborazioni','Clienti','Fornitori'],pub:true},
+ {k:'tool',t:'Cosa usate già?',s:'Resta privato. Serve ai consigli sui tool: si parte da quello che avete.',o:['WhatsApp Business','Instagram','Scheda Google','Excel o fogli','Un gestionale','ChatGPT o simili']}];
+let BRIEF={settore:['Agenzia o studio creativo'],persone:['2-5'],obiettivi:['Trovare clienti nuovi','Risparmiare tempo con l\'AI'],cerca:['Collaborazioni','Clienti'],tool:['Instagram','WhatsApp Business','ChatGPT o simili'],d:'2026-11-03'};
+let bStep=0,bDraft=null,PLAN='abbonato';
+const OSSOB={'ai-risponde-ai-clienti':'Risparmiare tempo con l\'AI','reel-battono-foto':'Farvi conoscere online','post-ai-gratis':'Farvi conoscere online',
+ 'tre-modi-assistente-agenzia':'Organizzare il lavoro','reel-a-mano-app-ai':'Risparmiare tempo con l\'AI','impresa-su-assistente-5-passi':'Trovare clienti nuovi'};
+const briefHit=p=>BRIEF.obiettivi.includes(OSSOB[p.id])?OSSOB[p.id]:'';
+const CONSIGLI={
+ 'ai-risponde-ai-clienti':{v:'Vi conviene per i clienti della ristorazione: risposte suggerite, mai automatiche.',tool:['Risposte suggerite di WhatsApp Business','Il tono di voce del cliente scritto in una pagina']},
+ 'reel-battono-foto':{v:'Vi conviene: i video brevi sono già il formato che rende di più.',tool:['Il telefono per le riprese','Sottotitoli automatici']},
+ 'post-ai-gratis':{v:'Da non inseguire: conviene vendere il piano, non i testi.',tool:['L\'assistente gratis del social per le bozze','Un piano mensile scritto, per le idee']},
+ 'tre-modi-assistente-agenzia':{v:'Vi conviene la strada C: un assistente che legge i vostri file.',tool:['Un assistente collegato ai file','Un account di squadra per i costi']},
+ 'reel-a-mano-app-ai':{v:'Vi conviene: circa due ore risparmiate a reel.',tool:['Un\'app di montaggio con l\'AI','Il telefono per le riprese']},
+ 'impresa-su-assistente-5-passi':{v:'Vi conviene come servizio da proporre ai clienti.',tool:['Un assistente AI con le 15 domande dei clienti','Una pagina «Chi siamo» di dieci righe']}};
+const ADS=[
+ {who:'Cassa Facile',t:'La cassa in cloud per negozi e locali: scontrini, magazzino e chiusura di cassa dal telefono.',cta:'Scopri di più'},
+ {who:'Stampa Vicina',t:'Biglietti, menu e sacchetti stampati in 48 ore, consegnati in negozio.',cta:'Chiedi un preventivo'}];
+const adCard=a=>`<div class="adcard"><div class="adh"><span>Sponsorizzato</span><button class="adx" data-plans>Togli le inserzioni</button></div><b>${esc(a.who)}</b><p>${esc(a.t)}</p><button class="btn sm" onclick="toast('Inserzione di esempio: il marchio è inventato.')">${esc(a.cta)}</button></div>`;
+function withAds(cards){if(PLAN!=='gratis')return cards;const out=[];cards.forEach((c,i)=>{out.push(c);if(i===1)out.push(adCard(ADS[0]));if(i===5)out.push(adCard(ADS[1]))});return out}
+const briefStrip=()=>`<a class="bstrip" href="#/brief"><span class="bi o">${IC['📝']}</span><span>Il feed segue il vostro brief: <b>${BRIEF.obiettivi.map(esc).join(' · ')||'nessun obiettivo'}</b><small>Aggiornato il ${fd(BRIEF.d)} · rifatelo quando cambiano gli obiettivi</small></span><span class="sgo">›</span></a>`;
+function fomoCard(){const sats=[...new Set(COST.filter(p=>cp(p.who).sat).map(p=>p.who))];
+  return `<div class="fomo"><div class="fav">${sats.slice(0,4).map(k=>cav(k)).join('')}</div><div><b>${sats.length} imprese che leggete in Bacheca lavorano con un satellite</b><p>Clienti, Brain e Neo da PM, nello stesso posto di queste notizie. Il vostro brief è già pronto per partire.</p><button class="btn primary sm" data-plans>Cos'è il satellite</button></div></div>`}
+function openPlans(){const col=(k,t,sub,rows,btn)=>`<div class="plan ${k===(MOD.sat?'sat':PLAN)?'on':''}"><b>${t}</b><small>${sub}</small><ul>${rows.map(r=>`<li>${r}</li>`).join('')}</ul>${btn}</div>`;
+  const cur=MOD.sat?'sat':PLAN;const b=(k,l,f)=>k===cur?'<span class="pnow">Il vostro piano</span>':`<button class="btn ${k==='sat'?'primary':''} sm" onclick="${f}">${l}</button>`;
+  openModal(`<div class="inner" style="padding-top:24px"><h3>I piani di Orbita</h3><p>Il brief, le notizie e la Bacheca sono sempre gratis. Si paga per togliere le inserzioni, avere i consigli sui tool e il satellite.</p>
+  <div class="plans">${col('gratis','Orbita','gratis',['Notizie e Bacheca','Profilo e brief','Il «per voi» in una riga','Con le inserzioni'],b('gratis','Torna a gratis',"closeModal();setPlan('gratis')"))}
+  ${col('abbonato','Abbonamento','canone minimo + consumo',['Niente inserzioni','I consigli sui tool per ogni notizia','Neo che risponde sulle notizie'],b('abbonato','Attiva',"closeModal();setPlan('abbonato')"))}
+  ${col('sat','Satellite','abbonamento + consumo',['Tutto l\'abbonamento','Clienti, Brain, Da fare','Neo da PM','Il brief diventa la Scheda azienda'],b('sat','Attiva il satellite',"closeModal();setMod('sat',true)"))}</div>
+  <p class="sub" style="margin-top:12px">Prototipo: i prezzi non ci sono ancora, e niente si paga davvero.</p></div>`)}
+function setPlan(p){if(MOD.sat&&p==='gratis'){setMod('sat',false);return}PLAN=p;render();redrawSide();toast(p==='gratis'?'Orbita gratis: tornano le inserzioni, il «per voi» è una riga.':'Abbonamento attivo: niente inserzioni, e su ogni notizia i tool che vi servono.')}
+function briefDoc(){const L=(t)=>B('li',t,S.me);let d=S.docs.find(x=>x.id==='scheda-azienda');
+  const blocks=[B('p',`Scritta dal brief del ${fd(BRIEF.d)}. Si aggiorna da sola ogni volta che rifate il brief su Orbita.`,S.me),
+   B('h2','Chi siamo',S.me),L(`${BRIEF.settore[0]}, ${BRIEF.persone[0]} persone.`),
+   B('h2','Obiettivi dei prossimi 3 mesi',S.me),...BRIEF.obiettivi.map(L),
+   B('h2','Cosa cerchiamo su Orbita',S.me),...BRIEF.cerca.map(L),
+   B('h2','Strumenti che usiamo',S.me),...BRIEF.tool.map(L)];
+  if(!d){d={id:'scheda-azienda',folder:'agenzia',icon:'🧭',title:'Scheda azienda',updated:BRIEF.d,by:S.me,blocks};S.docs.push(d)}else{d.blocks=blocks;d.updated=BRIEF.d;d.by=S.me}}
+briefDoc();
+function briefView(){if(!bDraft)bDraft=JSON.parse(JSON.stringify(BRIEF));const n=BQ.length;
+  if(bStep<n){const q=BQ[bStep],sel=bDraft[q.k];
+    return {crumbs:'Brief',html:`<div class="brief">
+    <div class="bprog">${BQ.map((_,i)=>`<i class="${i<=bStep?'on':''}"></i>`).join('')}<i class="${bStep>=n?'on':''}"></i></div>
+    <small class="bstep">Domanda ${bStep+1} di ${n} · ${q.pub?'va nel profilo pubblico':'resta privata'}</small>
+    <h1>${esc(q.t)}</h1><p class="sub">${esc(q.s)}</p>
+    <div class="bopts" id="bopts">${q.o.map(o=>`<button class="${sel.includes(o)?'on':''}" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>
+    <div class="row bnav">${bStep?'<button class="btn" id="bback">Indietro</button>':'<a class="btn ghost" href="javascript:history.back()">Esci</a>'}<button class="btn primary" id="bnext" ${sel.length?'':'disabled'}>Avanti</button></div></div>`,
+    after(){$$('#bopts button').forEach(b=>b.onclick=()=>{const o=b.dataset.o;let a=bDraft[q.k];
+        if(q.one)a=[o];else if(a.includes(o))a=a.filter(x=>x!==o);else{if(q.max&&a.length>=q.max){toast(`Al massimo ${q.max}: togline uno.`);return}a=[...a,o]}
+        bDraft[q.k]=a;render();scrollTo(0,0)});
+      const bk=$('#bback');if(bk)bk.onclick=()=>{bStep--;render();scrollTo(0,0)};$('#bnext').onclick=()=>{bStep++;render();scrollTo(0,0)}}}}
+  const L=a=>a.map(x=>`<span>${esc(x)}</span>`).join('');
+  return {crumbs:'Brief',html:`<div class="brief">
+    <div class="bprog">${BQ.map(()=>'<i class="on"></i>').join('')}<i class="on"></i></div>
+    <small class="bstep">Il vostro brief</small><h1>Ecco cosa ne fa Orbita</h1>
+    <div class="box"><div class="box-h"><h3>Pubblico · nel profilo</h3></div><p class="sub" style="margin:0 0 8px">${esc(bDraft.settore[0])} · ${esc(bDraft.persone[0])} persone</p><div class="bchips">${L(bDraft.cerca)}</div></div>
+    <div class="box"><div class="box-h"><h3>Privato · solo per voi</h3></div><small class="sub">Obiettivi</small><div class="bchips">${L(bDraft.obiettivi)}</div><small class="sub">Strumenti</small><div class="bchips">${L(bDraft.tool)}</div></div>
+    <div class="box bwhere"><div class="box-h"><h3>Cosa si aggiorna</h3></div>
+      <p>✓ <b>Il feed</b>: le notizie dicono quale obiettivo toccano.</p>
+      <p>✓ <b>Il profilo</b>: chi vi legge sa cosa cercate.</p>
+      <p>${PLAN==='abbonato'?'✓':'◌'} <b>I consigli sui tool</b>: ${PLAN==='abbonato'?'partono da quello che usate già.':'con l\'abbonamento.'}</p>
+      <p>${MOD.sat?'✓':'◌'} <b>Il satellite</b>: ${MOD.sat?'la Scheda azienda nel Brain si riscrive.':'quando lo attivate, il brief è già dentro.'}</p></div>
+    <div class="row bnav"><button class="btn" id="bback">Indietro</button><button class="btn primary" id="bsave">Salva il brief</button></div></div>`,
+    after(){$('#bback').onclick=()=>{bStep--;render();scrollTo(0,0)};
+      $('#bsave').onclick=()=>{BRIEF={...bDraft,d:TODAY_S};bDraft=null;bStep=0;briefDoc();save();
+        toast(MOD.sat?'Brief salvato. Feed, profilo e <b>Scheda azienda</b> nel Brain sono aggiornati.':'Brief salvato. Il feed e il profilo sono aggiornati.');location.hash='#/oss'}}}}
+
 const VIEWS={
+brief:()=>briefView(),
 home(){
   const open=S.tasks.filter(t=>!t.done).sort((a,b)=>a.d.localeCompare(b.d));const week=open.filter(t=>days(t.d)<=7);
   const recent=[...S.docs].sort((a,b)=>b.updated.localeCompare(a.updated)).slice(0,2);
@@ -2040,7 +2154,8 @@ profilo(arg){
   <div id="proftab"></div>`,
   after(){const T={
       vetrina:()=>`<div class="box"><h3 style="margin:0 0 6px">Cosa facciamo</h3><div class="servs">${pr.servizi.map(([t,d])=>`<div class="serv"><b>${esc(t)}</b><small>${esc(d)}</small></div>`).join('')}</div></div>
-        <div class="box"><h3 style="margin:0 0 6px">Come lavoriamo</h3><p style="margin:0;color:var(--muted)">${esc(pr.come)}</p></div>`,
+        <div class="box"><h3 style="margin:0 0 6px">Come lavoriamo</h3><p style="margin:0;color:var(--muted)">${esc(pr.come)}</p></div>
+        <div class="box"><div class="box-h"><h3>Cosa cerchiamo su Orbita</h3><a class="more" href="#/brief">dal brief del ${fd(BRIEF.d)} · rifai</a></div><div class="bchips">${BRIEF.cerca.map(x=>`<span>${esc(x)}</span>`).join('')}</div><p class="sub" style="margin:10px 0 0">${esc(BRIEF.settore[0])} · ${esc(BRIEF.persone[0])} persone. Gli obiettivi e gli strumenti del brief restano privati.</p></div>`,
       post:()=>posts.map(profPost).join('')||'<div class="empty">Ancora nessun post in Bacheca.</div>',
       rete:()=>`<div class="box">${boxH('◉','b','Vostri clienti su Orbita','<span class="more">solo voi lo vedete</span>')}<div class="list">${inRete.map(c=>`<a class="li click" href="#/profilo/${c.rete}">${cav(c.rete)}<div class="t">${esc(cp(c.rete).n)}<small>${esc(c.name)}${cp(c.rete).sat?' · ◉ satellite':''}</small></div><span class="btn sm">Profilo →</span></a>`).join('')}</div>
         <div class="invite"><b>${fuori} clienti non sono ancora su Orbita.</b><span>Se entrano, vedete i loro profili e cosa chiedono in Bacheca, direttamente nella loro scheda.</span><button class="btn primary sm" id="pinv">Invitali</button></div></div>
@@ -2236,7 +2351,8 @@ function openSearch(){closeSide();
 
 /* TOUR */
 const TOUR=[
- {e:'orbit',h:'Benvenuti nel satellite di Kore',p:'<b>Orbita</b> è la piattaforma; ogni azienda ha il suo <b>satellite</b>. Dentro ci sono clienti, scadenze e contenuti, più il <b>Brain</b>, la memoria dell\'agenzia</b>: cosa avete deciso e cosa ha funzionato, cliente per cliente.'},
+ {e:'orbit',h:'Benvenuti nel satellite di Kore',p:'<b>Orbita</b> è la rete delle imprese: notizie e Bacheca, gratis. Ogni azienda può avere il suo <b>satellite</b>. Dentro ci sono clienti, scadenze e contenuti, più il <b>Brain</b>, la memoria dell\'agenzia</b>: cosa avete deciso e cosa ha funzionato, cliente per cliente.'},
+ {e:'✎',h:'Si entra dal brief',p:'Cinque domande: chi siete, cosa volete ottenere, cosa cercate. Il brief sceglie le notizie, riempie il profilo pubblico e, se avete un satellite, scrive la <b>Scheda azienda</b> nel Brain. Si rifà quando cambiano gli obiettivi.'},
  {e:'neo',h:'Voi raccontate, Neo scrive',p:'Neo è l\'assistente, quello con gli occhiali da sole. Ditegli com\'è andata una call. Lui scrive gli appunti, crea le scadenze e annota le decisioni. Quello che <b>deduce</b> da solo resta arancione finché non lo confermate voi.'},
  {e:'▶',h:'Proviamo insieme · 2 minuti',p:'Vi diciamo dove toccare, voi toccate. Se preferite solo guardare, scegliete la <b>modalità auto</b>.<br><br><span class="pill c-yellow">Dati finti: ricaricando la pagina si riparte da zero.</span>'},
 ];
@@ -2271,7 +2387,7 @@ let lastHash=null;
 function render(force){
   let [,r='home',arg]=(location.hash||'#/home').split('/');if(r==='cost'||r==='bacheca'){ossKind='bacheca';location.replace('#/oss');return}
   if(r==='orbita'){location.replace('#/home');return}
-  applyMods();if(!MOD.sat&&!['oss','home','profilo'].includes(r)){location.replace('#/oss');return}
+  applyMods();if(!MOD.sat&&!['oss','home','profilo','brief'].includes(r)){location.replace('#/oss');return}
   const outHome=!MOD.sat&&r==='home';
   const v=r==='cliente'?VIEWS.cliente(arg):r==='doc'?VIEWS.doc(arg):r==='oss'?(arg&&ossById(arg)?ossArticle(ossById(arg)):ossFeed()):r==='bacheca'?costFeed():outHome?orbitaPanel():(VIEWS[r]||VIEWS.home)(arg);
   document.body.classList.toggle('outside',r==='oss'||outHome);document.body.classList.toggle('panel',outHome);outsideNav(r);
@@ -2292,6 +2408,6 @@ addEventListener('hashchange',()=>{closeSide();closeModal();render()});
 render(true);
 setTimeout(()=>{$('#splash').classList.add('off');if(!(typeof guide!=='undefined'&&guide.on))openTour(0)},1100);
 </script>
-<script src="chat.js?v=28"></script>
+<script src="chat.js?v=29"></script>
 </body>
 </html>

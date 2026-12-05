@@ -1094,6 +1094,29 @@ body.at-home #searchBtn{display:none}          /* in Home la ricerca è già il 
 .hm-net b{display:block;font-weight:600;line-height:1.35}.hm-net small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
 .hm-net .cav2{width:36px;height:36px;font-size:12px}.hm-net .bi{width:36px;height:36px;flex:none}.hm-net .sgo{color:var(--faint);font-size:20px}
 @media (max-width:640px){.hm-acts{grid-template-columns:1fr}.hm-act{min-height:48px}.hm-neo{padding:18px 16px 16px;margin-bottom:32px}.hm-lead{font-size:16px}}
+/* Agenda v30: vista e filtri con l'etichetta, valgono ovunque; gruppi leggeri, niente scatole */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.agbar{display:flex;flex-direction:column;gap:10px;margin:4px 0 24px;padding:14px 16px;border:1px solid var(--line);border-radius:16px}
+.agrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.aglab{font-size:13px;font-weight:600;color:var(--muted);width:52px;flex:none}
+.seg a{font-size:14px;font-weight:600;color:var(--muted);padding:7px 14px;border-radius:9px;text-decoration:none;white-space:nowrap}
+.seg a.on{background:#fff;color:#111;box-shadow:0 1px 3px rgba(40,30,15,.1)}
+.agbar .seg{max-width:100%;overflow-x:auto;scrollbar-width:none}.agbar .seg button,.agbar .seg a{padding:7px 12px;flex:none}
+.agsel select{border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:#fff;font-size:14px;font-weight:600;min-height:40px;max-width:200px}
+.agclear{font-size:13px;font-weight:600;color:var(--claude);text-decoration:underline;text-underline-offset:3px;padding:6px 4px}
+.agadd{display:flex;gap:8px;margin:0 0 28px}
+.agadd input{flex:1;min-width:0;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff;min-height:48px}
+.agadd input:focus{outline:3px solid var(--accent-soft);border-color:var(--accent)}
+.agadd .btn{min-height:48px;padding:0 18px}
+.agg{margin:0 0 28px}
+.agh{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:15px;font-weight:700}
+.agh span{font-size:13px;color:var(--muted);font-weight:600}
+.agdot{width:9px;height:9px;border-radius:50%;flex:none}.agdot.r{background:var(--red-t)}.agdot.o{background:var(--orange-t)}.agdot.b{background:var(--blue-t)}.agdot.g{background:var(--faint)}
+.t-late{color:var(--red-t)}
+.agempty{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:28px 0;color:var(--muted)}.agempty b{color:#111;font-size:16px}
+.agdone{font-size:14px;font-weight:600;color:var(--muted);padding:8px 0;text-decoration:underline;text-underline-offset:3px}
+.agdonel{margin-top:6px}
+@media (max-width:640px){.agbar{padding:0;border:0;gap:8px;margin-bottom:20px}.aglab{width:46px;font-size:12px}.agbar .seg{flex:0 1 auto;min-width:0}.agsel{margin-left:56px;flex:1 1 100%}.agsel select{width:100%;max-width:none}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
@@ -1358,7 +1381,10 @@ function ensureClientDoc(id){let d=clientDoc(id);if(!d){const c=cl(id);d={id:'pa
 
 /* DOCK IN BASSO, BARRA IN ALTO */
 let openFolders={};
-let pageQ='',pageMore=12,taskWho='tutti';
+let pageQ='',pageMore=12,taskWho='tutti',taskCli='',showDone=false;
+/* filtri dell'Agenda: valgono in tutte le viste (Elenco, Giorno, Settimana, Mese) */
+const tf=t=>(taskWho==='tutti'||t.who===taskWho)&&(!taskCli||t.c===taskCli);
+const agFiltered=()=>taskWho!=='tutti'||!!taskCli;
 const BRAIN=['brain','file','piano','memoria','conferma','registro'];
 const secOf=r=>r==='home'?'home':(r==='clienti'||r.startsWith('cliente:'))?'clienti':(r==='scadenze'||r==='calendario'||r==='giorno'||r==='settimana')?'agenda':(BRAIN.includes(r)||r.startsWith('doc:'))?'brain':(r==='oss'||r==='bacheca')?'oss':'';
 function drawNav(r){
@@ -1843,9 +1869,20 @@ function fakeLoad(){}
 /* un bottone che lavora: dentro parte il razzo, poi fa la sua cosa */
 function busy(btn,label,ms,fn){if(!btn||RMOT){fn();return}const h=btn.innerHTML;btn.classList.add('busy');btn.innerHTML=ROCKET+' '+label;setTimeout(()=>{btn.classList.remove('busy');btn.innerHTML=h;fn()},ms)}
 
-const AG=[['scadenze','Lista'],['giorno','Giorno'],['settimana','Settimana'],['calendario','Mese']];
+const AG=[['scadenze','Elenco'],['giorno','Giorno'],['settimana','Settimana'],['calendario','Mese']];
 const BR=[['file','Pagine'],['piano','Piano editoriale'],['memoria','Ricordi'],['conferma','Da confermare'],['registro','Cronologia']];
 function secHead(title,sub,items,cur,hk){const n=pendingN();return `<h1>${title} ${help(hk)}</h1><p class="sub">${sub}</p><nav class="tabs subnav" id="subnav">${items.map(([k,l])=>`<a href="#/${k}" data-r="${k}" class="${k===cur?'on':''}">${l}${k==='conferma'&&n?`<span class="cnt">${n}</span>`:''}</a>`).join('')}</nav>`}
+function agHead(cur,sub,hk){
+  const who=[['tutti','Tutti'],...Object.keys(PEOPLE).filter(k=>k!=='C').map(k=>[k,k===S.me?'Miei':PEOPLE[k].n])];
+  return `<h1>Agenda ${help(hk)}</h1><p class="sub">${sub}</p>
+  <div class="agbar">
+    <div class="agrow"><span class="aglab">Vista</span><nav class="seg" id="subnav">${AG.map(([k,l])=>`<a href="#/${k}" data-r="${k}" class="${k===cur?'on':''}">${l}</a>`).join('')}</nav></div>
+    <div class="agrow"><span class="aglab">Di chi</span><div class="seg" id="twho">${who.map(([k,l])=>`<button class="${k===taskWho?'on':''}" data-k="${k}">${l}</button>`).join('')}</div>
+      <label class="agsel"><span class="sr">Cliente</span><select id="tcli"><option value="">Tutti i clienti</option>${S.clients.map(c=>`<option value="${c.id}" ${c.id===taskCli?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label>
+      ${agFiltered()?'<button class="agclear" id="tclear">Togli i filtri</button>':''}</div>
+  </div>`}
+function bindAg(){$$('#twho button').forEach(b=>b.onclick=()=>{taskWho=b.dataset.k;render()});
+  $('#tcli').onchange=e=>{taskCli=e.target.value;render()};const c=$('#tclear');if(c)c.onclick=()=>{taskWho='tutti';taskCli='';render()}}
 const brainHead=(cur,hk,title)=>`<a class="oback" href="#/brain">← Brain</a><h1 style="margin-top:10px">${title||BR.find(x=>x[0]===cur)[1]} ${help(hk)}</h1>`;
 const BRAIN_SUB='Tutto quello che sa la vostra agenzia: pagine, contenuti, ricordi.';
 const BRC=k=>`<a href="#/brain">Brain</a> / ${BR.find(x=>x[0]===k)[1]}`;
@@ -2239,50 +2276,54 @@ file(f){
     $('#pq').oninput=e=>{pageQ=e.target.value;pageMore=12;draw()};draw()}};
 },
 scadenze(){
-  const open=S.tasks.filter(t=>!t.done).sort((a,b)=>a.d.localeCompare(b.d));
-  const g=[['In ritardo','🔴','r',open.filter(t=>days(t.d)<0)],['Questa settimana','⏰','o',open.filter(t=>days(t.d)>=0&&days(t.d)<=7)],['Più avanti','📅','b',open.filter(t=>days(t.d)>7)],['Fatte','✓','g',S.tasks.filter(t=>t.done)]];
-  const mine=x=>taskWho==='tutti'||x.who===taskWho;
-  g.forEach(x=>x[3]=x[3].filter(mine));
+  const open=S.tasks.filter(t=>!t.done&&tf(t)).sort((a,b)=>a.d.localeCompare(b.d));const done=S.tasks.filter(t=>t.done&&tf(t));
+  const g=[['In ritardo','r',open.filter(t=>days(t.d)<0)],['Oggi e domani','o',open.filter(t=>days(t.d)>=0&&days(t.d)<=1)],['Questa settimana','b',open.filter(t=>days(t.d)>1&&days(t.d)<=7)],['Più avanti','g',open.filter(t=>days(t.d)>7)]];
+  const late=g[0][2].length;
   return {crumbs:'Agenda',html:`
-  ${secHead('Agenda',`${open.filter(mine).length} cose da fare.`,AG,'scadenze','scadenze')}
-  <div class="chipsrow" id="twho">${[['tutti','Tutti'],...Object.keys(PEOPLE).filter(k=>k!=='C').map(k=>[k,k===S.me?'I miei':PEOPLE[k].n])].map(([k,l])=>`<button class="${k===taskWho?'on':''}" data-k="${k}">${l}</button>`).join('')}</div>
-  <div class="toolbar"><input class="search" style="max-width:none" id="newtask" placeholder="＋ Aggiungi una scadenza e premi Invio" autocomplete="off"></div>
-  ${g.filter(x=>x[3].length).map(([h,ic,c,l])=>`<div class="box">${boxH(ic,c,h,`<span class="more">${l.length}</span>`)}<div class="list">${l.map(t=>taskRow(t)).join('')}</div></div>`).join('')}`,
-  after(){$$('#twho button').forEach(b=>b.onclick=()=>{taskWho=b.dataset.k;render()});$('#newtask').onkeydown=e=>{if(e.key==='Enter'&&e.target.value.trim()){S.tasks.push({id:Date.now(),t:e.target.value.trim(),c:null,who:S.me,d:'2026-12-07',done:false});save();toast('Scadenza creata per lunedì 7. Nella versione vera Neo capisce data e cliente dalla frase.');render()}}}};
+  ${agHead('scadenze',`<b>${open.length}</b> da fare${late?` · <b class="t-late">${late} in ritardo</b>`:''}${agFiltered()?' · con i filtri':''}`,'scadenze')}
+  <form class="agadd" id="agadd"><input id="newtask" placeholder="Cosa c'è da fare?" autocomplete="off" aria-label="Nuova cosa da fare"><button class="btn primary">Aggiungi</button></form>
+  ${g.filter(x=>x[2].length).map(([h,c,l])=>`<section class="agg"><h3 class="agh"><i class="agdot ${c}"></i>${h}<span>${l.length}</span></h3><div class="list">${l.map(t=>taskRow(t)).join('')}</div></section>`).join('')
+    ||`<div class="agempty"><b>${agFiltered()?'Niente da fare con questi filtri.':'Niente da fare. Bel lavoro.'}</b>${agFiltered()?'<button class="btn sm" id="tclear2">Togli i filtri</button>':''}</div>`}
+  ${done.length?`<button class="agdone" id="showdone">${showDone?'Nascondi':'Mostra'} le cose fatte (${done.length})</button>${showDone?`<div class="list agdonel">${done.map(t=>taskRow(t)).join('')}</div>`:''}`:''}`,
+  after(){bindAg();const c2=$('#tclear2');if(c2)c2.onclick=()=>{taskWho='tutti';taskCli='';render()};
+    const sd=$('#showdone');if(sd)sd.onclick=()=>{showDone=!showDone;render()};
+    $('#agadd').onsubmit=e=>{e.preventDefault();const v=$('#newtask').value.trim();if(!v){$('#newtask').focus();return}
+      S.tasks.push({id:Date.now(),t:v,c:taskCli||null,who:taskWho!=='tutti'?taskWho:S.me,d:'2026-12-07',done:false});save();
+      toast('Aggiunta per lunedì 7. Nella versione vera Neo capisce data e cliente dalla frase.');render()}}};
 },
 calendario(){
   const lead=(new Date(2026,11,1).getDay()+6)%7;const cells=[];
   for(let i=0;i<lead;i++)cells.push({out:true,n:30-lead+1+i});
   for(let d=1;d<=31;d++)cells.push({n:d,s:`2026-12-${String(d).padStart(2,'0')}`});
   while(cells.length%7)cells.push({out:true,n:cells.length-lead-30});
-  const items=s=>[...S.events.filter(e=>e.d===s).map(e=>({t:e.t,k:e.k})),...S.tasks.filter(t=>t.d===s&&!t.done).map(t=>({t:'⏰ '+t.t,k:null}))];
+  const items=s=>[...S.events.filter(e=>e.d===s).map(e=>({t:e.t,k:e.k})),...S.tasks.filter(t=>t.d===s&&!t.done&&tf(t)).map(t=>({t:'⏰ '+t.t,k:null}))];
   const ev=i=>`<span class="ev ${i.k?'c-'+i.k:''}" style="${i.k?'':'background:#fff;border:1px solid var(--line)'}" title="${esc(i.t)}">${esc(i.t)}</span>`;
   const agenda=cells.filter(c=>!c.out&&items(c.s).length).map(c=>`<div class="li" style="align-items:flex-start"><span class="date" style="min-width:64px;${c.n===1?'color:#fff;background:var(--accent)':''}">${GIORNI[pd(c.s).getDay()]} ${c.n}</span><div class="t">${items(c.s).map(ev).join('')}</div></div>`).join('');
   return {crumbs:'Agenda',html:`
-  ${secHead('Agenda','Dicembre 2026 · shooting, call e appuntamenti.',AG,'calendario','calendario')}
+  ${agHead('calendario','Dicembre 2026 · tocca un giorno per aprirlo.','calendario')}
   <div class="legend"><span class="pill c-orange">Shooting</span><span class="pill c-blue">Call</span><span class="pill c-purple">Montaggi</span><span class="pill c-green">Incontri</span></div>
   <div class="box calbox"><div class="cal">${['lun','mar','mer','gio','ven','sab','dom'].map(x=>`<div class="dh">${x}</div>`).join('')}
   ${cells.map(c=>c.out?`<div class="d out"><div class="num">${c.n}</div></div>`:`<div class="d ${c.n===1?'today':''}" data-s="${c.s}"><div class="num"><span>${c.n}</span></div>${items(c.s).map(ev).join('')}</div>`).join('')}</div>
   <div class="agenda list">${agenda}</div></div>`,
-  after(){$$('.cal .d[data-s]').forEach(c=>c.onclick=()=>agGo(c.dataset.s))}};
+  after(){bindAg();$$('.cal .d[data-s]').forEach(c=>c.onclick=()=>agGo(c.dataset.s))}};
 },
 giorno(){
-  const s=agDay,d=pd(s);const ev=S.events.filter(e=>e.d===s);const ts=S.tasks.filter(t=>t.d===s);const late=s===TODAY_S?S.tasks.filter(t=>!t.done&&t.d<s):[];
+  const s=agDay,d=pd(s);const ev=S.events.filter(e=>e.d===s);const ts=S.tasks.filter(t=>t.d===s&&tf(t));const late=s===TODAY_S?S.tasks.filter(t=>!t.done&&t.d<s&&tf(t)):[];
   return {crumbs:'Agenda',html:`
-  ${secHead('Agenda',`${s===TODAY_S?'Oggi':GL[d.getDay()][0].toUpperCase()+GL[d.getDay()].slice(1)}: ${ev.length} in agenda, ${ts.filter(t=>!t.done).length+late.length} da fare.`,AG,'giorno','scadenze')}
+  ${agHead('giorno',`${s===TODAY_S?'Oggi':GL[d.getDay()][0].toUpperCase()+GL[d.getDay()].slice(1)}: ${ev.length} appuntamenti, ${ts.filter(t=>!t.done).length+late.length} da fare.`,'scadenze')}
   <div class="agnav"><button class="btn sm" id="agp" aria-label="Giorno prima">‹</button><b>${GL[d.getDay()]} ${d.getDate()} ${ML[d.getMonth()]}</b><button class="btn sm" id="agn" aria-label="Giorno dopo">›</button>${s!==TODAY_S?'<button class="btn sm ghost" id="agt">Oggi</button>':''}</div>
-  <div class="box">${boxH('📅','o','In agenda')}<div class="list">${ev.map(e=>`<div class="li"><span class="pill c-${e.k}">${EVK[e.k]||'Altro'}</span><div class="t">${esc(e.t)}</div></div>`).join('')||'<div class="empty">Niente in agenda.</div>'}</div></div>
+  <div class="box">${boxH('📅','o','Appuntamenti')}<div class="list">${ev.map(e=>`<div class="li"><span class="pill c-${e.k}">${EVK[e.k]||'Altro'}</span><div class="t">${esc(e.t)}</div></div>`).join('')||'<div class="empty">Niente in agenda.</div>'}</div></div>
   <div class="box">${boxH('⏰','o','Da fare')}<div class="list">${[...late,...ts].map(t=>taskRow(t)).join('')||'<div class="empty">Niente da fare in questo giorno.</div>'}</div></div>`,
-  after(){$('#agp').onclick=()=>{agDay=addD(agDay,-1);render()};$('#agn').onclick=()=>{agDay=addD(agDay,1);render()};const t=$('#agt');if(t)t.onclick=()=>{agDay=TODAY_S;render()}}};
+  after(){bindAg();$('#agp').onclick=()=>{agDay=addD(agDay,-1);render()};$('#agn').onclick=()=>{agDay=addD(agDay,1);render()};const t=$('#agt');if(t)t.onclick=()=>{agDay=TODAY_S;render()}}};
 },
 settimana(){
   const d=pd(agDay);const mon=addD(agDay,-((d.getDay()+6)%7));const W=[...Array(7)].map((_,i)=>addD(mon,i));const sun=pd(W[6]),m0=pd(mon);
-  const it=s=>[...S.events.filter(e=>e.d===s).map(e=>`<span class="ev c-${e.k}">${esc(e.t)}</span>`),...S.tasks.filter(t=>t.d===s&&!t.done).map(t=>`<span class="ev wt">⏰ ${esc(t.t)}</span>`)];
+  const it=s=>[...S.events.filter(e=>e.d===s).map(e=>`<span class="ev c-${e.k}">${esc(e.t)}</span>`),...S.tasks.filter(t=>t.d===s&&!t.done&&tf(t)).map(t=>`<span class="ev wt">⏰ ${esc(t.t)}</span>`)];
   return {crumbs:'Agenda',html:`
-  ${secHead('Agenda','La settimana in una riga. Tocca un giorno per aprirlo.',AG,'settimana','scadenze')}
+  ${agHead('settimana','La settimana in una riga. Tocca un giorno per aprirlo.','scadenze')}
   <div class="agnav"><button class="btn sm" id="agp" aria-label="Settimana prima">‹</button><b>${m0.getDate()} ${MESI[m0.getMonth()]} – ${sun.getDate()} ${MESI[sun.getMonth()]}</b><button class="btn sm" id="agn" aria-label="Settimana dopo">›</button></div>
   <div class="week">${W.map(s=>{const x=pd(s);return `<button class="wd ${s===TODAY_S?'today':''}" data-s="${s}"><div class="wdh"><small>${GIORNI[x.getDay()]}</small><b>${x.getDate()}</b></div>${it(s).join('')||'<span class="wempty">—</span>'}</button>`}).join('')}</div>`,
-  after(){$('#agp').onclick=()=>{agDay=addD(agDay,-7);render()};$('#agn').onclick=()=>{agDay=addD(agDay,7);render()};$$('.wd').forEach(b=>b.onclick=()=>agGo(b.dataset.s))}};
+  after(){bindAg();$('#agp').onclick=()=>{agDay=addD(agDay,-7);render()};$('#agn').onclick=()=>{agDay=addD(agDay,7);render()};$$('.wd').forEach(b=>b.onclick=()=>agGo(b.dataset.s))}};
 },
 piano(){
   return {crumbs:BRC('piano'),html:`

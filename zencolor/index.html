@@ -1273,6 +1273,15 @@ body.rail.mini .sday.hasb::after{content:'';position:absolute;top:7px;right:11px
   .bh1{margin-top:2px}
   .bh1{margin-bottom:14px}
 }
+/* v35 — le vecchie righe di filtri (Ricordi, Bacheca, cartelle delle Pagine) con le pillole nuove */
+.chipsrow{gap:8px}
+.chipsrow button,.chipsrow a{border:0;background:#f0efec;color:#3d3a35;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
+.chipsrow button:hover,.chipsrow a:hover{background:#e7e5e0}
+.chipsrow button.on,.chipsrow a.on{background:var(--accent-soft);color:var(--accent)}
+@media (max-width:640px){
+  .chipsrow{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:16px}
+  .chipsrow::-webkit-scrollbar{display:none}
+}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">

@@ -1138,6 +1138,19 @@ body.at-home #searchBtn{display:none}          /* in Home la ricerca è già il 
   .facts .fact{display:flex;align-items:center;justify-content:space-between;gap:16px;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 0}
   .facts .fact:last-child{border-bottom:0}.facts .fact .v{margin:0;text-align:right}
   .pghead .btn{width:100%;margin:0 0 6px}.crow{gap:12px}.crow .em{width:38px;height:38px;font-size:18px}}
+/* Brain v30: prima cosa da fare (confermare), poi pagine, conoscenza, Neo */
+.bconf{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:18px;background:var(--claude-soft);text-decoration:none;color:#111;margin:4px 0 32px}
+.bconf>span:nth-child(2){flex:1;min-width:0}.bconf b{display:block}.bconf small{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
+.bconf .nav1{background:#fff}.bconf .btn{flex:none}
+.brow{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);text-decoration:none;color:#111}
+.brow:last-child{border-bottom:0}.brow .bi{width:38px;height:38px;flex:none}.bdi{font-size:18px}
+.bt2{flex:1;min-width:0}.bt2 b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bt2 small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.bbadge2{background:var(--claude);color:#fff;font-size:12px;font-weight:700;border-radius:10px;padding:1px 8px}
+.brow .sgo{color:var(--faint);font-size:20px}
+.bchipsf{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 6px}
+.bchipsf a{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:12px;padding:7px 12px;font-size:14px;font-weight:600;text-decoration:none;color:#111}
+.bchipsf a:hover{border-color:#111}.bchipsf svg{width:16px;height:16px;color:var(--muted)}.bchipsf span{color:var(--muted);font-weight:500}
+@media (max-width:640px){.bconf{flex-wrap:wrap}.bconf .btn{width:100%}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
@@ -1203,7 +1216,7 @@ const PEOPLE={D:{n:'Domenico'},L:{n:'Luca'},C:{n:'Neo'}};
 const STATI={attivo:['Attivo','green'],trattativa:['In trattativa','yellow'],nuovo:['Nuovo contatto','blue'],pausa:['In pausa','gray']};
 const SETTORI={Ristorazione:'orange',Retail:'purple',Fitness:'red',Food:'brown',Salute:'blue',Turismo:'green',Vino:'purple'};
 const COLS=[['idea','Idea','gray'],['lavoro','In lavorazione','blue'],['approva','Da approvare','yellow'],['prog','Programmato','purple'],['pub','Pubblicato','green']];
-const FOLDERS=[['agenzia','Agenzia','🏢'],['riunioni','Riunioni','👥'],['osservatorio','Dalla Rete','🔭']];
+const FOLDERS=[['agenzia','Agenzia','🏢'],['riunioni','Riunioni','👥'],['osservatorio','Salvati dalla Rete','🔭']];
 let _id=1000;const uid=()=>'b'+(++_id)+Math.random().toString(36).slice(2,6);
 const B=(type,text,who='D',o='ut',extra={})=>({id:uid(),type,text,who,o,...extra});
 
@@ -1905,7 +1918,7 @@ function agHead(cur,sub,hk){
 function bindAg(){$$('#twho button').forEach(b=>b.onclick=()=>{taskWho=b.dataset.k;render()});
   $('#tcli').onchange=e=>{taskCli=e.target.value;render()};const c=$('#tclear');if(c)c.onclick=()=>{taskWho='tutti';taskCli='';render()}}
 const brainHead=(cur,hk,title)=>`<a class="oback" href="#/brain">← Brain</a><h1 style="margin-top:10px">${title||BR.find(x=>x[0]===cur)[1]} ${help(hk)}</h1>`;
-const BRAIN_SUB='Tutto quello che sa la vostra agenzia: pagine, contenuti, ricordi.';
+const BRAIN_SUB='La memoria dell\'agenzia: pagine, ricordi e contenuti. Neo la legge e la tiene aggiornata.';
 const BRC=k=>`<a href="#/brain">Brain</a> / ${BR.find(x=>x[0]===k)[1]}`;
 /* icone a linea al posto delle emoji nei comandi (stile-sito.md §4) */
 const SV=d=>`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -2277,18 +2290,26 @@ brain(){
   const n=pendingN();const cnt=f=>S.docs.filter(d=>d.folder===f).length;const pg=k=>`${k} pagin${k===1?'a':'e'}`;
   const bulb=SV('<path d="M12 3a6 6 0 0 0-3.5 10.9V17h7v-3.1A6 6 0 0 0 12 3z"/><path d="M9.5 20.5h5"/>');
   const folder=SV('<path d="M3.5 7a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/>');
-  const T=[['#/file','file','Pagine',pg(S.docs.length),'c',IC['📄'],1],
-    ['#/file/clienti','','Clienti',pg(cnt('clienti')),'b',folder],
-    ...FOLDERS.map(([k,l])=>[`#/file/${k}`,'',l,pg(cnt(k)),k==='osservatorio'?'b':'p',folder]),
-    ['#/piano','piano','Piano editoriale',`${S.posts.filter(p=>p.s!=='pub').length} contenuti in corso`,'p',IC['📝']],
-    ['#/memoria','memoria','Ricordi',`${S.memory.length} ricordi`,'g',bulb],
-    ['#/conferma','conferma','Da confermare',`${n} righe di Neo`,'o',IC['🕶️'],0,n],
-    ['#/registro','registro','Cronologia',`${S.log.length} sessioni con Neo`,'g',IC['⏰']]];
+  const row=(h,c,ic,t,d,badge='')=>`<a class="brow" href="${h}"><span class="bi ${c}">${ic}</span><span class="bt2"><b>${t}</b><small>${d}</small></span>${badge?`<span class="bbadge2">${badge}</span>`:''}<span class="sgo">›</span></a>`;
+  const recent=[...S.docs].sort((a,b)=>b.updated.localeCompare(a.updated)).slice(0,3);
   return {crumbs:'Brain',html:`
   <h1>Brain ${help('files')}</h1><p class="sub">${BRAIN_SUB}</p>
-  <input class="lsearch" id="bq" placeholder="Cerca nel Brain: pagine, ricordi…" autocomplete="off">
+  <label class="lsearch cq">${SV('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>')}<input id="bq" placeholder="Cerca nel Brain: pagine, ricordi…" autocomplete="off" aria-label="Cerca nel Brain"></label>
   <div id="bres"></div>
-  <div class="bgrid" id="bgrid">${T.map(([h,r,t,d,c,ic,big,badge])=>`<a class="btile ${big?'big':''}" href="${h}" data-r="${r}"><span class="bi ${c}">${ic}</span>${badge?`<span class="bbadge">${badge}</span>`:''}<b>${t}</b><small>${d}</small></a>`).join('')}</div>`,
+  <div id="bgrid">
+  ${n?`<a class="bconf" href="#/conferma"><span class="nav1">${NEO}</span><span><b>${n} righe di Neo da confermare</b><small>Le ha dedotte lui: con un tocco diventano fatti, oppure le correggete.</small></span><span class="btn sm primary">Controlla</span></a>`:''}
+  <section class="hm-sec"><div class="hm-sech"><h2>Pagine</h2><a href="#/file">Tutte · ${S.docs.length}</a></div>
+    <div class="bchipsf">${[['clienti','Clienti'],...FOLDERS.filter(f=>f[0]!=='osservatorio').map(([k,l])=>[k,l])].map(([k,l])=>`<a href="#/file/${k}">${folder}${l}<span>${cnt(k)}</span></a>`).join('')}</div>
+    <div class="list">${recent.map(d=>`<a class="brow" href="${d.folder==='clienti'&&d.c?'#/cliente/'+d.c:'#/doc/'+d.id}"><span class="bi g bdi">${d.icon}</span><span class="bt2"><b>${esc(d.title||'Senza titolo')}</b><small>Modificata ${rel(d.updated)} da ${PEOPLE[d.by]?.n||''}</small></span><span class="sgo">›</span></a>`).join('')}</div>
+    <button class="btn" style="margin-top:12px" onclick="newDoc('riunioni')">＋ Nuova pagina</button></section>
+  <section class="hm-sec"><div class="hm-sech"><h2>Cosa sa l'agenzia</h2></div>
+    ${row('#/memoria','g',bulb,'Ricordi',`${S.memory.length} tra decisioni, cose che funzionano e note sui clienti`)}
+    ${row('#/piano','p',IC['📝'],'Piano editoriale',`${S.posts.filter(p=>p.s!=='pub').length} contenuti in corso, per stato`)}
+    ${row('#/file/osservatorio','b',SBI.save,'Salvati dalla Rete',pg(cnt('osservatorio')))}</section>
+  <section class="hm-sec"><div class="hm-sech"><h2>Neo</h2></div>
+    ${row('#/conferma','o',IC['🕶️'],'Da confermare',n?`${n} righe in attesa`:'Tutto confermato',n||'')}
+    ${row('#/registro','g',IC['⏰'],'Cronologia',`${S.log.length} sessioni di lavoro con Neo`)}</section>
+  </div>`,
   after(){$('#bq').oninput=e=>{const q=e.target.value.toLowerCase().trim();$('#bgrid').style.display=q?'none':'';
     if(!q){$('#bres').innerHTML='';return}
     const r=[];S.docs.forEach(d=>{if((d.title||'').toLowerCase().includes(q)||d.blocks.some(b=>b.text.toLowerCase().includes(q)))r.push(fileCard(d))});

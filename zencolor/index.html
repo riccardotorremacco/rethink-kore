@@ -112,7 +112,7 @@ h1 .help:hover{background:var(--hover);color:var(--text)}
 .date.soon{color:var(--orange-t);background:var(--orange);font-weight:600}
 input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);cursor:pointer;flex:none;margin:0}
 .done .t{text-decoration:line-through;color:var(--faint)}
-.tabs{display:inline-flex;gap:4px;background:#ece8e1;padding:4px;border-radius:14px;margin-bottom:20px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.tabs{margin-bottom:20px;scrollbar-width:none;max-width:100%}
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{padding:7px 14px;color:var(--muted);border-radius:10px;white-space:nowrap;flex:none;font-weight:500;font-size:14px;transition:background .15s,color .15s}
 .tabs button:hover{color:var(--text)}
@@ -725,7 +725,6 @@ input.lsearch:focus{border-color:#111}
 .fchips a{border:1px solid var(--line);background:#fff;border-radius:20px;padding:5px 14px;font-size:13px;color:var(--muted);font-weight:500;text-decoration:none}
 .fchips a.on{background:#111;border-color:#111;color:#fff}
 /* v24 — Home unica, profilo con ☰, CRM con pipeline e storico, rete */
-.seg{display:inline-flex;background:#ece8e1;border-radius:12px;padding:3px}
 .seg button{border:0;background:none;font:inherit;font-size:14px;font-weight:600;color:var(--muted);padding:7px 16px;border-radius:9px;cursor:pointer}
 .seg button.on{background:#fff;color:#111;box-shadow:0 1px 3px rgba(40,30,15,.1)}
 .pipe{grid-auto-columns:minmax(0,1fr);grid-template-columns:none}
@@ -819,14 +818,9 @@ body.side-on .oside{transform:none;box-shadow:10px 0 40px rgba(0,0,0,.12)}
 .schev svg{width:18px;height:18px}
 .sq{flex:none;width:86px;display:flex;flex-direction:column;gap:6px;color:#111;text-decoration:none;background:none;border:0;padding:0;font:inherit;cursor:pointer;text-align:left}
 .sq small{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.spick{display:flex;flex-wrap:wrap;gap:6px}
-.spick button{border:1px solid #d6d2cb;background:#fff;border-radius:18px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
-.spick button.on{background:#111;border-color:#111;color:#fff}
-.stile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:14px;background:#fff;border:1px solid #e4e1dc;border-radius:14px;color:#111;text-decoration:none;font:inherit;text-align:left;cursor:pointer;min-height:92px}
-.stile b{font-size:15.5px}
+.stile{border:1px solid #e4e1dc;font:inherit;cursor:pointer}
 .stile.sm{min-height:0;padding:12px 14px}
 .stile.mod{border:1.5px solid var(--accent)}
-.stag{position:absolute;top:14px;right:12px;font-size:11px;font-weight:600;color:var(--muted);background:#f0ede8;border-radius:8px;padding:2px 7px}
 .ssec{border-top:1px solid #dedad3}
 .ssubh{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--faint);margin:12px 0 2px}
 .srow{display:flex;align-items:center;gap:12px;width:100%;padding:10px 4px;border:0;background:none;font:inherit;font-size:15px;font-weight:600;color:#111;text-align:left;cursor:pointer}
@@ -988,7 +982,7 @@ body.at-home #searchBtn{display:none}
 }
 /* Agenda v30: vista e filtri con l'etichetta, valgono ovunque; gruppi leggeri, niente scatole */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.agbar{display:flex;flex-direction:column;gap:10px;margin:4px 0 24px;padding:14px 16px;border:1px solid var(--line);border-radius:16px}
+.agbar{display:flex;flex-direction:column;margin:4px 0 24px;border-radius:16px}
 .agrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .aglab{font-size:13px;font-weight:600;color:var(--muted);width:52px;flex:none}
 .seg a{font-size:14px;font-weight:600;color:var(--muted);padding:7px 14px;border-radius:9px;text-decoration:none;white-space:nowrap}
@@ -1016,9 +1010,9 @@ body.at-home #searchBtn{display:none}
 .agdonel{margin-top:6px}
 @media (max-width:640px){
   .agbar{padding:0;border:0;gap:8px;margin-bottom:20px}
-  .aglab{width:46px;font-size:12px}
+  .aglab{width:100%;font-size:12px}
   .agbar .seg{flex:0 1 auto;min-width:0}
-  .agsel{margin-left:56px;flex:1 1 100%}
+  .agsel{margin-left:0;flex:1 1 100%}
   .agsel select{width:100%;max-width:none}
 }
 /* Clienti v30: stessa barra filtri dell'Agenda, righe al posto della tabella */
@@ -1092,10 +1086,6 @@ body.at-home #searchBtn{display:none}
 /* Menu v32: su desktop una colonna fissa (larga o a icone) che sostituisce il dock; sul telefono un pannello che lascia vedere la pagina */
 .oside{display:flex;flex-direction:column;gap:2px;width:min(340px,86vw);padding:12px 12px 24px;background:#f7f6f3}
 .shd{display:flex;align-items:center;gap:4px;margin-bottom:10px}
-.sacc-h{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:8px;border-radius:14px;text-align:left;color:#111}
-button.sacc-h:hover{background:#ecebe7}
-.sacc-h .schev{margin-left:auto;color:var(--muted);flex:none}
-.sacc-h[aria-expanded=true] .schev{transform:rotate(180deg)}
 .slg{width:36px;height:36px;border-radius:10px;background:#fff;box-shadow:0 0 0 1px var(--line);display:grid;place-items:center;overflow:hidden;flex:none}
 .slg img{width:100%;height:100%;object-fit:contain;padding:3px}
 .slg .mark{width:100%;height:100%;border-radius:0}
@@ -1106,7 +1096,7 @@ button.sacc-h:hover{background:#ecebe7}
 .sctl{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;color:var(--muted);flex:none}
 .sctl:hover{background:#ecebe7;color:#111}
 .sctl svg{width:20px;height:20px}
-.sacc-m{background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px;margin:0 0 12px}
+.sacc-m{background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px}
 .sacc-m .srow{padding:9px 8px}
 .snav{display:flex;flex-direction:column;gap:2px}
 .snv{position:relative;display:flex;align-items:center;gap:12px;min-height:42px;padding:0 10px;border-radius:12px;color:#3d3a35;text-decoration:none;font-size:14.5px;font-weight:600;width:100%;text-align:left}
@@ -1120,7 +1110,7 @@ button.sacc-h:hover{background:#ecebe7}
 .sni.nav1 svg{width:20px;height:20px}
 .snb{margin-left:auto;background:#ff3040;color:#fff;font-size:11.5px;font-weight:700;border-radius:10px;padding:1px 7px}
 .sneo{margin-top:4px}
-.ssh{display:flex;align-items:center;justify-content:space-between;margin:20px 10px 4px;font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.ssh{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.02em}
 .ssh button{font-size:13px;font-weight:600;color:var(--muted);padding:4px 8px;border-radius:8px}
 .ssh button:hover{background:#ecebe7;color:#111}
 .sun{margin-left:auto;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:var(--faint);opacity:0}
@@ -1130,14 +1120,7 @@ button.sacc-h:hover{background:#ecebe7}
 @media (hover:none){
   .sun{opacity:1}
 }
-.shint{font-size:13px;color:var(--muted);margin:2px 10px;line-height:1.45}
-.spick{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 12px 12px;margin:4px 0 8px}
-.spk-h{font-size:12px;font-weight:700;color:var(--muted);margin:6px 0 6px}
-.spk{display:flex;flex-wrap:wrap;gap:6px}
-.spk button{border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px;font-weight:600;background:#fff;text-align:left}
-.spk button.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
 .sacc-m a.srow{text-decoration:none;color:inherit}
-.spick>.btn{margin-top:12px}
 .sbot{margin-top:auto;padding-top:20px;display:flex;flex-direction:column;gap:2px}
 .sgrp .schev{margin-left:auto;color:var(--muted)}
 .ssec.open .schev{transform:rotate(180deg)}
@@ -1150,11 +1133,11 @@ button.sacc-h:hover{background:#ecebe7}
 .pinb.on{color:#e8a317}
 .pinb.on svg{fill:currentColor}
 /* telefono: le voci che sono già nel dock non si ripetono */
-.oside .dk,.oside .sneo,.oside .srail{display:none}
+.oside .sneo,.oside .srail{display:none}
 @media (min-width:1024px){
-  body.rail .oside{transform:none;width:252px;box-shadow:none;border-right:1px solid var(--line);z-index:30;transition:width .2s ease}
-  body.rail .app{margin-left:252px!important}
-  body.rail .oside .dk,body.rail .oside .sneo,body.rail .oside .srail{display:flex}
+  body.rail .oside{transform:none;width:272px;box-shadow:none;border-right:1px solid var(--line);z-index:30;transition:width .2s ease}
+  body.rail .app{margin-left:272px!important}
+  body.rail .oside .sneo,body.rail .oside .srail{display:flex}
   body.rail .oside .sx,body.rail #dock,body.rail #meBtn,body.rail .sidescrim,body.rail .top .brand{display:none!important}
   body.rail .top{padding-left:28px}
   body.rail .page{padding-bottom:60px}
@@ -1162,19 +1145,75 @@ button.sacc-h:hover{background:#ecebe7}
   body.rail.mini .app{margin-left:68px!important}
   body.rail.mini .oside :is(.snl,.ssh,.spins .sun,.shint,.sbot,.sacc-h .schev,.snb,.spick,.sacc-m){display:none}
   body.rail.mini .shd{flex-direction:column;gap:6px}
-  body.rail.mini .sacc-h{padding:4px;justify-content:center;flex:none}
   body.rail.mini .snv{justify-content:center;padding:0}
   body.rail.mini .spins{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
   body.rail.mini .snv[data-r=brain]::after{content:'';position:absolute;top:8px;right:12px;width:8px;height:8px;border-radius:50%;background:#ff3040}
   body.rail.mini.nobadge .snv[data-r=brain]::after{display:none}
 }
+/* Menu v33: stile Facebook. Profilo in alto, scorciatoie tonde, riquadri con due parole che dicono dove portano */
+.stop{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 12px}
+.stop b{font-size:24px;font-weight:700;letter-spacing:-.02em}
+.scard{display:flex;align-items:center;gap:8px;background:#fff;border-radius:16px;padding:8px;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.scard.flat{flex:1;min-width:0;background:none;box-shadow:none;padding:0}
+.sme{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:4px;border-radius:12px;text-decoration:none;color:#111}
+.sme:hover{background:#f4f3f0}
+.sswitch{display:flex;align-items:center;gap:2px;padding:4px 6px 4px 4px;border-radius:20px;background:#f1f0ed;flex:none}
+.sswitch .av{width:28px;height:28px;font-size:12px}
+.sswitch .schev{color:var(--muted);display:grid}
+.sswitch[aria-expanded=true] .schev{transform:rotate(180deg)}
+.sacc-m{margin:8px 0 0}
+.ssh{margin:20px 4px 8px}
+.sround{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:0 2px 4px}
+.sround::-webkit-scrollbar{display:none}
+.sround>*{display:flex;flex-direction:column;align-items:center;gap:6px;width:72px;flex:none;text-decoration:none;color:#111}
+.sround .em{width:60px;height:60px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.1);display:grid;place-items:center;font-size:26px}
+.sround .em.add{background:#e7e5e0;box-shadow:none;font-size:24px;color:#3d3a35}
+.sround small{font-size:12px;line-height:1.25;text-align:center;width:100%;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+.stile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;background:#fff;border-radius:14px;padding:12px;box-shadow:0 1px 2px rgba(0,0,0,.08);text-decoration:none;color:#111;text-align:left;min-height:96px}
+.stile:hover{background:#fbfaf8}
+.stile .bi{width:34px;height:34px;border-radius:10px;margin-bottom:8px}
+.stile .bi svg{width:19px;height:19px}
+.stile b{font-size:14.5px;font-weight:600}
+.stile small{font-size:12px;color:var(--muted);line-height:1.3}
+.stile .bbadge{position:absolute;top:10px;right:10px;background:#ff3040;color:#fff;font-size:12px;font-weight:700;border-radius:10px;padding:1px 8px}
+.oside>*{flex-shrink:0}
+.sni.rnd{width:34px;height:34px;border-radius:50%;background:#e7e5e0;color:#3d3a35;font-size:16px}
+.sni.rnd svg{width:18px;height:18px}
+.sni.rnd.em{background:#fff;box-shadow:0 0 0 1px var(--line);font-size:17px}
+.sadd .snl{color:var(--muted)}
+.oside .sbot{padding-top:24px}
+.pk h2{margin:0 0 4px}
+.pk .cq{margin:14px 0 6px}
+.pkl{max-height:min(52vh,460px);overflow-y:auto;margin:0 -4px;padding:0 4px}
+.pkh{font-size:12.5px;font-weight:700;color:var(--muted);margin:14px 0 4px}
+.pkr{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.pkr:last-child{border-bottom:0}
+.pkr .snl b{font-size:14.5px;font-weight:600}
+.pkr .btn{flex:none;min-width:86px}
+@media (min-width:1024px){
+  body.rail .oside .scard.flat .sme{padding:4px}
+  body.rail.mini .oside :is(.sswitch,.ssh,.sadd){display:none}
+}
+/* filtri: pillole separate (niente cursore che scorre); schede: sottolineate */
+.seg{display:flex;flex-wrap:wrap;gap:8px;background:none;padding:0;border-radius:0}
+.seg button,.seg a{background:#f0efec;color:#3d3a35;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;box-shadow:none;text-decoration:none;white-space:nowrap}
+.seg button:hover,.seg a:hover{background:#e7e5e0}
+.seg button.on,.seg a.on{background:var(--accent-soft);color:var(--accent);box-shadow:none}
+.agbar{border:0;padding:0;gap:12px}
+.agbar .seg{overflow:visible}
+.tabs{display:flex;gap:4px;background:none;padding:0;border-radius:0;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button,.tabs a{position:relative;background:none;border-radius:0;padding:10px 12px 12px;font-weight:600;font-size:14.5px;color:var(--muted);box-shadow:none}
+.tabs button:hover,.tabs a:hover{color:#111;background:none}
+.tabs button.on,.tabs a.on{color:var(--accent);background:none;box-shadow:none}
+.tabs button.on::after,.tabs a.on::after{content:'';position:absolute;left:8px;right:8px;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:var(--accent)}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="chat.css?v=32">
+<link rel="stylesheet" href="chat.css?v=33">
 <script>
 /* aggiornamento automatico: se è uscita una versione nuova, il browser la carica invece di usare quella in memoria */
-const APP_V='32';
+const APP_V='33';
 fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();const u=new URL(location.href);
   if(v&&v!==APP_V&&u.searchParams.get('v')!==v){u.searchParams.set('v',v);location.replace(u.toString())}}).catch(()=>{});
 </script>
@@ -2007,51 +2046,70 @@ const SBI={
 const BURGER=SV('<path d="M4 7h16M4 12h16M4 17h16"/>');
 function sideHTML(){
   const act=(a,ic,c,t,sub,arg='',right='›')=>`<button class="srow" data-act="${a}" data-arg="${arg}"><span class="bi ${c}">${ic}</span><span>${t}${sub?`<small>${sub}</small>`:''}</span><span class="sgo">${right}</span></button>`;
-  const sec=(k,ic,t,body)=>`<div class="ssec ${sideOpen[k]?'open':''}"><button class="snv sgrp" data-sec="${k}" aria-expanded="${!!sideOpen[k]}"><span class="sni">${ic}</span><span class="snl">${t}</span><span class="schev">${SBI.chev}</span></button>${sideOpen[k]?`<div class="ssub">${body}</div>`:''}</div>`;
-  const ctl=`<button class="sctl srail" data-act="rail" aria-label="${railMini?'Allarga il menu':'Stringi il menu'}" title="${railMini?'Allarga il menu':'Stringi il menu'}">${SV(railMini?'<rect x="3.5" y="4" width="17" height="16" rx="3"/><path d="M9 4v16M13 10l2 2-2 2"/>':'<rect x="3.5" y="4" width="17" height="16" rx="3"/><path d="M9 4v16M15 10l-2 2 2 2"/>')}</button><button class="sctl sx" data-act="close" aria-label="Chiudi il menu">${SV('<path d="M6 6l12 12M18 6 6 18"/>')}</button>`;
+  const sec=(k,ic,t,body)=>`<div class="ssec ${sideOpen[k]?'open':''}"><button class="snv sgrp" data-sec="${k}" aria-expanded="${!!sideOpen[k]}"><span class="sni rnd">${ic}</span><span class="snl">${t}</span><span class="schev">${SBI.chev}</span></button>${sideOpen[k]?`<div class="ssub">${body}</div>`:''}</div>`;
+  const X=SV('<path d="M6 6l12 12M18 6 6 18"/>');
   const foot=`<div class="ppow"><span>Orbita è un prodotto di</span><img src="../assets/rethink-logo-senza-sfondo.svg" alt="ReThink" height="30"></div>`;
   const help=sec('aiuto',SBI.help,'Aiuto e demo',act('demo','▶','c','Guarda come funziona','Una demo guidata di due minuti')+act('intro',SBI.help,'b','Cos\'è Orbita','Tre schede, un minuto'));
-  if(!MOD.sat)return `<div class="shd"><span class="sacc-h"><span class="slg">${ORB_ICON}</span><span class="snl"><b>Orbita</b><small>Senza Space, per ora</small></span></span>${ctl}</div>
-  <nav class="snav"><a class="snv" href="#/oss" data-r="oss"><span class="sni">${ICON_TELE.replace(/width="30" height="30"/,'width="20" height="20"')}</span><span class="snl">Notizie</span></a>
-    <a class="snv" href="#/bacheca" data-r="bacheca"><span class="sni">${ICON_COST.replace(/width="30" height="30"/,'width="20" height="20"')}</span><span class="snl">Bacheca</span></a>
-    <a class="snv" href="#/brief" data-r="brief"><span class="sni">${IC['📝']}</span><span class="snl">Il tuo brief</span></a>
-    <button class="snv" data-act="lock"><span class="sni">${SBI.lock}</span><span class="snl">Il tuo Space <small class="stag">a pagamento</small></span></button></nav>
+  const tele=ICON_TELE.replace(/width="30" height="30"/,'width="20" height="20"'),cost=ICON_COST.replace(/width="30" height="30"/,'width="20" height="20"');
+  const tile=(h,c,ic,t,d,badge='',extra='')=>`<${h?`a href="${h}"`:`button ${extra}`} class="stile"><span class="bi ${c}">${ic}</span>${badge?`<span class="bbadge">${badge}</span>`:''}<b>${t}</b><small>${d}</small></${h?'a':'button'}>`;
+  if(!MOD.sat)return `<div class="stop"><b>Menu</b><button class="sctl sx" data-act="close" aria-label="Chiudi il menu">${X}</button></div>
+  <div class="scard"><span class="slg">${ORB_ICON}</span><span class="snl"><b>Orbita</b><small>Senza Space, per ora</small></span></div>
+  <div class="sgrid">${tile('#/oss','b',tele,'Notizie','Scelte per il vostro settore')}${tile('#/bacheca','p',cost,'Bacheca','Le altre imprese')}${tile('#/brief','o',IC['📝'],'Il tuo brief','Cosa cercate su Orbita')}${tile('','g',SBI.lock,'Il tuo Space','Clienti, agenda, Neo','','data-act="lock"')}</div>
   <div class="sbot">${act('plans',SBI.star,'c','Il tuo piano',PLAN==='gratis'?'Orbita gratis, con le inserzioni':'Abbonamento: niente inserzioni','',`<span class="tgl ${PLAN==='abbonato'?'on':''}"></span>`)}
   ${help}${sec('rethink',SBI.star,'ReThink',act('sat',SBI.lock,'b',`Torna allo Space di ${esc(BRAND.n)}`,'Esci dalla prova senza Space')+act('reset','↺','g','Ricomincia da capo','Torna ai dati di esempio'))}${foot}</div>`;
   const n=pendingN(),cur=secOf(curKey());
-  /* le voci principali vengono dal dock: una sola fonte */
-  const nav=[...$$('#dock a[data-r]')].filter(a=>a.dataset.r!=='dlock').map(a=>{const r=a.dataset.r,ic=a.querySelector('.di svg')?.outerHTML||'',lb=a.querySelector('.lb')?.textContent||'';
-    const badge=r==='brain'&&n?`<span class="snb">${n}</span>`:'';
-    return `<a class="snv ${r==='oss'?'':'dk'} ${r===cur?'on':''}" href="${a.getAttribute('href')}" data-r="${r}" title="${lb}"><span class="sni">${ic}</span><span class="snl">${lb}</span>${badge}</a>`}).join('');
   const pins=PINS.map(p=>[p,pinInfo(p)]).filter(x=>x[1]);
-  const pick=()=>{const grp=(t,items)=>items.length?`<div class="spk-h">${t}</div><div class="spk">${items.map(([p,l])=>`<button class="${PINS.includes(p)?'on':''}" data-act="pin" data-arg="${p}" aria-pressed="${PINS.includes(p)}">${l}</button>`).join('')}</div>`:'';
-    return `<div class="spick">${grp('Clienti',S.clients.map(c=>['c:'+c.id,`${c.emoji} ${esc(c.name)}`]))}
-      ${grp('Sezioni',Object.entries(PINR).map(([k,[h,ic,t]])=>['r:'+k,`${ic} ${t}`]))}
-      ${grp('Pagine',S.docs.filter(d=>d.folder!=='clienti').map(d=>['d:'+d.id,`${d.icon} ${esc(d.title||'Senza titolo')}`]))}
-      <button class="btn sm" data-act="pick">Fatto</button></div>`};
-  return `<div class="shd"><button class="sacc-h" data-act="acc" aria-expanded="${!!sideOpen.acc}"><span class="slg">${bmark()}</span><span class="snl"><b>${esc(BRAND.n)}</b><small>${PEOPLE[S.me].n}</small></span><span class="schev">${SBI.chev}</span></button>${ctl}</div>
-  ${sideOpen.acc?`<div class="sacc-m">
-    <a class="srow" href="#/profilo"><span class="bi b slg2">${bmark()}</span><span>Profilo pubblico<small>Come vi vedono su Orbita</small></span><span class="sgo">›</span></a>
+  const acc=sideOpen.acc?`<div class="sacc-m">
     ${act('brief',IC['📝'],'o','Il vostro brief',`Del ${fd(BRIEF.d)} · rifatelo quando cambiano gli obiettivi`)}
     ${act('brand',SBI.gear,'p','Il vostro marchio','Nome, logo, colore')}
     ${act('plans',SBI.star,'c','Piano','Abbonamento: canone minimo più consumo')}
     <div class="ssubh">Chi sta usando Orbita</div>
     ${Object.keys(PEOPLE).filter(k=>k!=='C').map(k=>`<button class="srow" data-act="me" data-arg="${k}"><span class="av ${k}">${ini(k)}</span><span>${PEOPLE[k].n}</span><span class="sgo">${k===S.me?'✓':''}</span></button>`).join('')}
-    ${act('newsat','＋','g','Un altro Space','per un\'altra azienda')}</div>`:''}
-  <nav class="snav" aria-label="Sezioni">${nav}
-    <button class="snv sneo" data-act="neo-chat" title="Chiedi a Neo"><span class="sni nav1">${NEO}</span><span class="snl">Chiedi a Neo</span></button></nav>
-  <div class="ssh"><span>Scorciatoie</span><button data-act="pick" aria-label="Aggiungi una scorciatoia" title="Aggiungi una scorciatoia">${sideOpen.pick?'Fatto':'＋ Aggiungi'}</button></div>
-  ${sideOpen.pick?pick():''}
-  <div class="snav spins">${pins.map(([p,i])=>`<a class="snv" href="${i.h}" title="${esc(i.t)}"><span class="sni em">${i.ic}</span><span class="snl">${esc(i.t)}</span><button class="sun" data-act="pin" data-arg="${p}" aria-label="Togli ${esc(i.t)} dalle scorciatoie" title="Togli">${SV('<path d="M6 6l12 12M18 6 6 18"/>')}</button></a>`).join('')
-    ||(sideOpen.pick?'':`<p class="shint">Fissate qui i clienti, le pagine e le sezioni che aprite più spesso. Anche dalla stella ☆ nella scheda di un cliente.</p>`)}</div>
-  <div class="sbot">
+    ${act('newsat','＋','g','Un altro Space','per un\'altra azienda')}</div>`:'';
+  const card=`<div class="scard"><a class="sme" href="#/profilo"><span class="slg">${bmark()}</span><span class="snl"><b>${esc(BRAND.n)}</b><small>Vedi il profilo</small></span></a>
+    <button class="sswitch" data-act="acc" aria-expanded="${!!sideOpen.acc}" aria-label="Persona, brief, marchio e piano" title="Persona, brief, marchio e piano"><span class="av ${S.me}">${ini(S.me)}</span><span class="schev">${SBI.chev}</span></button></div>`;
+  const bottom=`<div class="sbot">
   ${sec('imp',SBI.gear,'Moduli',act('neo',IC['🕶️'],'c','Neo',MOD.neo?'Assistente e PM: acceso':'Spento: usate il vostro Claude','',`<span class="tgl ${MOD.neo?'on':''}"></span>`)
     +act('mod',SBI.mail,'b','Posta','Le mail dei clienti nello storico','posta',`<span class="tgl ${MOD2.posta?'on':''}"></span>`)
     +act('mod',SBI.proj,'b','Progetti','Task da Jira, Trello, GitHub','progetti',`<span class="tgl ${MOD2.progetti?'on':''}"></span>`)
     +`<div class="srow soon"><span class="bi g">▶</span><span>Video AI<small>Reel e foto generati</small></span><span class="tag">In arrivo</span></div>`)}
   ${help}
   ${sec('rethink',SBI.star,'ReThink',act('su',SBI.star,'c','Un componente su misura','Parliamone')+act('nosat','◎','b','Orbita senza Space','Come la vede chi entra dalla community')+act('reset','↺','g','Ricomincia da capo','Torna ai dati di esempio'))}
-  ${foot}</div>`}
+  ${foot}</div>`;
+  const shead=`<div class="ssh"><span>Le vostre scorciatoie</span><button data-act="pick">${pins.length?'Modifica':''}</button></div>`;
+  if(isRail()){
+    /* desktop: le sezioni (dal dock, una sola fonte), poi le scorciatoie in elenco */
+    const nav=[...$$('#dock a[data-r]')].filter(a=>a.dataset.r!=='dlock').map(a=>{const r=a.dataset.r,ic=a.querySelector('.di svg')?.outerHTML||'',lb=a.querySelector('.lb')?.textContent||'';
+      return `<a class="snv ${r===cur?'on':''}" href="${a.getAttribute('href')}" data-r="${r}" title="${lb}"><span class="sni">${ic}</span><span class="snl">${lb}</span>${r==='brain'&&n?`<span class="snb">${n}</span>`:''}</a>`}).join('');
+    return `<div class="shd">${card.replace('class="scard"','class="scard flat"')}<button class="sctl srail" data-act="rail" aria-label="${railMini?'Allarga il menu':'Stringi il menu'}" title="${railMini?'Allarga il menu':'Stringi il menu'}">${SV(railMini?'<rect x="3.5" y="4" width="17" height="16" rx="3"/><path d="M9 4v16M13 10l2 2-2 2"/>':'<rect x="3.5" y="4" width="17" height="16" rx="3"/><path d="M9 4v16M15 10l-2 2 2 2"/>')}</button></div>${acc}
+    <nav class="snav" aria-label="Sezioni">${nav}<button class="snv sneo" data-act="neo-chat" title="Chiedi a Neo"><span class="sni nav1">${NEO}</span><span class="snl">Chiedi a Neo</span></button></nav>
+    ${shead}<div class="snav spins">${pins.map(([p,i])=>`<a class="snv" href="${i.h}" title="${esc(i.t)}"><span class="sni rnd em">${i.ic}</span><span class="snl">${esc(i.t)}</span></a>`).join('')}
+    <button class="snv sadd" data-act="pick" title="Aggiungi una scorciatoia"><span class="sni rnd">＋</span><span class="snl">Aggiungi</span></button></div>${bottom}`}
+  /* telefono: come il menu di Facebook. Profilo, scorciatoie tonde, riquadri che spiegano dove portano */
+  return `<div class="stop"><b>Menu</b><button class="sctl sx" data-act="close" aria-label="Chiudi il menu">${X}</button></div>
+  ${card}${acc}
+  ${shead}<div class="sround">${pins.map(([p,i])=>`<a href="${i.h}"><span class="em">${i.ic}</span><small>${esc(i.t)}</small></a>`).join('')}
+    <button data-act="pick"><span class="em add">＋</span><small>Aggiungi</small></button></div>
+  <div class="sgrid">${tile('#/oss','b',tele,'Rete','Notizie scelte per voi')}${tile('#/bacheca','p',cost,'Bacheca','Le altre imprese')}
+    ${tile('#/piano','o',IC['📝'],'Piano editoriale','I contenuti in corso')}${tile('#/memoria','g',SBI.bulb,'Ricordi','Decisioni e note')}
+    ${tile('#/conferma','o',IC['🕶️'],'Da confermare','Le righe di Neo',n)}${tile('#/file/osservatorio','b',SBI.save,'Salvati','Dalla Rete')}
+    ${Object.keys(MOD2).filter(k=>MOD2[k]).map(k=>tile('','c',k==='posta'?SBI.mail:SBI.proj,MODN[k],'Modulo, in arrivo','',`data-act="modtile" data-arg="${k}"`)).join('')}</div>
+  ${bottom}`}
+/* le scorciatoie si scelgono in una finestra: cerca, tocca Aggiungi, fatto */
+let pickQ='';
+function openPins(){closeSide();pickQ='';
+  openModal(`<div class="inner pk"><h2>Le vostre scorciatoie</h2><p class="sub2">Mettete nel menu le cose che aprite tutti i giorni: un cliente, una pagina, una sezione.</p>
+    <label class="lsearch cq">${SV('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>')}<input id="pkq" placeholder="Cerca un cliente o una pagina…" autocomplete="off" aria-label="Cerca"></label>
+    <div id="pkl" class="pkl"></div><button class="btn primary" id="pkok" style="width:100%;margin-top:14px">Fatto</button></div>`);
+  const draw=()=>{const q=pickQ.toLowerCase().trim();const has=p=>PINS.includes(p);
+    const row=([p,ic,t,k])=>`<div class="pkr"><span class="sni rnd em">${ic}</span><span class="snl"><b>${esc(t)}</b><small>${k}</small></span><button class="btn sm ${has(p)?'':'primary'}" data-pk="${p}">${has(p)?'Togli':'Aggiungi'}</button></div>`;
+    const all=[...S.clients.map(c=>['c:'+c.id,c.emoji,c.name,'Cliente']),...Object.entries(PINR).map(([k,[h,ic,t]])=>['r:'+k,ic,t,'Sezione']),...S.docs.filter(d=>d.folder!=='clienti').map(d=>['d:'+d.id,d.icon,d.title||'Senza titolo','Pagina'])];
+    const f=all.filter(x=>!q||x[2].toLowerCase().includes(q));
+    const now=PINS.map(p=>all.find(x=>x[0]===p)).filter(Boolean);
+    const grp=(t,l)=>l.length?`<div class="pkh">${t}</div>${l.map(row).join('')}`:'';
+    $('#pkl').innerHTML=q?(grp('Risultati',f)||'<p class="sub2">Niente trovato.</p>'):grp('Nel menu ora',now)+grp('Clienti',f.filter(x=>x[3]==='Cliente'&&!has(x[0])))+grp('Sezioni',f.filter(x=>x[3]==='Sezione'&&!has(x[0])))+grp('Pagine',f.filter(x=>x[3]==='Pagina'&&!has(x[0])));
+    $$('#pkl [data-pk]').forEach(b=>b.onclick=()=>{const p=b.dataset.pk;PINS=has(p)?PINS.filter(x=>x!==p):[...PINS,p];redrawSide();draw()})};
+  $('#pkq').oninput=e=>{pickQ=e.target.value;draw()};$('#pkok').onclick=closeModal;draw()}
 const SIDEACT={
  close:()=>closeSide(),home:()=>{closeSide();location.hash='#/home'},
  acc:()=>{sideOpen.acc=!sideOpen.acc;if(railMini&&isRail()){railMini=false;railSync()}redrawSide()},
@@ -2066,7 +2124,7 @@ const SIDEACT={
  nosat:()=>{closeSide();setMod('sat',false)},sat:()=>{closeSide();setMod('sat',true)},reset:()=>resetDemo(),
  sw:()=>{sideOpen.sw=!sideOpen.sw;redrawSide()},me:k=>{switchMe(k);redrawSide()},
  newsat:()=>toast('Nel prototipo c\'è uno Space solo. Chi segue più aziende le trova tutte qui.'),
- pick:()=>{sideOpen.pick=!sideOpen.pick;if(railMini&&isRail()){railMini=false;railSync()}redrawSide()},
+ pick:()=>openPins(),
  pin:p=>togglePin(p)};
 function bindSide(){const s=$('#side');
   s.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(!isRail())closeSide()}));
@@ -2080,7 +2138,7 @@ function railSync(){const b=document.body,rail=isRail(),mini=rail&&(railMini||(b
   if(b.classList.contains('rail')!==rail)b.classList.toggle('rail',rail);if(b.classList.contains('mini')!==mini)b.classList.toggle('mini',mini);
   if(rail&&b.classList.contains('side-on'))b.classList.remove('side-on');$('#side').setAttribute('aria-hidden',(!rail&&!b.classList.contains('side-on'))?'true':'false')}
 new MutationObserver(railSync).observe(document.body,{attributes:true,attributeFilter:['class']});
-addEventListener('resize',()=>{const was=document.body.classList.contains('rail');railSync();if(isRail()&&!was)redrawSide()});
+addEventListener('resize',()=>{const was=document.body.classList.contains('rail');railSync();if(isRail()!==was)redrawSide()});
 {let x0=null;const sd=$('#side');sd.addEventListener('touchstart',e=>{x0=isRail()?null:e.touches[0].clientX},{passive:true});
  sd.addEventListener('touchend',e=>{if(x0!==null&&e.changedTouches[0].clientX-x0<-60)closeSide();x0=null},{passive:true})}
 const WIDE_SIDE=()=>innerWidth>1180;
@@ -2572,6 +2630,6 @@ $('#splash').remove();railSync();if(isRail())redrawSide();
 {let seen=false;try{seen=localStorage.getItem('orbita-tour-visto')==='1';localStorage.setItem('orbita-tour-visto','1')}catch(e){}
  if(!seen&&!(typeof guide!=='undefined'&&guide.on))openTour(0)}
 </script>
-<script src="chat.js?v=32"></script>
+<script src="chat.js?v=33"></script>
 </body>
 </html>

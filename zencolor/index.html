@@ -63,7 +63,7 @@ h2{font-size:17px;margin:36px 0 14px;display:flex;align-items:center;gap:10px;fl
 .box>.list:first-child,.box .list{border-top:0}
 /* aiuto: un solo ? per pagina, accanto al titolo */
 .help{display:none}
-h1 .help{display:inline-grid;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);color:var(--muted);font-size:12px;font-weight:700;place-items:center;flex:none;background:var(--card);padding:0}
+h1 .help,.ohelp .help{display:inline-grid;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);color:var(--muted);font-size:12px;font-weight:700;place-items:center;flex:none;background:var(--card);padding:0}
 h1 .help:hover{background:var(--hover);color:var(--text)}
 .pop{position:fixed;z-index:50;width:max-content;max-width:min(320px,calc(100vw - 24px));background:#fff;border-radius:14px;box-shadow:var(--shadow);padding:14px 16px;font-size:14px;line-height:1.55;display:none}
 .pop b{display:block;margin-bottom:4px}
@@ -538,7 +538,7 @@ body.outside .brand,body.outside h1,body.outside .orbbtn{color:#111}
 body.outside .orbbtn:hover{background:#f3f3f3}
 body.outside .brand small,body.outside .crumbs,body.outside .sub,body.outside .tbtn{color:var(--muted);border-color:var(--line)}
 body.outside .tbtn:hover{background:#f3f3f3;color:#111}
-body.outside h1 .help{border-color:var(--line);color:var(--muted)}
+body.outside h1 .help,body.outside .ohelp .help{border-color:var(--line);color:var(--muted)}
 body.outside .dock{background:rgba(255,255,255,.94);box-shadow:0 1px 3px rgba(0,0,0,.1),0 0 0 1px var(--line)}
 body.outside .dock a{color:var(--muted)}
 body.outside .dock a:hover{color:#111}
@@ -1322,13 +1322,21 @@ body.rail.mini .sday.hasb::after{content:'';position:absolute;top:7px;right:11px
   .ibtn{width:38px;height:38px}
   .trow{gap:10px}
 }
+/* v38 — niente titoli doppi: briciole solo nelle pagine interne; Rete senza Space ha già il nome in alto */
+.crumbs:empty{display:none}
+.ohelp{display:none}
+@media (max-width:640px){
+  body.outside .ohd{display:none}
+  body.outside .ohelp{display:flex;align-items:center;margin-left:auto}
+  body.outside .ofeed .otabs{margin-top:0!important}
+}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="chat.css?v=37">
+<link rel="stylesheet" href="chat.css?v=38">
 <script>
 /* aggiornamento automatico: se è uscita una versione nuova, il browser la carica invece di usare quella in memoria */
-const APP_V='37';
+const APP_V='38';
 fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();const u=new URL(location.href);
   if(v&&v!==APP_V&&u.searchParams.get('v')!==v){u.searchParams.set('v',v);location.replace(u.toString())}}).catch(()=>{});
 </script>
@@ -1850,8 +1858,8 @@ function ossFeed(){
   const lead=COST.find(p=>p.id==='p1');
   return {crumbs:'',html:`
   <div class="ofeed">
-  <div><h1>Rete ${help('oss')}</h1><p class="sub rsub prose">Notizie scelte per voi e la Bacheca delle imprese. Segue i vostri obiettivi: <b>${BRIEF.obiettivi.map(esc).join(' · ')||'nessuno'}</b> · <a href="#/brief">cambia</a></p></div>
-  <div class="tabs ctabs otabs" id="okind">${[['tutto','Tutto'],['notizie','Notizie'],['bacheca','Bacheca']].map(([k,l])=>`<button class="${k===ossKind?'on':''}" data-k="${k}">${l}</button>`).join('')}</div>
+  <div class="ohd"><h1>Rete ${help('oss')}</h1><p class="sub rsub prose">Notizie scelte per voi e la Bacheca delle imprese. Segue i vostri obiettivi: <b>${BRIEF.obiettivi.map(esc).join(' · ')||'nessuno'}</b> · <a href="#/brief">cambia</a></p></div>
+  <div class="tabs ctabs otabs" id="okind">${[['tutto','Tutto'],['notizie','Notizie'],['bacheca','Bacheca']].map(([k,l])=>`<button class="${k===ossKind?'on':''}" data-k="${k}">${l}</button>`).join('')}${!MOD.sat?`<span class="ohelp">${help('oss')}</span>`:''}</div>
   ${!MOD.sat?fomoCard():''}
   ${ossKind!=='notizie'&&MOD.sat&&MOD.neo&&costHint?`<div class="rneo"><span class="nav1">${NEO}</span><p><b>Per voi:</b> ${esc(cp(lead.who).n)} cerca un corso sul ciclo acqua a Pozzuoli. Fate formazione: è il vostro lavoro.</p><button class="btn sm primary" id="cgoto">Vedi</button><button class="rx" id="cnohint" aria-label="Non ora">✕</button></div>`:''}
   ${ossKind!=='notizie'?`<form class="ccompose ${costDraft.t||costWarn?'open':''}" id="ccomp">
@@ -1864,7 +1872,7 @@ function ossFeed(){
   ${withAds(items.map(x=>x.k==='n'?ossCard(x.p):costPost(x.p))).join('')||'<div class="empty">Ancora niente qui.</div>'}
   </div>`,
   after(){
-    $$('#okind button').forEach(b=>b.onclick=()=>{ossKind=b.dataset.k;costFilter='tutto';render()});
+    $$('#okind [data-k]').forEach(b=>b.onclick=()=>{ossKind=b.dataset.k;costFilter='tutto';render()});
     $$('#cfil button').forEach(b=>b.onclick=()=>{costFilter=b.dataset.k;render()});
     const cf=$('#ccomp');if(cf){
       $$('#ctipi button').forEach(b=>b.onclick=()=>{costDraft.t=$('#ctxt').value;costDraft.tipo=b.dataset.k;render()});
@@ -2237,12 +2245,12 @@ function sideHTML(){
     <div class="ssh"><span>Ogni giorno</span></div><div class="snav sdays">${dailyItems().filter(x=>x.h!=='#/oss').map(x=>{const inn=`<span class="sni sdi ${x.c}">${x.ic}</span><span class="snl"><b>${x.t}</b><small>${esc(x.d)}</small></span>${x.n?`<span class="snb">${x.n}</span>`:''}`;
       return x.h?`<a class="snv sday ${x.n?'hasb':''}" href="${x.h}" title="${x.t}">${inn}</a>`:`<button class="snv sday ${x.n?'hasb':''}" data-act="${x.a}" data-arg="${x.arg}" title="${x.t}">${inn}</button>`}).join('')}</div>
     ${shead}<div class="snav spins">${pins.map(([p,i])=>`<a class="snv" href="${i.h}" title="${esc(i.t)}"><span class="sni rnd em">${i.ic}</span><span class="snl">${esc(i.t)}</span></a>`).join('')}
-    ${pins.length<MAXP?`<button class="snv sadd" data-act="pick" title="Aggiungi una scorciatoia"><span class="sni rnd">＋</span><span class="snl">Aggiungi</span></button>`:''}</div>${bottom}`}
+    <button class="snv sadd" data-act="pick" title="Aggiungi una scorciatoia"><span class="sni rnd">＋</span><span class="snl">Aggiungi</span></button></div>${bottom}`}
   /* telefono: come il menu di Facebook. Profilo, scorciatoie tonde, riquadri che spiegano dove portano */
   return `<div class="stop"><b>Menu</b><button class="sctl sx" data-act="close" aria-label="Chiudi il menu">${X}</button></div>
   ${card}${acc}
   ${shead}<div class="sround">${pins.map(([p,i])=>`<a href="${i.h}"><span class="em">${i.ic}</span><small>${esc(i.t)}</small></a>`).join('')}
-    ${pins.length<MAXP?`<button data-act="pick"><span class="em add">＋</span><small>Aggiungi</small></button>`:''}</div>
+    <button data-act="pick" aria-label="Aggiungi una scorciatoia"><span class="em add">＋</span><small>Aggiungi</small></button></div>
   <div class="sgrid">${dailyItems().map(x=>tile(x.h||'',x.c,x.ic,x.t,x.d,x.n||'',x.a?`data-act="${x.a}" data-arg="${x.arg}"`:'')).join('')}
     ${Object.keys(MOD2).filter(k=>MOD2[k]).map(k=>tile('','c',k==='posta'?SBI.mail:SBI.proj,MODN[k],'Modulo, in arrivo','',`data-act="modtile" data-arg="${k}"`)).join('')}</div>
   ${bottom}`}
@@ -2779,7 +2787,7 @@ function render(force){
   if(!v.html)return;
   const changed=force===true||lastHash!==location.hash;const y=scrollY;
   closeSlash();hidePops();
-  $('#crumbs').innerHTML=`${v.crumbs}`;
+  $('#crumbs').innerHTML=(v.crumbs||'').includes(' / ')?v.crumbs:'';
   document.body.classList.toggle('at-home',r==='home'&&MOD.sat);
   $('#view').innerHTML=`<div class="page ${changed?'enter':''}">${v.html}</div>`;
   drawNav(curKey());
@@ -2797,6 +2805,6 @@ $('#splash').remove();railSync();if(isRail())redrawSide();
 {let seen=false;try{seen=localStorage.getItem('orbita-tour-visto')==='1';localStorage.setItem('orbita-tour-visto','1')}catch(e){}
  if(!seen&&!(typeof guide!=='undefined'&&guide.on))openTour(0)}
 </script>
-<script src="chat.js?v=37"></script>
+<script src="chat.js?v=38"></script>
 </body>
 </html>

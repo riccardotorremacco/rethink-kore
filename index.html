@@ -1223,13 +1223,45 @@ body.at-home #searchBtn{display:none}
 .sdi.c{background:var(--claude-soft);color:#a34a1c}.sdi.b{background:var(--blue);color:var(--blue-t)}.sdi.o{background:var(--orange);color:var(--orange-t)}.sdi.p{background:var(--purple);color:var(--purple-t)}
 body.rail.mini .sdays{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
 body.rail.mini .sday.hasb::after{content:'';position:absolute;top:7px;right:11px;width:8px;height:8px;border-radius:50%;background:#ff3040}
+/* v35 — Clienti: cerca + Filtri sulla stessa riga, etichette dei filtri accesi, schede Elenco/Pipeline */
+.ctabs{margin:6px 0 14px}
+.fbar{display:flex;gap:8px;align-items:stretch;margin-bottom:10px}
+.fbar>*{height:48px;box-sizing:border-box}
+.fbar .lsearch{flex:1;min-width:0;padding:0 14px}
+.fbar .lsearch input{flex:1;min-width:0;border:0;outline:none;font:inherit;font-size:15.5px;background:none;color:#111;padding:12px 0}
+.fbtn{display:flex;align-items:center;gap:7px;padding:0 15px;border:1px solid var(--line);border-radius:14px;background:#fff;font:inherit;font-size:15px;font-weight:600;color:#3d3a35;cursor:pointer;flex:none}
+.fbtn svg{width:18px;height:18px}
+.fbtn:hover{background:#fbfaf8}
+.fbtn.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.fn{background:var(--accent);color:#fff;font-size:12px;font-weight:700;border-radius:10px;min-width:20px;height:20px;display:grid;place-items:center;padding:0 6px}
+.fchips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}
+.fchip{display:flex;align-items:center;gap:8px;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:7px 12px 7px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.fchip span{font-size:12px;opacity:.75}
+.fchip:hover{filter:brightness(.97)}
+.fsheet .fhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.fsheet .fhead h2{margin:0}
+.fgrp{margin-top:18px}
+.fgrp>b{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:10px}
+#fok:disabled{opacity:.5}
+.crows{margin-top:4px}
+.only-m{display:none}
+.pghead.cpg{margin-bottom:4px}
+.pghead.cpg .sub{margin-bottom:0}
+.ctabs{margin-top:16px!important}
+.fbar .lsearch{margin:0}
+@media (max-width:640px){
+  .pghead.cpg{flex-direction:row;align-items:flex-start;gap:12px;flex-wrap:nowrap}
+  .pghead.cpg>div{flex:1;min-width:0}
+  .only-m{display:inline}
+  .pghead.cpg .btn{width:auto;flex:none;padding:10px 14px;margin-top:4px}
+}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="chat.css?v=34">
+<link rel="stylesheet" href="chat.css?v=35">
 <script>
 /* aggiornamento automatico: se è uscita una versione nuova, il browser la carica invece di usare quella in memoria */
-const APP_V='34';
+const APP_V='35';
 fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();const u=new URL(location.href);
   if(v&&v!==APP_V&&u.searchParams.get('v')!==v){u.searchParams.set('v',v);location.replace(u.toString())}}).catch(()=>{});
 </script>
@@ -2011,7 +2043,20 @@ const boxH=(ic,c,t,more='')=>`<div class="box-h"><span class="bi ${c}">${ico(ic)
 const eur=v=>v?'€ '+String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,'.'):'—'; /* v34: il punto anche sulle migliaia a 4 cifre (9.200) */
 const PIPE=['nuovo','trattativa','attivo','pausa'];
 let cStato='tutti',cWho='tutti',cQ='';
-const cliFilt=()=>cStato!=='tutti'||cWho!=='tutti';
+/* v35: i filtri dei clienti in un posto solo: elenco, pipeline, finestra Filtri, etichette */
+const CSTATI=[['tutti','Tutti'],['fermi','Da risentire'],['attivo','Attivi'],['trattativa','In trattativa'],['nuovo','Nuovi'],['pausa','In pausa']];
+const cPeople=()=>[['tutti','Tutti'],...Object.keys(PEOPLE).filter(k=>k!=='C').map(k=>[k,k===S.me?'Miei':PEOPLE[k].n])];
+function cliRows(st,wh,q){q=(q||'').toLowerCase().trim();const qs=st==='fermi'?quietClients():[];
+  return S.clients.filter(c=>(st==='tutti'||(st==='fermi'?qs.includes(c):c.stato===st))&&(wh==='tutti'||c.ref===wh)&&(!q||c.name.toLowerCase().includes(q)||(c.contatto||'').toLowerCase().includes(q)))}
+const cFiltChips=()=>[...(cStato!=='tutti'?[['stato',CSTATI.find(x=>x[0]===cStato)[1]]]:[]),...(cWho!=='tutti'?[['who',cWho===S.me?'Miei':'Di '+PEOPLE[cWho].n]]:[])];
+function openCliFilt(){let st=cStato,wh=cWho;
+  const pills=(id,arr,v)=>`<div class="seg" id="${id}">${arr.map(([k,l])=>`<button data-k="${k}" class="${k===v?'on':''}">${l}</button>`).join('')}</div>`;
+  const draw=()=>{$('#fbody').innerHTML=`<div class="fgrp"><b>Stato</b>${pills('fst',CSTATI,st)}</div><div class="fgrp"><b>Di chi</b>${pills('fwh',cPeople(),wh)}</div>`;
+    const n=cliRows(st,wh,cQ).length;$('#fok').textContent=n?`Mostra ${n} ${n===1?'cliente':'clienti'}`:'Nessun cliente';$('#fok').disabled=!n;
+    $$('#fst button').forEach(b=>b.onclick=()=>{st=b.dataset.k;draw()});$$('#fwh button').forEach(b=>b.onclick=()=>{wh=b.dataset.k;draw()})};
+  openModal(`<div class="inner fsheet"><div class="fhead"><h2>Filtri</h2><button class="agclear" id="fclr">Togli i filtri</button></div><div id="fbody"></div>
+    <button class="btn primary" id="fok" style="width:100%;margin-top:22px"></button></div>`);
+  $('#fclr').onclick=()=>{st='tutti';wh='tutti';draw()};$('#fok').onclick=()=>{cStato=st;cWho=wh;closeModal();render()};draw()}
 let cView='lista',logKind='call',profTab='vetrina';
 const SK={call:['Chiamata','b','☎'],mail:['Mail','p','✉'],whatsapp:['WhatsApp','g','✆'],incontro:['Incontro','o','◎'],preventivo:['Preventivo','y','€'],nota:['Nota','g','✎'],fatto:['Fatto','g','✓'],post:['Pubblicato','p','▶'],ricordo:['Ricordo','c','✦'],bacheca:['In Bacheca','b','◉']};
 const LOGK=['call','mail','whatsapp','incontro','preventivo','nota'];
@@ -2304,43 +2349,36 @@ home(){
   after(){$('#hsearch').onclick=e=>{e.stopPropagation();openSearch()}}};
 },
 clienti(){
+  /* v35: cerca + «Filtri» (una finestra), i filtri accesi diventano etichette con la ✕. Elenco e Pipeline sono due schede */
   const tot=k=>S.clients.filter(c=>c.stato===k).reduce((n,c)=>n+(c.val||0),0);
-  const people=[['tutti','Tutti'],...Object.keys(PEOPLE).filter(k=>k!=='C').map(k=>[k,k===S.me?'Miei':PEOPLE[k].n])];
-  const stati=[['tutti','Tutti'],['fermi','Da risentire'],['attivo','Attivi'],['trattativa','In trattativa'],['nuovo','Nuovi'],['pausa','In pausa']];
-  const filt=cliFilt();
+  const chips=cFiltChips();
   return {crumbs:'Clienti',html:`
-  <div class="pghead"><div><h1>Clienti ${help('clienti')}</h1>
+  <div class="pghead cpg"><div><h1>Clienti ${help('clienti')}</h1>
   <p class="sub">${S.clients.length} clienti · <b>${eur(tot('attivo'))}</b> l'anno dagli attivi${tot('trattativa')?` · <b>${eur(tot('trattativa'))}</b> in trattativa`:''}</p></div>
-  <button class="btn primary" onclick="openNewClient()">＋ Nuovo cliente</button></div>
-  <div class="agbar">
-    <div class="agrow"><span class="aglab">Vista</span><div class="seg" id="cview"><button data-v="lista" class="${cView==='lista'?'on':''}">Elenco</button><button data-v="pipe" class="${cView==='pipe'?'on':''}">Pipeline</button></div></div>
-    ${cView==='lista'?`<div class="agrow"><span class="aglab">Stato</span><div class="seg" id="cstato">${stati.map(([k,l])=>`<button data-k="${k}" class="${k===cStato?'on':''}">${l}</button>`).join('')}</div></div>`:''}
-    <div class="agrow"><span class="aglab">Di chi</span><div class="seg" id="cwho">${people.map(([k,l])=>`<button data-k="${k}" class="${k===cWho?'on':''}">${l}</button>`).join('')}</div>
-      ${filt?'<button class="agclear" id="cclear">Togli i filtri</button>':''}</div>
-  </div>
+  <button class="btn primary" onclick="openNewClient()"><span class="hide-m">＋ Nuovo cliente</span><span class="only-m">＋ Nuovo</span></button></div>
+  <div class="tabs ctabs" id="cview"><button data-v="lista" class="${cView==='lista'?'on':''}">Elenco</button><button data-v="pipe" class="${cView==='pipe'?'on':''}">Pipeline</button></div>
+  <div class="fbar"><label class="lsearch">${SV('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>')}<input id="csearch" placeholder="Cerca un cliente…" value="${esc(cQ)}" autocomplete="off" aria-label="Cerca un cliente"></label>
+    <button class="fbtn ${chips.length?'on':''}" id="cfilt" aria-label="Filtri">${SV('<path d="M4 6h16M7 12h10M10 18h4"/>')}<span>Filtri</span>${chips.length?`<span class="fn">${chips.length}</span>`:''}</button></div>
+  ${chips.length?`<div class="fchips">${chips.map(([k,l])=>`<button class="fchip" data-clr="${k}" aria-label="Togli il filtro ${l}">${l}<span aria-hidden="true">✕</span></button>`).join('')}${chips.length>1?'<button class="agclear" data-clr="all">Togli tutti</button>':''}</div>`:''}
   <div id="cbody"></div>`,
   after(){$$('#cview button').forEach(b=>b.onclick=()=>{cView=b.dataset.v;render()});
-    $$('#cstato button').forEach(b=>b.onclick=()=>{cStato=b.dataset.k;render()});
-    $$('#cwho button').forEach(b=>b.onclick=()=>{cWho=b.dataset.k;render()});
-    const cc=$('#cclear');if(cc)cc.onclick=()=>{cStato='tutti';cWho='tutti';cQ='';render()};
-    const mineOk=c=>cWho==='tutti'||c.ref===cWho;
+    $('#cfilt').onclick=openCliFilt;
+    $$('[data-clr]').forEach(b=>b.onclick=()=>{const k=b.dataset.clr;if(k!=='who')cStato='tutti';if(k!=='stato')cWho='tutti';render()});
+    const draw=()=>{const rows=cliRows(cStato,cWho,cQ);
     if(cView==='pipe'){
-      $('#cbody').innerHTML=`<p class="sub2" style="margin:0 0 12px">Trascinate un cliente nella fase giusta. Dal telefono, usate il menu sotto la scheda.</p><div class="board pipe">${PIPE.map(k=>{const l=S.clients.filter(c=>c.stato===k&&mineOk(c));return `<div class="col" data-s="${k}"><div class="colh">${stato(k)} <span>${l.length}</span><span class="ctot">${eur(l.reduce((n,c)=>n+(c.val||0),0))}</span></div>
+      $('#cbody').innerHTML=`<p class="sub2" style="margin:0 0 12px">Trascinate un cliente nella fase giusta. Dal telefono, usate il menu sotto la scheda.</p><div class="board pipe">${PIPE.map(k=>{const l=rows.filter(c=>c.stato===k);return `<div class="col" data-s="${k}"><div class="colh">${stato(k)} <span>${l.length}</span><span class="ctot">${eur(l.reduce((n,c)=>n+(c.val||0),0))}</span></div>
         ${l.map(c=>`<div class="card" draggable="true" data-id="${c.id}"><a href="#/cliente/${c.id}" class="pname">${c.emoji} ${esc(c.name)}</a><div class="row" style="justify-content:space-between"><span class="pval">${eur(c.val)}</span>${who(c.ref)}</div>${c.rete?`<div class="pnet">◉ su Orbita</div>`:''}
           <select data-move="${c.id}" aria-label="Sposta in">${PIPE.map(ck=>`<option value="${ck}" ${ck===k?'selected':''}>${STATI[ck][0]}</option>`).join('')}</select></div>`).join('')}</div>`}).join('')}</div>`;
       const move=(id,st)=>{const c=cl(id);if(c&&c.stato!==st){c.stato=st;S.storia.push({c:id,d:TODAY_S,k:'nota',who:S.me,t:`Passato a «${STATI[st][0]}».`});save();toast(st==='attivo'?`🎉 ${esc(c.name)} è un cliente attivo.`:`${esc(c.name)} → ${STATI[st][0]}`)}render()};
       $$('.pipe .card').forEach(c=>{c.ondragstart=e=>{e.dataTransfer.setData('text',c.dataset.id);c.classList.add('drag')};c.ondragend=()=>c.classList.remove('drag')});
       $$('.pipe .col').forEach(col=>{col.ondragover=e=>{e.preventDefault();col.classList.add('over')};col.ondragleave=()=>col.classList.remove('over');col.ondrop=e=>{e.preventDefault();move(e.dataTransfer.getData('text'),col.dataset.s)}});
       $$('.pipe [data-move]').forEach(x=>x.onchange=()=>move(x.dataset.move,x.value));return}
-    $('#cbody').innerHTML=`<label class="lsearch cq">${SV('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>')}<input id="csearch" placeholder="Cerca un cliente…" value="${esc(cQ)}" autocomplete="off" aria-label="Cerca un cliente"></label><div class="crows" id="crows"></div>`;
-    const draw=()=>{const q=cQ.toLowerCase().trim();
-      const qs=quietClients();const rows=S.clients.filter(c=>(cStato==='tutti'||(cStato==='fermi'?qs.includes(c):c.stato===cStato))&&mineOk(c)&&(!q||c.name.toLowerCase().includes(q)||(c.contatto||'').toLowerCase().includes(q)));
-      $('#crows').innerHTML=rows.map(c=>{const next=S.tasks.filter(t=>t.c===c.id&&!t.done).sort((a,b)=>a.d.localeCompare(b.d))[0];const lc=lastContact(c.id);
+      $('#cbody').innerHTML=`<div class="crows" id="crows">${rows.map(c=>{const next=S.tasks.filter(t=>t.c===c.id&&!t.done).sort((a,b)=>a.d.localeCompare(b.d))[0];const lc=lastContact(c.id);
         return `<a class="crow" href="#/cliente/${c.id}"><span class="em">${c.emoji}</span>
           <span class="cmain"><b>${esc(c.name)}${c.rete?' <span class="pnet in" title="È su Orbita">◉</span>':''}</b>
           <small>${next&&cStato!=='fermi'?`<span class="date ${dateCls(next)}">${rel(next.d)}</span> ${esc(next.t)}`:lc?(cStato==='fermi'?`Ultimo contatto ${rel(lc.d)}`:`Ultimo contatto: ${SK[lc.k][0].toLowerCase()}, ${rel(lc.d)}`):'Niente in programma'}</small></span>
           <span class="cside">${stato(c.stato)}<span class="hide-m cval">${eur(c.val)}</span></span><span class="sgo">›</span></a>`}).join('')
-        ||`<div class="agempty"><b>Nessun cliente con questi filtri.</b><button class="btn sm" id="cclear2">Togli i filtri</button></div>`;
+        ||`<div class="agempty"><b>${cQ?'Nessun cliente con questo nome.':'Nessun cliente con questi filtri.'}</b><button class="btn sm" id="cclear2">Mostra tutti</button></div>`}</div>`;
       const c2=$('#cclear2');if(c2)c2.onclick=()=>{cStato='tutti';cWho='tutti';cQ='';render()}};
     $('#csearch').oninput=e=>{cQ=e.target.value;draw()};draw()}};
 },
@@ -2678,6 +2716,6 @@ $('#splash').remove();railSync();if(isRail())redrawSide();
 {let seen=false;try{seen=localStorage.getItem('orbita-tour-visto')==='1';localStorage.setItem('orbita-tour-visto','1')}catch(e){}
  if(!seen&&!(typeof guide!=='undefined'&&guide.on))openTour(0)}
 </script>
-<script src="chat.js?v=34"></script>
+<script src="chat.js?v=35"></script>
 </body>
 </html>

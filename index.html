@@ -1151,6 +1151,13 @@ body.at-home #searchBtn{display:none}          /* in Home la ricerca è già il 
 .bchipsf a{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:12px;padding:7px 12px;font-size:14px;font-weight:600;text-decoration:none;color:#111}
 .bchipsf a:hover{border-color:#111}.bchipsf svg{width:16px;height:16px;color:var(--muted)}.bchipsf span{color:var(--muted);font-weight:500}
 @media (max-width:640px){.bconf{flex-wrap:wrap}.bconf .btn{width:100%}}
+/* Rete v30: titolo come le altre sezioni, filtri in una riga, il primo post subito */
+.rsub{font-size:14px;margin-bottom:4px}.rsub a{color:#111;font-weight:600}
+.ofeed>.agrow{margin:0 0 4px}
+.rneo{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--claude-soft)}
+.rneo p{flex:1;min-width:0;margin:0;font-size:14.5px;line-height:1.4}.rneo .nav1{width:34px;height:34px;background:#fff}.rneo .nav1 svg{width:24px;height:24px}
+.ccompose:not(.open) textarea{min-height:24px;height:24px;resize:none;padding-top:6px}
+.rx{width:32px;height:32px;border-radius:10px;color:var(--muted);flex:none}.rx:hover{background:#fff;color:#111}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
@@ -1690,14 +1697,13 @@ function ossFeed(){
   const items=[...news,...posts].sort((x,y)=>y.d.localeCompare(x.d)||(x.k==='n'?-1:1));
   const lead=COST.find(p=>p.id==='p1');
   return {crumbs:'',html:`
-  <div class="chipsrow okind" id="okind">${[['tutto','Tutto'],['notizie','Notizie'],['bacheca','Post']].map(([k,l])=>`<button class="${k===ossKind?'on':''}" data-k="${k}">${l}</button>`).join('')}<span class="okhelp">${help('oss')}</span></div>
-  <div class="oexample">Esempio: notizie, persone e attività inventate.</div>
   <div class="ofeed">
-  ${briefStrip()}
+  <div><h1>Rete ${help('oss')}</h1><p class="sub rsub">Notizie scelte per voi e la Bacheca delle imprese. Segue i vostri obiettivi: <b>${BRIEF.obiettivi.map(esc).join(' · ')||'nessuno'}</b> · <a href="#/brief">cambia</a></p></div>
+  <div class="agrow"><span class="aglab">Mostra</span><div class="seg" id="okind">${[['tutto','Tutto'],['notizie','Notizie'],['bacheca','Bacheca']].map(([k,l])=>`<button class="${k===ossKind?'on':''}" data-k="${k}">${l}</button>`).join('')}</div></div>
   ${!MOD.sat?fomoCard():''}
-  ${ossKind!=='notizie'&&MOD.sat&&MOD.neo&&costHint?`<div class="cneo"><span class="cav">${NEO}</span><div><b>Neo ha notato una cosa per voi</b><p>${esc(cp(lead.who).n)} cerca un fotografo a Parma. Voi fate shooting: è il pacchetto «Social + shooting mensile» di Trattoria Il Cortile.</p><div class="row"><button class="btn primary sm" id="cgoto">Vedi il post</button><button class="btn sm" id="cnohint">Non ora</button></div></div></div>`:''}
+  ${ossKind!=='notizie'&&MOD.sat&&MOD.neo&&costHint?`<div class="rneo"><span class="nav1">${NEO}</span><p><b>Per voi:</b> ${esc(cp(lead.who).n)} cerca un fotografo a Parma. È il vostro mestiere.</p><button class="btn sm primary" id="cgoto">Vedi</button><button class="rx" id="cnohint" aria-label="Non ora">✕</button></div>`:''}
   ${ossKind!=='notizie'?`<form class="ccompose ${costDraft.t||costWarn?'open':''}" id="ccomp">
-    <div class="row" style="gap:10px;align-items:flex-start">${cav(S.me)}<textarea id="ctxt" rows="1" placeholder="Scrivi un post per le imprese su Orbita…">${esc(costDraft.t)}</textarea></div>
+    <div class="row" style="gap:10px;align-items:flex-start">${cav(S.me)}<textarea id="ctxt" rows="1" placeholder="Scrivi un post per la Bacheca…">${esc(costDraft.t)}</textarea></div>
     ${costWarn?`<div class="cwarn"><span class="cav">${NEO}</span><div>Stai nominando <b>${esc(costWarn)}</b>, un vostro cliente. Quello che pubblichi qui esce dallo Space e lo leggono tutti.<div class="row"><button type="button" class="btn sm" id="cfix">Togli il nome</button><button type="button" class="btn sm ghost" id="cgo">Pubblica così</button></div></div></div>`:''}
     <div class="row cfoot"><div class="ctipi" id="ctipi">${Object.entries(CTIPI).map(([k,[l,,ic]])=>`<button type="button" class="${k===costDraft.tipo?'on':''}" data-k="${k}">${ic} ${l}</button>`).join('')}</div><button class="btn primary" id="cpub">Pubblica</button></div>
     <small class="cnote">Esce dallo Space solo quello che scrivi qui. Clienti, pagine e Ricordi restano vostri.</small>
@@ -2519,7 +2525,7 @@ function render(force){
   applyMods();if(!MOD.sat&&!['oss','home','profilo','brief'].includes(r)){location.replace('#/oss');return}
   const outHome=!MOD.sat&&r==='home';
   const v=r==='cliente'?VIEWS.cliente(arg):r==='doc'?VIEWS.doc(arg):r==='oss'?(arg&&ossById(arg)?ossArticle(ossById(arg)):ossFeed()):r==='bacheca'?costFeed():outHome?orbitaPanel():(VIEWS[r]||VIEWS.home)(arg);
-  document.body.classList.toggle('outside',r==='oss'||outHome);document.body.classList.toggle('panel',outHome);outsideNav(r);
+  document.body.classList.toggle('outside',(r==='oss'&&!MOD.sat)||outHome);document.body.classList.toggle('panel',outHome);outsideNav(r);
   if(!v.html)return;
   const changed=force===true||lastHash!==location.hash;const y=scrollY;
   closeSlash();hidePops();

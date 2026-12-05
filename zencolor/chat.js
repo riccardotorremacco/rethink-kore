@@ -8,7 +8,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const WIDE=()=>innerWidth>=1180;
 const pendingType=new Set();
 let animP=Promise.resolve();
-const chat={msgs:[{r:'c',t:'Ciao! Sono Neo e conosco il vostro satellite.\nRaccontatemi una call, chiedetemi di un cliente, o fatemi riassumere una pagina.'}],busy:false};
+const chat={msgs:[{r:'c',t:'Ciao! Sono Neo e conosco il vostro Space.\nRaccontatemi una call, chiedetemi di un cliente, o fatemi riassumere una pagina.'}],busy:false};
 
 /* ---------- apertura, contesto ---------- */
 function chatOpen(){$('#chat').classList.add('on');document.body.classList.add('chat-open');chatCtx();drawChat();if(innerWidth>640)setTimeout(()=>$('#cin').focus({preventScroll:true}),230)}
@@ -159,7 +159,7 @@ function intentNewClient(text){
 /* ---------- pagina che si scrive davanti a te ---------- */
 function animateDoc(doc){
   animP=new Promise(async res=>{
-    const root=$('#blocks');if(!root)return res();root.innerHTML='';const by=$('#docby');if(by)by.innerHTML='<span class="writing">'+ROCKET+'Neo sta leggendo il satellite…</span>';
+    const root=$('#blocks');if(!root)return res();root.innerHTML='';const by=$('#docby');if(by)by.innerHTML='<span class="writing">'+ROCKET+'Neo sta leggendo lo Space…</span>';
     for(const b of doc.blocks){if(!document.body.contains(root))break;root.insertAdjacentHTML('beforeend',blockHTML({...b,text:''}));const bl=root.lastElementChild;bl.classList.add('typing');
       const rc=bl.getBoundingClientRect();if(rc.bottom>innerHeight-30)bl.scrollIntoView({block:'end',behavior:'smooth'});
       await new Promise(r=>typeInto(bl.querySelector('.bt'),b.text,r));bl.outerHTML=blockHTML(b);await sleep(90)}

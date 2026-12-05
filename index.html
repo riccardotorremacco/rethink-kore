@@ -1193,6 +1193,9 @@ fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').
    browser. Ricaricare la pagina riparte sempre da zero. */
 const TODAY=new Date(2026,11,1);   // martedì 1 dicembre 2026
 const TODAY_S='2026-12-01';
+/* chi usa lo Space: nome, mestiere, logo. Le demo per altri clienti cambiano solo questo (demo/build.py) */
+const BRAND={n:'Kore Studio',tipo:'Agenzia di comunicazione',handle:'korestudio',logo:'assets/kore-logo.png'};
+const blogo=(cls='')=>BRAND.logo?`<img class="${cls}" src="${BRAND.logo}" alt="" width="284" height="96">`:`<span class="mark ${cls}">${esc(BRAND.n[0])}</span>`;
 const PEOPLE={D:{n:'Domenico'},L:{n:'Luca'},C:{n:'Neo'}};
 const STATI={attivo:['Attivo','green'],trattativa:['In trattativa','yellow'],nuovo:['Nuovo contatto','blue'],pausa:['In pausa','gray']};
 const SETTORI={Ristorazione:'orange',Retail:'purple',Fitness:'red',Food:'brown',Salute:'blue',Turismo:'green',Vino:'purple'};
@@ -1833,7 +1836,7 @@ function orbitaPanel(){
   return {crumbs:'',html:`<div class="pwrap">
   <div class="phero2"><div><h1>Ciao ${PEOPLE[S.me].n}.</h1>${MOD.sat?`<p class="lead2">Hai <b>uno Space</b> e <b>${n} righe</b> che Neo aspetta tu controlli.</p>`:`<p class="lead2">Sei nella <b>Rete</b>: notizie scelte per le imprese e la Bacheca di chi usa Orbita.</p>`}</div><svg id="pOrbit" viewBox="0 0 460 300" aria-hidden="true"></svg></div>
   <h2 class="ptitle">I tuoi Space</h2>
-  ${MOD.sat?`<a class="psat" href="#/home"><div class="row"><img class="plogo" src="assets/kore-logo.png" alt="${esc(name)}" width="284" height="96"><span><small>Agenzia di comunicazione</small></span></div>
+  ${MOD.sat?`<a class="psat" href="#/home"><div class="row">${blogo('plogo')}<span>${BRAND.logo?'':`<b>${esc(BRAND.n)}</b>`}<small>${esc(BRAND.tipo)}</small></span></div>
     <div class="pstats"><span><b>${S.clients.length}</b>clienti</span><span><b>${week.length}</b>cose da fare</span><span><b>${n}</b>da controllare</span></div>
     <span class="pgo">Entra →</span></a>
   <button class="psat add" id="padd"><b>＋ Nuovo Space</b><span>per un'altra azienda</span></button>`:`<button class="psat add" id="plock"><b>🔒 Il tuo Space</b><span>Su invito: te lo apre chi lo usa già, o ReThink</span></button>`}
@@ -1988,12 +1991,12 @@ function sideHTML(){
   Object.keys(MOD2).filter(k=>MOD2[k]).forEach(k=>grid.push(`<button class="stile mod" data-act="modtile" data-arg="${k}"><span class="bi c">${k==='posta'?SBI.mail:SBI.proj}</span><b>${MODN[k]}</b><small class="stag">modulo</small></button>`));
   const more=[['#/brain','Brain'],['#/file','Pagine'],['#/scadenze','Agenda'],['#/bacheca','Bacheca'],['#/registro','Cronologia'],['#/oss','Notizie']];
   return `${top}
-  <div class="shead"><a class="sme" href="#/profilo"><span class="slogo"><img src="assets/kore-logo.png" alt=""></span><span><b>Kore Studio</b><small>Vedi il profilo</small></span></a>
+  <div class="shead"><a class="sme" href="#/profilo"><span class="slogo">${blogo()}</span><span><b>${esc(BRAND.n)}</b><small>Vedi il profilo</small></span></a>
     <button class="sswitch" data-act="sw" aria-label="Cambia Space o persona"><span class="av ${S.me}">${ini(S.me)}</span><span class="schev">${SBI.chev}</span></button></div>
-  ${sideOpen.sw?`<div class="sswl"><small>I vostri Space</small>${act('home','◉','b','Kore Studio','Agenzia di comunicazione','','✓')}${act('newsat','＋','g','Nuovo Space','per un\'altra azienda')}
-    <small>Chi sta usando Orbita</small>${Object.keys(PEOPLE).filter(k=>k!=='C').map(k=>`<button class="srow" data-act="me" data-arg="${k}"><span class="av ${k}">${ini(k)}</span><span>${PEOPLE[k].n}<small>Kore Studio</small></span><span class="sgo">${k===S.me?'✓':''}</span></button>`).join('')}</div>`:''}
+  ${sideOpen.sw?`<div class="sswl"><small>I vostri Space</small>${act('home','◉','b',esc(BRAND.n),esc(BRAND.tipo),'','✓')}${act('newsat','＋','g','Nuovo Space','per un\'altra azienda')}
+    <small>Chi sta usando Orbita</small>${Object.keys(PEOPLE).filter(k=>k!=='C').map(k=>`<button class="srow" data-act="me" data-arg="${k}"><span class="av ${k}">${ini(k)}</span><span>${PEOPLE[k].n}<small>${esc(BRAND.n)}</small></span><span class="sgo">${k===S.me?'✓':''}</span></button>`).join('')}</div>`:''}
   <h4 class="sh2">I tuoi collegamenti rapidi</h4>
-  <div class="squick"><a class="sq" href="#/home"><span class="sqi"><img src="assets/kore-logo.png" alt=""></span><small>Kore Studio</small></a>
+  <div class="squick"><a class="sq" href="#/home"><span class="sqi">${blogo()}</span><small>${esc(BRAND.n)}</small></a>
     ${PINS.map(cl).filter(Boolean).map(c=>`<a class="sq" href="#/cliente/${c.id}"><span class="sqi">${c.emoji}</span><small>${esc(c.name)}</small></a>`).join('')}
     <button class="sq" data-act="pick"><span class="sqi add">＋</span><small>Fissa un cliente</small></button></div>
   ${sideOpen.pick?`<div class="spick">${S.clients.map(c=>`<button class="${PINS.includes(c.id)?'on':''}" data-act="pin" data-arg="${c.id}">${c.emoji} ${esc(c.name)}</button>`).join('')}</div>`:''}
@@ -2238,11 +2241,11 @@ cliente(id){
 profilo(arg){
   if(arg&&cp(arg)&&!cp(arg).me)return profiloAltro(arg);
   const posts=COST.filter(p=>cp(p.who).me);const inRete=S.clients.filter(c=>c.rete);const fuori=S.clients.length-inRete.length;
-  const pr=PROFILI.me;const name='Kore Studio';
+  const pr=PROFILI.me;const name=BRAND.n;
   const people=[...new Set(COST.filter(p=>!cp(p.who).me&&(p.comm.some(x=>cp(x.who).me)||costUtile.has(p.id))).map(p=>p.who))];
   return {crumbs:'Profilo',html:`
-  <div class="profbar"><span>@korestudio</span></div>
-  <div class="profhead"><span class="proflogo"><img src="assets/kore-logo.png" alt="${name}" width="284" height="96"></span>
+  <div class="profbar"><span>@${BRAND.handle}</span></div>
+  <div class="profhead"><span class="proflogo">${blogo()}</span>
     <div class="profstats"><span><b>${posts.length}</b>post</span><span><b>${pr.rete}</b>in rete</span><span><b>${inRete.length}</b>clienti su Orbita</span></div></div>
   <div class="profname"><b>${name}</b> <span class="satbadge">◉ Space</span><p>${esc(pr.bio)}</p></div>
   <div class="profbtns"><button class="btn" id="pedit">Modifica profilo</button><button class="btn" id="pshare">Condividi</button></div>

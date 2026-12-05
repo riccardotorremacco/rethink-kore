@@ -1256,6 +1256,23 @@ body.rail.mini .sday.hasb::after{content:'';position:absolute;top:7px;right:11px
   .only-m{display:inline}
   .pghead.cpg .btn{width:auto;flex:none;padding:10px 14px;margin-top:4px}
 }
+/* v35 — intestazioni compatte: titolo, una riga di numeri, schede. Le spiegazioni sul telefono stanno nel «?» */
+.bh1{margin-top:6px}
+.agf{margin:0 0 16px}
+.agf .fbtn{height:40px;font-size:14.5px;padding:0 13px}
+@media (max-width:640px){
+  .prose{display:none}
+  .ofeed .otabs{margin:-6px 0 0!important}
+  .ofeed h1:has(+ .prose){margin-bottom:0}
+  h1:has(+ .prose){margin-bottom:16px}
+  h1{font-size:26px;margin-bottom:2px}
+  .sub{font-size:14px}
+  .pghead.cpg .btn{padding:8px 13px;margin-top:0}
+  .ctabs{margin-top:10px!important;margin-bottom:12px}
+  .oback{font-size:13.5px}
+  .bh1{margin-top:2px}
+  .bh1{margin-bottom:14px}
+}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
@@ -1784,8 +1801,8 @@ function ossFeed(){
   const lead=COST.find(p=>p.id==='p1');
   return {crumbs:'',html:`
   <div class="ofeed">
-  <div><h1>Rete ${help('oss')}</h1><p class="sub rsub">Notizie scelte per voi e la Bacheca delle imprese. Segue i vostri obiettivi: <b>${BRIEF.obiettivi.map(esc).join(' · ')||'nessuno'}</b> · <a href="#/brief">cambia</a></p></div>
-  <div class="agrow"><span class="aglab">Mostra</span><div class="seg" id="okind">${[['tutto','Tutto'],['notizie','Notizie'],['bacheca','Bacheca']].map(([k,l])=>`<button class="${k===ossKind?'on':''}" data-k="${k}">${l}</button>`).join('')}</div></div>
+  <div><h1>Rete ${help('oss')}</h1><p class="sub rsub prose">Notizie scelte per voi e la Bacheca delle imprese. Segue i vostri obiettivi: <b>${BRIEF.obiettivi.map(esc).join(' · ')||'nessuno'}</b> · <a href="#/brief">cambia</a></p></div>
+  <div class="tabs ctabs otabs" id="okind">${[['tutto','Tutto'],['notizie','Notizie'],['bacheca','Bacheca']].map(([k,l])=>`<button class="${k===ossKind?'on':''}" data-k="${k}">${l}</button>`).join('')}</div>
   ${!MOD.sat?fomoCard():''}
   ${ossKind!=='notizie'&&MOD.sat&&MOD.neo&&costHint?`<div class="rneo"><span class="nav1">${NEO}</span><p><b>Per voi:</b> ${esc(cp(lead.who).n)} cerca un corso sul ciclo acqua a Pozzuoli. Fate formazione: è il vostro lavoro.</p><button class="btn sm primary" id="cgoto">Vedi</button><button class="rx" id="cnohint" aria-label="Non ora">✕</button></div>`:''}
   ${ossKind!=='notizie'?`<form class="ccompose ${costDraft.t||costWarn?'open':''}" id="ccomp">
@@ -1998,18 +2015,15 @@ function busy(btn,label,ms,fn){if(!btn||RMOT){fn();return}const h=btn.innerHTML;
 const AG=[['scadenze','Elenco'],['giorno','Giorno'],['settimana','Settimana'],['calendario','Mese']];
 const BR=[['file','Pagine'],['piano','Piano editoriale'],['memoria','Ricordi'],['conferma','Da confermare'],['registro','Cronologia']];
 function secHead(title,sub,items,cur,hk){const n=pendingN();return `<h1>${title} ${help(hk)}</h1><p class="sub">${sub}</p><nav class="tabs subnav" id="subnav">${items.map(([k,l])=>`<a href="#/${k}" data-r="${k}" class="${k===cur?'on':''}">${l}${k==='conferma'&&n?`<span class="cnt">${n}</span>`:''}</a>`).join('')}</nav>`}
-function agHead(cur,sub,hk){
-  const who=[['tutti','Tutti'],...Object.keys(PEOPLE).filter(k=>k!=='C').map(k=>[k,k===S.me?'Miei':PEOPLE[k].n])];
-  return `<h1>Agenda ${help(hk)}</h1><p class="sub">${sub}</p>
-  <div class="agbar">
-    <div class="agrow"><span class="aglab">Vista</span><nav class="seg" id="subnav">${AG.map(([k,l])=>`<a href="#/${k}" data-r="${k}" class="${k===cur?'on':''}">${l}</a>`).join('')}</nav></div>
-    <div class="agrow"><span class="aglab">Di chi</span><div class="seg" id="twho">${who.map(([k,l])=>`<button class="${k===taskWho?'on':''}" data-k="${k}">${l}</button>`).join('')}</div>
-      <label class="agsel"><span class="sr">Cliente</span><select id="tcli"><option value="">Tutti i clienti</option>${S.clients.map(c=>`<option value="${c.id}" ${c.id===taskCli?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label>
-      ${agFiltered()?'<button class="agclear" id="tclear">Togli i filtri</button>':''}</div>
-  </div>`}
-function bindAg(){$$('#twho button').forEach(b=>b.onclick=()=>{taskWho=b.dataset.k;render()});
-  $('#tcli').onchange=e=>{taskCli=e.target.value;render()};const c=$('#tclear');if(c)c.onclick=()=>{taskWho='tutti';taskCli='';render()}}
-const brainHead=(cur,hk,title)=>`<a class="oback" href="#/brain">← Brain</a><h1 style="margin-top:10px">${title||BR.find(x=>x[0]===cur)[1]} ${help(hk)}</h1>`;
+function agHead(cur,sub,hk,prose){
+  const n=(taskWho!=='tutti')+!!taskCli,c=taskCli&&cl(taskCli);
+  return `<div class="pghead cpg"><div><h1>Agenda ${help(hk)}</h1><p class="sub ${prose?'prose':''}">${sub}</p></div></div>
+  <nav class="tabs subnav ctabs" id="subnav">${AG.map(([k,l])=>`<a href="#/${k}" data-r="${k}" class="${k===cur?'on':''}">${l}</a>`).join('')}</nav>
+  <div class="fchips agf">${fBtn('tfilt',n)}${taskWho!=='tutti'?fChip('who',taskWho===S.me?'Miei':'Di '+PEOPLE[taskWho].n):''}${c?fChip('cli',c.emoji+' '+c.name):''}</div>`}
+function bindAg(){$('#tfilt').onclick=()=>openFilt([['wh','Di chi',cPeople()],['cl','Cliente',[['','Tutti'],...S.clients.map(c=>[c.id,c.emoji+' '+esc(c.name)])]]],{wh:taskWho,cl:taskCli},
+    v=>S.tasks.filter(t=>!t.done&&(v.wh==='tutti'||t.who===v.wh)&&(!v.cl||t.c===v.cl)).length,['cosa da fare','cose da fare','a'],v=>{taskWho=v.wh;taskCli=v.cl});
+  $$('.agf [data-clr]').forEach(b=>b.onclick=()=>{if(b.dataset.clr==='who')taskWho='tutti';else taskCli='';render()})}
+const brainHead=(cur,hk,title)=>`<a class="oback" href="#/brain">← Brain</a><h1 class="bh1">${title||BR.find(x=>x[0]===cur)[1]} ${help(hk)}</h1>`;
 const BRAIN_SUB='La memoria dell\'azienda: pagine, ricordi e contenuti. Neo la legge e la tiene aggiornata.';
 const BRC=k=>`<a href="#/brain">Brain</a> / ${BR.find(x=>x[0]===k)[1]}`;
 /* icone a linea al posto delle emoji nei comandi (stile-sito.md §4) */
@@ -2034,14 +2048,18 @@ const cPeople=()=>[['tutti','Tutti'],...Object.keys(PEOPLE).filter(k=>k!=='C').m
 function cliRows(st,wh,q){q=(q||'').toLowerCase().trim();const qs=st==='fermi'?quietClients():[];
   return S.clients.filter(c=>(st==='tutti'||(st==='fermi'?qs.includes(c):c.stato===st))&&(wh==='tutti'||c.ref===wh)&&(!q||c.name.toLowerCase().includes(q)||(c.contatto||'').toLowerCase().includes(q)))}
 const cFiltChips=()=>[...(cStato!=='tutti'?[['stato',CSTATI.find(x=>x[0]===cStato)[1]]]:[]),...(cWho!=='tutti'?[['who',cWho===S.me?'Miei':'Di '+PEOPLE[cWho].n]]:[])];
-function openCliFilt(){let st=cStato,wh=cWho;
-  const pills=(id,arr,v)=>`<div class="seg" id="${id}">${arr.map(([k,l])=>`<button data-k="${k}" class="${k===v?'on':''}">${l}</button>`).join('')}</div>`;
-  const draw=()=>{$('#fbody').innerHTML=`<div class="fgrp"><b>Stato</b>${pills('fst',CSTATI,st)}</div><div class="fgrp"><b>Di chi</b>${pills('fwh',cPeople(),wh)}</div>`;
-    const n=cliRows(st,wh,cQ).length;$('#fok').textContent=n?`Mostra ${n} ${n===1?'cliente':'clienti'}`:'Nessun cliente';$('#fok').disabled=!n;
-    $$('#fst button').forEach(b=>b.onclick=()=>{st=b.dataset.k;draw()});$$('#fwh button').forEach(b=>b.onclick=()=>{wh=b.dataset.k;draw()})};
+/* v35: una finestra Filtri sola. groups: [chiave, titolo, [[valore,etichetta]...]]; vals: {chiave:valore};
+   count(vals) dice quanti risultati; apply(vals) li applica. «Togli i filtri» rimette il primo valore di ogni gruppo */
+function openFilt(groups,vals,count,noun,apply){const v={...vals};
+  const draw=()=>{$('#fbody').innerHTML=groups.map(([k,t,opts])=>`<div class="fgrp"><b>${t}</b><div class="seg">${opts.map(([o,l])=>`<button data-g="${k}" data-k="${o}" class="${o===v[k]?'on':''}">${l}</button>`).join('')}</div></div>`).join('');
+    const n=count(v);$('#fok').textContent=n?`Mostra ${n} ${n===1?noun[0]:noun[1]}`:`Nessun${noun[2]||'o'} ${noun[0]}`;$('#fok').disabled=!n;
+    $$('#fbody [data-g]').forEach(b=>b.onclick=()=>{v[b.dataset.g]=b.dataset.k;draw()})};
   openModal(`<div class="inner fsheet"><div class="fhead"><h2>Filtri</h2><button class="agclear" id="fclr">Togli i filtri</button></div><div id="fbody"></div>
     <button class="btn primary" id="fok" style="width:100%;margin-top:22px"></button></div>`);
-  $('#fclr').onclick=()=>{st='tutti';wh='tutti';draw()};$('#fok').onclick=()=>{cStato=st;cWho=wh;closeModal();render()};draw()}
+  $('#fclr').onclick=()=>{groups.forEach(([k,,o])=>v[k]=o[0][0]);draw()};$('#fok').onclick=()=>{apply(v);closeModal();render()};draw()}
+const openCliFilt=()=>openFilt([['st','Stato',CSTATI],['wh','Di chi',cPeople()]],{st:cStato,wh:cWho},v=>cliRows(v.st,v.wh,cQ).length,['cliente','clienti'],v=>{cStato=v.st;cWho=v.wh});
+const fBtn=(id,n)=>`<button class="fbtn ${n?'on':''}" id="${id}" aria-label="Filtri">${SV('<path d="M4 6h16M7 12h10M10 18h4"/>')}<span>Filtri</span>${n?`<span class="fn">${n}</span>`:''}</button>`;
+const fChip=(k,l)=>`<button class="fchip" data-clr="${k}" aria-label="Togli il filtro ${esc(l)}">${esc(l)}<span aria-hidden="true">✕</span></button>`;
 let cView='lista',logKind='call',profTab='vetrina';
 const SK={call:['Chiamata','b','☎'],mail:['Mail','p','✉'],whatsapp:['WhatsApp','g','✆'],incontro:['Incontro','o','◎'],preventivo:['Preventivo','y','€'],nota:['Nota','g','✎'],fatto:['Fatto','g','✓'],post:['Pubblicato','p','▶'],ricordo:['Ricordo','c','✦'],bacheca:['In Bacheca','b','◉']};
 const LOGK=['call','mail','whatsapp','incontro','preventivo','nota'];
@@ -2337,12 +2355,12 @@ clienti(){
   const chips=cFiltChips();
   return {crumbs:'Clienti',html:`
   <div class="pghead cpg"><div><h1>Clienti ${help('clienti')}</h1>
-  <p class="sub">${S.clients.length} clienti · <b>${eur(tot('attivo'))}</b> l'anno dagli attivi${tot('trattativa')?` · <b>${eur(tot('trattativa'))}</b> in trattativa`:''}</p></div>
+  <p class="sub">${S.clients.length} clienti · <b>${eur(tot('attivo'))}</b> <span class="hide-m">l'anno dagli </span>attivi${tot('trattativa')?` · <b>${eur(tot('trattativa'))}</b> in trattativa`:''}</p></div>
   <button class="btn primary" onclick="openNewClient()"><span class="hide-m">＋ Nuovo cliente</span><span class="only-m">＋ Nuovo</span></button></div>
   <div class="tabs ctabs" id="cview"><button data-v="lista" class="${cView==='lista'?'on':''}">Elenco</button><button data-v="pipe" class="${cView==='pipe'?'on':''}">Pipeline</button></div>
   <div class="fbar"><label class="lsearch">${SV('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>')}<input id="csearch" placeholder="Cerca un cliente…" value="${esc(cQ)}" autocomplete="off" aria-label="Cerca un cliente"></label>
-    <button class="fbtn ${chips.length?'on':''}" id="cfilt" aria-label="Filtri">${SV('<path d="M4 6h16M7 12h10M10 18h4"/>')}<span>Filtri</span>${chips.length?`<span class="fn">${chips.length}</span>`:''}</button></div>
-  ${chips.length?`<div class="fchips">${chips.map(([k,l])=>`<button class="fchip" data-clr="${k}" aria-label="Togli il filtro ${l}">${l}<span aria-hidden="true">✕</span></button>`).join('')}${chips.length>1?'<button class="agclear" data-clr="all">Togli tutti</button>':''}</div>`:''}
+    ${fBtn('cfilt',chips.length)}</div>
+  ${chips.length?`<div class="fchips">${chips.map(([k,l])=>fChip(k,l)).join('')}${chips.length>1?'<button class="agclear" data-clr="all">Togli tutti</button>':''}</div>`:''}
   <div id="cbody"></div>`,
   after(){$$('#cview button').forEach(b=>b.onclick=()=>{cView=b.dataset.v;render()});
     $('#cfilt').onclick=openCliFilt;
@@ -2451,7 +2469,7 @@ brain(){
   const row=(h,c,ic,t,d,badge='')=>`<a class="brow" href="${h}"><span class="bi ${c}">${ic}</span><span class="bt2"><b>${t}</b><small>${d}</small></span>${badge?`<span class="bbadge2">${badge}</span>`:''}<span class="sgo">›</span></a>`;
   const recent=[...S.docs].sort((a,b)=>b.updated.localeCompare(a.updated)).slice(0,3);
   return {crumbs:'Brain',html:`
-  <h1>Brain ${help('files')}</h1><p class="sub">${BRAIN_SUB}</p>
+  <h1>Brain ${help('files')}</h1><p class="sub prose">${BRAIN_SUB}</p>
   <label class="lsearch cq">${SV('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>')}<input id="bq" placeholder="Cerca nel Brain: pagine, ricordi…" autocomplete="off" aria-label="Cerca nel Brain"></label>
   <div id="bres"></div>
   <div id="bgrid">
@@ -2515,7 +2533,7 @@ calendario(){
   const ev=i=>`<span class="ev ${i.k?'c-'+i.k:''}" style="${i.k?'':'background:#fff;border:1px solid var(--line)'}" title="${esc(i.t)}">${esc(i.t)}</span>`;
   const agenda=cells.filter(c=>!c.out&&items(c.s).length).map(c=>`<div class="li" style="align-items:flex-start"><span class="date" style="min-width:64px;${c.n===1?'color:#fff;background:var(--accent)':''}">${GIORNI[pd(c.s).getDay()]} ${c.n}</span><div class="t">${items(c.s).map(ev).join('')}</div></div>`).join('');
   return {crumbs:'Agenda',html:`
-  ${agHead('calendario','Dicembre 2026 · tocca un giorno per aprirlo.','calendario')}
+  ${agHead('calendario','Dicembre 2026 · tocca un giorno per aprirlo.','calendario',1)}
   <div class="legend"><span class="pill c-orange">Consegne</span><span class="pill c-blue">Visite</span><span class="pill c-purple">Corsi</span><span class="pill c-green">Incontri</span></div>
   <div class="box calbox"><div class="cal">${['lun','mar','mer','gio','ven','sab','dom'].map(x=>`<div class="dh">${x}</div>`).join('')}
   ${cells.map(c=>c.out?`<div class="d out"><div class="num">${c.n}</div></div>`:`<div class="d ${c.n===1?'today':''}" data-s="${c.s}"><div class="num"><span>${c.n}</span></div>${items(c.s).map(ev).join('')}</div>`).join('')}</div>
@@ -2535,14 +2553,14 @@ settimana(){
   const d=pd(agDay);const mon=addD(agDay,-((d.getDay()+6)%7));const W=[...Array(7)].map((_,i)=>addD(mon,i));const sun=pd(W[6]),m0=pd(mon);
   const it=s=>[...S.events.filter(e=>e.d===s).map(e=>`<span class="ev c-${e.k}">${esc(e.t)}</span>`),...S.tasks.filter(t=>t.d===s&&!t.done&&tf(t)).map(t=>`<span class="ev wt">⏰ ${esc(t.t)}</span>`)];
   return {crumbs:'Agenda',html:`
-  ${agHead('settimana','La settimana in una riga. Tocca un giorno per aprirlo.','scadenze')}
+  ${agHead('settimana','La settimana in una riga. Tocca un giorno per aprirlo.','scadenze',1)}
   <div class="agnav"><button class="btn sm" id="agp" aria-label="Settimana prima">‹</button><b>${m0.getDate()} ${MESI[m0.getMonth()]} – ${sun.getDate()} ${MESI[sun.getMonth()]}</b><button class="btn sm" id="agn" aria-label="Settimana dopo">›</button></div>
   <div class="week">${W.map(s=>{const x=pd(s);return `<button class="wd ${s===TODAY_S?'today':''}" data-s="${s}"><div class="wdh"><small>${GIORNI[x.getDay()]}</small><b>${x.getDate()}</b></div>${it(s).join('')||'<span class="wempty">—</span>'}</button>`}).join('')}</div>`,
   after(){bindAg();$('#agp').onclick=()=>{agDay=addD(agDay,-7);render()};$('#agn').onclick=()=>{agDay=addD(agDay,7);render()};$$('.wd').forEach(b=>b.onclick=()=>agGo(b.dataset.s))}};
 },
 piano(){
   return {crumbs:BRC('piano'),html:`
-  ${brainHead('piano','piano')}<p class="sub2">I contenuti di tutti i clienti. Trascina una scheda per cambiarle stato.</p>
+  ${brainHead('piano','piano')}<p class="sub2 prose">I contenuti di tutti i clienti. Trascina una scheda per cambiarle stato.</p>
   <div class="board">${COLS.map(([k,n,col])=>`<div class="col" data-s="${k}"><div class="colh">${pill(n,col)} <span>${S.posts.filter(p=>p.s===k).length}</span></div>
     ${S.posts.filter(p=>p.s===k).map(p=>`<div class="card" draggable="true" data-id="${p.id}"><b>${esc(p.t)}</b><div class="row"><span style="font-size:12px;color:var(--muted)">${cl(p.c)?.emoji||''} ${esc(cl(p.c)?.name||'—')}</span></div><div class="row" style="margin-top:8px">${pill(p.ch,p.ch==='TikTok'?'red':p.ch==='Facebook'?'blue':'purple')}<span class="date">${fd(p.d)}</span></div>
       <select data-move="${p.id}" aria-label="Sposta in">${COLS.map(([ck,cn])=>`<option value="${ck}" ${ck===k?'selected':''}>${cn}</option>`).join('')}</select></div>`).join('')}</div>`).join('')}</div>`,
@@ -2555,7 +2573,7 @@ piano(){
 memoria(){
   const kinds=['Tutte','Decisione','Cosa ha funzionato','Cliente','Processo'];
   return {crumbs:BRC('memoria'),html:`
-  ${brainHead('memoria','memoria')}<p class="sub2">Quello che l'azienda ha imparato, e perché.</p>
+  ${brainHead('memoria','memoria')}<p class="sub2 prose">Quello che l'azienda ha imparato, e perché.</p>
   <div class="chipsrow" id="mtabs">${kinds.map(k=>`<button class="${k===memKind?'on':''}" data-k="${k}">${k}</button>`).join('')}</div>
   <div class="box" id="mlist"></div>`,
   after(){const draw=k=>{memKind=k;$('#mlist').innerHTML=S.memory.filter(m=>k==='Tutte'||m.kind===k).sort((a,b)=>b.d.localeCompare(a.d)).map(m=>memLine(m,true)).join('')||'<div class="empty">Ancora niente qui.</div>';bindHelp()};
@@ -2565,14 +2583,14 @@ conferma(){
   const l=S.memory.filter(m=>m.o==='ded');
   const inDocs=S.docs.flatMap(d=>d.blocks.filter(b=>b.o==='ded').map(b=>({d,b})));
   return {crumbs:BRC('conferma'),html:`
-  ${brainHead('conferma','conferma')}<p class="sub2">Neo le ha dedotte, nessuno le ha dette. Finché non le confermate restano ipotesi.</p>
+  ${brainHead('conferma','conferma')}<p class="sub2 prose">Neo le ha dedotte, nessuno le ha dette. Finché non le confermate restano ipotesi.</p>
   ${l.length?`<div class="box">${boxH('💭','g','Nei ricordi')}${l.map(m=>memLine(m,true)).join('')}</div>`:''}
   ${inDocs.length?`<div class="box">${boxH('📄','b','Nelle pagine')}<div class="list">${inDocs.map(({d,b})=>`<a class="li click" href="${d.folder==='clienti'?'#/cliente/'+d.c:'#/doc/'+d.id}"><div class="t">${esc(b.text)}<small>${d.icon} ${esc(d.title)}</small></div><span class="btn sm">Apri →</span></a>`).join('')}</div></div>`:''}
   ${!l.length&&!inDocs.length?'<div class="callout"><span class="e">✅</span><div>Tutto confermato. Ogni riga ha una persona dietro.</div></div>':''}`};
 },
 registro(){
   return {crumbs:BRC('registro'),html:`
-  ${brainHead('registro','registro')}<p class="sub2">Dicembre 2026 · una riga per ogni sessione di lavoro con Neo.</p>
+  ${brainHead('registro','registro')}<p class="sub2 prose">Dicembre 2026 · una riga per ogni sessione di lavoro con Neo.</p>
   <div class="box"><div class="list">${S.log.map(r=>`<div class="li" style="align-items:flex-start"><span class="date">${r.d.slice(8,10)}/${r.d.slice(5,7)}</span><div class="t" style="font-weight:400">${esc(r.t)}</div><span class="hide-m av ${r.who}" title="${PEOPLE[r.who].n}">${ini(r.who)}</span></div>`).join('')}</div></div>`};
 },
 };

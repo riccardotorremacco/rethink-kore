@@ -1282,13 +1282,58 @@ body.rail.mini .sday.hasb::after{content:'';position:absolute;top:7px;right:11px
   .chipsrow{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:16px}
   .chipsrow::-webkit-scrollbar{display:none}
 }
+/* v36 — Agenda: vista a tendina, filtri e + accanto al titolo; la finestra della cosa da fare */
+.aghd{flex-wrap:nowrap;align-items:flex-start}
+.hdact{display:flex;align-items:center;gap:8px;flex:none;margin-top:2px}
+.vdrop{position:relative}
+.vbtn{display:flex;align-items:center;gap:6px;height:40px;padding:0 12px 0 14px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:14.5px;font-weight:600;color:#3d3a35;cursor:pointer}
+.vbtn svg{width:16px;height:16px;color:var(--muted)}
+.vmenu{display:none;position:absolute;right:0;top:46px;z-index:30;min-width:170px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(40,30,15,.14);padding:6px}
+.vdrop.open .vmenu{display:block}
+.vmenu a{display:block;padding:10px 12px;border-radius:9px;color:#3d3a35;text-decoration:none;font-weight:600;font-size:14.5px}
+.vmenu a:hover{background:#f3f2ef}
+.vmenu a.on{color:var(--accent)}
+.ibtn{position:relative;display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--line);border-radius:12px;background:#fff;color:#3d3a35;cursor:pointer;flex:none}
+.ibtn svg{width:19px;height:19px}
+.ibtn.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.ibtn .fn{position:absolute;top:-7px;right:-7px;min-width:18px;height:18px;font-size:11px;padding:0 5px}
+.ibtn.add{background:var(--accent);border-color:var(--accent);color:#fff}
+.ibtn.add svg{width:21px;height:21px;stroke-width:2.2}
+.agf{margin:-4px 0 16px}
+.li[data-task]{cursor:pointer}
+.li[data-task]:hover .t{color:var(--accent)}
+.tmeta{display:inline-flex;align-items:center;gap:4px;margin-left:8px;color:var(--muted)}
+.tmeta svg{width:13px;height:13px}
+.tsheet .fhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.tsheet .fhead h2{margin:0}
+.pghead.cpg.aghd{margin-bottom:18px}
+.pghead.cpg.aghd>.hdact{flex:none}
+.aghd>div:first-child{flex:1;min-width:0}
+.tsheet textarea{resize:vertical;font:inherit}
+.trow{display:flex;gap:12px}
+.trow .field{flex:1 1 0}
+.tsheet #tk-who button{display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px}
+.tsheet #tk-who .av{width:24px;height:24px;font-size:11px}
+.tdone{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14.5px;cursor:pointer}
+.tdone input{width:20px;height:20px;accent-color:var(--accent)}
+.tpage{display:inline-block;margin:-4px 0 10px;font-weight:600;font-size:14px;color:var(--accent);text-decoration:none}
+.tdel{margin-right:auto;color:var(--red-t)}
+@media (max-width:640px){
+  .aghd h1{font-size:24px;gap:8px}
+  .aghd h1 .help{width:22px;height:22px}
+  .hdact{gap:6px}
+  .vbtn{height:38px;padding:0 9px 0 12px;font-size:14px;gap:4px}
+  .ibtn{width:38px;height:38px}
+  .trow{gap:10px}
+  .tsheet .field input[type=date]{min-height:44px}
+}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="chat.css?v=35">
+<link rel="stylesheet" href="chat.css?v=36">
 <script>
 /* aggiornamento automatico: se è uscita una versione nuova, il browser la carica invece di usare quella in memoria */
-const APP_V='35';
+const APP_V='36';
 fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();const u=new URL(location.href);
   if(v&&v!==APP_V&&u.searchParams.get('v')!==v){u.searchParams.set('v',v);location.replace(u.toString())}}).catch(()=>{});
 </script>
@@ -1600,7 +1645,7 @@ function memLine(m,showClient){
 function taskRow(t,showClient=true){
   return `<div class="li ${t.done?'done':''}" data-task="${t.id}">
     <input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${t.id})" aria-label="Fatto">
-    <div class="t">${esc(t.t)}${showClient&&t.c?`<small>${clientLink(t.c)}</small>`:''}</div>
+    <div class="t">${esc(t.t)}${(showClient&&t.c)||t.page||t.desc||t.s?`<small>${showClient&&t.c?clientLink(t.c):''}${t.page&&docById(t.page)?`<span class="tmeta">${docById(t.page).icon} ${esc(docById(t.page).title)}</span>`:''}${t.desc?`<span class="tmeta" title="Ha una descrizione">${SV('<path d="M5 6h14M5 12h14M5 18h9"/>')}</span>`:''}${t.s?`<span class="tmeta">dal ${fd(t.s)}</span>`:''}</small>`:''}</div>
     <span class="hide-m av ${t.who}" title="${PEOPLE[t.who].n}">${ini(t.who)}</span><span class="date ${dateCls(t)}">${rel(t.d)}</span></div>`;
 }
 
@@ -2025,11 +2070,18 @@ const AG=[['scadenze','Elenco'],['giorno','Giorno'],['settimana','Settimana'],['
 const BR=[['file','Pagine'],['piano','Piano editoriale'],['memoria','Ricordi'],['conferma','Da confermare'],['registro','Cronologia']];
 function secHead(title,sub,items,cur,hk){const n=pendingN();return `<h1>${title} ${help(hk)}</h1><p class="sub">${sub}</p><nav class="tabs subnav" id="subnav">${items.map(([k,l])=>`<a href="#/${k}" data-r="${k}" class="${k===cur?'on':''}">${l}${k==='conferma'&&n?`<span class="cnt">${n}</span>`:''}</a>`).join('')}</nav>`}
 function agHead(cur,sub,hk,prose){
-  const n=(taskWho!=='tutti')+!!taskCli,c=taskCli&&cl(taskCli);
-  return `<div class="pghead cpg"><div><h1>Agenda ${help(hk)}</h1><p class="sub ${prose?'prose':''}">${sub}</p></div></div>
-  <nav class="tabs subnav ctabs" id="subnav">${AG.map(([k,l])=>`<a href="#/${k}" data-r="${k}" class="${k===cur?'on':''}">${l}</a>`).join('')}</nav>
-  <div class="fchips agf">${fBtn('tfilt',n)}${taskWho!=='tutti'?fChip('who',taskWho===S.me?'Miei':'Di '+PEOPLE[taskWho].n):''}${c?fChip('cli',c.emoji+' '+c.name):''}</div>`}
-function bindAg(){$('#tfilt').onclick=()=>openFilt([['wh','Di chi',cPeople()],['cl','Cliente',[['','Tutti'],...S.clients.map(c=>[c.id,c.emoji+' '+esc(c.name)])]]],{wh:taskWho,cl:taskCli},
+  /* v36: niente schede né barra di testo. A destra del titolo: la vista (una tendina), i filtri (icona) e il + */
+  const n=(taskWho!=='tutti')+!!taskCli,c=taskCli&&cl(taskCli),now=AG.find(x=>x[0]===cur)||AG[0];
+  const chips=(taskWho!=='tutti'?fChip('who',taskWho===S.me?'Miei':'Di '+PEOPLE[taskWho].n):'')+(c?fChip('cli',c.emoji+' '+c.name):'');
+  return `<div class="pghead cpg aghd"><div><h1>Agenda ${help(hk)}</h1><p class="sub ${prose?'prose':''}">${sub}</p></div>
+  <div class="hdact"><div class="vdrop" id="vdrop"><button class="vbtn" id="vbtn" aria-haspopup="true" aria-expanded="false">${now[1]}${SV('<path d="m6 9 6 6 6-6"/>')}</button>
+    <nav class="vmenu" id="subnav">${AG.map(([k,l])=>`<a href="#/${k}" data-r="${k}" class="${k===cur?'on':''}">${l}${k===cur?' ✓':''}</a>`).join('')}</nav></div>
+    <button class="ibtn ${n?'on':''}" id="tfilt" aria-label="Filtri" title="Filtri">${SV('<path d="M4 6h16M7 12h10M10 18h4"/>')}${n?`<span class="fn">${n}</span>`:''}</button>
+    <button class="ibtn add" id="tadd" aria-label="Nuova cosa da fare" title="Nuova cosa da fare">${SV('<path d="M12 5v14M5 12h14"/>')}</button></div></div>
+  ${chips?`<div class="fchips agf">${chips}</div>`:''}`}
+function bindAg(){const vd=$('#vdrop');$('#vbtn').onclick=e=>{e.stopPropagation();const o=vd.classList.toggle('open');$('#vbtn').setAttribute('aria-expanded',o)};
+  $('#tadd').onclick=()=>openTask(null);
+  $('#tfilt').onclick=()=>openFilt([['wh','Di chi',cPeople()],['cl','Cliente',[['','Tutti'],...S.clients.map(c=>[c.id,c.emoji+' '+esc(c.name)])]]],{wh:taskWho,cl:taskCli},
     v=>S.tasks.filter(t=>!t.done&&(v.wh==='tutti'||t.who===v.wh)&&(!v.cl||t.c===v.cl)).length,['cosa da fare','cose da fare','a'],v=>{taskWho=v.wh;taskCli=v.cl});
   $$('.agf [data-clr]').forEach(b=>b.onclick=()=>{if(b.dataset.clr==='who')taskWho='tutti';else taskCli='';render()})}
 const brainHead=(cur,hk,title)=>`<a class="oback" href="#/brain">← Brain</a><h1 class="bh1">${title||BR.find(x=>x[0]===cur)[1]} ${help(hk)}</h1>`;
@@ -2121,6 +2173,8 @@ function togglePin(p){const on=!PINS.includes(p);let out=null;if(on)out=addPin(p
   $$('[data-pin]').forEach(b=>{const k=PINS.includes(b.dataset.pin);b.classList.toggle('on',k);b.setAttribute('aria-pressed',k)});
   const i=pinInfo(p),o=out&&pinInfo(out);toast(on?`«${esc(i?.t||'')}» è tra le scorciatoie del menu${o?`, al posto di «${esc(o.t)}»`:''}.`:`Tolta dalle scorciatoie.`)}
 const pinBtn=p=>{const on=PINS.includes(p);return `<button class="pinb ${on?'on':''}" data-pin="${p}" aria-pressed="${on}" title="Scorciatoia nel menu" aria-label="Scorciatoia nel menu">${SV('<path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4l-5.3 3 1.2-6L3.4 9.3l6-.7z"/>')}</button>`};
+document.addEventListener('click',e=>{const v=$('#vdrop.open');if(v&&!e.target.closest('#vdrop'))v.classList.remove('open')});
+document.addEventListener('click',e=>{const r=e.target.closest('.li[data-task]');if(r&&!e.target.closest('input,a,button,select'))openTask(+r.dataset.task)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pin]');if(b&&!b.closest('#side')){e.preventDefault();togglePin(b.dataset.pin)}});
 const MOD2={posta:false,progetti:false};
 const MODN={posta:'Posta',progetti:'Progetti'};
@@ -2523,15 +2577,12 @@ scadenze(){
   const late=g[0][2].length;
   return {crumbs:'Agenda',html:`
   ${agHead('scadenze',`<b>${open.length}</b> da fare${late?` · <b class="t-late">${late} in ritardo</b>`:''}${agFiltered()?' · con i filtri':''}`,'scadenze')}
-  <form class="agadd" id="agadd"><input id="newtask" placeholder="Cosa c'è da fare?" autocomplete="off" aria-label="Nuova cosa da fare"><button class="btn primary">Aggiungi</button></form>
   ${g.filter(x=>x[2].length).map(([h,c,l])=>`<section class="agg"><h3 class="agh"><i class="agdot ${c}"></i>${h}<span>${l.length}</span></h3><div class="list">${l.map(t=>taskRow(t)).join('')}</div></section>`).join('')
     ||`<div class="agempty"><b>${agFiltered()?'Niente da fare con questi filtri.':'Niente da fare. Bel lavoro.'}</b>${agFiltered()?'<button class="btn sm" id="tclear2">Togli i filtri</button>':''}</div>`}
   ${done.length?`<button class="agdone" id="showdone">${showDone?'Nascondi':'Mostra'} le cose fatte (${done.length})</button>${showDone?`<div class="list agdonel">${done.map(t=>taskRow(t)).join('')}</div>`:''}`:''}`,
   after(){bindAg();const c2=$('#tclear2');if(c2)c2.onclick=()=>{taskWho='tutti';taskCli='';render()};
     const sd=$('#showdone');if(sd)sd.onclick=()=>{showDone=!showDone;render()};
-    $('#agadd').onsubmit=e=>{e.preventDefault();const v=$('#newtask').value.trim();if(!v){$('#newtask').focus();return}
-      S.tasks.push({id:Date.now(),t:v,c:taskCli||null,who:taskWho!=='tutti'?taskWho:S.me,d:'2026-12-07',done:false});save();
-      toast('Aggiunta per lunedì 7. Nella versione vera Neo capisce data e cliente dalla frase.');render()}}};
+  }};
 },
 calendario(){
   const lead=(new Date(2026,11,1).getDay()+6)%7;const cells=[];
@@ -2606,6 +2657,31 @@ registro(){
 let tabState={},memKind='Tutte',boardScroll=0;
 
 /* AZIONI */
+/* v36: una cosa da fare si apre in una finestra, come in un project management: descrizione, cliente, pagina, chi, inizio e scadenza */
+function openTask(id,def={}){const t=id?S.tasks.find(x=>x.id===id):null;if(id&&!t)return;
+  const v=t?{...t}:{t:'',desc:'',c:taskCli||'',page:'',who:taskWho!=='tutti'?taskWho:S.me,s:'',d:addD(TODAY_S,1),...def};
+  const ppl=Object.keys(PEOPLE).filter(k=>k!=='C');
+  const docs=S.docs.filter(d=>d.title);
+  openModal(`<div class="inner tsheet"><div class="fhead"><h2>${t?'Cosa da fare':'Nuova cosa da fare'}</h2>${t?`<label class="tdone"><input type="checkbox" id="tk-done" ${t.done?'checked':''}> Fatta</label>`:''}</div>
+    <div class="field"><label for="tk-t">Cosa</label><input id="tk-t" value="${esc(v.t)}" placeholder="Es. Mandare il preventivo a Marini" autocomplete="off"></div>
+    <div class="field"><label for="tk-desc">Descrizione</label><textarea id="tk-desc" rows="3" placeholder="Dettagli, link, cosa serve…">${esc(v.desc||'')}</textarea></div>
+    <div class="field"><label>Chi se ne occupa</label><div class="seg" id="tk-who">${ppl.map(k=>`<button type="button" data-k="${k}" class="${k===v.who?'on':''}"><span class="av ${k}">${ini(k)}</span>${PEOPLE[k].n}</button>`).join('')}</div></div>
+    <div class="trow"><div class="field"><label for="tk-s">Inizio</label><input type="date" id="tk-s" value="${v.s||''}"></div>
+      <div class="field"><label for="tk-d">Scadenza</label><input type="date" id="tk-d" value="${v.d||''}"></div></div>
+    <div class="trow"><div class="field"><label for="tk-c">Cliente</label><select id="tk-c"><option value="">Nessuno</option>${S.clients.map(c=>`<option value="${c.id}" ${c.id===v.c?'selected':''}>${c.emoji} ${esc(c.name)}</option>`).join('')}</select></div>
+      <div class="field"><label for="tk-p">Pagina collegata</label><select id="tk-p"><option value="">Nessuna</option>${docs.map(d=>`<option value="${d.id}" ${d.id===v.page?'selected':''}>${d.icon} ${esc(d.title)}</option>`).join('')}</select></div></div>
+    ${t&&t.page&&docById(t.page)?`<a class="tpage" href="#/doc/${t.page}">Apri la pagina «${esc(docById(t.page).title)}» →</a>`:''}
+    <div class="mfoot">${t?'<button class="btn tdel" id="tk-del">Elimina</button>':''}<button class="btn" onclick="closeModal()">Annulla</button><button class="btn primary" id="tk-ok">${t?'Salva':'Aggiungi'}</button></div></div>`);
+  $$('#tk-who button').forEach(b=>b.onclick=()=>{$$('#tk-who button').forEach(x=>x.classList.toggle('on',x===b))});
+  $('#tk-c').onchange=e=>{const c=e.target.value,d=docs.find(x=>x.c===c&&x.folder==='clienti');if(c&&d&&!$('#tk-p').value)$('#tk-p').value=d.id};
+  if(!t)setTimeout(()=>$('#tk-t').focus(),50);
+  $$('.tpage').forEach(a=>a.onclick=()=>closeModal());
+  const del=$('#tk-del');if(del)del.onclick=()=>{S.tasks=S.tasks.filter(x=>x!==t);save();closeModal();toast('Eliminata.');render()};
+  $('#tk-ok').onclick=()=>{const tt=$('#tk-t').value.trim();if(!tt){$('#tk-t').focus();return}
+    let d=$('#tk-d').value||TODAY_S,st=$('#tk-s').value;if(st&&st>d){const x=st;st=d;d=x}
+    const o={t:tt,desc:$('#tk-desc').value.trim(),who:$('#tk-who .on')?.dataset.k||S.me,s:st,d,c:$('#tk-c').value||null,page:$('#tk-p').value||''};
+    if(t){Object.assign(t,o);const dn=$('#tk-done');if(dn)t.done=dn.checked}else S.tasks.push({id:Date.now(),done:false,...o});
+    save();closeModal();toast(t?'Salvata.':`Aggiunta per ${rel(d)}.`);render()}}
 function toggleTask(id){const t=S.tasks.find(x=>x.id===id);t.done=!t.done;save();if(t.done)toast('Fatto ✓');setTimeout(render,200)}
 let pillTaken=false;
 function learned(){if(!pillTaken){pillTaken=true;toast('💊 Pillola rossa presa. Neo: «Ora lo so.» Da adesso vale come un fatto, con il tuo nome sopra.')}else toast('🕶️ Neo: «Ora lo so.» Confermata, con il tuo nome sopra.')}
@@ -2726,6 +2802,6 @@ $('#splash').remove();railSync();if(isRail())redrawSide();
 {let seen=false;try{seen=localStorage.getItem('orbita-tour-visto')==='1';localStorage.setItem('orbita-tour-visto','1')}catch(e){}
  if(!seen&&!(typeof guide!=='undefined'&&guide.on))openTour(0)}
 </script>
-<script src="chat.js?v=35"></script>
+<script src="chat.js?v=36"></script>
 </body>
 </html>

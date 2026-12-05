@@ -175,14 +175,17 @@ const chatIsOpen=()=>$('#chat').classList.contains('on');
 const tourDoc=()=>docById(guide.ctx.docId);
 const MOBILE=()=>innerWidth<=900;
 /* sul telefono il menu è chiuso: prima si indica ☰, poi la voce */
-function navTarget(key){return $(`#dock [data-r="${key}"]`)}
-const navText=(name)=>()=>`Toccate «${name}» nel menu in basso.`;
+/* su desktop le sezioni sono nella colonna a sinistra, sul telefono nel dock */
+const RAIL=()=>document.body.classList.contains('rail');
+function navTarget(key){return RAIL()?$(`#side .snav [data-r="${key}"]`):$(`#dock [data-r="${key}"]`)}
+const WHERE=()=>RAIL()?'nel menu a sinistra':'nel menu in basso';
+const navText=(name)=>()=>`Toccate «${name}» ${WHERE()}.`;
 /* Brain ha le sue voci: prima il dock, poi la voce giusta in alto */
 const inBrain=()=>BRAIN.includes((location.hash||'').split('/')[1]);
 const brainTarget=k=>()=>inBrain()?$(`#subnav [data-r="${k}"]`):navTarget('brain');
-const brainText=(name)=>()=>inBrain()?`Ora toccate «${name}», qui in alto.`:`Toccate «Brain» nel menu in basso.`;
+const brainText=(name)=>()=>inBrain()?`Ora toccate «${name}», qui in alto.`:`Toccate «Brain» ${WHERE()}.`;
 const GUIDE=[
- {go:'#/home',target:'#fab',h:'Chiamate Neo',p:'Toccate Neo, quello con gli occhiali, al centro del menu in basso. È sempre lì, in ogni pagina, se il modulo è acceso.',
+ {go:'#/home',target:()=>RAIL()?$('#side .sneo'):$('#fab'),h:'Chiamate Neo',p:()=>RAIL()?'Toccate «Chiedi a Neo», nel menu a sinistra. È sempre lì, in ogni pagina, se il modulo è acceso.':'Toccate Neo, quello con gli occhiali, al centro del menu in basso. È sempre lì, in ogni pagina, se il modulo è acceso.',
   done:chatIsOpen,auto:()=>chatOpen()},
  {target:'#csend',before:async()=>{if(!chatIsOpen())chatOpen();await sleep(250);const ta=$('#cin');for(let i=0;i<=TOURMSG.length;i+=5){ta.value=TOURMSG.slice(0,i);autosize();await sleep(8)}ta.value=TOURMSG;autosize()},
   h:'Mandate il racconto della call',p:'Abbiamo scritto noi quello che Giuseppe direbbe dopo aver sentito Gennaro della Carrozzeria Esposito. Toccate la freccia per inviarlo.',

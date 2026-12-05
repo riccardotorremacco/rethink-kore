@@ -97,11 +97,6 @@ h1 .help:hover{background:var(--hover);color:var(--text)}
 .btn.ghost{border-color:transparent;background:transparent;color:var(--muted)}
 .btn.ghost:hover{background:var(--hover);color:var(--text)}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-/* home */
-.tile{background:var(--card);border-radius:var(--r-card);box-shadow:var(--shadow-card);padding:18px 20px;display:flex;align-items:center;gap:14px;text-decoration:none;transition:transform .15s,box-shadow .15s}
-.tile:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(60,45,25,.05),0 12px 28px rgba(60,45,25,.08)}
-.tile .n{line-height:1;letter-spacing:-.02em}
-.tile .l{color:var(--muted);font-size:13px;line-height:1.3;margin-top:4px}
 /* liste */
 .list{display:flex;flex-direction:column}
 .li{display:flex;align-items:center;gap:14px;padding:12px 4px;border-bottom:1px solid var(--line);min-height:56px}
@@ -157,7 +152,6 @@ pre.file{background:#faf8f4;border-radius:12px;padding:16px 18px;font:12.5px/1.6
 .extract.stale .et{color:var(--muted)}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
 .fcard{background:var(--card);border-radius:var(--r-card);box-shadow:var(--shadow-card);padding:18px 20px;text-decoration:none;display:block;transition:transform .15s,box-shadow .15s;min-width:0}
-.fcard:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(60,45,25,.05),0 12px 28px rgba(60,45,25,.08)}
 .fcard .ft{font-weight:650;margin-bottom:8px;display:flex;align-items:center;gap:10px}
 .fcard .ft .fi{width:32px;height:32px;border-radius:9px;background:var(--gray);display:grid;place-items:center;flex:none;font-size:15px}
 .fcard .fe{font-size:14px;color:#5f5a52;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -258,10 +252,6 @@ pre.file{background:#faf8f4;border-radius:12px;padding:16px 18px;font:12.5px/1.6
   .demo{font-size:11px;padding:2px 9px}
   .box{padding:18px 18px;border-radius:16px}
   .line.pending{margin:0 -18px;padding:16px 18px}
-  .tile{flex-direction:column;align-items:flex-start;gap:8px;padding:14px}
-  .tile .bi{width:30px;height:30px;font-size:14px}
-  .tile .n{font-size:24px}
-  .tile .l{font-size:12px}
   .facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .chero .em{width:56px;height:56px;font-size:28px;border-radius:16px}
   .hide-m{display:none}
@@ -514,8 +504,8 @@ h2{font-weight:700;letter-spacing:-.02em}
 .sub{color:var(--muted)}
 .top{background:rgba(255,255,255,.9)}
 /* riquadri: lo spazio separa, il tratto sottolinea; niente ombre */
-.box,.tile,.fcard,.fact,.callout,.paper,.card{box-shadow:none!important;border:1px solid var(--line)}
-.tile:hover,.fcard:hover{transform:none;border-color:#111;box-shadow:none}
+.box,.fcard,.fact,.callout,.paper,.card{box-shadow:none!important;border:1px solid var(--line)}
+.fcard:hover{transform:none;border-color:#111;box-shadow:none}
 .paper{border:0;padding-left:0;padding-right:0}
 .bi{border:0;width:38px;height:38px;border-radius:12px}
 .bi.o{color:var(--orange-t)}
@@ -602,9 +592,6 @@ body.outside .btn:not(.primary):hover{background:#f3f3f3}
 :root{--orange-t:#a34a1c;--yellow-t:#7a5a12;--red-t:#a3362f;--green-t:#2f6a45;--blue-t:#2f5f94;--purple-t:#5f449a}
 .av.D{background:#3e6aa0}
 .av.L{background:#3b7352}
-/* ===== v17: stesso inchiostro, ma più colore, più bottoni, meno testo, caricamenti tra le cose ===== */
-.tile:hover{border-color:#111}
-.tile .n{font-size:32px;font-weight:800}
 /* azioni rapide in Home: quattro bottoni grandi invece di un paragrafo */
 .qa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
 .qa button{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:14px;border-radius:16px;background:#fff;border:1px solid var(--line);text-align:left;font-weight:600;font-size:14px;line-height:1.3;transition:transform .15s cubic-bezier(.22,.8,.26,1),border-color .15s}
@@ -731,7 +718,6 @@ body.nosat #dock a[data-r=home],body.nosat #dock a[data-r=brain]{display:none}
 input.lsearch{color:#111;outline:none}
 input.lsearch:focus{border-color:#111}
 .bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:4px}
-.bbadge{position:absolute;top:14px;right:14px;min-width:22px;height:22px;padding:0 7px;border-radius:11px;background:#ff3040;color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
 @media (max-width:420px){
   .bgrid{grid-template-columns:1fr 1fr}
 }
@@ -823,54 +809,24 @@ body.outside .me{color:#111}
 .top .me{margin:0 2px 0 -6px!important}
 .sidescrim{position:fixed;inset:0;background:rgba(20,18,30,.35);z-index:90;opacity:0;pointer-events:none;transition:opacity .2s}
 body.side-on .sidescrim{opacity:1;pointer-events:auto}
-.oside{box-sizing:border-box;overflow-x:hidden;position:fixed;top:0;left:0;right:auto;bottom:0;width:min(430px,100vw);background:#f2f1ee;color:#111;z-index:91;transform:translateX(-102%);transition:transform .25s ease;overflow-y:auto;overscroll-behavior:contain;padding:14px 16px 40px;box-shadow:none}
+.oside{box-sizing:border-box;overflow-x:hidden;position:fixed;top:0;left:0;right:auto;bottom:0;color:#111;z-index:91;transform:translateX(-102%);transition:transform .25s ease;overflow-y:auto;overscroll-behavior:contain;box-shadow:none}
 body.side-on .oside{transform:none;box-shadow:10px 0 40px rgba(0,0,0,.12)}
 @media (prefers-reduced-motion:reduce){
   .oside,.sidescrim{transition:none}
 }
-.stop{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px}
-.stop b{font-size:24px;letter-spacing:-.02em}
-.sclose{width:40px;height:40px;border-radius:50%;border:0;background:#e4e1dc;font-size:16px;cursor:pointer;color:#111}
-.shead{display:flex;align-items:center;gap:10px;background:#fff;border-radius:18px;padding:12px 14px;box-shadow:0 1px 3px rgba(40,30,15,.08)}
-.sme{display:flex;align-items:center;gap:12px;flex:1;min-width:0;color:#111;text-decoration:none}
-.sme b{display:block;font-size:17px}
-.sme small{color:var(--muted);font-size:13px}
-.slogo{width:52px;height:52px;border-radius:50%;background:#fff;border:1px solid #e4e1dc;display:grid;place-items:center;overflow:hidden;flex:none}
-.slogo img{width:44px}
-.slogo svg{width:34px;height:34px}
-.sswitch{display:flex;align-items:center;gap:4px;border:0;background:#ece8e1;border-radius:20px;padding:4px 8px 4px 4px;cursor:pointer}
-.sswitch .av{width:30px;height:30px;font-size:12px}
 .schev{display:grid;place-items:center;color:#555;transition:transform .15s}
 .schev svg{width:18px;height:18px}
-.ssec.open .schev{transform:rotate(180deg)}
-.sswl{background:#fff;border-radius:16px;padding:6px 12px;margin-top:8px}
-.sswl>small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--faint);margin:10px 0 2px}
-.sh2{font-size:17px;margin:20px 0 10px}
-.squick{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
-.squick::-webkit-scrollbar{display:none}
 .sq{flex:none;width:86px;display:flex;flex-direction:column;gap:6px;color:#111;text-decoration:none;background:none;border:0;padding:0;font:inherit;cursor:pointer;text-align:left}
-.sqi{width:86px;height:86px;border-radius:16px;background:#fff;border:1px solid #e4e1dc;display:grid;place-items:center;font-size:36px;overflow:hidden}
-.sqi img{width:74px}
-.sqi.add{font-size:26px;color:var(--muted);border-style:dashed}
 .sq small{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.spick{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.spick{display:flex;flex-wrap:wrap;gap:6px}
 .spick button{border:1px solid #d6d2cb;background:#fff;border-radius:18px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
 .spick button.on{background:#111;border-color:#111;color:#fff}
-.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
-.sgrid.small{margin-top:10px}
 .stile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:14px;background:#fff;border:1px solid #e4e1dc;border-radius:14px;color:#111;text-decoration:none;font:inherit;text-align:left;cursor:pointer;min-height:92px}
 .stile b{font-size:15.5px}
 .stile.sm{min-height:0;padding:12px 14px}
 .stile.mod{border:1.5px solid var(--accent)}
-.stile .bbadge{top:12px;right:12px}
 .stag{position:absolute;top:14px;right:12px;font-size:11px;font-weight:600;color:var(--muted);background:#f0ede8;border-radius:8px;padding:2px 7px}
-.smore{display:block;width:100%;margin:12px 0 14px;border:0;background:#e4e1dc;border-radius:12px;padding:12px;font:inherit;font-size:15.5px;font-weight:600;cursor:pointer;color:#111}
 .ssec{border-top:1px solid #dedad3}
-.ssech{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:16px 2px;font:inherit;font-size:16.5px;color:#111;cursor:pointer;text-align:left}
-.ssech b{flex:1;font-weight:600}
-.sic2{display:grid;place-items:center}
-.sic2 svg{width:24px;height:24px}
-.ssub{padding:0 0 12px}
 .ssubh{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--faint);margin:12px 0 2px}
 .srow{display:flex;align-items:center;gap:12px;width:100%;padding:10px 4px;border:0;background:none;font:inherit;font-size:15px;font-weight:600;color:#111;text-align:left;cursor:pointer}
 .srow>span:nth-child(2){flex:1;min-width:0}
@@ -1132,13 +1088,92 @@ body.at-home #searchBtn{display:none}
 .ccompose:not(.open) textarea{min-height:24px;height:24px;resize:none;padding-top:6px}
 .rx{width:32px;height:32px;border-radius:10px;color:var(--muted);flex:none}
 .rx:hover{background:#fff;color:#111}
+/* Menu v32: su desktop una colonna fissa (larga o a icone) che sostituisce il dock; sul telefono un pannello che lascia vedere la pagina */
+.oside{display:flex;flex-direction:column;gap:2px;width:min(340px,86vw);padding:12px 12px 24px;background:#f7f6f3}
+.shd{display:flex;align-items:center;gap:4px;margin-bottom:10px}
+.sacc-h{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:8px;border-radius:14px;text-align:left;color:#111}
+button.sacc-h:hover{background:#ecebe7}
+.sacc-h .schev{margin-left:auto;color:var(--muted);flex:none}
+.sacc-h[aria-expanded=true] .schev{transform:rotate(180deg)}
+.slg{width:36px;height:36px;border-radius:10px;background:#fff;box-shadow:0 0 0 1px var(--line);display:grid;place-items:center;overflow:hidden;flex:none}
+.slg img{width:100%;height:100%;object-fit:contain;padding:3px}
+.slg .mark{width:100%;height:100%;border-radius:0}
+.slg svg{width:26px;height:26px}
+.snl{min-width:0;flex:1}
+.snl b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.snl small{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sctl{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;color:var(--muted);flex:none}
+.sctl:hover{background:#ecebe7;color:#111}
+.sctl svg{width:20px;height:20px}
+.sacc-m{background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px;margin:0 0 12px}
+.sacc-m .srow{padding:9px 8px}
+.snav{display:flex;flex-direction:column;gap:2px}
+.snv{position:relative;display:flex;align-items:center;gap:12px;min-height:42px;padding:0 10px;border-radius:12px;color:#3d3a35;text-decoration:none;font-size:14.5px;font-weight:600;width:100%;text-align:left}
+.snv:hover{background:#ecebe7;color:#111}
+.snv.on{background:#fff;color:#111;box-shadow:0 1px 3px rgba(40,30,15,.1)}
+.snv.on .sni{color:var(--accent)}
+.sni{width:24px;height:24px;display:grid;place-items:center;flex:none;color:var(--muted)}
+.sni svg{width:21px;height:21px}
+.sni.em{font-size:17px}
+.sni.nav1{width:28px;height:28px;margin:0 -2px;background:var(--claude-soft);border-radius:9px}
+.sni.nav1 svg{width:20px;height:20px}
+.snb{margin-left:auto;background:#ff3040;color:#fff;font-size:11.5px;font-weight:700;border-radius:10px;padding:1px 7px}
+.sneo{margin-top:4px}
+.ssh{display:flex;align-items:center;justify-content:space-between;margin:20px 10px 4px;font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.ssh button{font-size:13px;font-weight:600;color:var(--muted);padding:4px 8px;border-radius:8px}
+.ssh button:hover{background:#ecebe7;color:#111}
+.sun{margin-left:auto;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:var(--faint);opacity:0}
+.sun svg{width:14px;height:14px}
+.snv:hover .sun,.snv:focus-within .sun{opacity:1}
+.sun:hover{background:#dedcd6;color:#111}
+@media (hover:none){
+  .sun{opacity:1}
+}
+.shint{font-size:13px;color:var(--muted);margin:2px 10px;line-height:1.45}
+.spick{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 12px 12px;margin:4px 0 8px}
+.spk-h{font-size:12px;font-weight:700;color:var(--muted);margin:6px 0 6px}
+.spk{display:flex;flex-wrap:wrap;gap:6px}
+.spk button{border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px;font-weight:600;background:#fff;text-align:left}
+.spk button.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.sacc-m a.srow{text-decoration:none;color:inherit}
+.spick>.btn{margin-top:12px}
+.sbot{margin-top:auto;padding-top:20px;display:flex;flex-direction:column;gap:2px}
+.sgrp .schev{margin-left:auto;color:var(--muted)}
+.ssec.open .schev{transform:rotate(180deg)}
+.ssub{padding:2px 0 6px 8px}
+.ssub .srow{padding:8px}
+.sbot .ppow{margin:16px 10px 0}
+.pinb{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;vertical-align:middle;color:var(--faint);margin-left:2px}
+.pinb svg{width:20px;height:20px}
+.pinb:hover{background:var(--hover);color:#111}
+.pinb.on{color:#e8a317}
+.pinb.on svg{fill:currentColor}
+/* telefono: le voci che sono già nel dock non si ripetono */
+.oside .dk,.oside .sneo,.oside .srail{display:none}
+@media (min-width:1024px){
+  body.rail .oside{transform:none;width:252px;box-shadow:none;border-right:1px solid var(--line);z-index:30;transition:width .2s ease}
+  body.rail .app{margin-left:252px!important}
+  body.rail .oside .dk,body.rail .oside .sneo,body.rail .oside .srail{display:flex}
+  body.rail .oside .sx,body.rail #dock,body.rail #meBtn,body.rail .sidescrim,body.rail .top .brand{display:none!important}
+  body.rail .top{padding-left:28px}
+  body.rail .page{padding-bottom:60px}
+  body.rail.mini .oside{width:68px;padding:12px 10px}
+  body.rail.mini .app{margin-left:68px!important}
+  body.rail.mini .oside :is(.snl,.ssh,.spins .sun,.shint,.sbot,.sacc-h .schev,.snb,.spick,.sacc-m){display:none}
+  body.rail.mini .shd{flex-direction:column;gap:6px}
+  body.rail.mini .sacc-h{padding:4px;justify-content:center;flex:none}
+  body.rail.mini .snv{justify-content:center;padding:0}
+  body.rail.mini .spins{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+  body.rail.mini .snv[data-r=brain]::after{content:'';position:absolute;top:8px;right:12px;width:8px;height:8px;border-radius:50%;background:#ff3040}
+  body.rail.mini.nobadge .snv[data-r=brain]::after{display:none}
+}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="chat.css?v=31">
+<link rel="stylesheet" href="chat.css?v=32">
 <script>
 /* aggiornamento automatico: se è uscita una versione nuova, il browser la carica invece di usare quella in memoria */
-const APP_V='31';
+const APP_V='32';
 fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();const u=new URL(location.href);
   if(v&&v!==APP_V&&u.searchParams.get('v')!==v){u.searchParams.set('v',v);location.replace(u.toString())}}).catch(()=>{});
 </script>
@@ -1194,7 +1229,8 @@ fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').
 const TODAY=new Date(2026,11,1);   // martedì 1 dicembre 2026
 const TODAY_S='2026-12-01';
 /* chi usa lo Space: nome, mestiere, logo. Le demo per altri clienti cambiano solo questo (demo/build.py) */
-const BRAND={n:'Kore Studio',tipo:'Agenzia di comunicazione',handle:'korestudio',logo:'assets/kore-logo.png'};
+const BRAND={n:'Kore Studio',tipo:'Agenzia di comunicazione',handle:'korestudio',logo:'assets/kore-logo.png',col:'#fe4042'};
+const bmark=()=>`<span class="mark" style="background:${BRAND.col||'var(--accent)'}">${esc(BRAND.n[0])}</span>`;
 const blogo=(cls='')=>BRAND.logo?`<img class="${cls}" src="${BRAND.logo}" alt="" width="284" height="96">`:`<span class="mark ${cls}">${esc(BRAND.n[0])}</span>`;
 const PEOPLE={D:{n:'Domenico'},L:{n:'Luca'},C:{n:'Neo'}};
 const STATI={attivo:['Attivo','green'],trattativa:['In trattativa','yellow'],nuovo:['Nuovo contatto','blue'],pausa:['In pausa','gray']};
@@ -1406,7 +1442,7 @@ const agFiltered=()=>taskWho!=='tutti'||!!taskCli;
 const BRAIN=['brain','file','piano','memoria','conferma','registro'];
 const secOf=r=>r==='home'?'home':(r==='clienti'||r.startsWith('cliente:'))?'clienti':(r==='scadenze'||r==='calendario'||r==='giorno'||r==='settimana')?'agenda':(BRAIN.includes(r)||r.startsWith('doc:'))?'brain':(r==='oss'||r==='bacheca')?'oss':'';
 function drawNav(r){
-  const sec=secOf(r);$$('#dock [data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===sec));const od=$('#ossdot');if(od)od.classList.toggle('on',MOD.sat&&MOD.neo&&costHint&&sec!=='oss');
+  const sec=secOf(r);if(isRail())redrawSide();document.body.classList.toggle('nobadge',!pendingN());$$('#side .snav [data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===sec));{const sb=$('#side .snb'),k=pendingN();if(sb)sb.textContent=k}$$('#dock [data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===sec));const od=$('#ossdot');if(od)od.classList.toggle('on',MOD.sat&&MOD.neo&&costHint&&sec!=='oss');
   const n=pendingN();const c=$('#dcount');c.textContent=n||'';c.style.display=n?'':'none';
   $('#meBtn').innerHTML=BURGER;$('#meBtn').title='Menu';$('#meBtn').setAttribute('aria-label','Menu');
 }
@@ -1956,7 +1992,19 @@ function profiloAltro(k){const w=cp(k);const posts=COST.filter(p=>p.who===k);con
    Intestazione con profilo e cambio Space/persona, collegamenti rapidi,
    griglia di tutto quello che non sta nel dock (ogni modulo acceso aggiunge un
    riquadro), sezioni che si aprono: Aiuto, Impostazioni, ReThink. */
-let PINS=['bellucci','cortile','kinetic'],sideMore=false,sideOpen={};
+/* scorciatoie: c:cliente, d:pagina, r:sezione */
+let PINS=['c:bellucci','c:cortile','r:piano'],sideOpen={};
+let railMini=false;try{railMini=localStorage.getItem('orbita-barra-piccola')==='1'}catch(e){}
+const PINR={piano:['#/piano','📝','Piano editoriale'],memoria:['#/memoria','💡','Ricordi'],conferma:['#/conferma','🕶️','Da confermare'],calendario:['#/calendario','📅','Calendario'],bacheca:['#/bacheca','📌','Bacheca'],registro:['#/registro','⏰','Cronologia'],salvati:['#/file/osservatorio','🔖','Salvati dalla Rete'],profilo:['#/profilo','🪪','Profilo']};
+function pinInfo(p){const [k,id]=[p.slice(0,1),p.slice(2)];
+  if(k==='c'){const c=cl(id);return c&&{h:'#/cliente/'+c.id,ic:c.emoji,t:c.name}}
+  if(k==='d'){const d=docById(id);return d&&{h:'#/doc/'+d.id,ic:d.icon,t:d.title||'Senza titolo'}}
+  const r=PINR[id];return r&&{h:r[0],ic:r[1],t:r[2]}}
+function togglePin(p){const on=!PINS.includes(p);PINS=on?[...PINS,p]:PINS.filter(x=>x!==p);redrawSide();
+  $$(`[data-pin="${p}"]`).forEach(b=>{b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  const i=pinInfo(p);toast(on?`«${esc(i?.t||'')}» è tra le scorciatoie del menu.`:`Tolta dalle scorciatoie.`)}
+const pinBtn=p=>{const on=PINS.includes(p);return `<button class="pinb ${on?'on':''}" data-pin="${p}" aria-pressed="${on}" title="Scorciatoia nel menu" aria-label="Scorciatoia nel menu">${SV('<path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4l-5.3 3 1.2-6L3.4 9.3l6-.7z"/>')}</button>`};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pin]');if(b&&!b.closest('#side')){e.preventDefault();togglePin(b.dataset.pin)}});
 const MOD2={posta:false,progetti:false};
 const MODN={posta:'Posta',progetti:'Progetti'};
 const SBI={
@@ -1973,48 +2021,57 @@ const SBI={
  lock:SV('<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>')};
 const BURGER=SV('<path d="M4 7h16M4 12h16M4 17h16"/>');
 function sideHTML(){
-  const tile=(h,ic,c,t,badge,cls='')=>`<a class="stile ${cls}" href="${h}"><span class="bi ${c}">${ic}</span><b>${t}</b>${badge?`<span class="bbadge">${badge}</span>`:''}</a>`;
   const act=(a,ic,c,t,sub,arg='',right='›')=>`<button class="srow" data-act="${a}" data-arg="${arg}"><span class="bi ${c}">${ic}</span><span>${t}${sub?`<small>${sub}</small>`:''}</span><span class="sgo">${right}</span></button>`;
-  const sec=(k,ic,t,body)=>`<div class="ssec ${sideOpen[k]?'open':''}"><button class="ssech" data-sec="${k}"><span class="sic2">${ic}</span><b>${t}</b><span class="schev">${SBI.chev}</span></button>${sideOpen[k]?`<div class="ssub">${body}</div>`:''}</div>`;
-  const top=`<div class="stop"><b>Menu</b><button class="sclose" data-act="close" aria-label="Chiudi il menu">✕</button></div>`;
+  const sec=(k,ic,t,body)=>`<div class="ssec ${sideOpen[k]?'open':''}"><button class="snv sgrp" data-sec="${k}" aria-expanded="${!!sideOpen[k]}"><span class="sni">${ic}</span><span class="snl">${t}</span><span class="schev">${SBI.chev}</span></button>${sideOpen[k]?`<div class="ssub">${body}</div>`:''}</div>`;
+  const ctl=`<button class="sctl srail" data-act="rail" aria-label="${railMini?'Allarga il menu':'Stringi il menu'}" title="${railMini?'Allarga il menu':'Stringi il menu'}">${SV(railMini?'<rect x="3.5" y="4" width="17" height="16" rx="3"/><path d="M9 4v16M13 10l2 2-2 2"/>':'<rect x="3.5" y="4" width="17" height="16" rx="3"/><path d="M9 4v16M15 10l-2 2 2 2"/>')}</button><button class="sctl sx" data-act="close" aria-label="Chiudi il menu">${SV('<path d="M6 6l12 12M18 6 6 18"/>')}</button>`;
   const foot=`<div class="ppow"><span>Orbita è un prodotto di</span><img src="assets/rethink-logo-senza-sfondo.svg" alt="ReThink" height="30"></div>`;
-  if(!MOD.sat)return `${top}
-  <div class="shead"><span class="sme"><span class="slogo">${ORB_ICON}</span><span><b>Orbita</b><small>Senza Space, per ora</small></span></span></div>
-  <div class="sgrid">${tile('#/oss',ICON_TELE.replace(/width="30" height="30"/,'width="20" height="20"'),'b','Notizie')}${tile('#/bacheca',ICON_COST.replace(/width="30" height="30"/,'width="20" height="20"'),'p','Bacheca')}${tile('#/brief',IC['📝'],'o','Il tuo brief')}
-    <button class="stile" data-act="lock"><span class="bi g">${SBI.lock}</span><b>Il tuo Space</b><small class="stag">a pagamento</small></button></div>
-  ${act('plans',SBI.star,'c','Il tuo piano',PLAN==='gratis'?'Orbita gratis, con le inserzioni':'Abbonamento: niente inserzioni, i consigli sui tool','',`<span class="tgl ${PLAN==='abbonato'?'on':''}"></span>`)}
-  ${sec('aiuto',SBI.help,'Aiuto',act('intro',SBI.help,'b','Cos\'è Orbita','Tre schede, un minuto'))}
-  ${sec('rethink',SBI.star,'ReThink',act('sat',SBI.lock,'b','Torna allo Space di Kore','Esci dalla prova senza Space')+act('reset','↺','g','Ricomincia da capo','Torna ai dati di esempio'))}
-  ${foot}`;
-  const n=pendingN();
-  const grid=[tile('#/clienti',SBI.users,'b','Clienti'),tile('#/calendario',SBI.cal,'o','Calendario'),tile('#/piano',IC['📝'],'p','Piano editoriale'),tile('#/memoria',SBI.bulb,'g','Ricordi'),tile('#/conferma',IC['🕶️'],'o','Da confermare',n),tile('#/file/osservatorio',SBI.save,'b','Salvati')];
-  Object.keys(MOD2).filter(k=>MOD2[k]).forEach(k=>grid.push(`<button class="stile mod" data-act="modtile" data-arg="${k}"><span class="bi c">${k==='posta'?SBI.mail:SBI.proj}</span><b>${MODN[k]}</b><small class="stag">modulo</small></button>`));
-  const more=[['#/brain','Brain'],['#/file','Pagine'],['#/scadenze','Agenda'],['#/bacheca','Bacheca'],['#/registro','Cronologia'],['#/oss','Notizie']];
-  return `${top}
-  <div class="shead"><a class="sme" href="#/profilo"><span class="slogo">${blogo()}</span><span><b>${esc(BRAND.n)}</b><small>Vedi il profilo</small></span></a>
-    <button class="sswitch" data-act="sw" aria-label="Cambia Space o persona"><span class="av ${S.me}">${ini(S.me)}</span><span class="schev">${SBI.chev}</span></button></div>
-  ${sideOpen.sw?`<div class="sswl"><small>I vostri Space</small>${act('home','◉','b',esc(BRAND.n),esc(BRAND.tipo),'','✓')}${act('newsat','＋','g','Nuovo Space','per un\'altra azienda')}
-    <small>Chi sta usando Orbita</small>${Object.keys(PEOPLE).filter(k=>k!=='C').map(k=>`<button class="srow" data-act="me" data-arg="${k}"><span class="av ${k}">${ini(k)}</span><span>${PEOPLE[k].n}<small>${esc(BRAND.n)}</small></span><span class="sgo">${k===S.me?'✓':''}</span></button>`).join('')}</div>`:''}
-  <h4 class="sh2">I tuoi collegamenti rapidi</h4>
-  <div class="squick"><a class="sq" href="#/home"><span class="sqi">${blogo()}</span><small>${esc(BRAND.n)}</small></a>
-    ${PINS.map(cl).filter(Boolean).map(c=>`<a class="sq" href="#/cliente/${c.id}"><span class="sqi">${c.emoji}</span><small>${esc(c.name)}</small></a>`).join('')}
-    <button class="sq" data-act="pick"><span class="sqi add">＋</span><small>Fissa un cliente</small></button></div>
-  ${sideOpen.pick?`<div class="spick">${S.clients.map(c=>`<button class="${PINS.includes(c.id)?'on':''}" data-act="pin" data-arg="${c.id}">${c.emoji} ${esc(c.name)}</button>`).join('')}</div>`:''}
-  <div class="sgrid">${grid.join('')}</div>
-  ${sideMore?`<div class="sgrid small">${more.map(([h,t])=>`<a class="stile sm" href="${h}"><b>${t}</b></a>`).join('')}</div>`:''}
-  <button class="smore" data-act="more">${sideMore?'Meno':'Altro…'}</button>
-  ${sec('aiuto',SBI.help,'Aiuto e demo',act('demo','▶','c','Guarda come funziona','Una demo guidata di due minuti')+act('intro',SBI.help,'b','Cos\'è Orbita','Tre schede, un minuto'))}
-  ${act('brief',IC['📝'],'o','Il vostro brief',`Del ${fd(BRIEF.d)} · rifatelo quando cambiano gli obiettivi`)}
-  ${sec('imp',SBI.gear,'Impostazioni',act('brand',SBI.gear,'p','Il vostro marchio','Nome, logo, colore')+act('plans',SBI.star,'c','Piano','Space: abbonamento, canone minimo più consumo')+`<div class="ssubh">Moduli</div>`
-    +act('neo',IC['🕶️'],'c','Neo',MOD.neo?'Assistente e PM: acceso':'Spento: usate il vostro Claude','',`<span class="tgl ${MOD.neo?'on':''}"></span>`)
+  const help=sec('aiuto',SBI.help,'Aiuto e demo',act('demo','▶','c','Guarda come funziona','Una demo guidata di due minuti')+act('intro',SBI.help,'b','Cos\'è Orbita','Tre schede, un minuto'));
+  if(!MOD.sat)return `<div class="shd"><span class="sacc-h"><span class="slg">${ORB_ICON}</span><span class="snl"><b>Orbita</b><small>Senza Space, per ora</small></span></span>${ctl}</div>
+  <nav class="snav"><a class="snv" href="#/oss" data-r="oss"><span class="sni">${ICON_TELE.replace(/width="30" height="30"/,'width="20" height="20"')}</span><span class="snl">Notizie</span></a>
+    <a class="snv" href="#/bacheca" data-r="bacheca"><span class="sni">${ICON_COST.replace(/width="30" height="30"/,'width="20" height="20"')}</span><span class="snl">Bacheca</span></a>
+    <a class="snv" href="#/brief" data-r="brief"><span class="sni">${IC['📝']}</span><span class="snl">Il tuo brief</span></a>
+    <button class="snv" data-act="lock"><span class="sni">${SBI.lock}</span><span class="snl">Il tuo Space <small class="stag">a pagamento</small></span></button></nav>
+  <div class="sbot">${act('plans',SBI.star,'c','Il tuo piano',PLAN==='gratis'?'Orbita gratis, con le inserzioni':'Abbonamento: niente inserzioni','',`<span class="tgl ${PLAN==='abbonato'?'on':''}"></span>`)}
+  ${help}${sec('rethink',SBI.star,'ReThink',act('sat',SBI.lock,'b',`Torna allo Space di ${esc(BRAND.n)}`,'Esci dalla prova senza Space')+act('reset','↺','g','Ricomincia da capo','Torna ai dati di esempio'))}${foot}</div>`;
+  const n=pendingN(),cur=secOf(curKey());
+  /* le voci principali vengono dal dock: una sola fonte */
+  const nav=[...$$('#dock a[data-r]')].filter(a=>a.dataset.r!=='dlock').map(a=>{const r=a.dataset.r,ic=a.querySelector('.di svg')?.outerHTML||'',lb=a.querySelector('.lb')?.textContent||'';
+    const badge=r==='brain'&&n?`<span class="snb">${n}</span>`:'';
+    return `<a class="snv ${r==='oss'?'':'dk'} ${r===cur?'on':''}" href="${a.getAttribute('href')}" data-r="${r}" title="${lb}"><span class="sni">${ic}</span><span class="snl">${lb}</span>${badge}</a>`}).join('');
+  const pins=PINS.map(p=>[p,pinInfo(p)]).filter(x=>x[1]);
+  const pick=()=>{const grp=(t,items)=>items.length?`<div class="spk-h">${t}</div><div class="spk">${items.map(([p,l])=>`<button class="${PINS.includes(p)?'on':''}" data-act="pin" data-arg="${p}" aria-pressed="${PINS.includes(p)}">${l}</button>`).join('')}</div>`:'';
+    return `<div class="spick">${grp('Clienti',S.clients.map(c=>['c:'+c.id,`${c.emoji} ${esc(c.name)}`]))}
+      ${grp('Sezioni',Object.entries(PINR).map(([k,[h,ic,t]])=>['r:'+k,`${ic} ${t}`]))}
+      ${grp('Pagine',S.docs.filter(d=>d.folder!=='clienti').map(d=>['d:'+d.id,`${d.icon} ${esc(d.title||'Senza titolo')}`]))}
+      <button class="btn sm" data-act="pick">Fatto</button></div>`};
+  return `<div class="shd"><button class="sacc-h" data-act="acc" aria-expanded="${!!sideOpen.acc}"><span class="slg">${bmark()}</span><span class="snl"><b>${esc(BRAND.n)}</b><small>${PEOPLE[S.me].n}</small></span><span class="schev">${SBI.chev}</span></button>${ctl}</div>
+  ${sideOpen.acc?`<div class="sacc-m">
+    <a class="srow" href="#/profilo"><span class="bi b slg2">${bmark()}</span><span>Profilo pubblico<small>Come vi vedono su Orbita</small></span><span class="sgo">›</span></a>
+    ${act('brief',IC['📝'],'o','Il vostro brief',`Del ${fd(BRIEF.d)} · rifatelo quando cambiano gli obiettivi`)}
+    ${act('brand',SBI.gear,'p','Il vostro marchio','Nome, logo, colore')}
+    ${act('plans',SBI.star,'c','Piano','Abbonamento: canone minimo più consumo')}
+    <div class="ssubh">Chi sta usando Orbita</div>
+    ${Object.keys(PEOPLE).filter(k=>k!=='C').map(k=>`<button class="srow" data-act="me" data-arg="${k}"><span class="av ${k}">${ini(k)}</span><span>${PEOPLE[k].n}</span><span class="sgo">${k===S.me?'✓':''}</span></button>`).join('')}
+    ${act('newsat','＋','g','Un altro Space','per un\'altra azienda')}</div>`:''}
+  <nav class="snav" aria-label="Sezioni">${nav}
+    <button class="snv sneo" data-act="neo-chat" title="Chiedi a Neo"><span class="sni nav1">${NEO}</span><span class="snl">Chiedi a Neo</span></button></nav>
+  <div class="ssh"><span>Scorciatoie</span><button data-act="pick" aria-label="Aggiungi una scorciatoia" title="Aggiungi una scorciatoia">${sideOpen.pick?'Fatto':'＋ Aggiungi'}</button></div>
+  ${sideOpen.pick?pick():''}
+  <div class="snav spins">${pins.map(([p,i])=>`<a class="snv" href="${i.h}" title="${esc(i.t)}"><span class="sni em">${i.ic}</span><span class="snl">${esc(i.t)}</span><button class="sun" data-act="pin" data-arg="${p}" aria-label="Togli ${esc(i.t)} dalle scorciatoie" title="Togli">${SV('<path d="M6 6l12 12M18 6 6 18"/>')}</button></a>`).join('')
+    ||(sideOpen.pick?'':`<p class="shint">Fissate qui i clienti, le pagine e le sezioni che aprite più spesso. Anche dalla stella ☆ nella scheda di un cliente.</p>`)}</div>
+  <div class="sbot">
+  ${sec('imp',SBI.gear,'Moduli',act('neo',IC['🕶️'],'c','Neo',MOD.neo?'Assistente e PM: acceso':'Spento: usate il vostro Claude','',`<span class="tgl ${MOD.neo?'on':''}"></span>`)
     +act('mod',SBI.mail,'b','Posta','Le mail dei clienti nello storico','posta',`<span class="tgl ${MOD2.posta?'on':''}"></span>`)
     +act('mod',SBI.proj,'b','Progetti','Task da Jira, Trello, GitHub','progetti',`<span class="tgl ${MOD2.progetti?'on':''}"></span>`)
-    +`<div class="srow soon"><span class="bi b">${ICON_TELE.replace(/width="30" height="30"/,'width="18" height="18"')}</span><span>Rete<small>Notizie e Bacheca</small></span><span class="tag">Incluso</span></div>`
     +`<div class="srow soon"><span class="bi g">▶</span><span>Video AI<small>Reel e foto generati</small></span><span class="tag">In arrivo</span></div>`)}
+  ${help}
   ${sec('rethink',SBI.star,'ReThink',act('su',SBI.star,'c','Un componente su misura','Parliamone')+act('nosat','◎','b','Orbita senza Space','Come la vede chi entra dalla community')+act('reset','↺','g','Ricomincia da capo','Torna ai dati di esempio'))}
-  ${foot}`}
+  ${foot}</div>`}
 const SIDEACT={
  close:()=>closeSide(),home:()=>{closeSide();location.hash='#/home'},
+ acc:()=>{sideOpen.acc=!sideOpen.acc;if(railMini&&isRail()){railMini=false;railSync()}redrawSide()},
+ rail:()=>{railMini=!railMini;try{localStorage.setItem('orbita-barra-piccola',railMini?'1':'0')}catch(e){}sideOpen={};railSync();redrawSide()},
+ 'neo-chat':()=>{closeSide();if(typeof chatOpen==='function')chatOpen()},
  brief:()=>{closeSide();location.hash='#/brief'},plans:()=>{closeSide();openPlans()},
  demo:()=>{closeSide();guideStart()},intro:()=>{closeSide();openTour(0)},brand:()=>{closeSide();openSettings()},lock:()=>{closeSide();satLock('Il lavoro')},
  neo:()=>{setMod('neo',!MOD.neo);redrawSide()},
@@ -2024,15 +2081,23 @@ const SIDEACT={
  nosat:()=>{closeSide();setMod('sat',false)},sat:()=>{closeSide();setMod('sat',true)},reset:()=>resetDemo(),
  sw:()=>{sideOpen.sw=!sideOpen.sw;redrawSide()},me:k=>{switchMe(k);redrawSide()},
  newsat:()=>toast('Nel prototipo c\'è uno Space solo. Chi segue più aziende le trova tutte qui.'),
- pick:()=>{sideOpen.pick=!sideOpen.pick;redrawSide()},
- pin:id=>{PINS=PINS.includes(id)?PINS.filter(x=>x!==id):[...PINS,id];redrawSide()},
- more:()=>{sideMore=!sideMore;redrawSide()}};
+ pick:()=>{sideOpen.pick=!sideOpen.pick;if(railMini&&isRail()){railMini=false;railSync()}redrawSide()},
+ pin:p=>togglePin(p)};
 function bindSide(){const s=$('#side');
-  s.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>closeSide()));
+  s.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(!isRail())closeSide()}));
   s.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>{sideOpen[b.dataset.sec]=!sideOpen[b.dataset.sec];redrawSide()});
-  s.querySelectorAll('[data-act]').forEach(b=>b.onclick=e=>{e.stopPropagation();SIDEACT[b.dataset.act](b.dataset.arg)})}
+  s.querySelectorAll('[data-act]').forEach(b=>b.onclick=e=>{e.stopPropagation();e.preventDefault();SIDEACT[b.dataset.act](b.dataset.arg)})}
 function redrawSide(){const s=$('#side'),y=s.scrollTop;s.innerHTML=sideHTML();bindSide();s.scrollTop=y}
-function openSide(){if(typeof chatClose==='function'&&!WIDE_SIDE())chatClose();hidePops();redrawSide();$('#side').scrollTop=0;document.body.classList.add('side-on')}
+function openSide(){if(isRail()){SIDEACT.rail();return}if(typeof chatClose==='function'&&!WIDE_SIDE())chatClose();hidePops();redrawSide();$('#side').scrollTop=0;document.body.classList.add('side-on');setTimeout(()=>$('#side .sx')?.focus({preventScroll:true}),260)}
+/* desktop: colonna fissa che si stringe a sole icone; telefono: pannello che si chiude toccando fuori o scorrendo a sinistra */
+const isRail=()=>innerWidth>=1024;
+function railSync(){const b=document.body,rail=isRail(),mini=rail&&(railMini||(b.classList.contains('chat-open')&&innerWidth<1440));
+  if(b.classList.contains('rail')!==rail)b.classList.toggle('rail',rail);if(b.classList.contains('mini')!==mini)b.classList.toggle('mini',mini);
+  if(rail&&b.classList.contains('side-on'))b.classList.remove('side-on');$('#side').setAttribute('aria-hidden',(!rail&&!b.classList.contains('side-on'))?'true':'false')}
+new MutationObserver(railSync).observe(document.body,{attributes:true,attributeFilter:['class']});
+addEventListener('resize',()=>{const was=document.body.classList.contains('rail');railSync();if(isRail()&&!was)redrawSide()});
+{let x0=null;const sd=$('#side');sd.addEventListener('touchstart',e=>{x0=isRail()?null:e.touches[0].clientX},{passive:true});
+ sd.addEventListener('touchend',e=>{if(x0!==null&&e.changedTouches[0].clientX-x0<-60)closeSide();x0=null},{passive:true})}
 const WIDE_SIDE=()=>innerWidth>1180;
 
 /* v28 — Da fare: Lista · Giorno · Settimana · Mese */
@@ -2198,7 +2263,7 @@ cliente(id){
   const ev=storiaOf(id);
   return {crumbs:`<a href="#/clienti">Clienti</a> / ${esc(c.name)}`,html:`
   <a class="oback2" href="#/clienti">← Clienti</a>
-  <div class="chero"><div class="em">${c.emoji}</div><div><h1>${esc(c.name)}</h1><div class="row" style="gap:6px">${stato(c.stato)}${pill(c.settore,SETTORI[c.settore]||'gray')}</div></div></div>
+  <div class="chero"><div class="em">${c.emoji}</div><div><h1>${esc(c.name)} ${pinBtn('c:'+c.id)}</h1><div class="row" style="gap:6px">${stato(c.stato)}${pill(c.settore,SETTORI[c.settore]||'gray')}</div></div></div>
   <div class="cacts2"><button data-a="call">${SV('<path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>')}Chiama</button><button data-a="mail">${SV('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/>')}Mail</button><button data-a="whatsapp">${SV('<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/>')}WhatsApp</button><button data-a="log" class="on">${SV('<path d="M12 6v12M6 12h12"/>')}Registra</button></div>
   <div class="facts">
     <div class="fact"><div class="k">Referente</div><div class="v">${who(c.ref)}</div></div>
@@ -2490,7 +2555,7 @@ function showPop(b){const [t,txt]=HELP[b.dataset.help]||['',''];const p=$('#pop'
 function hidePops(){$('#pop').style.display='none';if(!slash.open)$('#menuPop').style.display='none'}
 document.addEventListener('click',e=>{if(!e.target.closest('.pop'))hidePops()});
 addEventListener('scroll',()=>{$('#pop').style.display='none';if(slash.open&&slash.anchor)place($('#menuPop'),slash.anchor.getBoundingClientRect());else $('#menuPop').style.display='none'},{passive:true});
-addEventListener('resize',()=>{hidePops();if(innerWidth>900)closeSide()});
+addEventListener('resize',()=>{hidePops();if(isRail())closeSide()});
 
 /* ROUTER: animazione e scroll in cima solo quando cambia pagina;
    quando cambia un dato si ridisegna sul posto, senza saltare. */
@@ -2520,10 +2585,10 @@ addEventListener('hashchange',()=>{closeSide();closeModal();render()});
 {const o=document.querySelector('.orbbtn svg');if(o&&o.pauseAnimations){o.pauseAnimations();new MutationObserver(()=>{document.querySelector('.writing')?o.unpauseAnimations():o.pauseAnimations()}).observe(document.body,{childList:true,subtree:true})}}
 render(true);
 /* avvio immediato: niente splash; il tour si apre da solo solo alla prima visita, poi sta nel menu ☰ › Aiuto */
-$('#splash').remove();
+$('#splash').remove();railSync();if(isRail())redrawSide();
 {let seen=false;try{seen=localStorage.getItem('orbita-tour-visto')==='1';localStorage.setItem('orbita-tour-visto','1')}catch(e){}
  if(!seen&&!(typeof guide!=='undefined'&&guide.on))openTour(0)}
 </script>
-<script src="chat.js?v=31"></script>
+<script src="chat.js?v=32"></script>
 </body>
 </html>

@@ -1215,6 +1215,15 @@ body.at-home #searchBtn{display:none}
   .agbar .seg button,.agbar .seg a{padding:7px 13px}
   .agclear{flex:none}
 }
+/* v34 — desktop: «Ogni giorno» nella colonna, righe a due livelli con l'icona colorata */
+.sdays .sday{min-height:50px;font-weight:600}
+.sdays .snl b{font-size:14.5px;font-weight:600}
+.sdays .snl small{font-weight:500}
+.sdi{width:30px;height:30px;border-radius:9px;margin:0 -3px}
+.sdi svg{width:17px;height:17px}
+.sdi.c{background:var(--claude-soft);color:#a34a1c}.sdi.b{background:var(--blue);color:var(--blue-t)}.sdi.o{background:var(--orange);color:var(--orange-t)}.sdi.p{background:var(--purple);color:var(--purple-t)}
+body.rail.mini .sdays{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+body.rail.mini .sday.hasb::after{content:'';position:absolute;top:7px;right:11px;width:8px;height:8px;border-radius:50%;background:#ff3040}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
@@ -2058,6 +2067,13 @@ const SBI={
  deal:SV('<path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/>'),
  lock:SV('<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>')};
 const BURGER=SV('<path d="M4 7h16M4 12h16M4 17h16"/>');
+/* v34: le quattro cose di ogni giorno, una sola fonte per i riquadri (telefono) e le righe (desktop) */
+function dailyItems(){const n=pendingN(),fermi=quietClients().length,tr=S.clients.filter(c=>c.stato==='trattativa'),trv=tr.reduce((k,c)=>k+(c.val||0),0);
+  const tele=ICON_TELE.replace(/width="30" height="30"/,'width="20" height="20"');
+  return [{a:'cli',arg:'fermi',c:'c',ic:SBI.phone,t:'Da risentire',d:fermi?`${fermi} ${fermi===1?'fermo':'fermi'} da 14 giorni`:'Tutti sentiti di recente',n:fermi},
+   {a:'cli',arg:'trattativa',c:'b',ic:SBI.deal,t:'Trattative',d:tr.length?`${tr.length} aperte · ${eur(trv)}`:'Nessuna aperta',n:0},
+   {h:'#/conferma',c:'o',ic:IC['🕶️'],t:'Da confermare',d:n?'Quello che Neo ha capito':'Niente in sospeso',n},
+   {h:'#/oss',c:'p',ic:tele,t:'Rete',d:'Notizie e Bacheca',n:0}]}
 function sideHTML(){
   const act=(a,ic,c,t,sub,arg='',right='›')=>`<button class="srow" data-act="${a}" data-arg="${arg}"><span class="bi ${c}">${ic}</span><span>${t}${sub?`<small>${sub}</small>`:''}</span><span class="sgo">${right}</span></button>`;
   const sec=(k,ic,t,body)=>`<div class="ssec ${sideOpen[k]?'open':''}"><button class="snv sgrp" data-sec="${k}" aria-expanded="${!!sideOpen[k]}"><span class="sni rnd">${ic}</span><span class="snl">${t}</span><span class="schev">${SBI.chev}</span></button>${sideOpen[k]?`<div class="ssub">${body}</div>`:''}</div>`;
@@ -2097,17 +2113,16 @@ function sideHTML(){
       return `<a class="snv ${r===cur?'on':''}" href="${a.getAttribute('href')}" data-r="${r}" title="${lb}"><span class="sni">${ic}</span><span class="snl">${lb}</span>${r==='brain'&&n?`<span class="snb">${n}</span>`:''}</a>`}).join('');
     return `<div class="shd">${card.replace('class="scard"','class="scard flat"')}<button class="sctl srail" data-act="rail" aria-label="${railMini?'Allarga il menu':'Stringi il menu'}" title="${railMini?'Allarga il menu':'Stringi il menu'}">${SV(railMini?'<rect x="3.5" y="4" width="17" height="16" rx="3"/><path d="M9 4v16M13 10l2 2-2 2"/>':'<rect x="3.5" y="4" width="17" height="16" rx="3"/><path d="M9 4v16M15 10l-2 2 2 2"/>')}</button></div>${acc}
     <nav class="snav" aria-label="Sezioni">${nav}<button class="snv sneo" data-act="neo-chat" title="Chiedi a Neo"><span class="sni nav1">${NEO}</span><span class="snl">Chiedi a Neo</span></button></nav>
+    <div class="ssh"><span>Ogni giorno</span></div><div class="snav sdays">${dailyItems().filter(x=>x.h!=='#/oss').map(x=>{const inn=`<span class="sni sdi ${x.c}">${x.ic}</span><span class="snl"><b>${x.t}</b><small>${esc(x.d)}</small></span>${x.n?`<span class="snb">${x.n}</span>`:''}`;
+      return x.h?`<a class="snv sday ${x.n?'hasb':''}" href="${x.h}" title="${x.t}">${inn}</a>`:`<button class="snv sday ${x.n?'hasb':''}" data-act="${x.a}" data-arg="${x.arg}" title="${x.t}">${inn}</button>`}).join('')}</div>
     ${shead}<div class="snav spins">${pins.map(([p,i])=>`<a class="snv" href="${i.h}" title="${esc(i.t)}"><span class="sni rnd em">${i.ic}</span><span class="snl">${esc(i.t)}</span></a>`).join('')}
     ${pins.length<MAXP?`<button class="snv sadd" data-act="pick" title="Aggiungi una scorciatoia"><span class="sni rnd">＋</span><span class="snl">Aggiungi</span></button>`:''}</div>${bottom}`}
   /* telefono: come il menu di Facebook. Profilo, scorciatoie tonde, riquadri che spiegano dove portano */
-  const fermi=quietClients().length,tr=S.clients.filter(c=>c.stato==='trattativa'),trv=tr.reduce((k,c)=>k+(c.val||0),0);
   return `<div class="stop"><b>Menu</b><button class="sctl sx" data-act="close" aria-label="Chiudi il menu">${X}</button></div>
   ${card}${acc}
   ${shead}<div class="sround">${pins.map(([p,i])=>`<a href="${i.h}"><span class="em">${i.ic}</span><small>${esc(i.t)}</small></a>`).join('')}
     ${pins.length<MAXP?`<button data-act="pick"><span class="em add">＋</span><small>Aggiungi</small></button>`:''}</div>
-  <div class="sgrid">${tile('','c',SBI.phone,'Da risentire',fermi?`${fermi} ${fermi===1?'cliente fermo':'clienti fermi'} da 2 settimane`:'Tutti sentiti di recente',fermi,'data-act="cli" data-arg="fermi"')}
-    ${tile('','b',SBI.deal,'Trattative',tr.length?`${tr.length} aperte · ${eur(trv)}`:'Nessuna aperta','','data-act="cli" data-arg="trattativa"')}
-    ${tile('#/conferma','o',IC['🕶️'],'Da confermare',n?'Quello che Neo ha capito':'Niente in sospeso',n)}${tile('#/oss','p',tele,'Rete','Notizie e Bacheca')}
+  <div class="sgrid">${dailyItems().map(x=>tile(x.h||'',x.c,x.ic,x.t,x.d,x.n||'',x.a?`data-act="${x.a}" data-arg="${x.arg}"`:'')).join('')}
     ${Object.keys(MOD2).filter(k=>MOD2[k]).map(k=>tile('','c',k==='posta'?SBI.mail:SBI.proj,MODN[k],'Modulo, in arrivo','',`data-act="modtile" data-arg="${k}"`)).join('')}</div>
   ${bottom}`}
 /* le scorciatoie si scelgono in una finestra: cerca, tocca Aggiungi, fatto */

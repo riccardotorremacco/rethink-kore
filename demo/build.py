@@ -57,4 +57,10 @@ open(os.path.join(out, 'index.html'), 'w').write(html)
 open(os.path.join(out, 'chat.js'), 'w').write(js)
 shutil.copy(os.path.join(ROOT, 'chat.css'), out)
 shutil.copy(os.path.join(ROOT, 'version.txt'), out)
+# l'app sulla schermata Home: nome e icone della demo, il resto come l'app base
+import json
+man = json.load(open(os.path.join(ROOT, 'manifest.webmanifest')))
+man['name'], man['short_name'] = cfg.APP
+for i in man['icons']: i['src'] = '../' + i['src'].replace('app-kore-', f'app-{cfg.SLUG}-')
+open(os.path.join(out, 'manifest.webmanifest'), 'w').write(json.dumps(man, ensure_ascii=False, indent=1) + '\n')
 print(f'{cfg.SLUG}/ aggiornata: {len(getattr(cfg, "BLOCKS", {}))} blocchi di dati e {len(cfg.HTML) + len(cfg.JS)} regole applicate.')

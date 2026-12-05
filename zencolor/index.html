@@ -7,6 +7,14 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="../assets/rethink-logo-trasparente.png">
+<!-- app sulla schermata Home: a tutto schermo, senza la barra del browser -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffffff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Zen Color">
+<link rel="apple-touch-icon" href="../assets/app-zencolor-180.png">
 <style>
 :root{--accent:#0f527a;--accent-soft:#e6f0f5;--gray:#f1efeb;--gray-t:#6f6a62;--brown:#f5ede8;--brown-t:#93644c;--orange:#fdeee2;--yellow:#fcf4dc;--green:#e8f4ec;--blue:#e6f0fb;--purple:#f1ecfb;--red:#fdeaea;--radius:10px;--r-card:18px;--shadow:0 0 0 1px rgba(40,30,15,.05),0 8px 24px rgba(40,30,15,.14),0 20px 48px rgba(40,30,15,.12);--sidew:248px}
 *{box-sizing:border-box}
@@ -1333,10 +1341,10 @@ body.rail.mini .sday.hasb::after{content:'';position:absolute;top:7px;right:11px
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="chat.css?v=38">
+<link rel="stylesheet" href="chat.css?v=39">
 <script>
 /* aggiornamento automatico: se è uscita una versione nuova, il browser la carica invece di usare quella in memoria */
-const APP_V='38';
+const APP_V='39';
 fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();const u=new URL(location.href);
   if(v&&v!==APP_V&&u.searchParams.get('v')!==v){u.searchParams.set('v',v);location.replace(u.toString())}}).catch(()=>{});
 </script>
@@ -2805,6 +2813,6 @@ $('#splash').remove();railSync();if(isRail())redrawSide();
 {let seen=false;try{seen=localStorage.getItem('orbita-tour-visto')==='1';localStorage.setItem('orbita-tour-visto','1')}catch(e){}
  if(!seen&&!(typeof guide!=='undefined'&&guide.on))openTour(0)}
 </script>
-<script src="chat.js?v=38"></script>
+<script src="chat.js?v=39"></script>
 </body>
 </html>

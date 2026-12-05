@@ -6,9 +6,13 @@ testo (perché l'app base è cambiata), la build si ferma e dice quale: si aggio
 
 SLUG = 'zencolor'
 TITLE = 'Zen Color · Orbita — demo di ReThink'
+APP = ('Zen Color · Orbita', 'Zen Color')   # nome dell'app sulla schermata Home
 ACCENT = ('#0f527a', '#e6f0f5')   # colore principale e sfondo tenue
 
 HTML = [
+    # l'app sulla schermata Home: nome e icona
+    ('<meta name="apple-mobile-web-app-title" content="Kore">', '<meta name="apple-mobile-web-app-title" content="Zen Color">'),
+    ('<link rel="apple-touch-icon" href="assets/app-kore-180.png">', '<link rel="apple-touch-icon" href="assets/app-zencolor-180.png">'),
     ('ente di Kore · metod',
      'ente di Zen Color · metod'),
     ("Domenico'},L:{n:'Luca",

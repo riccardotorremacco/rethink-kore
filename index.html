@@ -1117,6 +1117,27 @@ body.at-home #searchBtn{display:none}          /* in Home la ricerca è già il 
 .agdone{font-size:14px;font-weight:600;color:var(--muted);padding:8px 0;text-decoration:underline;text-underline-offset:3px}
 .agdonel{margin-top:6px}
 @media (max-width:640px){.agbar{padding:0;border:0;gap:8px;margin-bottom:20px}.aglab{width:46px;font-size:12px}.agbar .seg{flex:0 1 auto;min-width:0}.agsel{margin-left:56px;flex:1 1 100%}.agsel select{width:100%;max-width:none}}
+/* Clienti v30: stessa barra filtri dell'Agenda, righe al posto della tabella */
+.pghead{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.pghead .btn{margin-top:6px}
+.cq{padding:0 16px;margin:0 0 8px}.cq input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:15.5px;padding:13px 0;color:#111}
+.crows{display:flex;flex-direction:column}
+.crow{display:flex;align-items:center;gap:14px;padding:14px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:#111;min-height:68px}
+.crow:hover{background:#fafafa}.crow:last-child{border-bottom:0}
+.crow .em{width:42px;height:42px;border-radius:12px;background:var(--gray);display:grid;place-items:center;font-size:20px;flex:none}
+.cmain{flex:1;min-width:0}.cmain b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmain small{display:block;color:var(--muted);font-size:13px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmain small .date{padding:0 8px;margin-right:4px;font-size:11.5px}
+.cside{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none}.cval{font-size:13px;color:var(--muted)}
+.crow .sgo{color:var(--faint);font-size:20px;flex:none}
+.oback2{display:inline-block;color:var(--muted);text-decoration:none;font-size:14px;font-weight:600;margin-bottom:10px}.oback2:hover{color:#111}
+.cnet-h{font-size:17px;margin:32px 0 12px}
+.fact .k{text-transform:none!important;letter-spacing:0!important;font-size:13px;color:var(--muted);font-weight:600}
+@media (max-width:640px){.agrow{flex-wrap:wrap}.agbar .seg{flex:1 1 0;min-width:0}
+  .facts{grid-template-columns:1fr;gap:0;border:1px solid var(--line);border-radius:16px;padding:2px 16px}
+  .facts .fact{display:flex;align-items:center;justify-content:space-between;gap:16px;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 0}
+  .facts .fact:last-child{border-bottom:0}.facts .fact .v{margin:0;text-align:right}
+  .pghead .btn{width:100%;margin:0 0 6px}.crow{gap:12px}.crow .em{width:38px;height:38px;font-size:18px}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
@@ -1901,6 +1922,8 @@ const boxH=(ic,c,t,more='')=>`<div class="box-h"><span class="bi ${c}">${ico(ic)
 /* v24 — CRM: valore, pipeline, storico */
 const eur=v=>v?'€ '+Number(v).toLocaleString('it-IT'):'—';
 const PIPE=['nuovo','trattativa','attivo','pausa'];
+let cStato='tutti',cWho='tutti',cQ='';
+const cliFilt=()=>cStato!=='tutti'||cWho!=='tutti';
 let cView='lista',logKind='call',profTab='vetrina';
 const SK={call:['Chiamata','b','☎'],mail:['Mail','p','✉'],whatsapp:['WhatsApp','g','✆'],incontro:['Incontro','o','◎'],preventivo:['Preventivo','y','€'],nota:['Nota','g','✎'],fatto:['Fatto','g','✓'],post:['Pubblicato','p','▶'],ricordo:['Ricordo','c','✦'],bacheca:['In Bacheca','b','◉']};
 const LOGK=['call','mail','whatsapp','incontro','preventivo','nota'];
@@ -2132,34 +2155,44 @@ home(){
 },
 clienti(){
   const tot=k=>S.clients.filter(c=>c.stato===k).reduce((n,c)=>n+(c.val||0),0);
+  const people=[['tutti','Tutti'],...Object.keys(PEOPLE).filter(k=>k!=='C').map(k=>[k,k===S.me?'Miei':PEOPLE[k].n])];
+  const stati=[['tutti','Tutti'],['attivo','Attivi'],['trattativa','In trattativa'],['nuovo','Nuovi'],['pausa','In pausa']];
+  const filt=cliFilt();
   return {crumbs:'Clienti',html:`
-  <h1>Clienti ${help('clienti')}</h1>
-  <p class="sub">${S.clients.length} clienti · <b>${eur(tot('attivo'))}</b> l'anno dagli attivi · <b>${eur(tot('trattativa'))}</b> in trattativa</p>
-  <div class="toolbar"><div class="seg" id="cview"><button data-v="lista" class="${cView==='lista'?'on':''}">Lista</button><button data-v="pipe" class="${cView==='pipe'?'on':''}">Pipeline</button></div>
-    <span style="flex:1"></span><button class="btn primary" onclick="openNewClient()">＋ Nuovo cliente</button></div>
+  <div class="pghead"><div><h1>Clienti ${help('clienti')}</h1>
+  <p class="sub">${S.clients.length} clienti · <b>${eur(tot('attivo'))}</b> l'anno dagli attivi${tot('trattativa')?` · <b>${eur(tot('trattativa'))}</b> in trattativa`:''}</p></div>
+  <button class="btn primary" onclick="openNewClient()">＋ Nuovo cliente</button></div>
+  <div class="agbar">
+    <div class="agrow"><span class="aglab">Vista</span><div class="seg" id="cview"><button data-v="lista" class="${cView==='lista'?'on':''}">Elenco</button><button data-v="pipe" class="${cView==='pipe'?'on':''}">Pipeline</button></div></div>
+    ${cView==='lista'?`<div class="agrow"><span class="aglab">Stato</span><div class="seg" id="cstato">${stati.map(([k,l])=>`<button data-k="${k}" class="${k===cStato?'on':''}">${l}</button>`).join('')}</div></div>`:''}
+    <div class="agrow"><span class="aglab">Di chi</span><div class="seg" id="cwho">${people.map(([k,l])=>`<button data-k="${k}" class="${k===cWho?'on':''}">${l}</button>`).join('')}</div>
+      ${filt?'<button class="agclear" id="cclear">Togli i filtri</button>':''}</div>
+  </div>
   <div id="cbody"></div>`,
   after(){$$('#cview button').forEach(b=>b.onclick=()=>{cView=b.dataset.v;render()});
+    $$('#cstato button').forEach(b=>b.onclick=()=>{cStato=b.dataset.k;render()});
+    $$('#cwho button').forEach(b=>b.onclick=()=>{cWho=b.dataset.k;render()});
+    const cc=$('#cclear');if(cc)cc.onclick=()=>{cStato='tutti';cWho='tutti';cQ='';render()};
+    const mineOk=c=>cWho==='tutti'||c.ref===cWho;
     if(cView==='pipe'){
-      $('#cbody').innerHTML=`<p class="sub2" style="margin:4px 0 12px">Trascinate un cliente nella fase giusta. Dal telefono, usate il menu sotto la scheda.</p><div class="board pipe">${PIPE.map(k=>{const l=S.clients.filter(c=>c.stato===k);return `<div class="col" data-s="${k}"><div class="colh">${stato(k)} <span>${l.length}</span><span class="ctot">${eur(l.reduce((n,c)=>n+(c.val||0),0))}</span></div>
+      $('#cbody').innerHTML=`<p class="sub2" style="margin:0 0 12px">Trascinate un cliente nella fase giusta. Dal telefono, usate il menu sotto la scheda.</p><div class="board pipe">${PIPE.map(k=>{const l=S.clients.filter(c=>c.stato===k&&mineOk(c));return `<div class="col" data-s="${k}"><div class="colh">${stato(k)} <span>${l.length}</span><span class="ctot">${eur(l.reduce((n,c)=>n+(c.val||0),0))}</span></div>
         ${l.map(c=>`<div class="card" draggable="true" data-id="${c.id}"><a href="#/cliente/${c.id}" class="pname">${c.emoji} ${esc(c.name)}</a><div class="row" style="justify-content:space-between"><span class="pval">${eur(c.val)}</span>${who(c.ref)}</div>${c.rete?`<div class="pnet">◉ su Orbita</div>`:''}
           <select data-move="${c.id}" aria-label="Sposta in">${PIPE.map(ck=>`<option value="${ck}" ${ck===k?'selected':''}>${STATI[ck][0]}</option>`).join('')}</select></div>`).join('')}</div>`}).join('')}</div>`;
       const move=(id,st)=>{const c=cl(id);if(c&&c.stato!==st){c.stato=st;S.storia.push({c:id,d:TODAY_S,k:'nota',who:S.me,t:`Passato a «${STATI[st][0]}».`});save();toast(st==='attivo'?`🎉 ${esc(c.name)} è un cliente attivo.`:`${esc(c.name)} → ${STATI[st][0]}`)}render()};
       $$('.pipe .card').forEach(c=>{c.ondragstart=e=>{e.dataTransfer.setData('text',c.dataset.id);c.classList.add('drag')};c.ondragend=()=>c.classList.remove('drag')});
       $$('.pipe .col').forEach(col=>{col.ondragover=e=>{e.preventDefault();col.classList.add('over')};col.ondragleave=()=>col.classList.remove('over');col.ondrop=e=>{e.preventDefault();move(e.dataTransfer.getData('text'),col.dataset.s)}});
       $$('.pipe [data-move]').forEach(x=>x.onchange=()=>move(x.dataset.move,x.value));return}
-    $('#cbody').innerHTML=`<div class="chipsrow" id="ctabs"><button class="on" data-f="tutti">Tutti</button><button data-f="attivo">Attivi</button><button data-f="trattativa">In trattativa</button><button data-f="mine">I miei</button></div>
-    <div class="box" style="padding:14px 12px 6px">
-    <div style="padding:0 12px 12px"><input class="search" id="csearch" placeholder="🔍  Cerca un cliente…" autocomplete="off" style="max-width:none;width:100%"></div>
-    <div class="tablewrap"><table><thead><tr><th>Cliente</th><th>Stato</th><th class="hide-m">Valore</th><th class="hide-m">Ultimo contatto</th><th>Prossima cosa</th></tr></thead><tbody id="ctbody"></tbody></table></div></div>`;
-    let f='tutti';
-    const draw=()=>{const q=$('#csearch').value.toLowerCase();
-      const rows=S.clients.filter(c=>(f==='tutti'||(f==='mine'?c.ref===S.me:c.stato===f))&&c.name.toLowerCase().includes(q));
-      $('#ctbody').innerHTML=rows.map(c=>{const next=S.tasks.filter(t=>t.c===c.id&&!t.done).sort((a,b)=>a.d.localeCompare(b.d))[0];const lc=lastContact(c.id);
-        return `<tr class="click" onclick="location.hash='#/cliente/${c.id}'"><td class="name"><span class="em">${c.emoji}</span>${esc(c.name)}${c.rete?' <span class="pnet in" title="È su Orbita">◉</span>':''}</td><td>${stato(c.stato)}</td><td class="hide-m">${eur(c.val)}</td>
-        <td class="hide-m">${lc?`<span style="color:var(--muted);font-size:13px">${SK[lc.k][0]} · ${rel(lc.d)}</span>`:'<span style="color:var(--faint)">—</span>'}</td>
-        <td>${next?`<span class="date ${dateCls(next)}">${rel(next.d)}</span> <span class="hide-m" style="color:var(--muted);font-size:13px;margin-left:6px">${esc(next.t)}</span>`:'<span style="color:var(--faint)">—</span>'}</td></tr>`}).join('')||`<tr><td colspan="5" style="color:var(--muted)">Nessun cliente trovato.</td></tr>`};
-    $('#csearch').oninput=draw;
-    $$('#ctabs button').forEach(b=>b.onclick=()=>{$$('#ctabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');f=b.dataset.f;draw()});draw()}};
+    $('#cbody').innerHTML=`<label class="lsearch cq">${SV('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>')}<input id="csearch" placeholder="Cerca un cliente…" value="${esc(cQ)}" autocomplete="off" aria-label="Cerca un cliente"></label><div class="crows" id="crows"></div>`;
+    const draw=()=>{const q=cQ.toLowerCase().trim();
+      const rows=S.clients.filter(c=>(cStato==='tutti'||c.stato===cStato)&&mineOk(c)&&(!q||c.name.toLowerCase().includes(q)||(c.contatto||'').toLowerCase().includes(q)));
+      $('#crows').innerHTML=rows.map(c=>{const next=S.tasks.filter(t=>t.c===c.id&&!t.done).sort((a,b)=>a.d.localeCompare(b.d))[0];const lc=lastContact(c.id);
+        return `<a class="crow" href="#/cliente/${c.id}"><span class="em">${c.emoji}</span>
+          <span class="cmain"><b>${esc(c.name)}${c.rete?' <span class="pnet in" title="È su Orbita">◉</span>':''}</b>
+          <small>${next?`<span class="date ${dateCls(next)}">${rel(next.d)}</span> ${esc(next.t)}`:lc?`Ultimo contatto: ${SK[lc.k][0].toLowerCase()}, ${rel(lc.d)}`:'Niente in programma'}</small></span>
+          <span class="cside">${stato(c.stato)}<span class="hide-m cval">${eur(c.val)}</span></span><span class="sgo">›</span></a>`}).join('')
+        ||`<div class="agempty"><b>Nessun cliente con questi filtri.</b><button class="btn sm" id="cclear2">Togli i filtri</button></div>`;
+      const c2=$('#cclear2');if(c2)c2.onclick=()=>{cStato='tutti';cWho='tutti';cQ='';render()}};
+    $('#csearch').oninput=e=>{cQ=e.target.value;draw()};draw()}};
 },
 cliente(id){
   const c=cl(id);if(!c)return VIEWS.clienti();const doc=ensureClientDoc(id);
@@ -2168,11 +2201,9 @@ cliente(id){
   const pers=c.persone||[[c.contatto,'Contatto']];const net=c.rete&&cp(c.rete);const npost=net&&COST.find(p=>p.who===c.rete);
   const ev=storiaOf(id);
   return {crumbs:`<a href="#/clienti">Clienti</a> / ${esc(c.name)}`,html:`
+  <a class="oback2" href="#/clienti">← Clienti</a>
   <div class="chero"><div class="em">${c.emoji}</div><div><h1>${esc(c.name)}</h1><div class="row" style="gap:6px">${stato(c.stato)}${pill(c.settore,SETTORI[c.settore]||'gray')}</div></div></div>
   <div class="cacts2"><button data-a="call">${SV('<path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>')}Chiama</button><button data-a="mail">${SV('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/>')}Mail</button><button data-a="whatsapp">${SV('<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/>')}WhatsApp</button><button data-a="log" class="on">${SV('<path d="M12 6v12M6 12h12"/>')}Registra</button></div>
-  ${net?`<a class="netcard" href="#/profilo/${c.rete}">${cav(c.rete,true)}<span class="nt"><small>${net.sat?'◉ Usa uno Space su Orbita':'È su Orbita'}</small><b>${esc(net.n)} · ${esc(net.b)}</b>${npost?`<span>In Bacheca, ${cwhen(npost)}: «${esc(npost.t.length>120?npost.t.slice(0,117)+'…':npost.t)}»</span>`:''}</span><span class="more">Profilo →</span></a>
-    ${MOD.neo&&npost?`<div class="neonote"><span class="nav">${NEO}</span><p><b>Neo:</b> ${esc(net.n.split(' ')[0])} ha chiesto una cosa che sapete fare. Rispondetegli in Bacheca, oppure chiamatelo: lo segno nello storico.</p></div>`:''}`
-   :`<div class="netcard off"><span class="bi g">${SV('<circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-24 12 12)"/>')}</span><span class="nt"><small>Non è ancora su Orbita</small><b>Invitate ${esc(pers[0][0])}</b><span>Se entra, qui vedete il suo profilo e cosa chiede in Bacheca.</span></span><button class="btn sm" id="cinv">Invita</button></div>`}
   <div class="facts">
     <div class="fact"><div class="k">Referente</div><div class="v">${who(c.ref)}</div></div>
     <div class="fact"><div class="k">${c.stato==='trattativa'?'Proposta':'Valore'}</div><div class="v">${eur(c.val)}${c.val?'<small style="color:var(--muted)"> l\'anno</small>':''}</div></div>
@@ -2180,8 +2211,13 @@ cliente(id){
   </div>
   <div class="box pers">${boxH('👥','b','Persone',`<button class="btn sm" style="margin-left:auto" onclick="toast('Nella versione vera aggiungete una persona con nome, ruolo, telefono e mail.')">＋ Aggiungi</button>`)}
     <div class="list">${pers.map(([n,r])=>`<div class="li"><span class="pav">${esc(n.replace(/^Dott\.ssa /,'')[0])}</span><div class="t">${esc(n)}<small>${esc(r||'')}</small></div></div>`).join('')}</div></div>
-  <div class="tabs" id="ptabs"><button class="on" data-t="storia">Storico · ${ev.length}</button><button data-t="page">Pagina</button><button data-t="task">Scadenze · ${ts.length}</button><button data-t="post">Contenuti · ${ps.length}</button><button data-t="mem">Ricordi · ${ms.length}</button>${pages.length?`<button data-t="docs">Altre pagine · ${pages.length}</button>`:''}</div>
-  <div id="ptab"></div>`,
+  <div class="tabs" id="ptabs"><button class="on" data-t="storia">Storico · ${ev.length}</button><button data-t="page">Note</button><button data-t="task">Scadenze · ${ts.length}</button><button data-t="post">Contenuti · ${ps.length}</button><button data-t="mem">Ricordi · ${ms.length}</button>${pages.length?`<button data-t="docs">Altre pagine · ${pages.length}</button>`:''}</div>
+  <div id="ptab"></div>
+  <h2 class="cnet-h">Su Orbita</h2>
+  ${net?`<a class="netcard" href="#/profilo/${c.rete}">${cav(c.rete,true)}<span class="nt"><small>${net.sat?'◉ Usa uno Space su Orbita':'È su Orbita'}</small><b>${esc(net.n)} · ${esc(net.b)}</b>${npost?`<span>In Bacheca, ${cwhen(npost)}: «${esc(npost.t.length>120?npost.t.slice(0,117)+'…':npost.t)}»</span>`:''}</span><span class="more">Profilo →</span></a>
+    ${MOD.neo&&npost?`<div class="neonote"><span class="nav">${NEO}</span><p><b>Neo:</b> ${esc(net.n.split(' ')[0])} ha chiesto una cosa che sapete fare. Rispondetegli in Bacheca, oppure chiamatelo: lo segno nello storico.</p></div>`:''}`
+   :`<div class="netcard off"><span class="bi g">${SV('<circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-24 12 12)"/>')}</span><span class="nt"><small>Non è ancora su Orbita</small><b>Invitate ${esc(pers[0][0])}</b><span>Se entra, qui vedete il suo profilo e cosa chiede in Bacheca.</span></span><button class="btn sm" id="cinv">Invita</button></div>`}
+`,
   after(){const T={
       storia:()=>{const open=ts.filter(t=>!t.done);const ev2=storiaOf(id);
         $('#ptab').innerHTML=`<div class="box">

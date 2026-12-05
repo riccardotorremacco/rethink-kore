@@ -277,7 +277,7 @@ BLOCKS = {
  ['ferraro','2026-11-19','preventivo','D','Preventivo vernici per carpenteria: 18.000 € l\'anno.'],
  ['querce','2026-10-15','mail','L','Fine stagione: si riparte a marzo con le antivegetative.'],
  ['centrale','2026-11-24','incontro','L','Enzo ha chiesto la fatturazione unica per le tre sedi.'],
- ['vigna','2026-11-30','call','D','Fabio ci richiama dopo l\'apertura per fissare la prima visita.']];""",
+ ['vigna','2026-11-10','call','D','Fabio ci richiama dopo l\'apertura per fissare la prima visita.']];""",
 'CPEOPLE': r"""const CPEOPLE={
  ch:{sat:1,n:'Chiara Fontana',b:'Pasticceria Fontana',c:'Salerno',col:'#c06c84'},
  gi:{n:'Giorgio Gatti',b:'Ferramenta Gatti',c:'Caserta',col:'#6c8ebf'},

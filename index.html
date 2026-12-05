@@ -30,7 +30,7 @@ code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(135,1
 .nav a.on .ic{filter:none;opacity:1}
 .nav .ic{width:22px;text-align:center;flex:none;font-size:16px;opacity:.85}
 .nav .lbl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
-.side .foot{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px}
+
 .top{top:0;z-index:20;backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);display:flex;align-items:center;font-size:13px;color:var(--muted)}
 .top .crumbs{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
 .top .crumbs a{text-decoration:none}
@@ -244,15 +244,15 @@ pre.file{background:#faf8f4;border-radius:12px;padding:16px 18px;font:12.5px/1.6
 @media (max-width:640px){
   body{font-size:15px}
   input,select,textarea,.bt,.dtitle{font-size:16px}
-  h1{font-size:26px}
+  
   .dtitle{font-size:27px}
   .doc-icon{font-size:42px}
   .sub{margin-bottom:20px}
-  .top{padding:0 10px}
+  
   .demo{font-size:11px;padding:2px 9px}
   .box{padding:18px 18px;border-radius:16px}
   .line.pending{margin:0 -18px;padding:16px 18px}
-  .facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  
   .chero .em{width:56px;height:56px;font-size:28px;border-radius:16px}
   .hide-m{display:none}
   .cal{display:none}
@@ -310,7 +310,7 @@ pre.file{background:#faf8f4;border-radius:12px;padding:16px 18px;font:12.5px/1.6
 .dock.mini .dneo .dav .neo{width:26px;height:26px}
 body.chat-open .dock{display:none}
 @media (min-width:1180px){
-  body.chat-open .dock{display:flex;left:calc((100% - 390px)/2)}
+  body.chat-open .dock{left:calc((100% - 390px)/2)}
 }
 .toast{bottom:calc(110px + env(safe-area-inset-bottom))}
 /* sezioni con sotto-voci: Agenda, Brain */
@@ -369,7 +369,7 @@ body.panel .brand.orb{display:flex!important}
 #pOrbit{width:100%;height:auto;overflow:visible}
 @media (max-width:760px){
   .phero2{grid-template-columns:1fr}
-  .psat .pgo{margin-left:0}
+  
 }
 .ptitle{text-transform:uppercase}
 .psat{text-decoration:none;color:#fff;background:#1f1d40;border:1px solid rgba(255,255,255,.08);border-radius:20px;transition:transform .15s,border-color .15s}
@@ -1008,9 +1008,9 @@ body.at-home #searchBtn{display:none}
 .agdone{font-size:14px;font-weight:600;color:var(--muted);padding:8px 0;text-decoration:underline;text-underline-offset:3px}
 .agdonel{margin-top:6px}
 @media (max-width:640px){
-  .agbar{padding:0;border:0;gap:8px;margin-bottom:20px}
-  .aglab{width:100%;font-size:12px}
-  .agbar .seg{flex:0 1 auto;min-width:0}
+  .agbar{padding:0;border:0;margin-bottom:20px}
+  
+  
   .agsel{margin-left:0;flex:1 1 100%}
   .agsel select{width:100%;max-width:none}
 }
@@ -1036,8 +1036,8 @@ body.at-home #searchBtn{display:none}
 .cnet-h{font-size:17px;margin:32px 0 12px}
 .fact .k{text-transform:none!important;letter-spacing:0!important;font-size:13px;color:var(--muted);font-weight:600}
 @media (max-width:640px){
-  .agrow{flex-wrap:wrap}
-  .agbar .seg{flex:1 1 0;min-width:0}
+  
+  
   .facts{grid-template-columns:1fr;gap:0;border:1px solid var(--line);border-radius:16px;padding:2px 16px}
   .facts .fact{display:flex;align-items:center;justify-content:space-between;gap:16px;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 0}
   .facts .fact:last-child{border-bottom:0}
@@ -1112,13 +1112,11 @@ body.at-home #searchBtn{display:none}
 .ssh{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.02em}
 .ssh button{font-size:13px;font-weight:600;color:var(--muted);padding:4px 8px;border-radius:8px}
 .ssh button:hover{background:#ecebe7;color:#111}
-.sun{margin-left:auto;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:var(--faint);opacity:0}
-.sun svg{width:14px;height:14px}
-.snv:hover .sun,.snv:focus-within .sun{opacity:1}
-.sun:hover{background:#dedcd6;color:#111}
-@media (hover:none){
-  .sun{opacity:1}
-}
+
+
+
+
+
 .sacc-m a.srow{text-decoration:none;color:inherit}
 .sbot{margin-top:auto;padding-top:20px;display:flex;flex-direction:column;gap:2px}
 .sgrp .schev{margin-left:auto;color:var(--muted)}
@@ -1206,13 +1204,23 @@ body.at-home #searchBtn{display:none}
 .tabs button:hover,.tabs a:hover{color:#111;background:none}
 .tabs button.on,.tabs a.on{color:var(--accent);background:none;box-shadow:none}
 .tabs button.on::after,.tabs a.on::after{content:'';position:absolute;left:8px;right:8px;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:var(--accent)}
+/* v34 — telefono: ogni filtro sta su una riga, con l'etichetta a sinistra e le pillole che scorrono. L'elenco sale */
+@media (max-width:640px){
+  .agbar{gap:10px}
+  .agrow{flex-wrap:nowrap;gap:8px}
+  .aglab{width:46px;font-size:12px}
+  .agbar .seg{flex:1 1 0;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .agbar .seg::-webkit-scrollbar{display:none}
+  .agbar .seg button,.agbar .seg a{padding:7px 13px}
+  .agclear{flex:none}
+}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="chat.css?v=33">
+<link rel="stylesheet" href="chat.css?v=34">
 <script>
 /* aggiornamento automatico: se è uscita una versione nuova, il browser la carica invece di usare quella in memoria */
-const APP_V='33';
+const APP_V='34';
 fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();const u=new URL(location.href);
   if(v&&v!==APP_V&&u.searchParams.get('v')!==v){u.searchParams.set('v',v);location.replace(u.toString())}}).catch(()=>{});
 </script>
@@ -1411,7 +1419,7 @@ const STORIA=[
  ['ferraro','2026-11-19','preventivo','D','Preventivo sito e scheda Google: 3.200 €.'],
  ['querce','2026-10-15','mail','L','Fine stagione: si riparte a marzo con il piano di primavera.'],
  ['centrale','2026-11-24','incontro','L','Enzo ha portato i nuovi cocktail per il menu delle feste.'],
- ['vigna','2026-11-30','call','D','Fabio ci richiama dopo la vendemmia per fissare il primo incontro.']];
+ ['vigna','2026-11-10','call','D','Fabio ci richiama dopo la vendemmia per fissare il primo incontro.']];
 function crmSeed(S){S.clients.forEach(c=>Object.assign(c,CRMX[c.id]||{}));S.storia=STORIA.map(([c,d,k,who,t])=>({c,d,k,who,t}))}
 let S=seed();crmSeed(S);
 /* MODULI: Neo si accende e si spegne; sat=false mostra Orbita a chi non ha ancora uno Space */
@@ -1991,7 +1999,7 @@ const ico=e=>IC[e]||e;
 function quick(t){chatOpen();setTimeout(()=>{const i=$('#cin');if(i){i.value=t;i.focus();i.setSelectionRange(t.length,t.length)}},120)}
 const boxH=(ic,c,t,more='')=>`<div class="box-h"><span class="bi ${c}">${ico(ic)}</span><h3>${t}</h3>${more}</div>`;
 /* v24 — CRM: valore, pipeline, storico */
-const eur=v=>v?'€ '+Number(v).toLocaleString('it-IT'):'—';
+const eur=v=>v?'€ '+String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,'.'):'—'; /* v34: il punto anche sulle migliaia a 4 cifre (9.200) */
 const PIPE=['nuovo','trattativa','attivo','pausa'];
 let cStato='tutti',cWho='tutti',cQ='';
 const cliFilt=()=>cStato!=='tutti'||cWho!=='tutti';
@@ -2006,6 +2014,8 @@ function storiaOf(id){const ev=[];const c=cl(id);
   if(c&&c.rete)COST.filter(p=>p.who===c.rete).forEach(p=>ev.push({d:p.d,k:'bacheca',t:p.t.length>140?p.t.slice(0,137)+'…':p.t,by:cp(p.who).n,href:'#/profilo/'+p.who}));
   return ev.sort((a,b)=>b.d.localeCompare(a.d))}
 const lastContact=id=>S.storia.filter(e=>e.c===id).sort((a,b)=>b.d.localeCompare(a.d))[0];
+/* v34: clienti da risentire = non in pausa e senza contatti da più di 14 giorni */
+const quietClients=()=>S.clients.filter(c=>{if(c.stato==='pausa')return false;const l=lastContact(c.id);return !l||days(l.d)<-14});
 
 /* v24 — profili pubblici: la faccia dello Space che vede la rete */
 const PROFILI={
@@ -2032,16 +2042,18 @@ function profiloAltro(k){const w=cp(k);const posts=COST.filter(p=>p.who===k);con
    griglia di tutto quello che non sta nel dock (ogni modulo acceso aggiunge un
    riquadro), sezioni che si aprono: Aiuto, Impostazioni, ReThink. */
 /* scorciatoie: c:cliente, d:pagina, r:sezione */
-let PINS=['c:bellucci','c:cortile','r:piano'],sideOpen={};
+let PINS=['c:bellucci','c:cortile'],sideOpen={};
+const MAXP=2; /* v34: due scorciatoie, non di più: la terza prende il posto della più vecchia */
+const addPin=p=>{const out=PINS.length>=MAXP?PINS[0]:null;PINS=[...PINS.filter(x=>x!==p),p].slice(-MAXP);return out};
 let railMini=false;try{railMini=localStorage.getItem('orbita-barra-piccola')==='1'}catch(e){}
 const PINR={piano:['#/piano','📝','Piano editoriale'],memoria:['#/memoria','💡','Ricordi'],conferma:['#/conferma','🕶️','Da confermare'],calendario:['#/calendario','📅','Calendario'],bacheca:['#/bacheca','📌','Bacheca'],registro:['#/registro','⏰','Cronologia'],salvati:['#/file/osservatorio','🔖','Salvati dalla Rete'],profilo:['#/profilo','🪪','Profilo']};
 function pinInfo(p){const [k,id]=[p.slice(0,1),p.slice(2)];
   if(k==='c'){const c=cl(id);return c&&{h:'#/cliente/'+c.id,ic:c.emoji,t:c.name}}
   if(k==='d'){const d=docById(id);return d&&{h:'#/doc/'+d.id,ic:d.icon,t:d.title||'Senza titolo'}}
   const r=PINR[id];return r&&{h:r[0],ic:r[1],t:r[2]}}
-function togglePin(p){const on=!PINS.includes(p);PINS=on?[...PINS,p]:PINS.filter(x=>x!==p);redrawSide();
-  $$(`[data-pin="${p}"]`).forEach(b=>{b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
-  const i=pinInfo(p);toast(on?`«${esc(i?.t||'')}» è tra le scorciatoie del menu.`:`Tolta dalle scorciatoie.`)}
+function togglePin(p){const on=!PINS.includes(p);let out=null;if(on)out=addPin(p);else PINS=PINS.filter(x=>x!==p);redrawSide();
+  $$('[data-pin]').forEach(b=>{const k=PINS.includes(b.dataset.pin);b.classList.toggle('on',k);b.setAttribute('aria-pressed',k)});
+  const i=pinInfo(p),o=out&&pinInfo(out);toast(on?`«${esc(i?.t||'')}» è tra le scorciatoie del menu${o?`, al posto di «${esc(o.t)}»`:''}.`:`Tolta dalle scorciatoie.`)}
 const pinBtn=p=>{const on=PINS.includes(p);return `<button class="pinb ${on?'on':''}" data-pin="${p}" aria-pressed="${on}" title="Scorciatoia nel menu" aria-label="Scorciatoia nel menu">${SV('<path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4l-5.3 3 1.2-6L3.4 9.3l6-.7z"/>')}</button>`};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pin]');if(b&&!b.closest('#side')){e.preventDefault();togglePin(b.dataset.pin)}});
 const MOD2={posta:false,progetti:false};
@@ -2057,6 +2069,8 @@ const SBI={
  gear:SV('<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>'),
  star:SV('<path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4l-5.3 3 1.2-6L3.4 9.3l6-.7z"/>'),
  chev:SV('<path d="m6 9 6 6 6-6"/>'),
+ phone:SV('<path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>'),
+ deal:SV('<path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/>'),
  lock:SV('<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>')};
 const BURGER=SV('<path d="M4 7h16M4 12h16M4 17h16"/>');
 function sideHTML(){
@@ -2099,21 +2113,22 @@ function sideHTML(){
     return `<div class="shd">${card.replace('class="scard"','class="scard flat"')}<button class="sctl srail" data-act="rail" aria-label="${railMini?'Allarga il menu':'Stringi il menu'}" title="${railMini?'Allarga il menu':'Stringi il menu'}">${SV(railMini?'<rect x="3.5" y="4" width="17" height="16" rx="3"/><path d="M9 4v16M13 10l2 2-2 2"/>':'<rect x="3.5" y="4" width="17" height="16" rx="3"/><path d="M9 4v16M15 10l-2 2 2 2"/>')}</button></div>${acc}
     <nav class="snav" aria-label="Sezioni">${nav}<button class="snv sneo" data-act="neo-chat" title="Chiedi a Neo"><span class="sni nav1">${NEO}</span><span class="snl">Chiedi a Neo</span></button></nav>
     ${shead}<div class="snav spins">${pins.map(([p,i])=>`<a class="snv" href="${i.h}" title="${esc(i.t)}"><span class="sni rnd em">${i.ic}</span><span class="snl">${esc(i.t)}</span></a>`).join('')}
-    <button class="snv sadd" data-act="pick" title="Aggiungi una scorciatoia"><span class="sni rnd">＋</span><span class="snl">Aggiungi</span></button></div>${bottom}`}
+    ${pins.length<MAXP?`<button class="snv sadd" data-act="pick" title="Aggiungi una scorciatoia"><span class="sni rnd">＋</span><span class="snl">Aggiungi</span></button>`:''}</div>${bottom}`}
   /* telefono: come il menu di Facebook. Profilo, scorciatoie tonde, riquadri che spiegano dove portano */
+  const fermi=quietClients().length,tr=S.clients.filter(c=>c.stato==='trattativa'),trv=tr.reduce((k,c)=>k+(c.val||0),0);
   return `<div class="stop"><b>Menu</b><button class="sctl sx" data-act="close" aria-label="Chiudi il menu">${X}</button></div>
   ${card}${acc}
   ${shead}<div class="sround">${pins.map(([p,i])=>`<a href="${i.h}"><span class="em">${i.ic}</span><small>${esc(i.t)}</small></a>`).join('')}
-    <button data-act="pick"><span class="em add">＋</span><small>Aggiungi</small></button></div>
-  <div class="sgrid">${tile('#/oss','b',tele,'Rete','Notizie scelte per voi')}${tile('#/bacheca','p',cost,'Bacheca','Le altre imprese')}
-    ${tile('#/piano','o',IC['📝'],'Piano editoriale','I contenuti in corso')}${tile('#/memoria','g',SBI.bulb,'Ricordi','Decisioni e note')}
-    ${tile('#/conferma','o',IC['🕶️'],'Da confermare','Le righe di Neo',n)}${tile('#/file/osservatorio','b',SBI.save,'Salvati','Dalla Rete')}
+    ${pins.length<MAXP?`<button data-act="pick"><span class="em add">＋</span><small>Aggiungi</small></button>`:''}</div>
+  <div class="sgrid">${tile('','c',SBI.phone,'Da risentire',fermi?`${fermi} ${fermi===1?'cliente fermo':'clienti fermi'} da 2 settimane`:'Tutti sentiti di recente',fermi,'data-act="cli" data-arg="fermi"')}
+    ${tile('','b',SBI.deal,'Trattative',tr.length?`${tr.length} aperte · ${eur(trv)}`:'Nessuna aperta','','data-act="cli" data-arg="trattativa"')}
+    ${tile('#/conferma','o',IC['🕶️'],'Da confermare',n?'Quello che Neo ha capito':'Niente in sospeso',n)}${tile('#/oss','p',tele,'Rete','Notizie e Bacheca')}
     ${Object.keys(MOD2).filter(k=>MOD2[k]).map(k=>tile('','c',k==='posta'?SBI.mail:SBI.proj,MODN[k],'Modulo, in arrivo','',`data-act="modtile" data-arg="${k}"`)).join('')}</div>
   ${bottom}`}
 /* le scorciatoie si scelgono in una finestra: cerca, tocca Aggiungi, fatto */
 let pickQ='';
 function openPins(){closeSide();pickQ='';
-  openModal(`<div class="inner pk"><h2>Le vostre scorciatoie</h2><p class="sub2">Mettete nel menu le cose che aprite tutti i giorni: un cliente, una pagina, una sezione.</p>
+  openModal(`<div class="inner pk"><h2>Le vostre scorciatoie</h2><p class="sub2">Le due cose che aprite tutti i giorni: un cliente, una pagina, una sezione. Se ne aggiungete una terza, prende il posto della più vecchia.</p>
     <label class="lsearch cq">${SV('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>')}<input id="pkq" placeholder="Cerca un cliente o una pagina…" autocomplete="off" aria-label="Cerca"></label>
     <div id="pkl" class="pkl"></div><button class="btn primary" id="pkok" style="width:100%;margin-top:14px">Fatto</button></div>`);
   const draw=()=>{const q=pickQ.toLowerCase().trim();const has=p=>PINS.includes(p);
@@ -2123,7 +2138,7 @@ function openPins(){closeSide();pickQ='';
     const now=PINS.map(p=>all.find(x=>x[0]===p)).filter(Boolean);
     const grp=(t,l)=>l.length?`<div class="pkh">${t}</div>${l.map(row).join('')}`:'';
     $('#pkl').innerHTML=q?(grp('Risultati',f)||'<p class="sub2">Niente trovato.</p>'):grp('Nel menu ora',now)+grp('Clienti',f.filter(x=>x[3]==='Cliente'&&!has(x[0])))+grp('Sezioni',f.filter(x=>x[3]==='Sezione'&&!has(x[0])))+grp('Pagine',f.filter(x=>x[3]==='Pagina'&&!has(x[0])));
-    $$('#pkl [data-pk]').forEach(b=>b.onclick=()=>{const p=b.dataset.pk;PINS=has(p)?PINS.filter(x=>x!==p):[...PINS,p];redrawSide();draw()})};
+    $$('#pkl [data-pk]').forEach(b=>b.onclick=()=>{const p=b.dataset.pk;if(has(p))PINS=PINS.filter(x=>x!==p);else addPin(p);redrawSide();draw()})};
   $('#pkq').oninput=e=>{pickQ=e.target.value;draw()};$('#pkok').onclick=closeModal;draw()}
 const SIDEACT={
  close:()=>closeSide(),home:()=>{closeSide();location.hash='#/home'},
@@ -2140,6 +2155,7 @@ const SIDEACT={
  sw:()=>{sideOpen.sw=!sideOpen.sw;redrawSide()},me:k=>{switchMe(k);redrawSide()},
  newsat:()=>toast('Nel prototipo c\'è uno Space solo. Chi segue più aziende le trova tutte qui.'),
  pick:()=>openPins(),
+ cli:k=>{closeSide();cStato=k;cView='lista';cWho='tutti';cQ='';if(location.hash==='#/clienti')render();else location.hash='#/clienti'},
  pin:p=>togglePin(p)};
 function bindSide(){const s=$('#side');
   s.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(!isRail())closeSide()}));
@@ -2275,7 +2291,7 @@ home(){
 clienti(){
   const tot=k=>S.clients.filter(c=>c.stato===k).reduce((n,c)=>n+(c.val||0),0);
   const people=[['tutti','Tutti'],...Object.keys(PEOPLE).filter(k=>k!=='C').map(k=>[k,k===S.me?'Miei':PEOPLE[k].n])];
-  const stati=[['tutti','Tutti'],['attivo','Attivi'],['trattativa','In trattativa'],['nuovo','Nuovi'],['pausa','In pausa']];
+  const stati=[['tutti','Tutti'],['fermi','Da risentire'],['attivo','Attivi'],['trattativa','In trattativa'],['nuovo','Nuovi'],['pausa','In pausa']];
   const filt=cliFilt();
   return {crumbs:'Clienti',html:`
   <div class="pghead"><div><h1>Clienti ${help('clienti')}</h1>
@@ -2303,11 +2319,11 @@ clienti(){
       $$('.pipe [data-move]').forEach(x=>x.onchange=()=>move(x.dataset.move,x.value));return}
     $('#cbody').innerHTML=`<label class="lsearch cq">${SV('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>')}<input id="csearch" placeholder="Cerca un cliente…" value="${esc(cQ)}" autocomplete="off" aria-label="Cerca un cliente"></label><div class="crows" id="crows"></div>`;
     const draw=()=>{const q=cQ.toLowerCase().trim();
-      const rows=S.clients.filter(c=>(cStato==='tutti'||c.stato===cStato)&&mineOk(c)&&(!q||c.name.toLowerCase().includes(q)||(c.contatto||'').toLowerCase().includes(q)));
+      const qs=quietClients();const rows=S.clients.filter(c=>(cStato==='tutti'||(cStato==='fermi'?qs.includes(c):c.stato===cStato))&&mineOk(c)&&(!q||c.name.toLowerCase().includes(q)||(c.contatto||'').toLowerCase().includes(q)));
       $('#crows').innerHTML=rows.map(c=>{const next=S.tasks.filter(t=>t.c===c.id&&!t.done).sort((a,b)=>a.d.localeCompare(b.d))[0];const lc=lastContact(c.id);
         return `<a class="crow" href="#/cliente/${c.id}"><span class="em">${c.emoji}</span>
           <span class="cmain"><b>${esc(c.name)}${c.rete?' <span class="pnet in" title="È su Orbita">◉</span>':''}</b>
-          <small>${next?`<span class="date ${dateCls(next)}">${rel(next.d)}</span> ${esc(next.t)}`:lc?`Ultimo contatto: ${SK[lc.k][0].toLowerCase()}, ${rel(lc.d)}`:'Niente in programma'}</small></span>
+          <small>${next&&cStato!=='fermi'?`<span class="date ${dateCls(next)}">${rel(next.d)}</span> ${esc(next.t)}`:lc?(cStato==='fermi'?`Ultimo contatto ${rel(lc.d)}`:`Ultimo contatto: ${SK[lc.k][0].toLowerCase()}, ${rel(lc.d)}`):'Niente in programma'}</small></span>
           <span class="cside">${stato(c.stato)}<span class="hide-m cval">${eur(c.val)}</span></span><span class="sgo">›</span></a>`}).join('')
         ||`<div class="agempty"><b>Nessun cliente con questi filtri.</b><button class="btn sm" id="cclear2">Togli i filtri</button></div>`;
       const c2=$('#cclear2');if(c2)c2.onclick=()=>{cStato='tutti';cWho='tutti';cQ='';render()}};
@@ -2647,6 +2663,6 @@ $('#splash').remove();railSync();if(isRail())redrawSide();
 {let seen=false;try{seen=localStorage.getItem('orbita-tour-visto')==='1';localStorage.setItem('orbita-tour-visto','1')}catch(e){}
  if(!seen&&!(typeof guide!=='undefined'&&guide.on))openTour(0)}
 </script>
-<script src="chat.js?v=33"></script>
+<script src="chat.js?v=34"></script>
 </body>
 </html>

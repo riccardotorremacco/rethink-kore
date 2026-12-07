@@ -1435,6 +1435,31 @@ body.rail.mini .sday.hasb::after{content:'';position:absolute;top:7px;right:11px
 .usun span{width:64px;height:64px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font-weight:800;font-size:28px}
 .ulegend{position:absolute;left:14px;bottom:10px;font-size:12px;color:var(--muted);right:14px}
 @media (max-width:640px){.ul{font-size:10px;max-width:80px}.universe{aspect-ratio:auto;height:460px}}
+/* v40 — icone a linea e cornici per categoria */
+.pcard{border-color:var(--fc)}
+.pcard:hover{box-shadow:4px 4px 0 var(--fc)}
+.pcard .pc-type{color:var(--fc)}
+.pcard.t-altro{border-style:dashed}
+.planet .core{color:inherit;border-color:currentColor;overflow:hidden}
+.planet .core svg{width:22px;height:22px}
+.planet .core img{width:100%;height:100%;object-fit:cover}
+.planet .core .cav2{width:100%;height:100%;border-radius:50%;font-size:13px;display:grid;place-items:center;color:#fff;font-weight:700}
+.planet.big{width:96px;height:96px}
+.planet.big .core{width:52px;height:52px}.planet.big .core svg{width:28px;height:28px}
+.icbtn{position:relative;padding:0;border-radius:50%}
+.icedit{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);font-size:11px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:0 6px;opacity:0;transition:opacity .15s;color:#111}
+.icbtn:hover .icedit,.icbtn:focus-visible .icedit{opacity:1}
+.fmini{width:30px;height:30px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;overflow:hidden;background:#fff}
+.fmini svg{width:17px;height:17px}.fmini img{width:100%;height:100%;object-fit:cover}
+.fmini .cav2{width:100%;height:100%;border-radius:50%;font-size:10px;display:grid;place-items:center;color:#fff;font-weight:700}
+.icgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:4px 0 14px}
+.icgrid button{display:flex;flex-direction:column;align-items:center;gap:4px;border:1.5px solid var(--line);border-radius:14px;padding:10px 4px 8px}
+.icgrid button svg{width:28px;height:28px}
+.icgrid button small{font-size:11.5px;color:#444}
+.icgrid button.on,.icgrid button:hover{border-color:currentColor;background:#fafafa}
+.icsrc{display:flex;gap:8px;flex-wrap:wrap}
+.icsrc label.btn{cursor:pointer}
+.azlogo{overflow:hidden;background:#fff;border:1.5px solid #111}.azlogo img{width:100%;height:100%;object-fit:contain;padding:4px}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
@@ -2917,7 +2942,6 @@ const cliFields=c=>[['Valore',c.val?eur(c.val)+' l\'anno':'—'],['Contatto',c.c
 function syncFolders(){S.clients.forEach(c=>{const f=folderOfClient(c.id);if(!f)S.folders.push({id:'f-'+c.id,type:'cliente',name:c.name,emoji:c.emoji,parent:null,c:c.id,fields:cliFields(c)});else{f.name=c.name;f.emoji=c.emoji}})}
 function fpath(f){const p=[];for(let x=f;x;x=fol(x.parent))p.unshift(x);return p}
 const fcrumbs=(f,last)=>`<a href="#/brain">Brain</a> / ${fpath(f).map((x,i,a)=>i===a.length-1&&last==null?esc(x.name):`<a href="#/cartella/${x.id}">${esc(x.name)}</a>`).join(' / ')}${last!=null?' / '+esc(last):''}`;
-const MACF=(em,cls='')=>`<span class="macf ${cls}"><svg viewBox="0 0 64 50" aria-hidden="true"><path d="M3 7.5A3.5 3.5 0 0 1 6.5 4h16.2c1 0 1.9.4 2.5 1.1L29 9h28.5A3.5 3.5 0 0 1 61 12.5V16H3z" fill="#4f9fe8"/><rect x="3" y="12" width="58" height="35" rx="3.5" fill="#79bcf6"/><rect x="3" y="12" width="58" height="3" rx="1.5" fill="#a5d3fb"/></svg>${em?`<span class="macf-em">${em}</span>`:''}</span>`;
 
 function folderSeed(S){
   S.folders=[
@@ -2930,7 +2954,8 @@ function folderSeed(S){
     {id:'f-riunioni',type:'altro',name:'Riunioni',emoji:'👥',parent:null,who:'D'},
     {id:'f-rete',type:'altro',name:'Salvati dalla Rete',emoji:'🔭',parent:null},
   ];
-  const map={agenzia:'f-metodo',riunioni:'f-riunioni',osservatorio:'f-rete'};
+  const map={'agenzia':'f-metodo',riunioni:'f-riunioni',osservatorio:'f-rete'};
+  S.folders.forEach(f=>{const ic={'f-degustazione':'razzo','f-ferraro-sito':'satellite','f-clienti-nuovi':'bandiera','f-metodo':'galassia','f-piano':'cometa','f-riunioni':'persone','f-rete':'telescopio'}[f.id];if(ic)f.icon=ic;if(f.type==='cliente'&&cl(f.c)?.rete)f.fromRete=true});
   S.docs.forEach(d=>{if(d.id==='scheda-azienda'){d.f=null;return}d.f=d.c&&(d.folder==='clienti'||d.folder==='riunioni')?'f-'+d.c:map[d.folder]||null});
   S.docs.push(
     {id:'degustazione-idee',f:'f-degustazione',folder:'progetti',c:'cortile',icon:'💡',title:'Idee per il lancio',updated:'2026-12-01',by:'D',extract:null,
@@ -2961,10 +2986,8 @@ folderSeed(S);
 
 crumbsFor=function(doc){const f=doc.f&&fol(doc.f);if(f)return fcrumbs(f,doc.title||'Senza titolo');if(doc.id==='manifest'||doc.id==='scheda-azienda')return `<a href="#/brain">Brain</a> / <a href="#/azienda">${AZ_NAME}</a> / ${esc(doc.title)}`;return `<a href="#/brain">Brain</a> / ${esc(doc.title||'Senza titolo')}`};
 
-function ftile(f){const n=folderDocs(f.id).length+fkids(f.id).length;
-  return `<a class="ftile" href="#/cartella/${f.id}">${MACF(f.emoji)}<b>${esc(f.name)}</b><small>${FTYPES[f.type][0]} · ${n} element${n===1?'o':'i'}</small></a>`}
 function frow(d){return `<a class="brow" href="#/doc/${d.id}"><span class="bi g bdi">${d.icon}</span><span class="bt2"><b>${esc(d.title||'Senza titolo')}</b><small>Modificata ${rel(d.updated)} da ${PEOPLE[d.by]?.n||''}${d.blocks.some(b=>b.o==='ded')?' · 🕶️ righe da confermare':''}</small></span><span class="sgo">›</span></a>`}
-function fsubrow(f){const n=folderDocs(f.id).length+fkids(f.id).length;return `<a class="brow" href="#/cartella/${f.id}"><span class="bi b bdi fic">${MACF('','xs')}</span><span class="bt2"><b>${esc(f.name)}</b><small>Cartella · ${FTYPES[f.type][0]} · ${n} element${n===1?'o':'i'}</small></span><span class="sgo">›</span></a>`}
+function fsubrow(f){const n=folderDocs(f.id).length+fkids(f.id).length;return `<a class="brow" href="#/cartella/${f.id}"><span class="bi bdi fic">${fmini(f)}</span><span class="bt2"><b>${esc(f.name)}</b><small>Cartella · ${FTYPES[f.type][0]} · ${n} element${n===1?'o':'i'}</small></span><span class="sgo">›</span></a>`}
 /* la lista di una cartella: prima le cartelle, poi i file. Sempre a lista. */
 const flist=id=>{const sub=fkids(id),docs=folderDocs(id);return sub.length+docs.length?`<div class="list">${sub.map(fsubrow).join('')}${docs.map(frow).join('')}</div>`:'<div class="empty">Ancora nessun file. Scrivete il primo, o chiedetelo a Neo.</div>'};
 let brainF='';
@@ -2997,32 +3020,56 @@ function newAppt(doc){const f=doc.f&&fol(doc.f);
   $('#ap-ok').onclick=()=>{const t=$('#ap-t').value.trim();if(!t){$('#ap-t').focus();return}
     S.events.push({d:$('#ap-d').value||TODAY_S,o:$('#ap-o').value,t,k:'blue',page:doc.id,f:doc.f});closeModal();toast(`Appuntamento aggiunto per ${rel($('#ap-d')?.value||TODAY_S)}.`);render()}}
 
-/* v40 — tre viste del Brain da provare: Card (pianeta), Lista, Universo */
-let brainV='card';
+/* v40 — il Brain a card: la cartella è un pianeta con i suoi satelliti (file e cartelle interne) */
 const ROT=-24.5*Math.PI/180;
 const onEll=(cx,cy,rx,ry,t)=>{const x=rx*Math.cos(t),y=ry*Math.sin(t);return [cx+x*Math.cos(ROT)-y*Math.sin(ROT),cy+x*Math.sin(ROT)+y*Math.cos(ROT)]};
-function planetIcon(f){const n=Math.min(5,folderDocs(f.id).length+fkids(f.id).length);const T=[0.1,Math.PI+0.1,-0.45,Math.PI-0.45,0.55];
-  const dots=T.slice(0,n).map(t=>{const [x,y]=onEll(36,36,32,11,t);return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="#fff" stroke="#111" stroke-width="1.4"/>`}).join('');
-  return `<span class="planet"><svg viewBox="0 0 72 72" aria-hidden="true"><ellipse cx="36" cy="36" rx="32" ry="11" transform="rotate(-24.5 36 36)" fill="none" stroke="#111" stroke-width="1.3"/>${dots}</svg><span class="core">${f.emoji||'◦'}</span></span>`}
+/* v40 — icone delle cartelle: disegni a linea del mondo ReThink, oppure un'immagine caricata, oppure il logo dalla Rete */
+const FICONS={
+ pianeta:['Pianeta','<circle cx="12" cy="12" r="5"/><ellipse cx="12" cy="12" rx="10.5" ry="3.6" transform="rotate(-24.5 12 12)"/>'],
+ razzo:['Razzo','<path d="M12 2.8c3 2 4.4 5.4 4.4 9.2l-1.9 3.2h-5L7.6 12c0-3.8 1.4-7.2 4.4-9.2z"/><circle cx="12" cy="9" r="1.7"/><path d="M7.7 11.8 5 15.4l3 1M16.3 11.8l2.7 3.6-3 1M10.4 18l1.6 3.2 1.6-3.2"/>'],
+ cervello:['Cervello','<path d="M12 5.2a3 3 0 0 0-5.4 1.3A3 3 0 0 0 4.4 11a3.1 3.1 0 0 0 1.4 4.8 3 3 0 0 0 4 2.6c.8.5 1.4.6 2.2.6z"/><path d="M12 5.2a3 3 0 0 1 5.4 1.3 3 3 0 0 1 2.2 4.5 3.1 3.1 0 0 1-1.4 4.8 3 3 0 0 1-4 2.6c-.8.5-1.4.6-2.2.6"/><path d="M12 5.2V19M8.5 9.5c1 .3 1.8 1 2 2M15.5 9.5c-1 .3-1.8 1-2 2"/>'],
+ satellite:['Satellite','<g transform="rotate(-35 12 12)"><rect x="10" y="9" width="4" height="6" rx="1"/><rect x="2.5" y="10" width="5" height="4"/><rect x="16.5" y="10" width="5" height="4"/><path d="M7.5 12H10M14 12h2.5"/></g><path d="M16.5 3.5a4 4 0 0 1 4 4M16 6a1.6 1.6 0 0 1 2 2"/>'],
+ stella:['Stella','<path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>'],
+ bandiera:['Traguardo','<path d="M6 21V3.5M6 4.5h11.5l-2.4 4 2.4 4H6"/>'],
+ telescopio:['Telescopio','<path d="m3.5 13.5 11-5 1.6 3.6-11 5zM14.5 8.5l3.6-1.6 1.6 3.6-3.6 1.6"/><path d="m9.5 15.5-2.5 6M10.5 15l2.5 6.5"/>'],
+ galassia:['Galassia','<path d="M12 12a1 1 0 1 1 1-1 2.6 2.6 0 0 1-2.6 3.6A4.2 4.2 0 0 1 7 9.2a5.8 5.8 0 0 1 7-3.6 7.4 7.4 0 0 1 4.6 9.6 9 9 0 0 1-9 5.6"/>'],
+ cometa:['Cometa','<circle cx="16.5" cy="7.5" r="3"/><path d="M14.3 9.7 4 20M13.6 7.4 6.5 14.5M16.6 10.5 9.5 17.6"/>'],
+ ingranaggio:['Ingranaggio','<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>'],
+ persone:['Persone','<circle cx="9" cy="8" r="3.2"/><path d="M3 19.5a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2a4.6 4.6 0 0 1 6 4.3"/>'],
+ matrix:['Occhiali di Neo','<rect x="2.5" y="8.5" width="8" height="6" rx="2.5"/><rect x="13.5" y="8.5" width="8" height="6" rx="2.5"/><path d="M10.5 10.5c1-.7 2-.7 3 0M2.5 10 1 9M21.5 10l1.5-1"/>'],
+};
+const FDEF={cliente:'pianeta',progetto:'razzo',obiettivo:'bandiera',processo:'ingranaggio',altro:'cervello'};
+const FCOL={cliente:'#2f6fd6',progetto:'#7a4fd8',obiettivo:'#d9711c',processo:'#1f9d62',altro:'#111111'};
+const ficoSvg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${FICONS[k][1]}</svg>`;
+/* cosa sta nel cerchio: immagine caricata, logo dalla Rete, o l'icona scelta */
+function fcore(f){const c=f.type==='cliente'&&cl(f.c);
+  if(f.img)return `<img src="${f.img}" alt="">`;
+  if(f.fromRete&&c&&c.rete&&cp(c.rete))return `<span class="cav2 big" style="background:${cp(c.rete).col}">${cp(c.rete).n.split(' ').map(x=>x[0]).join('').slice(0,2)}</span>`;
+  return ficoSvg(f.icon||FDEF[f.type])}
+function planetIcon(f,cls=''){const n=Math.min(5,folderDocs(f.id).length+fkids(f.id).length);const T=[0.1,Math.PI+0.1,-0.45,Math.PI-0.45,0.55];
+  const dots=T.slice(0,n).map(t=>{const [x,y]=onEll(36,36,32,11,t);return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="#fff" stroke="currentColor" stroke-width="1.4"/>`}).join('');
+  return `<span class="planet ${cls}" style="color:${FCOL[f.type]}"><svg viewBox="0 0 72 72" aria-hidden="true"><ellipse cx="36" cy="36" rx="32" ry="11" transform="rotate(-24.5 36 36)" fill="none" stroke="currentColor" stroke-width="1.3"/>${dots}</svg><span class="core">${fcore(f)}</span></span>`}
+const fmini=f=>`<span class="fmini" style="color:${FCOL[f.type]}">${fcore(f)}</span>`;
+function pickIcon(id){const f=fol(id);const c=f.type==='cliente'&&cl(f.c);const onRete=c&&c.rete&&cp(c.rete);const cur=f.img?'img':f.fromRete?'rete':(f.icon||FDEF[f.type]);
+  openModal(`<div class="inner tsheet"><div class="fhead"><h2>Icona di ${esc(f.name)}</h2></div>
+    <div class="icgrid">${Object.entries(FICONS).map(([k,[l]])=>`<button data-ic="${k}" class="${k===cur?'on':''}" title="${l}" style="color:${FCOL[f.type]}">${ficoSvg(k)}<small>${l}</small></button>`).join('')}</div>
+    <div class="icsrc">
+      <label class="btn"><input type="file" id="ic-up" accept="image/*" hidden>⬆ Carica logo o immagine</label>
+      ${onRete?`<button class="btn ${cur==='rete'?'primary':''}" id="ic-rete">◉ Usa il logo dalla Rete · ${esc(cp(c.rete).n)}</button>`:''}
+    </div>
+    <p class="sub" style="margin:8px 0 0">${onRete?'È su Orbita: il logo arriva dal suo profilo in Rete e si aggiorna da solo.':'Se il cliente entra in Orbita Rete, il suo logo arriva da lì.'}</p>
+    <div class="mfoot"><button class="btn" onclick="closeModal()">Chiudi</button></div></div>`);
+  $$('[data-ic]').forEach(b=>b.onclick=()=>{f.icon=b.dataset.ic;f.img=null;f.fromRete=false;closeModal();render()});
+  const r=$('#ic-rete');if(r)r.onclick=()=>{f.fromRete=true;f.img=null;closeModal();render()};
+  $('#ic-up').onchange=e=>{const file=e.target.files[0];if(!file)return;const rd=new FileReader();rd.onload=()=>{f.img=rd.result;f.fromRete=false;closeModal();toast('Immagine caricata. Nel prototipo resta finché non ricarichi.');render()};rd.readAsDataURL(file)}}
+
 function fmeta(f){const c=f.type==='cliente'&&cl(f.c);const owner=c?c.ref:f.who;const nd=folderDocs(f.id).length+fkids(f.id).length;const nt=folderTasks(f.id).filter(t=>!t.done).length;
   const due=(f.fields||[]).find(x=>/scadenz/i.test(x[0]));
   return {c,owner,nd,nt,due:due?due[1]:'',line:c?`${STATI[c.stato][0]} · ${eur(c.val)}${c.val?' l\'anno':''}`:(f.stato||'—')}}
 function fcardA(f){const m=fmeta(f);
-  return `<a class="pcard" href="#/cartella/${f.id}"><div class="pc-top">${planetIcon(f)}<span class="pc-type">${FTYPES[f.type][0]}</span></div>
+  return `<a class="pcard t-${f.type}" style="--fc:${FCOL[f.type]}" href="#/cartella/${f.id}"><div class="pc-top">${planetIcon(f)}<span class="pc-type">${FTYPES[f.type][0]}</span></div>
     <b class="pc-name">${esc(f.name)}</b><span class="pc-line">${esc(m.line)}</span>
     <span class="pc-foot">${m.owner?`<span class="av ${m.owner}">${ini(m.owner)}</span>`:''}<span>${m.nd} file</span><span>${m.nt} da fare</span>${m.due?`<span>⏱ ${esc(m.due)}</span>`:''}</span></a>`}
-function flistB(l){return `<div class="ltab"><div class="lt-h"><span>Nome</span><span>Tipo</span><span>Stato</span><span>Chi</span><span>Da fare</span><span>File</span><span>Scadenza</span></div>
-  ${l.map(f=>{const m=fmeta(f);return `<a class="lt-r" href="#/cartella/${f.id}"><span class="lt-n"><span class="lt-e">${f.emoji||'◦'}</span><b>${esc(f.name)}</b></span><span>${pill(FTYPES[f.type][0],FTYPES[f.type][2])}</span><span class="lt-s">${esc(m.line)}</span><span>${m.owner?`<span class="av ${m.owner}">${ini(m.owner)}</span>`:'—'}</span><span>${m.nt||'—'}</span><span>${m.nd||'—'}</span><span>${esc(m.due)||'—'}</span></a>`}).join('')}</div>`}
-function funiverseC(l){const W=1000,H=620,cx=500,cy=310;const ring={cliente:[420,170],progetto:[300,118],obiettivo:[300,118],processo:[190,72],altro:[190,72]};
-  const groups={};l.forEach(f=>{const k=ring[f.type].join();(groups[k]=groups[k]||[]).push(f)});
-  const orbits=[...new Set(Object.values(ring).map(r=>r.join()))].map(k=>k.split(',').map(Number));
-  let pl='';Object.entries(groups).forEach(([k,fs])=>{const [rx,ry]=k.split(',').map(Number);fs.forEach((f,i)=>{const t=-Math.PI/2+i*2*Math.PI/fs.length+(rx%7)/10;const [x,y]=onEll(cx,cy,rx,ry,t);
-    const n=folderDocs(f.id).length+fkids(f.id).length;const s=34+Math.min(n,6)*5;
-    pl+=`<a class="uplan" href="#/cartella/${f.id}" style="left:${x/W*100}%;top:${y/H*100}%"><span class="ub" style="width:${s}px;height:${s}px;font-size:${s*.46}px">${f.emoji||'◦'}</span><span class="ul">${esc(f.name)}</span></a>`})});
-  return `<div class="universe"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${orbits.map(([rx,ry])=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" transform="rotate(-24.5 ${cx} ${cy})" fill="none" stroke="#111" stroke-width="1" opacity=".35"/>`).join('')}</svg>
-    <a class="usun" href="#/azienda" style="left:50%;top:50%"><span>K</span></a>${pl}
-    <div class="ulegend">Vicino al centro: processi e altro · in mezzo: progetti e obiettivi · fuori: clienti. Più è grande, più file ha.</div></div>`}
-
 VIEWS.brain=function(){
   syncFolders();const n=pendingN();const tops=S.folders.filter(f=>!f.parent);
   const shown=tops.filter(f=>!brainF||f.type===brainF);
@@ -3034,12 +3081,11 @@ VIEWS.brain=function(){
   <div id="bgrid">
   ${n?`<a class="bconf" href="#/conferma"><span class="nav1">${NEO}</span><span><b>${n} righe di Neo da confermare</b><small>Le ha dedotte lui: con un tocco diventano fatti, oppure le correggete.</small></span><span class="btn sm primary">Controlla</span></a>`:''}
   <div class="chipsrow fchips">${chips.map(([k,l,c])=>`<a href="javascript:void 0" data-bf="${k}" class="${k===brainF?'on':''}">${l} · ${c}</a>`).join('')}</div>
-  <div class="vsw">${[['card','A · Card'],['lista','B · Lista'],['universo','C · Universo'],['mac','Cartelle (prima)']].map(([k,l])=>`<button data-bv="${k}" class="${k===brainV?'on':''}">${l}</button>`).join('')}</div>
-  ${brainV==='card'?`<div class="pgrid">${shown.map(fcardA).join('')}</div>`:brainV==='lista'?flistB(shown):brainV==='universo'?funiverseC(shown):`<div class="fgrid">${shown.map(ftile).join('')}</div>`}
+  <div class="pgrid">${shown.map(fcardA).join('')}</div>
   <section class="fsec"><div class="hm-sech"><h2>La tua azienda</h2></div>
-    <a class="azcard" href="#/azienda"><span class="azlogo">K</span><span class="bt2"><b>${AZ_NAME}</b><small>Cosa sa Orbita di voi · cosa potete cambiare · come lavorano gli agenti</small></span><span class="sgo">›</span></a></section>
+    <a class="azcard" href="#/azienda"><span class="azlogo"><img src="assets/kore-logo.png" alt=""></span><span class="bt2"><b>${AZ_NAME}</b><small>Cosa sa Orbita di voi · cosa potete cambiare · come lavorano gli agenti</small></span><span class="sgo">›</span></a></section>
   </div>`,
-  after(){$$('[data-bf]').forEach(a=>a.onclick=()=>{brainF=a.dataset.bf;render()});$$('[data-bv]').forEach(b=>b.onclick=()=>{brainV=b.dataset.bv;render()});
+  after(){$$('[data-bf]').forEach(a=>a.onclick=()=>{brainF=a.dataset.bf;render()});
     $('#bq').oninput=e=>{const q=e.target.value.toLowerCase().trim();$('#bgrid').style.display=q?'none':'';
     if(!q){$('#bres').innerHTML='';return}
     const fs=S.folders.filter(f=>f.name.toLowerCase().includes(q));
@@ -3081,7 +3127,7 @@ VIEWS.cartella=function(id){syncFolders();const f=fol(id);if(!f)return VIEWS.bra
   const c=f.type==='cliente'&&cl(f.c);const back=f.parent?fol(f.parent):null;const n=folderDocs(id).length+fkids(id).length;
   return {crumbs:fcrumbs(f),html:`
   <a class="oback2" href="${back?'#/cartella/'+back.id:'#/brain'}">← ${back?esc(back.name):'Brain'}</a>
-  <div class="chero">${MACF(f.emoji,'big')}<div><h1>${esc(f.name)}</h1><div class="row" style="gap:6px">${pill(FTYPES[f.type][0],FTYPES[f.type][2])}</div></div></div>
+  <div class="chero"><button class="icbtn" onclick="pickIcon('${f.id}')" title="Cambia icona">${planetIcon(f,'big')}<span class="icedit">Cambia</span></button><div><h1>${esc(f.name)}</h1><div class="row" style="gap:6px">${pill(FTYPES[f.type][0],FTYPES[f.type][2])}</div></div></div>
   <div class="box">${quickCard(f)}</div>
   <div class="box">${boxH('📄','b',`File · ${n}`,`<span class="fbtns"><button class="btn sm" onclick="newFolder('${id}')">＋ Cartella</button><button class="btn sm primary" onclick="newFile('${id}')">＋ File</button></span>`)}${flist(id)}</div>
   ${taskBox(id,c)}`,
@@ -3094,7 +3140,7 @@ VIEWS.cliente=function(id){syncFolders();const c=cl(id);if(!c)return VIEWS.clien
   const last=storiaOf(id).find(e=>['call','mail','whatsapp','incontro','preventivo','nota'].includes(e.k));const n=folderDocs(f.id).length+fkids(f.id).length;
   return {crumbs:`<a href="#/clienti">Clienti</a> / ${esc(c.name)}`,html:`
   <a class="oback2" href="#/clienti">← Clienti</a>
-  <div class="chero"><div class="em">${c.emoji}</div><div><h1>${esc(c.name)} ${pinBtn('c:'+c.id)}</h1><div class="row" style="gap:6px">${stato(c.stato)}<span class="cval">${eur(c.val)}${c.val?' l\'anno':''}</span></div></div></div>
+  <div class="chero"><button class="icbtn" onclick="pickIcon('${f.id}')" title="Cambia icona">${planetIcon(f,'big')}<span class="icedit">Cambia</span></button><div><h1>${esc(c.name)} ${pinBtn('c:'+c.id)}</h1><div class="row" style="gap:6px">${stato(c.stato)}<span class="cval">${eur(c.val)}${c.val?' l\'anno':''}</span></div></div></div>
   <div class="box csheet">
     <div class="cs-row"><span class="pav">${esc(pers[0][0].replace(/^Dott\.ssa /,'')[0])}</span><span class="bt2"><b>${esc(pers[0][0])}</b><small>${esc(pers[0][1]||'')}${pers.length>1?` · e altre ${pers.length-1}`:''}</small></span>
       <span class="cs-acts">${[['call','☎','Chiama'],['mail','✉','Mail'],['whatsapp','✆','WhatsApp']].map(([k,i,l])=>`<button class="btn sm" data-a="${k}" title="${l}">${i} ${l}</button>`).join('')}</span></div>
@@ -3127,7 +3173,7 @@ VIEWS.azienda=function(){briefDoc();const n=pendingN();const man=docById('manife
   const row=(h,c,ic,t,d,badge='')=>`<a class="brow" href="${h}"><span class="bi ${c}">${ic}</span><span class="bt2"><b>${t}</b><small>${d}</small></span>${badge?`<span class="bbadge2">${badge}</span>`:''}<span class="sgo">›</span></a>`;
   return {crumbs:`<a href="#/brain">Brain</a> / ${AZ_NAME}`,html:`
   <a class="oback2" href="#/brain">← Brain</a>
-  <div class="chero"><span class="azlogo big">K</span><div><h1>${AZ_NAME}</h1><p class="sub" style="margin:0">La vostra azienda vista da Orbita: cosa sa, cosa potete cambiare, come lavorano gli agenti.</p></div></div>
+  <div class="chero"><span class="azlogo big"><img src="assets/kore-logo.png" alt=""></span><div><h1>${AZ_NAME}</h1><p class="sub" style="margin:0">La vostra azienda vista da Orbita: cosa sa, cosa potete cambiare, come lavorano gli agenti.</p></div></div>
   <div class="box">${boxH('🧠','g','Cosa sa Orbita di voi')}<div class="list">
     ${row('#/doc/scheda-azienda','o',IC['📝'],'Scheda azienda',`Dal brief del ${fd(BRIEF.d)}: ${esc(BRIEF.settore[0])}, ${esc(BRIEF.persone[0])} persone`)}
     ${row('#/memoria','g',IC['🧠'],'Ricordi',`${S.memory.length} tra decisioni, cose che funzionano e note sui clienti`)}

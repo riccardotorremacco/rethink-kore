@@ -1379,6 +1379,27 @@ body.rail.mini .sday.hasb::after{content:'';position:absolute;top:7px;right:11px
 .perms>div{display:flex;flex-direction:column;gap:6px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .perms b{font-size:13.5px}
 @media (max-width:640px){.fgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.perms{grid-template-columns:1fr}.fhead1 .btn{padding:6px 10px;font-size:13px}}
+.macf.xs{width:22px;height:18px}.macf.xs svg{filter:none}
+.fic{background:transparent!important}
+.qcard{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.qf{display:flex;flex-direction:column;gap:4px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-width:0}
+.qf span{font-size:12px;color:var(--muted)}
+.qf input,.qf select{border:0;background:none;padding:0;font-weight:600;font-size:14.5px;outline:none;min-width:0;width:100%}
+.qf:focus-within{border-color:#111}
+.qadd{border:1px dashed var(--line);border-radius:12px;color:var(--muted);font-size:14px}
+.qadd:hover{border-color:#111;color:#111}
+.qlink{display:inline-block;margin-top:12px;font-size:14px;font-weight:600;color:var(--accent);text-decoration:none}
+.qsug{margin:-4px 0 10px}
+#ftasks>.tmore{display:none}#ftasks.all>.tmore{display:block}
+.cval{font-weight:650;font-size:14px}
+.csheet{display:flex;flex-direction:column;gap:12px}
+.cs-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.cs-acts{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.cs-line{display:flex;align-items:baseline;gap:12px;border-top:1px solid var(--line);padding-top:12px;flex-wrap:wrap}
+.cs-line .btn{margin-left:auto}
+.cs-k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;min-width:118px}
+.muted{color:var(--muted)}
+.box-h .more{margin-left:auto}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
@@ -2857,24 +2878,25 @@ const folderOfClient=c=>S.folders.find(f=>f.type==='cliente'&&f.c===c);
 function taskFolder(t){return t.f||(t.page&&docById(t.page)?.f)||(t.c&&folderOfClient(t.c)?.id)||null}
 const folderTasks=id=>{const ids=new Set(subtree(id));return S.tasks.filter(t=>ids.has(taskFolder(t)))};
 const folderDocs=id=>S.docs.filter(d=>d.f===id).sort((a,b)=>b.updated.localeCompare(a.updated));
-function syncFolders(){S.clients.forEach(c=>{const f=folderOfClient(c.id);if(!f)S.folders.push({id:'f-'+c.id,type:'cliente',name:c.name,emoji:c.emoji,parent:null,c:c.id});else{f.name=c.name;f.emoji=c.emoji}})}
+const cliFields=c=>[['Valore',c.val?eur(c.val)+' l\'anno':'—'],['Contatto',c.contatto||'—']];
+function syncFolders(){S.clients.forEach(c=>{const f=folderOfClient(c.id);if(!f)S.folders.push({id:'f-'+c.id,type:'cliente',name:c.name,emoji:c.emoji,parent:null,c:c.id,fields:cliFields(c)});else{f.name=c.name;f.emoji=c.emoji}})}
 function fpath(f){const p=[];for(let x=f;x;x=fol(x.parent))p.unshift(x);return p}
 const fcrumbs=(f,last)=>`<a href="#/brain">Brain</a> / ${fpath(f).map((x,i,a)=>i===a.length-1&&last==null?esc(x.name):`<a href="#/cartella/${x.id}">${esc(x.name)}</a>`).join(' / ')}${last!=null?' / '+esc(last):''}`;
 const MACF=(em,cls='')=>`<span class="macf ${cls}"><svg viewBox="0 0 64 50" aria-hidden="true"><path d="M3 7.5A3.5 3.5 0 0 1 6.5 4h16.2c1 0 1.9.4 2.5 1.1L29 9h28.5A3.5 3.5 0 0 1 61 12.5V16H3z" fill="#4f9fe8"/><rect x="3" y="12" width="58" height="35" rx="3.5" fill="#79bcf6"/><rect x="3" y="12" width="58" height="3" rx="1.5" fill="#a5d3fb"/></svg>${em?`<span class="macf-em">${em}</span>`:''}</span>`;
 
 function folderSeed(S){
   S.folders=[
-    ...S.clients.map(c=>({id:'f-'+c.id,type:'cliente',name:c.name,emoji:c.emoji,parent:null,c:c.id})),
-    {id:'f-degustazione',type:'progetto',name:'Menù degustazione di gennaio',emoji:'🍽️',parent:'f-cortile',c:'cortile',who:'D',dal:'2026-12-01',al:'2027-01-20',stato:'Tre idee per il lancio entro il 10 dicembre'},
-    {id:'f-ferraro-sito',type:'progetto',name:'Sito e scheda Google',emoji:'🌐',parent:'f-ferraro',c:'ferraro',who:'D',dal:'2026-12-01',al:'2027-02-28',stato:'Aspettiamo il sì sul preventivo da 3.200 €'},
-    {id:'f-clienti-nuovi',type:'obiettivo',name:'3 clienti nuovi entro marzo',emoji:'🎯',parent:null,who:'D',dal:'2026-12-01',al:'2027-03-31',stato:'Kinetic in trattativa, Vigna Alta da incontrare'},
+    ...S.clients.map(c=>({id:'f-'+c.id,type:'cliente',name:c.name,emoji:c.emoji,parent:null,c:c.id,fields:cliFields(c)})),
+    {id:'f-degustazione',type:'progetto',name:'Menù degustazione di gennaio',emoji:'🍽️',parent:'f-cortile',c:'cortile',who:'D',fields:[['Scadenza','20 gen 2027']],stato:'Tre idee per il lancio entro il 10 dicembre'},
+    {id:'f-ferraro-sito',type:'progetto',name:'Sito e scheda Google',emoji:'🌐',parent:'f-ferraro',c:'ferraro',who:'D',fields:[['Scadenza','28 feb 2027'],['Budget','€ 3.200']],stato:'Aspettiamo il sì sul preventivo da 3.200 €'},
+    {id:'f-clienti-nuovi',type:'obiettivo',name:'3 clienti nuovi entro marzo',emoji:'🎯',parent:null,who:'D',fields:[['Scadenza','31 mar 2027']],stato:'Kinetic in trattativa, Vigna Alta da incontrare'},
     {id:'f-metodo',type:'processo',name:'Come lavoriamo',emoji:'🧭',parent:null,who:'L',stato:'Il metodo dell\'agenzia, dal primo incontro al post'},
     {id:'f-piano',type:'processo',name:'Piano editoriale',emoji:'📝',parent:null,who:'D',stato:'Si rivede ogni venerdì, 30 minuti',link:['#/piano','Apri il piano editoriale']},
     {id:'f-riunioni',type:'altro',name:'Riunioni',emoji:'👥',parent:null,who:'D'},
     {id:'f-rete',type:'altro',name:'Salvati dalla Rete',emoji:'🔭',parent:null},
   ];
   const map={agenzia:'f-metodo',riunioni:'f-riunioni',osservatorio:'f-rete'};
-  S.docs.forEach(d=>{d.f=d.c&&(d.folder==='clienti'||d.folder==='riunioni')?'f-'+d.c:map[d.folder]||null});
+  S.docs.forEach(d=>{if(d.id==='scheda-azienda'){d.f=null;return}d.f=d.c&&(d.folder==='clienti'||d.folder==='riunioni')?'f-'+d.c:map[d.folder]||null});
   S.docs.push(
     {id:'degustazione-idee',f:'f-degustazione',folder:'progetti',c:'cortile',icon:'💡',title:'Idee per il lancio',updated:'2026-12-01',by:'D',extract:null,
      blocks:[B('p','Giulia vuole lanciare il menù degustazione a gennaio. Le serve un\'idea, non una campagna.','D'),
@@ -2904,10 +2926,13 @@ folderSeed(S);
 
 crumbsFor=function(doc){const f=doc.f&&fol(doc.f);if(f)return fcrumbs(f,doc.title||'Senza titolo');if(doc.id==='manifest'||doc.id==='scheda-azienda')return `<a href="#/brain">Brain</a> / <a href="#/azienda">${AZ_NAME}</a> / ${esc(doc.title)}`;return `<a href="#/brain">Brain</a> / ${esc(doc.title||'Senza titolo')}`};
 
-function ftile(f,cls=''){const nt=folderTasks(f.id).filter(t=>!t.done).length;const n=folderDocs(f.id).length+fkids(f.id).length;
-  return `<a class="ftile ${cls}" href="#/cartella/${f.id}">${MACF(f.emoji)}<b>${esc(f.name)}</b><small>${n} element${n===1?'o':'i'}${nt?` · ${nt} da fare`:''}</small></a>`}
+function ftile(f){const n=folderDocs(f.id).length+fkids(f.id).length;
+  return `<a class="ftile" href="#/cartella/${f.id}">${MACF(f.emoji)}<b>${esc(f.name)}</b><small>${FTYPES[f.type][0]} · ${n} element${n===1?'o':'i'}</small></a>`}
 function frow(d){return `<a class="brow" href="#/doc/${d.id}"><span class="bi g bdi">${d.icon}</span><span class="bt2"><b>${esc(d.title||'Senza titolo')}</b><small>Modificata ${rel(d.updated)} da ${PEOPLE[d.by]?.n||''}${d.blocks.some(b=>b.o==='ded')?' · 🕶️ righe da confermare':''}</small></span><span class="sgo">›</span></a>`}
-
+function fsubrow(f){const n=folderDocs(f.id).length+fkids(f.id).length;return `<a class="brow" href="#/cartella/${f.id}"><span class="bi b bdi fic">${MACF('','xs')}</span><span class="bt2"><b>${esc(f.name)}</b><small>Cartella · ${FTYPES[f.type][0]} · ${n} element${n===1?'o':'i'}</small></span><span class="sgo">›</span></a>`}
+/* la lista di una cartella: prima le cartelle, poi i file. Sempre a lista. */
+const flist=id=>{const sub=fkids(id),docs=folderDocs(id);return sub.length+docs.length?`<div class="list">${sub.map(fsubrow).join('')}${docs.map(frow).join('')}</div>`:'<div class="empty">Ancora nessun file. Scrivete il primo, o chiedetelo a Neo.</div>'};
+let brainF='';
 function newFolder(parent=null){
   syncFolders();
   openModal(`<div class="inner tsheet"><div class="fhead"><h2>Nuova cartella</h2></div>
@@ -2939,74 +2964,89 @@ function newAppt(doc){const f=doc.f&&fol(doc.f);
 
 VIEWS.brain=function(){
   syncFolders();const n=pendingN();const tops=S.folders.filter(f=>!f.parent);
-  const groups=Object.entries(FTYPES).map(([k,[,pl]])=>{const l=tops.filter(f=>f.type===k);
-    return l.length?`<section class="fsec"><div class="hm-sech"><h2>${pl} <span class="fcount">${l.length}</span></h2>${k==='cliente'?'<a href="#/clienti">Vista Clienti →</a>':''}</div><div class="fgrid">${l.map(f=>ftile(f)).join('')}</div></section>`:''}).join('');
+  const shown=tops.filter(f=>!brainF||f.type===brainF);
+  const chips=[['','Tutte',tops.length],...Object.entries(FTYPES).map(([k,[,pl]])=>[k,pl,tops.filter(f=>f.type===k).length]).filter(x=>x[2])];
   return {crumbs:'Brain',html:`
   <div class="fhead1"><h1>Brain ${help('files')}</h1><button class="btn primary" onclick="newFolder()">＋ Nuova cartella</button></div>
-  <p class="sub prose">Le cartelle dello Space. Dentro ognuna: la scheda, i file e le cose da fare. Le scrivete voi, le scrive Neo.</p>
   <label class="lsearch cq">${SV('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>')}<input id="bq" placeholder="Cerca nel Brain: cartelle, file, ricordi…" autocomplete="off" aria-label="Cerca nel Brain"></label>
   <div id="bres"></div>
   <div id="bgrid">
   ${n?`<a class="bconf" href="#/conferma"><span class="nav1">${NEO}</span><span><b>${n} righe di Neo da confermare</b><small>Le ha dedotte lui: con un tocco diventano fatti, oppure le correggete.</small></span><span class="btn sm primary">Controlla</span></a>`:''}
-  ${groups}
+  <div class="chipsrow fchips">${chips.map(([k,l,c])=>`<a href="javascript:void 0" data-bf="${k}" class="${k===brainF?'on':''}">${l} · ${c}</a>`).join('')}</div>
+  <div class="fgrid">${shown.map(ftile).join('')}</div>
   <section class="fsec"><div class="hm-sech"><h2>La tua azienda</h2></div>
     <a class="azcard" href="#/azienda"><span class="azlogo">K</span><span class="bt2"><b>${AZ_NAME}</b><small>Cosa sa Orbita di voi · cosa potete cambiare · come lavorano gli agenti</small></span><span class="sgo">›</span></a></section>
   </div>`,
-  after(){$('#bq').oninput=e=>{const q=e.target.value.toLowerCase().trim();$('#bgrid').style.display=q?'none':'';
+  after(){$$('[data-bf]').forEach(a=>a.onclick=()=>{brainF=a.dataset.bf;render()});
+    $('#bq').oninput=e=>{const q=e.target.value.toLowerCase().trim();$('#bgrid').style.display=q?'none':'';
     if(!q){$('#bres').innerHTML='';return}
     const fs=S.folders.filter(f=>f.name.toLowerCase().includes(q));
     const ds=S.docs.filter(d=>(d.title||'').toLowerCase().includes(q)||d.blocks.some(b=>b.text.toLowerCase().includes(q)));
     const m=S.memory.filter(x=>x.t.toLowerCase().includes(q));
-    $('#bres').innerHTML=(fs.length?`<h2>Cartelle</h2><div class="fgrid">${fs.map(f=>ftile(f)).join('')}</div>`:'')+(ds.length?`<h2>File</h2><div class="box"><div class="list">${ds.slice(0,12).map(frow).join('')}</div></div>`:'')+(m.length?`<h2>Ricordi</h2><div class="box"><div class="list">${m.slice(0,8).map(x=>memLine(x,true)).join('')}</div></div>`:'')||'<div class="empty">Niente trovato nel Brain.</div>'}}};
+    $('#bres').innerHTML=(fs.length||ds.length?`<div class="box"><div class="list">${fs.map(fsubrow).join('')}${ds.slice(0,12).map(frow).join('')}</div></div>`:'')+(m.length?`<h2>Ricordi</h2><div class="box"><div class="list">${m.slice(0,8).map(x=>memLine(x,true)).join('')}</div></div>`:'')||'<div class="empty">Niente trovato nel Brain.</div>'}}};
 };
 
-function clientCard(c){const pers=c.persone||[[c.contatto,'Contatto']];const ev=storiaOf(c.id);
-  return `<div class="fcard-h"><h3>Scheda cliente</h3><a class="more" href="#/clienti">in Clienti →</a></div>
-  <div class="facts">
-    <div class="fact"><div class="k">Referente</div><div class="v">${who(c.ref)}</div></div>
-    <div class="fact"><div class="k">${c.stato==='trattativa'?'Proposta':'Valore'}</div><div class="v">${eur(c.val)}${c.val?'<small style="color:var(--muted)"> l\'anno</small>':''}</div></div>
-    <div class="fact"><div class="k">Piano</div><div class="v">${esc(c.piano)}</div></div>
-  </div>
-  <div class="fpeople">${pers.map(([n,r])=>`<span class="fperson"><span class="pav">${esc(n.replace(/^Dott\.ssa /,'')[0])}</span><span><b>${esc(n)}</b><small>${esc(r||'')}</small></span></span>`).join('')}</div>
-  <div class="tsec">Storico</div>
-  <form class="tlog" id="tlog"><select id="tk" aria-label="Tipo">${LOGK.map(k=>`<option value="${k}">${SK[k][0]}</option>`).join('')}</select><input id="tt" placeholder="Com'è andata? Una riga basta." autocomplete="off"><button class="btn primary sm">Registra</button></form>
-  <div class="tl" id="ftl">${ev.map((e,i)=>`<div class="tli ${i>2?'more':''}"><span class="bi ${SK[e.k][1]}">${SK[e.k][2]}</span><div><div class="tmeta"><b>${SK[e.k][0]}</b> · ${fd(e.d)}${e.by?` · ${esc(e.by)}`:''}</div><div class="ttext">${e.href?`<a href="${e.href}">${esc(e.t)}</a>`:esc(e.t)}</div></div></div>`).join('')||'<div class="empty">Ancora niente. Registrate la prima chiamata.</div>'}</div>
-  ${ev.length>3?`<button class="btn ghost sm" id="ftlm">Tutto lo storico · ${ev.length}</button>`:''}`}
-function folderCard(f){const parentC=f.c&&f.type!=='cliente'&&cl(f.c);
-  return `<div class="fcard-h"><h3>Scheda ${FTYPES[f.type][0].toLowerCase()}</h3>${f.link?`<a class="more" href="${f.link[0]}">${f.link[1]} →</a>`:''}</div>
-  <div class="facts">
-    <div class="fact"><div class="k">Chi lo segue</div><div class="v">${f.who?who(f.who):'—'}</div></div>
-    <div class="fact"><div class="k">Quando</div><div class="v">${f.dal?`${fd(f.dal)} → ${f.al?fd(f.al):'…'}`:'—'}</div></div>
-    <div class="fact"><div class="k">${parentC?'Cliente':'Dove'}</div><div class="v">${parentC?`<a href="#/cartella/f-${parentC.id}">${parentC.emoji} ${esc(parentC.name)}</a>`:f.parent?`<a href="#/cartella/${f.parent}">${esc(fol(f.parent).name)}</a>`:'Nel Brain'}</div></div>
-  </div>
-  <input class="ob-stato" id="fstato" value="${esc(f.stato||'')}" placeholder="Lo stato in una riga: a che punto siamo?" aria-label="Stato">`}
+/* la scheda veloce della cartella: stato, chi la segue, campi aggiunti da voi */
+function quickCard(f){const c=f.type==='cliente'&&cl(f.c);const ppl=Object.keys(PEOPLE).filter(k=>k!=='C');const owner=c?c.ref:f.who;
+  return `<div class="qcard">
+    <label class="qf"><span>${c?'Fase':'Stato'}</span>${c?`<select id="q-st">${Object.entries(STATI).map(([k,[l]])=>`<option value="${k}" ${k===c.stato?'selected':''}>${l}</option>`).join('')}</select>`:`<input id="q-st" value="${esc(f.stato||'')}" placeholder="A che punto siamo?">`}</label>
+    <label class="qf"><span>Chi la segue</span><select id="q-who"><option value="">Nessuno</option>${ppl.map(k=>`<option value="${k}" ${k===owner?'selected':''}>${PEOPLE[k].n}</option>`).join('')}</select></label>
+    ${(f.fields||[]).map(([k,v],i)=>`<label class="qf"><span>${esc(k)}</span><input data-qf="${i}" value="${esc(v)}"></label>`).join('')}
+    <button class="qadd" id="q-add">＋ Campo</button>
+  </div>${c?`<a class="qlink" href="#/cliente/${c.id}">Vai alla scheda cliente →</a>`:''}`}
+function bindQuick(f){const c=f.type==='cliente'&&cl(f.c);
+  $('#q-st').onchange=e=>{if(c)c.stato=e.target.value;else f.stato=e.target.value;toast('Aggiornato.');if(c)render()};
+  $('#q-who').onchange=e=>{if(c)c.ref=e.target.value||c.ref;else f.who=e.target.value;toast('Aggiornato.')};
+  $$('[data-qf]').forEach(x=>x.onchange=()=>{f.fields[+x.dataset.qf][1]=x.value;toast('Aggiornato.')});
+  $('#q-add').onclick=()=>{const used=(f.fields||[]).map(x=>x[0]);const sug=['Valore','Scadenza','Contatto','Telefono','Budget','Link'].filter(x=>!used.includes(x));
+    openModal(`<div class="inner tsheet"><div class="fhead"><h2>Nuovo campo</h2></div>
+      <div class="field"><label for="qa-k">Nome</label><input id="qa-k" placeholder="Es. Scadenza" autocomplete="off"></div>
+      ${sug.length?`<div class="bchipsf qsug">${sug.map(x=>`<a href="javascript:void 0" data-s="${x}">${x}</a>`).join('')}</div>`:''}
+      <div class="field"><label for="qa-v">Valore</label><input id="qa-v" placeholder="Es. 20 gennaio" autocomplete="off"></div>
+      <div class="mfoot"><button class="btn" onclick="closeModal()">Annulla</button><button class="btn primary" id="qa-ok">Aggiungi</button></div></div>`);
+    $$('.qsug [data-s]').forEach(a=>a.onclick=()=>{$('#qa-k').value=a.dataset.s;$('#qa-v').focus()});setTimeout(()=>$('#qa-k').focus(),50);
+    $('#qa-ok').onclick=()=>{const k=$('#qa-k').value.trim();if(!k){$('#qa-k').focus();return}(f.fields=f.fields||[]).push([k,$('#qa-v').value.trim()]);closeModal();render()}}}
+
+/* i task della cartella, compatti: i primi aperti e «Vai ai task» */
+function taskBox(id,c){const ts=folderTasks(id).filter(t=>!t.done).sort((a,b)=>a.d.localeCompare(b.d));
+  return `<div class="box">${boxH('⏰','o',`Da fare · ${ts.length}`,`<span class="fbtns"><button class="btn sm" id="fadd">＋ Task</button></span>`)}
+    <div class="list" id="ftasks">${ts.map((t,i)=>`<div class="${i>2?'tmore':''}">${taskRow(t,false)}</div>`).join('')||'<div class="empty">Niente da fare qui.</div>'}</div>
+    ${ts.length>3?`<button class="btn ghost sm" id="fall">${c?'Vai ai task →':`Tutti i task · ${ts.length}`}</button>`:''}</div>`}
+function bindTaskBox(id,c,def){$('#fadd').onclick=()=>openTask(null,def);
+  const a=$('#fall');if(a)a.onclick=()=>{if(c){taskCli=c.id;taskWho='tutti';location.hash='#/scadenze'}else{$('#ftasks').classList.add('all');a.remove()}}}
 
 VIEWS.cartella=function(id){syncFolders();const f=fol(id);if(!f)return VIEWS.brain();
-  const c=f.type==='cliente'&&cl(f.c);const sub=fkids(id);const docs=folderDocs(id);
-  const ts=folderTasks(id).sort((a,b)=>a.done-b.done||a.d.localeCompare(b.d));const open=ts.filter(t=>!t.done).length;
-  const mine=ts.filter(t=>taskFolder(t)===id);
-  const bySub=sub.map(s=>[s,ts.filter(t=>subtree(s.id).includes(taskFolder(t)))]).filter(([,l])=>l.length);
-  const back=f.parent?fol(f.parent):null;
+  const c=f.type==='cliente'&&cl(f.c);const back=f.parent?fol(f.parent):null;const n=folderDocs(id).length+fkids(id).length;
   return {crumbs:fcrumbs(f),html:`
   <a class="oback2" href="${back?'#/cartella/'+back.id:'#/brain'}">← ${back?esc(back.name):'Brain'}</a>
-  <div class="chero">${MACF(f.emoji,'big')}<div><h1>${esc(f.name)}</h1><div class="row" style="gap:6px">${pill(FTYPES[f.type][0],FTYPES[f.type][2])}${c?stato(c.stato)+pill(c.settore,SETTORI[c.settore]||'gray'):''}</div></div></div>
-  <div class="box fcard">${c?clientCard(c):folderCard(f)}</div>
-  <div class="box">${boxH('📄','b',`File · ${docs.length+sub.length}`,`<span class="fbtns"><button class="btn sm" onclick="newFolder('${id}')">＋ Cartella</button><button class="btn sm primary" onclick="newFile('${id}')">＋ File</button></span>`)}
-    ${sub.length?`<div class="fgrid sm">${sub.map(s=>ftile(s,'sm')).join('')}</div>`:''}
-    <div class="list">${docs.map(frow).join('')}</div>
-    ${!docs.length&&!sub.length?'<div class="empty">Ancora nessun file. Scrivete il primo, o chiedetelo a Neo.</div>':''}</div>
-  <div class="box">${boxH('⏰','o',`Da fare · ${open}`,`<button class="btn sm" style="margin-left:auto" id="fadd">＋ Task</button>`)}
-    <div class="list">${mine.map(t=>taskRow(t,false)).join('')}</div>
-    ${bySub.map(([s,l])=>`<div class="tsec"><a href="#/cartella/${s.id}">📁 ${esc(s.name)}</a></div><div class="list">${l.map(t=>taskRow(t,false)).join('')}</div>`).join('')}
-    ${!ts.length?'<div class="empty">Niente da fare qui.</div>':''}</div>`,
-  after(){$('#fadd').onclick=()=>openTask(null,{c:f.c||'',f:id});
-    const fs=$('#fstato');if(fs)fs.onchange=()=>{f.stato=fs.value;toast('Stato aggiornato.')};
-    const m=$('#ftlm');if(m)m.onclick=()=>{$('#ftl').classList.add('all');m.remove()};
-    const tl=$('#tlog');if(tl)tl.onsubmit=e=>{e.preventDefault();const t=$('#tt').value.trim();if(!t){$('#tt').focus();return}
-      S.storia.push({c:f.c,d:TODAY_S,k:$('#tk').value,who:S.me,t});toast('Segnato nello storico.');render()}}};
+  <div class="chero">${MACF(f.emoji,'big')}<div><h1>${esc(f.name)}</h1><div class="row" style="gap:6px">${pill(FTYPES[f.type][0],FTYPES[f.type][2])}</div></div></div>
+  <div class="box">${quickCard(f)}</div>
+  <div class="box">${boxH('📄','b',`File · ${n}`,`<span class="fbtns"><button class="btn sm" onclick="newFolder('${id}')">＋ Cartella</button><button class="btn sm primary" onclick="newFile('${id}')">＋ File</button></span>`)}${flist(id)}</div>
+  ${taskBox(id,c)}`,
+  after(){bindQuick(f);bindTaskBox(id,c,{c:f.c||'',f:id})}};
 };
 
-VIEWS.cliente=function(id){syncFolders();const f=folderOfClient(id);if(f){setTimeout(()=>location.replace('#/cartella/'+f.id));return {crumbs:'',html:''}}return VIEWS.clienti()};
+/* la scheda cliente, da Clienti: chi è, il prossimo passo, l'ultimo contatto, i file */
+VIEWS.cliente=function(id){syncFolders();const c=cl(id);if(!c)return VIEWS.clienti();const f=folderOfClient(id);
+  const pers=c.persone||[[c.contatto,'Contatto']];const next=folderTasks(f.id).filter(t=>!t.done).sort((a,b)=>a.d.localeCompare(b.d))[0];
+  const last=storiaOf(id).find(e=>['call','mail','whatsapp','incontro','preventivo','nota'].includes(e.k));const n=folderDocs(f.id).length+fkids(f.id).length;
+  return {crumbs:`<a href="#/clienti">Clienti</a> / ${esc(c.name)}`,html:`
+  <a class="oback2" href="#/clienti">← Clienti</a>
+  <div class="chero"><div class="em">${c.emoji}</div><div><h1>${esc(c.name)} ${pinBtn('c:'+c.id)}</h1><div class="row" style="gap:6px">${stato(c.stato)}<span class="cval">${eur(c.val)}${c.val?' l\'anno':''}</span></div></div></div>
+  <div class="box csheet">
+    <div class="cs-row"><span class="pav">${esc(pers[0][0].replace(/^Dott\.ssa /,'')[0])}</span><span class="bt2"><b>${esc(pers[0][0])}</b><small>${esc(pers[0][1]||'')}${pers.length>1?` · e altre ${pers.length-1}`:''}</small></span>
+      <span class="cs-acts">${[['call','☎','Chiama'],['mail','✉','Mail'],['whatsapp','✆','WhatsApp']].map(([k,i,l])=>`<button class="btn sm" data-a="${k}" title="${l}">${i} ${l}</button>`).join('')}</span></div>
+    <div class="cs-line"><span class="cs-k">Prossimo</span>${next?`<span>${esc(next.t)} · <b>${rel(next.d)}</b></span>`:'<span class="muted">Niente in programma</span>'}</div>
+    <div class="cs-line"><span class="cs-k">Ultimo contatto</span>${last?`<span>${SK[last.k][0]}, ${fd(last.d)} · «${esc(last.t.length>90?last.t.slice(0,87)+'…':last.t)}»</span>`:'<span class="muted">Ancora nessuno</span>'}<button class="btn sm" id="cs-reg">＋ Registra</button></div>
+  </div>
+  <div class="box">${boxH('📄','b',`File · ${n}`,`<a class="more" href="#/cartella/${f.id}">Apri nel Brain →</a>`)}${flist(f.id)}</div>`,
+  after(){const reg=k=>{openModal(`<div class="inner tsheet"><div class="fhead"><h2>Registra un contatto</h2></div>
+      <div class="field"><label for="rg-k">Tipo</label><select id="rg-k">${LOGK.map(x=>`<option value="${x}" ${x===k?'selected':''}>${SK[x][0]}</option>`).join('')}</select></div>
+      <div class="field"><label for="rg-t">Com'è andata?</label><input id="rg-t" placeholder="Una riga basta." autocomplete="off"></div>
+      <div class="mfoot"><button class="btn" onclick="closeModal()">Annulla</button><button class="btn primary" id="rg-ok">Registra</button></div></div>`);setTimeout(()=>{$('#rg-t').focus();$('#rg-ok').onclick=()=>{const t=$('#rg-t').value.trim();if(!t){$('#rg-t').focus();return}S.storia.push({c:id,d:TODAY_S,k:$('#rg-k').value,who:S.me,t});closeModal();toast('Segnato.');render()}},50)};
+    $('#cs-reg').onclick=()=>reg('call');
+    $$('.cs-acts [data-a]').forEach(b=>b.onclick=()=>{toast(`${b.dataset.a==='call'?'📞 Nella versione vera parte la chiamata':b.dataset.a==='mail'?'✉️ Nella versione vera si apre la mail':'💬 Nella versione vera si apre WhatsApp'}. Poi registrate com'è andata.`);reg(b.dataset.a)})}};
+};
 
 VIEWS.doc=function(id){const doc=docById(id);if(!doc)return VIEWS.brain();const f=doc.f&&fol(doc.f);
   const ts=S.tasks.filter(t=>t.page===doc.id);const ev=S.events.filter(e=>e.page===doc.id);

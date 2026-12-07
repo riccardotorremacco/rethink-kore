@@ -3039,12 +3039,13 @@ VIEWS.cliente=function(id){syncFolders();const c=cl(id);if(!c)return VIEWS.clien
     <div class="cs-line"><span class="cs-k">Prossimo</span>${next?`<span>${esc(next.t)} · <b>${rel(next.d)}</b></span>`:'<span class="muted">Niente in programma</span>'}</div>
     <div class="cs-line"><span class="cs-k">Ultimo contatto</span>${last?`<span>${SK[last.k][0]}, ${fd(last.d)} · «${esc(last.t.length>90?last.t.slice(0,87)+'…':last.t)}»</span>`:'<span class="muted">Ancora nessuno</span>'}<button class="btn sm" id="cs-reg">＋ Registra</button></div>
   </div>
-  <div class="box">${boxH('📄','b',`File · ${n}`,`<a class="more" href="#/cartella/${f.id}">Apri nel Brain →</a>`)}${flist(f.id)}</div>`,
+  <div class="box">${boxH('📄','b',`File · ${n}`,`<a class="more" href="#/cartella/${f.id}">Apri nel Brain →</a>`)}${flist(f.id)}</div>
+  ${taskBox(f.id,c)}`,
   after(){const reg=k=>{openModal(`<div class="inner tsheet"><div class="fhead"><h2>Registra un contatto</h2></div>
       <div class="field"><label for="rg-k">Tipo</label><select id="rg-k">${LOGK.map(x=>`<option value="${x}" ${x===k?'selected':''}>${SK[x][0]}</option>`).join('')}</select></div>
       <div class="field"><label for="rg-t">Com'è andata?</label><input id="rg-t" placeholder="Una riga basta." autocomplete="off"></div>
       <div class="mfoot"><button class="btn" onclick="closeModal()">Annulla</button><button class="btn primary" id="rg-ok">Registra</button></div></div>`);setTimeout(()=>{$('#rg-t').focus();$('#rg-ok').onclick=()=>{const t=$('#rg-t').value.trim();if(!t){$('#rg-t').focus();return}S.storia.push({c:id,d:TODAY_S,k:$('#rg-k').value,who:S.me,t});closeModal();toast('Segnato.');render()}},50)};
-    $('#cs-reg').onclick=()=>reg('call');
+    $('#cs-reg').onclick=()=>reg('call');bindTaskBox(f.id,c,{c:id});
     $$('.cs-acts [data-a]').forEach(b=>b.onclick=()=>{toast(`${b.dataset.a==='call'?'📞 Nella versione vera parte la chiamata':b.dataset.a==='mail'?'✉️ Nella versione vera si apre la mail':'💬 Nella versione vera si apre WhatsApp'}. Poi registrate com'è andata.`);reg(b.dataset.a)})}};
 };
 

@@ -1337,13 +1337,55 @@ body.rail.mini .sday.hasb::after{content:'';position:absolute;top:7px;right:11px
   body.outside .ohelp{display:flex;align-items:center;margin-left:auto}
   body.outside .ofeed .otabs{margin-top:0!important}
 }
+
+/* v40 — Brain a cartelle */
+.fhead1{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.fhead1 h1{margin:0}
+.fsec{margin:22px 0 8px}
+.fsec .hm-sech h2 .fcount{color:var(--muted);font-weight:500;font-size:.85em;margin-left:4px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:6px 10px;margin:6px 0 10px}
+.fgrid.sm{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));margin:0 0 10px}
+.ftile{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:12px 6px 10px;border-radius:14px;text-decoration:none;color:#111;transition:background .15s}
+.ftile:hover{background:rgba(79,159,232,.10)}
+.ftile b{font-size:13.5px;font-weight:600;line-height:1.25;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ftile small{font-size:11.5px;color:var(--muted)}
+.macf{position:relative;display:inline-block;width:76px;height:60px;flex:none}
+.macf svg{width:100%;height:100%;filter:drop-shadow(0 2px 3px rgba(30,70,120,.18))}
+.macf-em{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);font-size:22px;line-height:1}
+.ftile.sm .macf{width:58px;height:46px}.ftile.sm .macf-em{font-size:17px}
+.macf.big{width:88px;height:70px}.macf.big .macf-em{font-size:26px}
+.chero .macf.big{margin:-4px 0}
+.azcard{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:var(--r-card);box-shadow:var(--shadow-card);padding:16px 20px;text-decoration:none;color:#111}
+.azcard:hover{box-shadow:0 0 0 1.5px #111}
+.azlogo{width:44px;height:44px;border-radius:12px;background:#111;color:#fff;display:grid;place-items:center;font-weight:700;font-size:20px;flex:none}
+.azlogo.big{width:72px;height:72px;border-radius:20px;font-size:32px}
+.fcard-h{display:flex;align-items:center;gap:12px;margin:0 0 14px}
+.fcard-h h3{margin:0;font-size:16px;font-weight:650}
+.fcard-h .more{margin-left:auto;font-size:13px;color:var(--muted);text-decoration:none}
+.fcard .facts{margin-bottom:14px}
+.fpeople{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 6px}
+.fperson{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:6px 12px 6px 6px}
+.fperson b{display:block;font-size:13.5px;font-weight:600;line-height:1.2}.fperson small{color:var(--muted);font-size:12px}
+.fcard .tl .tli.more{display:none}.fcard .tl.all .tli.more{display:flex}
+.fbtns{margin-left:auto;display:flex;gap:6px}
+.minicard{margin:34px 0 6px;border:1px dashed var(--line);border-radius:16px;padding:14px 16px;background:rgba(0,0,0,.015)}
+.mc-h{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:0 0 8px}
+.mc-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.adv{padding:0}
+.advbtn{display:flex;align-items:center;justify-content:space-between;width:100%;padding:18px 24px;font-weight:650;font-size:15px;text-align:left}
+.advbtn .sgo{transition:transform .2s}.advbtn.on .sgo{transform:rotate(90deg)}
+.advbody{padding:0 24px 20px}
+.perms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:4px 0 14px}
+.perms>div{display:flex;flex-direction:column;gap:6px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.perms b{font-size:13.5px}
+@media (max-width:640px){.fgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.perms{grid-template-columns:1fr}.fhead1 .btn{padding:6px 10px;font-size:13px}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="chat.css?v=39">
 <script>
 /* aggiornamento automatico: se è uscita una versione nuova, il browser la carica invece di usare quella in memoria */
-const APP_V='39';
+const APP_V='40';
 fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();const u=new URL(location.href);
   if(v&&v!==APP_V&&u.searchParams.get('v')!==v){u.searchParams.set('v',v);location.replace(u.toString())}}).catch(()=>{});
 </script>
@@ -2708,7 +2750,7 @@ function openTask(id,def={}){const t=id?S.tasks.find(x=>x.id===id):null;if(id&&!
   $('#tk-ok').onclick=()=>{const tt=$('#tk-t').value.trim();if(!tt){$('#tk-t').focus();return}
     let d=$('#tk-d').value||TODAY_S,st=$('#tk-s').value;if(st&&st>d){const x=st;st=d;d=x}
     const o={t:tt,desc:$('#tk-desc').value.trim(),who:$('#tk-who .on')?.dataset.k||S.me,s:st,d,c:$('#tk-c').value||null,page:$('#tk-p').value||''};
-    if(t){Object.assign(t,o);const dn=$('#tk-done');if(dn)t.done=dn.checked}else S.tasks.push({id:Date.now(),done:false,...o});
+    if(t){Object.assign(t,o);const dn=$('#tk-done');if(dn)t.done=dn.checked}else S.tasks.push({id:Date.now(),done:false,f:v.f,...o});
     save();closeModal();toast(t?'Salvata.':`Aggiunta per ${rel(d)}.`);render()}}
 function toggleTask(id){const t=S.tasks.find(x=>x.id===id);t.done=!t.done;save();if(t.done)toast('Fatto ✓');setTimeout(render,200)}
 let pillTaken=false;
@@ -2802,6 +2844,204 @@ addEventListener('resize',()=>{hidePops();if(isRail())closeSide()});
    quando cambia un dato si ridisegna sul posto, senza saltare. */
 function curKey(){const [,r='home',arg]=(location.hash||'#/home').split('/');return r==='cliente'?'cliente:'+arg:r==='doc'?'doc:'+arg:r}
 let lastHash=null;
+/* v40 — BRAIN A CARTELLE
+   Il Brain è fatto di cartelle, come sul Mac: cliente, progetto, processo, obiettivo, altro.
+   Le cartelle stanno anche dentro altre cartelle; dentro, i file sono su un livello solo (niente sottopagine).
+   Clienti è una vista dello stesso Brain: ogni cliente ha la sua cartella, creata da sola. */
+const AZ_NAME='Kore';
+const FTYPES={cliente:['Cliente','Clienti','blue'],progetto:['Progetto','Progetti','purple'],processo:['Processo','Processi','green'],obiettivo:['Obiettivo','Obiettivi','orange'],altro:['Altro','Altro','gray']};
+const fol=id=>S.folders.find(f=>f.id===id);
+const fkids=id=>S.folders.filter(f=>f.parent===id);
+const subtree=id=>[id,...fkids(id).flatMap(k=>subtree(k.id))];
+const folderOfClient=c=>S.folders.find(f=>f.type==='cliente'&&f.c===c);
+function taskFolder(t){return t.f||(t.page&&docById(t.page)?.f)||(t.c&&folderOfClient(t.c)?.id)||null}
+const folderTasks=id=>{const ids=new Set(subtree(id));return S.tasks.filter(t=>ids.has(taskFolder(t)))};
+const folderDocs=id=>S.docs.filter(d=>d.f===id).sort((a,b)=>b.updated.localeCompare(a.updated));
+function syncFolders(){S.clients.forEach(c=>{const f=folderOfClient(c.id);if(!f)S.folders.push({id:'f-'+c.id,type:'cliente',name:c.name,emoji:c.emoji,parent:null,c:c.id});else{f.name=c.name;f.emoji=c.emoji}})}
+function fpath(f){const p=[];for(let x=f;x;x=fol(x.parent))p.unshift(x);return p}
+const fcrumbs=(f,last)=>`<a href="#/brain">Brain</a> / ${fpath(f).map((x,i,a)=>i===a.length-1&&last==null?esc(x.name):`<a href="#/cartella/${x.id}">${esc(x.name)}</a>`).join(' / ')}${last!=null?' / '+esc(last):''}`;
+const MACF=(em,cls='')=>`<span class="macf ${cls}"><svg viewBox="0 0 64 50" aria-hidden="true"><path d="M3 7.5A3.5 3.5 0 0 1 6.5 4h16.2c1 0 1.9.4 2.5 1.1L29 9h28.5A3.5 3.5 0 0 1 61 12.5V16H3z" fill="#4f9fe8"/><rect x="3" y="12" width="58" height="35" rx="3.5" fill="#79bcf6"/><rect x="3" y="12" width="58" height="3" rx="1.5" fill="#a5d3fb"/></svg>${em?`<span class="macf-em">${em}</span>`:''}</span>`;
+
+function folderSeed(S){
+  S.folders=[
+    ...S.clients.map(c=>({id:'f-'+c.id,type:'cliente',name:c.name,emoji:c.emoji,parent:null,c:c.id})),
+    {id:'f-degustazione',type:'progetto',name:'Menù degustazione di gennaio',emoji:'🍽️',parent:'f-cortile',c:'cortile',who:'D',dal:'2026-12-01',al:'2027-01-20',stato:'Tre idee per il lancio entro il 10 dicembre'},
+    {id:'f-ferraro-sito',type:'progetto',name:'Sito e scheda Google',emoji:'🌐',parent:'f-ferraro',c:'ferraro',who:'D',dal:'2026-12-01',al:'2027-02-28',stato:'Aspettiamo il sì sul preventivo da 3.200 €'},
+    {id:'f-clienti-nuovi',type:'obiettivo',name:'3 clienti nuovi entro marzo',emoji:'🎯',parent:null,who:'D',dal:'2026-12-01',al:'2027-03-31',stato:'Kinetic in trattativa, Vigna Alta da incontrare'},
+    {id:'f-metodo',type:'processo',name:'Come lavoriamo',emoji:'🧭',parent:null,who:'L',stato:'Il metodo dell\'agenzia, dal primo incontro al post'},
+    {id:'f-piano',type:'processo',name:'Piano editoriale',emoji:'📝',parent:null,who:'D',stato:'Si rivede ogni venerdì, 30 minuti',link:['#/piano','Apri il piano editoriale']},
+    {id:'f-riunioni',type:'altro',name:'Riunioni',emoji:'👥',parent:null,who:'D'},
+    {id:'f-rete',type:'altro',name:'Salvati dalla Rete',emoji:'🔭',parent:null},
+  ];
+  const map={agenzia:'f-metodo',riunioni:'f-riunioni',osservatorio:'f-rete'};
+  S.docs.forEach(d=>{d.f=d.c&&(d.folder==='clienti'||d.folder==='riunioni')?'f-'+d.c:map[d.folder]||null});
+  S.docs.push(
+    {id:'degustazione-idee',f:'f-degustazione',folder:'progetti',c:'cortile',icon:'💡',title:'Idee per il lancio',updated:'2026-12-01',by:'D',extract:null,
+     blocks:[B('p','Giulia vuole lanciare il menù degustazione a gennaio. Le serve un\'idea, non una campagna.','D'),
+      B('li','Una sera su invito per i clienti che tornano più spesso.','D'),B('li','Il racconto dello chef, piatto per piatto, nelle storie.','D'),
+      B('p','Un invito ai clienti abituali funziona meglio di un post: è quello che Giulia chiede da mesi.','C','ded')]},
+    {id:'sito-struttura',f:'f-ferraro-sito',folder:'progetti',c:'ferraro',icon:'🗺️',title:'Struttura del sito',updated:'2026-11-27',by:'L',extract:null,
+     blocks:[B('h2','Pagine','L'),B('li','Lo studio e la dottoressa','L'),B('li','Le cure','L'),B('li','Come prenotare','L'),B('callout','Niente prezzi sul sito: in ambito sanitario ci sono regole precise.','D')]},
+    {id:'obiettivo-clienti',f:'f-clienti-nuovi',folder:'progetti',icon:'🎯',title:'Perché tre, e da dove arrivano',updated:'2026-12-01',by:'D',extract:null,
+     blocks:[B('p','Con tre clienti nuovi copriamo l\'assunzione di primavera.','D'),B('li','Kinetic: pacchetto annuale, decisione a dicembre.','D'),B('li','Vigna Alta: primo incontro dopo la vendemmia.','D'),B('li','Il terzo da cercare in Rete.','D')]},
+    {id:'manifest',f:null,folder:'agenzia',icon:'⚙️',title:'Regole per gli agenti',updated:'2026-12-01',by:'D',extract:null,
+     blocks:[B('p','Neo e ogni agente collegato (Claude, ChatGPT, Gemini…) leggono queste regole prima di scrivere nel Brain.','D'),
+      B('h2','Come si scrive','D'),B('li','In italiano, frasi brevi. Un file parla di una cosa sola: se gli argomenti sono due, i file sono due.','D'),
+      B('li','Ogni file sta nella sua cartella: il cliente, il progetto, il processo. Se la cartella non c\'è, chiedi prima di crearla.','D'),
+      B('li','In cima a ogni file, due righe che dicono di cosa parla. Le date si scrivono 2026-12-07.','D'),
+      B('h2','Da dove viene quello che scrivi','D'),B('li','Quello che dice una persona si scrive com\'è, con il suo nome.','D'),
+      B('li','Quello che deduci tu si segna «da confermare», e lo dici nella risposta.','D'),B('li','Un numero non verificato non entra in una decisione.','D'),
+      B('h2','Cosa non fai','D'),B('li','Non cancelli niente. Non segni «fatto»: lo proponi, lo conferma una persona.','D'),
+      B('li','Non riscrivi un file scritto da una persona: aggiungi in fondo.','D')]}
+  );
+  S.tasks.push(
+    {id:11,t:'Tre idee per lanciare il menù degustazione',c:'cortile',f:'f-degustazione',who:'D',d:'2026-12-10',done:false},
+    {id:12,t:'Bozza della struttura del sito',c:'ferraro',f:'f-ferraro-sito',who:'L',d:'2026-12-12',done:false},
+    {id:13,t:'Preparare la proposta annuale per Kinetic',f:'f-clienti-nuovi',who:'D',d:'2026-12-08',done:false},
+    {id:14,t:'Aggiornare i pacchetti con i prezzi',f:'f-metodo',who:'L',d:'2026-12-18',done:false});
+}
+folderSeed(S);
+
+crumbsFor=function(doc){const f=doc.f&&fol(doc.f);if(f)return fcrumbs(f,doc.title||'Senza titolo');if(doc.id==='manifest'||doc.id==='scheda-azienda')return `<a href="#/brain">Brain</a> / <a href="#/azienda">${AZ_NAME}</a> / ${esc(doc.title)}`;return `<a href="#/brain">Brain</a> / ${esc(doc.title||'Senza titolo')}`};
+
+function ftile(f,cls=''){const nt=folderTasks(f.id).filter(t=>!t.done).length;const n=folderDocs(f.id).length+fkids(f.id).length;
+  return `<a class="ftile ${cls}" href="#/cartella/${f.id}">${MACF(f.emoji)}<b>${esc(f.name)}</b><small>${n} element${n===1?'o':'i'}${nt?` · ${nt} da fare`:''}</small></a>`}
+function frow(d){return `<a class="brow" href="#/doc/${d.id}"><span class="bi g bdi">${d.icon}</span><span class="bt2"><b>${esc(d.title||'Senza titolo')}</b><small>Modificata ${rel(d.updated)} da ${PEOPLE[d.by]?.n||''}${d.blocks.some(b=>b.o==='ded')?' · 🕶️ righe da confermare':''}</small></span><span class="sgo">›</span></a>`}
+
+function newFolder(parent=null){
+  syncFolders();
+  openModal(`<div class="inner tsheet"><div class="fhead"><h2>Nuova cartella</h2></div>
+    <div class="field"><label for="nf-n">Nome</label><input id="nf-n" placeholder="Es. Campagna di Natale" autocomplete="off"></div>
+    <div class="field"><label>Che cos'è</label><div class="seg" id="nf-t">${Object.entries(FTYPES).filter(([k])=>k!=='cliente').map(([k,[l]],i)=>`<button type="button" data-k="${k}" class="${i===0?'on':''}">${l}</button>`).join('')}</div></div>
+    <div class="field"><label for="nf-p">Dove</label><select id="nf-p"><option value="">Nel Brain</option>${S.folders.map(f=>`<option value="${f.id}" ${f.id===parent?'selected':''}>Dentro ${f.emoji||''} ${esc(f.name)}</option>`).join('')}</select></div>
+    <p class="sub" style="margin:4px 0 0">Un cliente nuovo si aggiunge da Clienti: la sua cartella compare qui da sola.</p>
+    <div class="mfoot"><button class="btn" onclick="closeModal()">Annulla</button><button class="btn primary" id="nf-ok">Crea</button></div></div>`);
+  $$('#nf-t button').forEach(b=>b.onclick=()=>$$('#nf-t button').forEach(x=>x.classList.toggle('on',x===b)));
+  setTimeout(()=>$('#nf-n').focus(),50);
+  $('#nf-ok').onclick=()=>{const n=$('#nf-n').value.trim();if(!n){$('#nf-n').focus();return}
+    const p=$('#nf-p').value||null;const id='f-'+Date.now();
+    S.folders.push({id,type:$('#nf-t .on').dataset.k,name:n,emoji:'',parent:p,c:p?fol(p).c:undefined,who:S.me,stato:''});
+    closeModal();toast('Cartella creata.');location.hash='#/cartella/'+id}}
+
+function newFile(fid){const f=fol(fid);const d={id:'pagina-'+Date.now(),f:fid,folder:'progetti',c:f?.c,icon:'📄',title:'',updated:TODAY_S,by:S.me,extract:null,blocks:[B('p','',S.me)]};
+  S.docs.push(d);location.hash='#/doc/'+d.id;setTimeout(()=>{const t=$('#dtitle');t&&setCaret(t,0)},80)}
+
+function newAppt(doc){const f=doc.f&&fol(doc.f);
+  openModal(`<div class="inner tsheet"><div class="fhead"><h2>Nuovo appuntamento</h2></div>
+    <div class="field"><label for="ap-t">Cosa</label><input id="ap-t" placeholder="Es. Call con Giulia" autocomplete="off"></div>
+    <div class="trow"><div class="field"><label for="ap-d">Giorno</label><input type="date" id="ap-d" value="${addD(TODAY_S,2)}"></div>
+      <div class="field"><label for="ap-o">Ora</label><input type="time" id="ap-o" value="10:00"></div></div>
+    <p class="sub" style="margin:4px 0 0">Va in Agenda${f?` e nella cartella ${esc(f.name)}`:''}.</p>
+    <div class="mfoot"><button class="btn" onclick="closeModal()">Annulla</button><button class="btn primary" id="ap-ok">Aggiungi</button></div></div>`);
+  setTimeout(()=>$('#ap-t').focus(),50);
+  $('#ap-ok').onclick=()=>{const t=$('#ap-t').value.trim();if(!t){$('#ap-t').focus();return}
+    S.events.push({d:$('#ap-d').value||TODAY_S,o:$('#ap-o').value,t,k:'blue',page:doc.id,f:doc.f});closeModal();toast(`Appuntamento aggiunto per ${rel($('#ap-d')?.value||TODAY_S)}.`);render()}}
+
+VIEWS.brain=function(){
+  syncFolders();const n=pendingN();const tops=S.folders.filter(f=>!f.parent);
+  const groups=Object.entries(FTYPES).map(([k,[,pl]])=>{const l=tops.filter(f=>f.type===k);
+    return l.length?`<section class="fsec"><div class="hm-sech"><h2>${pl} <span class="fcount">${l.length}</span></h2>${k==='cliente'?'<a href="#/clienti">Vista Clienti →</a>':''}</div><div class="fgrid">${l.map(f=>ftile(f)).join('')}</div></section>`:''}).join('');
+  return {crumbs:'Brain',html:`
+  <div class="fhead1"><h1>Brain ${help('files')}</h1><button class="btn primary" onclick="newFolder()">＋ Nuova cartella</button></div>
+  <p class="sub prose">Le cartelle dello Space. Dentro ognuna: la scheda, i file e le cose da fare. Le scrivete voi, le scrive Neo.</p>
+  <label class="lsearch cq">${SV('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>')}<input id="bq" placeholder="Cerca nel Brain: cartelle, file, ricordi…" autocomplete="off" aria-label="Cerca nel Brain"></label>
+  <div id="bres"></div>
+  <div id="bgrid">
+  ${n?`<a class="bconf" href="#/conferma"><span class="nav1">${NEO}</span><span><b>${n} righe di Neo da confermare</b><small>Le ha dedotte lui: con un tocco diventano fatti, oppure le correggete.</small></span><span class="btn sm primary">Controlla</span></a>`:''}
+  ${groups}
+  <section class="fsec"><div class="hm-sech"><h2>La tua azienda</h2></div>
+    <a class="azcard" href="#/azienda"><span class="azlogo">K</span><span class="bt2"><b>${AZ_NAME}</b><small>Cosa sa Orbita di voi · cosa potete cambiare · come lavorano gli agenti</small></span><span class="sgo">›</span></a></section>
+  </div>`,
+  after(){$('#bq').oninput=e=>{const q=e.target.value.toLowerCase().trim();$('#bgrid').style.display=q?'none':'';
+    if(!q){$('#bres').innerHTML='';return}
+    const fs=S.folders.filter(f=>f.name.toLowerCase().includes(q));
+    const ds=S.docs.filter(d=>(d.title||'').toLowerCase().includes(q)||d.blocks.some(b=>b.text.toLowerCase().includes(q)));
+    const m=S.memory.filter(x=>x.t.toLowerCase().includes(q));
+    $('#bres').innerHTML=(fs.length?`<h2>Cartelle</h2><div class="fgrid">${fs.map(f=>ftile(f)).join('')}</div>`:'')+(ds.length?`<h2>File</h2><div class="box"><div class="list">${ds.slice(0,12).map(frow).join('')}</div></div>`:'')+(m.length?`<h2>Ricordi</h2><div class="box"><div class="list">${m.slice(0,8).map(x=>memLine(x,true)).join('')}</div></div>`:'')||'<div class="empty">Niente trovato nel Brain.</div>'}}};
+};
+
+function clientCard(c){const pers=c.persone||[[c.contatto,'Contatto']];const ev=storiaOf(c.id);
+  return `<div class="fcard-h"><h3>Scheda cliente</h3><a class="more" href="#/clienti">in Clienti →</a></div>
+  <div class="facts">
+    <div class="fact"><div class="k">Referente</div><div class="v">${who(c.ref)}</div></div>
+    <div class="fact"><div class="k">${c.stato==='trattativa'?'Proposta':'Valore'}</div><div class="v">${eur(c.val)}${c.val?'<small style="color:var(--muted)"> l\'anno</small>':''}</div></div>
+    <div class="fact"><div class="k">Piano</div><div class="v">${esc(c.piano)}</div></div>
+  </div>
+  <div class="fpeople">${pers.map(([n,r])=>`<span class="fperson"><span class="pav">${esc(n.replace(/^Dott\.ssa /,'')[0])}</span><span><b>${esc(n)}</b><small>${esc(r||'')}</small></span></span>`).join('')}</div>
+  <div class="tsec">Storico</div>
+  <form class="tlog" id="tlog"><select id="tk" aria-label="Tipo">${LOGK.map(k=>`<option value="${k}">${SK[k][0]}</option>`).join('')}</select><input id="tt" placeholder="Com'è andata? Una riga basta." autocomplete="off"><button class="btn primary sm">Registra</button></form>
+  <div class="tl" id="ftl">${ev.map((e,i)=>`<div class="tli ${i>2?'more':''}"><span class="bi ${SK[e.k][1]}">${SK[e.k][2]}</span><div><div class="tmeta"><b>${SK[e.k][0]}</b> · ${fd(e.d)}${e.by?` · ${esc(e.by)}`:''}</div><div class="ttext">${e.href?`<a href="${e.href}">${esc(e.t)}</a>`:esc(e.t)}</div></div></div>`).join('')||'<div class="empty">Ancora niente. Registrate la prima chiamata.</div>'}</div>
+  ${ev.length>3?`<button class="btn ghost sm" id="ftlm">Tutto lo storico · ${ev.length}</button>`:''}`}
+function folderCard(f){const parentC=f.c&&f.type!=='cliente'&&cl(f.c);
+  return `<div class="fcard-h"><h3>Scheda ${FTYPES[f.type][0].toLowerCase()}</h3>${f.link?`<a class="more" href="${f.link[0]}">${f.link[1]} →</a>`:''}</div>
+  <div class="facts">
+    <div class="fact"><div class="k">Chi lo segue</div><div class="v">${f.who?who(f.who):'—'}</div></div>
+    <div class="fact"><div class="k">Quando</div><div class="v">${f.dal?`${fd(f.dal)} → ${f.al?fd(f.al):'…'}`:'—'}</div></div>
+    <div class="fact"><div class="k">${parentC?'Cliente':'Dove'}</div><div class="v">${parentC?`<a href="#/cartella/f-${parentC.id}">${parentC.emoji} ${esc(parentC.name)}</a>`:f.parent?`<a href="#/cartella/${f.parent}">${esc(fol(f.parent).name)}</a>`:'Nel Brain'}</div></div>
+  </div>
+  <input class="ob-stato" id="fstato" value="${esc(f.stato||'')}" placeholder="Lo stato in una riga: a che punto siamo?" aria-label="Stato">`}
+
+VIEWS.cartella=function(id){syncFolders();const f=fol(id);if(!f)return VIEWS.brain();
+  const c=f.type==='cliente'&&cl(f.c);const sub=fkids(id);const docs=folderDocs(id);
+  const ts=folderTasks(id).sort((a,b)=>a.done-b.done||a.d.localeCompare(b.d));const open=ts.filter(t=>!t.done).length;
+  const mine=ts.filter(t=>taskFolder(t)===id);
+  const bySub=sub.map(s=>[s,ts.filter(t=>subtree(s.id).includes(taskFolder(t)))]).filter(([,l])=>l.length);
+  const back=f.parent?fol(f.parent):null;
+  return {crumbs:fcrumbs(f),html:`
+  <a class="oback2" href="${back?'#/cartella/'+back.id:'#/brain'}">← ${back?esc(back.name):'Brain'}</a>
+  <div class="chero">${MACF(f.emoji,'big')}<div><h1>${esc(f.name)}</h1><div class="row" style="gap:6px">${pill(FTYPES[f.type][0],FTYPES[f.type][2])}${c?stato(c.stato)+pill(c.settore,SETTORI[c.settore]||'gray'):''}</div></div></div>
+  <div class="box fcard">${c?clientCard(c):folderCard(f)}</div>
+  <div class="box">${boxH('📄','b',`File · ${docs.length+sub.length}`,`<span class="fbtns"><button class="btn sm" onclick="newFolder('${id}')">＋ Cartella</button><button class="btn sm primary" onclick="newFile('${id}')">＋ File</button></span>`)}
+    ${sub.length?`<div class="fgrid sm">${sub.map(s=>ftile(s,'sm')).join('')}</div>`:''}
+    <div class="list">${docs.map(frow).join('')}</div>
+    ${!docs.length&&!sub.length?'<div class="empty">Ancora nessun file. Scrivete il primo, o chiedetelo a Neo.</div>':''}</div>
+  <div class="box">${boxH('⏰','o',`Da fare · ${open}`,`<button class="btn sm" style="margin-left:auto" id="fadd">＋ Task</button>`)}
+    <div class="list">${mine.map(t=>taskRow(t,false)).join('')}</div>
+    ${bySub.map(([s,l])=>`<div class="tsec"><a href="#/cartella/${s.id}">📁 ${esc(s.name)}</a></div><div class="list">${l.map(t=>taskRow(t,false)).join('')}</div>`).join('')}
+    ${!ts.length?'<div class="empty">Niente da fare qui.</div>':''}</div>`,
+  after(){$('#fadd').onclick=()=>openTask(null,{c:f.c||'',f:id});
+    const fs=$('#fstato');if(fs)fs.onchange=()=>{f.stato=fs.value;toast('Stato aggiornato.')};
+    const m=$('#ftlm');if(m)m.onclick=()=>{$('#ftl').classList.add('all');m.remove()};
+    const tl=$('#tlog');if(tl)tl.onsubmit=e=>{e.preventDefault();const t=$('#tt').value.trim();if(!t){$('#tt').focus();return}
+      S.storia.push({c:f.c,d:TODAY_S,k:$('#tk').value,who:S.me,t});toast('Segnato nello storico.');render()}}};
+};
+
+VIEWS.cliente=function(id){syncFolders();const f=folderOfClient(id);if(f){setTimeout(()=>location.replace('#/cartella/'+f.id));return {crumbs:'',html:''}}return VIEWS.clienti()};
+
+VIEWS.doc=function(id){const doc=docById(id);if(!doc)return VIEWS.brain();const f=doc.f&&fol(doc.f);
+  const ts=S.tasks.filter(t=>t.page===doc.id);const ev=S.events.filter(e=>e.page===doc.id);
+  const backH=f?'#/cartella/'+f.id:(doc.id==='manifest'||doc.id==='scheda-azienda')?'#/azienda':'#/brain';const backN=f?f.name:(doc.id==='manifest'||doc.id==='scheda-azienda')?AZ_NAME:'Brain';
+  return {crumbs:crumbsFor(doc),html:`<a class="oback2" href="${backH}">← ${esc(backN)}</a><div class="paper">${editorHTML(doc)}
+    <div class="minicard"><div class="mc-h">Da questo file</div>
+      ${ts.length||ev.length?`<div class="list">${ts.map(t=>taskRow(t,false)).join('')}${ev.map(e=>`<div class="li"><span class="bi b">${IC['⏰']}</span><div class="t">${esc(e.t)}<small>Appuntamento</small></div><span class="date">${rel(e.d)}${e.o?' · '+e.o:''}</span></div>`).join('')}</div>`:''}
+      <div class="mc-btns"><button class="btn sm" id="mc-task">＋ Task</button><button class="btn sm" id="mc-app">＋ Appuntamento</button></div></div></div>`,
+  after(){bindEditor(doc);if(typeof pendingType!=='undefined'&&pendingType.has(doc.id)){pendingType.delete(doc.id);animateDoc(doc)}
+    $('#mc-task').onclick=()=>openTask(null,{c:(f&&f.c)||doc.c||'',page:doc.id,f:doc.f||undefined});
+    $('#mc-app').onclick=()=>newAppt(doc)}};
+};
+
+VIEWS.azienda=function(){briefDoc();const n=pendingN();const man=docById('manifest');
+  const row=(h,c,ic,t,d,badge='')=>`<a class="brow" href="${h}"><span class="bi ${c}">${ic}</span><span class="bt2"><b>${t}</b><small>${d}</small></span>${badge?`<span class="bbadge2">${badge}</span>`:''}<span class="sgo">›</span></a>`;
+  return {crumbs:`<a href="#/brain">Brain</a> / ${AZ_NAME}`,html:`
+  <a class="oback2" href="#/brain">← Brain</a>
+  <div class="chero"><span class="azlogo big">K</span><div><h1>${AZ_NAME}</h1><p class="sub" style="margin:0">La vostra azienda vista da Orbita: cosa sa, cosa potete cambiare, come lavorano gli agenti.</p></div></div>
+  <div class="box">${boxH('🧠','g','Cosa sa Orbita di voi')}<div class="list">
+    ${row('#/doc/scheda-azienda','o',IC['📝'],'Scheda azienda',`Dal brief del ${fd(BRIEF.d)}: ${esc(BRIEF.settore[0])}, ${esc(BRIEF.persone[0])} persone`)}
+    ${row('#/memoria','g',IC['🧠'],'Ricordi',`${S.memory.length} tra decisioni, cose che funzionano e note sui clienti`)}
+    ${row('#/conferma','o',IC['🕶️'],'Da confermare',n?`${n} righe dedotte da Neo, in attesa`:'Tutto confermato',n||'')}
+    ${row('#/registro','g',IC['⏰'],'Cronologia',`${S.log.length} sessioni di lavoro con Neo`)}</div></div>
+  <div class="box">${boxH('📝','b','Cosa potete cambiare')}<div class="list">
+    ${row('#/brief','b',IC['📝'],'Il brief','Settore, obiettivi, cosa cercate: Neo e la Rete lo seguono')}
+    <a class="brow" href="javascript:void 0" onclick="toast('Nella versione vera: persone, ruoli e inviti dello Space.')"><span class="bi p">${IC['💭']}</span><span class="bt2"><b>Persone e inviti</b><small>${Object.keys(PEOPLE).filter(k=>k!=='C').length} persone nello Space</small></span><span class="sgo">›</span></a></div></div>
+  <div class="box adv"><button class="advbtn" id="advbtn"><span>⚙ Avanzato · come si comportano gli agenti</span><span class="sgo">›</span></button>
+    <div class="advbody" id="advbody" hidden>
+      <p class="sub">Neo e qualsiasi agente collegato a Orbita (Claude, ChatGPT, Gemini…) leggono questa pagina prima di scrivere nel Brain. Si scrive come una pagina qualsiasi.</p>
+      <div class="perms"><div><b>Leggere il Brain</b><span class="pill c-green">Sì</span></div><div><b>Scrivere file e task</b><span class="pill c-green">Sì</span></div><div><b>Segnare «fatto»</b><span class="pill c-yellow">Propone, conferma una persona</span></div><div><b>Cancellare</b><span class="pill c-red">Mai</span></div></div>
+      <a class="brow" href="#/doc/manifest"><span class="bi g bdi">${man.icon}</span><span class="bt2"><b>${esc(man.title)}</b><small>${man.blocks.filter(b=>b.type==='li').length} regole · modificata ${rel(man.updated)} da ${PEOPLE[man.by].n}</small></span><span class="sgo">›</span></a>
+    </div></div>`,
+  after(){$('#advbtn').onclick=()=>{const b=$('#advbody');b.hidden=!b.hidden;$('#advbtn').classList.toggle('on',!b.hidden)}}};
+};
+
 function render(force){
   let [,r='home',arg]=(location.hash||'#/home').split('/');if(r==='cost'||r==='bacheca'){ossKind='bacheca';location.replace('#/oss');return}
   if(r==='orbita'){location.replace('#/home');return}

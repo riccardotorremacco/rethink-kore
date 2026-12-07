@@ -1460,6 +1460,23 @@ body.rail.mini .sday.hasb::after{content:'';position:absolute;top:7px;right:11px
 .icsrc{display:flex;gap:8px;flex-wrap:wrap}
 .icsrc label.btn{cursor:pointer}
 .azlogo{overflow:hidden;background:#fff;border:1.5px solid #111}.azlogo img{width:100%;height:100%;object-fit:contain;padding:4px}
+/* v40 — card con l'icona da sola e i dettagli a chip */
+.ficon{display:inline-grid;place-items:center;width:40px;height:40px;flex:none}
+.ficon svg{width:34px;height:34px}
+.ficon img{width:40px;height:40px;border-radius:10px;object-fit:cover;border:1.5px solid currentColor}
+.ficon .cav2{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px}
+.ficon.big{width:64px;height:64px}.ficon.big svg{width:54px;height:54px}.ficon.big img,.ficon.big .cav2{width:64px;height:64px;border-radius:16px;font-size:22px}
+.pcard{gap:8px}
+.pc-top{align-items:center}
+.fchips{display:flex;flex-wrap:wrap;gap:6px}
+.fchips.foot{margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
+.fchip{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;line-height:1;padding:5px 8px;border-radius:8px;background:#f4f3f0;color:#333;max-width:100%;min-width:0}
+.fchip span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fchip svg{flex:none;color:#777}
+.fchip.wide{flex:1 1 100%}
+.fchip.mute{color:var(--muted);background:transparent;padding-left:0}
+.fchip.st-green{background:var(--green)}.fchip.st-yellow{background:var(--yellow)}.fchip.st-blue{background:var(--blue)}.fchip.st-gray{background:var(--gray)}
+.pcard{min-height:200px}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
@@ -3046,9 +3063,7 @@ function fcore(f){const c=f.type==='cliente'&&cl(f.c);
   if(f.img)return `<img src="${f.img}" alt="">`;
   if(f.fromRete&&c&&c.rete&&cp(c.rete))return `<span class="cav2 big" style="background:${cp(c.rete).col}">${cp(c.rete).n.split(' ').map(x=>x[0]).join('').slice(0,2)}</span>`;
   return ficoSvg(f.icon||FDEF[f.type])}
-function planetIcon(f,cls=''){const n=Math.min(5,folderDocs(f.id).length+fkids(f.id).length);const T=[0.1,Math.PI+0.1,-0.45,Math.PI-0.45,0.55];
-  const dots=T.slice(0,n).map(t=>{const [x,y]=onEll(36,36,32,11,t);return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="#fff" stroke="currentColor" stroke-width="1.4"/>`}).join('');
-  return `<span class="planet ${cls}" style="color:${FCOL[f.type]}"><svg viewBox="0 0 72 72" aria-hidden="true"><ellipse cx="36" cy="36" rx="32" ry="11" transform="rotate(-24.5 36 36)" fill="none" stroke="currentColor" stroke-width="1.3"/>${dots}</svg><span class="core">${fcore(f)}</span></span>`}
+function planetIcon(f,cls=''){return `<span class="ficon ${cls}" style="color:${FCOL[f.type]}">${fcore(f)}</span>`}
 const fmini=f=>`<span class="fmini" style="color:${FCOL[f.type]}">${fcore(f)}</span>`;
 function pickIcon(id){const f=fol(id);const c=f.type==='cliente'&&cl(f.c);const onRete=c&&c.rete&&cp(c.rete);const cur=f.img?'img':f.fromRete?'rete':(f.icon||FDEF[f.type]);
   openModal(`<div class="inner tsheet"><div class="fhead"><h2>Icona di ${esc(f.name)}</h2></div>
@@ -3066,10 +3081,18 @@ function pickIcon(id){const f=fol(id);const c=f.type==='cliente'&&cl(f.c);const 
 function fmeta(f){const c=f.type==='cliente'&&cl(f.c);const owner=c?c.ref:f.who;const nd=folderDocs(f.id).length+fkids(f.id).length;const nt=folderTasks(f.id).filter(t=>!t.done).length;
   const due=(f.fields||[]).find(x=>/scadenz/i.test(x[0]));
   return {c,owner,nd,nt,due:due?due[1]:'',line:c?`${STATI[c.stato][0]} · ${eur(c.val)}${c.val?' l\'anno':''}`:(f.stato||'—')}}
-function fcardA(f){const m=fmeta(f);
+const CHI={stato:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2"/>',valore:'<path d="M16 7.5A5.5 5.5 0 1 0 16 16.5M5 10.5h8M5 13.5h8"/>',chi:'<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',file:'<path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10A.5.5 0 0 1 7 20z"/><path d="M14 3.5V8h4"/>',task:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',scad:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/>',tel:'<path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',campo:'<path d="M4 7h16M4 12h10M4 17h13"/>'};
+const chipIc=k=>`<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${CHI[k]}</svg>`;
+const fieldIc=k=>/valor|budget|prezz|€/i.test(k)?'valore':/scad|data|entro/i.test(k)?'scad':/contatt|referent/i.test(k)?'chi':/telef|cell/i.test(k)?'tel':/link|sito|url/i.test(k)?'link':'campo';
+const chip=(k,t,cls='')=>`<span class="fchip ${cls}" title="${esc(t)}">${chipIc(k)}<span>${esc(t)}</span></span>`;
+function fcardA(f){const m=fmeta(f);const c=m.c;
+  const top=c?[chip('stato',STATI[c.stato][0],'st-'+STATI[c.stato][1]),chip('valore',c.val?eur(c.val)+'/anno':'Valore —')]:[f.stato?chip('stato',f.stato,'wide'):''];
+  const flds=(f.fields||[]).filter(([k])=>!(c&&/^valore$/i.test(k))).map(([k,v])=>v&&v!=='—'?chip(fieldIc(k),v):'');
+  const foot=[m.owner?chip('chi',PEOPLE[m.owner].n):'',chip('file',`${m.nd} file`),chip('task',m.nt?`${m.nt} da fare`:'Niente da fare',m.nt?'':'mute')];
   return `<a class="pcard t-${f.type}" style="--fc:${FCOL[f.type]}" href="#/cartella/${f.id}"><div class="pc-top">${planetIcon(f)}<span class="pc-type">${FTYPES[f.type][0]}</span></div>
-    <b class="pc-name">${esc(f.name)}</b><span class="pc-line">${esc(m.line)}</span>
-    <span class="pc-foot">${m.owner?`<span class="av ${m.owner}">${ini(m.owner)}</span>`:''}<span>${m.nd} file</span><span>${m.nt} da fare</span>${m.due?`<span>⏱ ${esc(m.due)}</span>`:''}</span></a>`}
+    <b class="pc-name">${esc(f.name)}</b>
+    <div class="fchips">${[...top,...flds].join('')}</div>
+    <div class="fchips foot">${foot.join('')}</div></a>`}
 VIEWS.brain=function(){
   syncFolders();const n=pendingN();const tops=S.folders.filter(f=>!f.parent);
   const shown=tops.filter(f=>!brainF||f.type===brainF);

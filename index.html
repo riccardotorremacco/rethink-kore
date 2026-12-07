@@ -1400,6 +1400,41 @@ body.rail.mini .sday.hasb::after{content:'';position:absolute;top:7px;right:11px
 .cs-k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;min-width:118px}
 .muted{color:var(--muted)}
 .box-h .more{margin-left:auto}
+/* v40 — tre viste del Brain */
+.vsw{display:inline-flex;gap:2px;background:var(--gray);border-radius:12px;padding:3px;margin:4px 0 14px;flex-wrap:wrap}
+.vsw button{padding:6px 12px;border-radius:9px;font-size:13.5px;font-weight:600;color:var(--muted)}
+.vsw button.on{background:#fff;color:#111;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:14px;margin:0 0 10px}
+.pcard{display:flex;flex-direction:column;gap:4px;background:#fff;border:1.5px solid #111;border-radius:18px;padding:14px 16px 14px;text-decoration:none;color:#111;transition:transform .15s,box-shadow .15s;min-width:0}
+.pcard:hover{transform:translateY(-2px);box-shadow:4px 4px 0 #111}
+.pc-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:2px}
+.pc-type{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.planet{position:relative;width:72px;height:72px;display:inline-block;flex:none}
+.planet svg{position:absolute;inset:0;width:100%;height:100%}
+.planet .core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:#fff;border:1.5px solid #111;display:grid;place-items:center;font-size:19px;z-index:1}
+.pc-name{font-size:16px;font-weight:700;line-height:1.25;letter-spacing:-.01em}
+.pc-line{font-size:13.5px;color:#444;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-foot{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted);margin-top:8px;padding-top:10px;border-top:1px solid var(--line);flex-wrap:wrap}
+.pc-foot .av{width:22px;height:22px;font-size:11px}
+.ltab{background:#fff;border:1.5px solid #111;border-radius:16px;overflow:hidden;margin:0 0 10px}
+.lt-h,.lt-r{display:grid;grid-template-columns:minmax(200px,2.2fr) 110px minmax(120px,1.6fr) 56px 70px 52px 100px;gap:12px;align-items:center;padding:10px 16px}
+.lt-h{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;border-bottom:1.5px solid #111}
+.lt-r{text-decoration:none;color:#111;border-top:1px solid var(--line);font-size:14px}
+.lt-r:first-of-type{border-top:0}.lt-r:hover{background:#fafafa}
+.lt-n{display:flex;align-items:center;gap:10px;min-width:0}.lt-n b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.lt-e{width:30px;height:30px;border-radius:50%;border:1.5px solid #111;display:grid;place-items:center;font-size:15px;flex:none}
+.lt-s{color:#444;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lt-r .av{width:24px;height:24px;font-size:11px}
+@media (max-width:760px){.lt-h{display:none}.lt-r{grid-template-columns:1fr auto;gap:4px 10px}.lt-r>span:nth-child(n+3){display:none}}
+.universe{position:relative;width:100%;aspect-ratio:1000/620;background:#fff;border:1.5px solid #111;border-radius:20px;overflow:hidden;margin:0 0 10px}
+.universe svg{position:absolute;inset:0;width:100%;height:100%}
+.uplan,.usun{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:#111;z-index:1}
+.ub{border-radius:50%;background:#fff;border:1.5px solid #111;display:grid;place-items:center;transition:transform .15s}
+.uplan:hover .ub{transform:scale(1.12)}
+.ul{font-size:12px;font-weight:600;background:#fff;padding:0 4px;border-radius:4px;max-width:130px;text-align:center;line-height:1.25}
+.usun span{width:64px;height:64px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font-weight:800;font-size:28px}
+.ulegend{position:absolute;left:14px;bottom:10px;font-size:12px;color:var(--muted);right:14px}
+@media (max-width:640px){.ul{font-size:10px;max-width:80px}.universe{aspect-ratio:auto;height:460px}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
@@ -2962,6 +2997,32 @@ function newAppt(doc){const f=doc.f&&fol(doc.f);
   $('#ap-ok').onclick=()=>{const t=$('#ap-t').value.trim();if(!t){$('#ap-t').focus();return}
     S.events.push({d:$('#ap-d').value||TODAY_S,o:$('#ap-o').value,t,k:'blue',page:doc.id,f:doc.f});closeModal();toast(`Appuntamento aggiunto per ${rel($('#ap-d')?.value||TODAY_S)}.`);render()}}
 
+/* v40 — tre viste del Brain da provare: Card (pianeta), Lista, Universo */
+let brainV='card';
+const ROT=-24.5*Math.PI/180;
+const onEll=(cx,cy,rx,ry,t)=>{const x=rx*Math.cos(t),y=ry*Math.sin(t);return [cx+x*Math.cos(ROT)-y*Math.sin(ROT),cy+x*Math.sin(ROT)+y*Math.cos(ROT)]};
+function planetIcon(f){const n=Math.min(5,folderDocs(f.id).length+fkids(f.id).length);const T=[0.1,Math.PI+0.1,-0.45,Math.PI-0.45,0.55];
+  const dots=T.slice(0,n).map(t=>{const [x,y]=onEll(36,36,32,11,t);return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="#fff" stroke="#111" stroke-width="1.4"/>`}).join('');
+  return `<span class="planet"><svg viewBox="0 0 72 72" aria-hidden="true"><ellipse cx="36" cy="36" rx="32" ry="11" transform="rotate(-24.5 36 36)" fill="none" stroke="#111" stroke-width="1.3"/>${dots}</svg><span class="core">${f.emoji||'◦'}</span></span>`}
+function fmeta(f){const c=f.type==='cliente'&&cl(f.c);const owner=c?c.ref:f.who;const nd=folderDocs(f.id).length+fkids(f.id).length;const nt=folderTasks(f.id).filter(t=>!t.done).length;
+  const due=(f.fields||[]).find(x=>/scadenz/i.test(x[0]));
+  return {c,owner,nd,nt,due:due?due[1]:'',line:c?`${STATI[c.stato][0]} · ${eur(c.val)}${c.val?' l\'anno':''}`:(f.stato||'—')}}
+function fcardA(f){const m=fmeta(f);
+  return `<a class="pcard" href="#/cartella/${f.id}"><div class="pc-top">${planetIcon(f)}<span class="pc-type">${FTYPES[f.type][0]}</span></div>
+    <b class="pc-name">${esc(f.name)}</b><span class="pc-line">${esc(m.line)}</span>
+    <span class="pc-foot">${m.owner?`<span class="av ${m.owner}">${ini(m.owner)}</span>`:''}<span>${m.nd} file</span><span>${m.nt} da fare</span>${m.due?`<span>⏱ ${esc(m.due)}</span>`:''}</span></a>`}
+function flistB(l){return `<div class="ltab"><div class="lt-h"><span>Nome</span><span>Tipo</span><span>Stato</span><span>Chi</span><span>Da fare</span><span>File</span><span>Scadenza</span></div>
+  ${l.map(f=>{const m=fmeta(f);return `<a class="lt-r" href="#/cartella/${f.id}"><span class="lt-n"><span class="lt-e">${f.emoji||'◦'}</span><b>${esc(f.name)}</b></span><span>${pill(FTYPES[f.type][0],FTYPES[f.type][2])}</span><span class="lt-s">${esc(m.line)}</span><span>${m.owner?`<span class="av ${m.owner}">${ini(m.owner)}</span>`:'—'}</span><span>${m.nt||'—'}</span><span>${m.nd||'—'}</span><span>${esc(m.due)||'—'}</span></a>`}).join('')}</div>`}
+function funiverseC(l){const W=1000,H=620,cx=500,cy=310;const ring={cliente:[420,170],progetto:[300,118],obiettivo:[300,118],processo:[190,72],altro:[190,72]};
+  const groups={};l.forEach(f=>{const k=ring[f.type].join();(groups[k]=groups[k]||[]).push(f)});
+  const orbits=[...new Set(Object.values(ring).map(r=>r.join()))].map(k=>k.split(',').map(Number));
+  let pl='';Object.entries(groups).forEach(([k,fs])=>{const [rx,ry]=k.split(',').map(Number);fs.forEach((f,i)=>{const t=-Math.PI/2+i*2*Math.PI/fs.length+(rx%7)/10;const [x,y]=onEll(cx,cy,rx,ry,t);
+    const n=folderDocs(f.id).length+fkids(f.id).length;const s=34+Math.min(n,6)*5;
+    pl+=`<a class="uplan" href="#/cartella/${f.id}" style="left:${x/W*100}%;top:${y/H*100}%"><span class="ub" style="width:${s}px;height:${s}px;font-size:${s*.46}px">${f.emoji||'◦'}</span><span class="ul">${esc(f.name)}</span></a>`})});
+  return `<div class="universe"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${orbits.map(([rx,ry])=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" transform="rotate(-24.5 ${cx} ${cy})" fill="none" stroke="#111" stroke-width="1" opacity=".35"/>`).join('')}</svg>
+    <a class="usun" href="#/azienda" style="left:50%;top:50%"><span>K</span></a>${pl}
+    <div class="ulegend">Vicino al centro: processi e altro · in mezzo: progetti e obiettivi · fuori: clienti. Più è grande, più file ha.</div></div>`}
+
 VIEWS.brain=function(){
   syncFolders();const n=pendingN();const tops=S.folders.filter(f=>!f.parent);
   const shown=tops.filter(f=>!brainF||f.type===brainF);
@@ -2973,11 +3034,12 @@ VIEWS.brain=function(){
   <div id="bgrid">
   ${n?`<a class="bconf" href="#/conferma"><span class="nav1">${NEO}</span><span><b>${n} righe di Neo da confermare</b><small>Le ha dedotte lui: con un tocco diventano fatti, oppure le correggete.</small></span><span class="btn sm primary">Controlla</span></a>`:''}
   <div class="chipsrow fchips">${chips.map(([k,l,c])=>`<a href="javascript:void 0" data-bf="${k}" class="${k===brainF?'on':''}">${l} · ${c}</a>`).join('')}</div>
-  <div class="fgrid">${shown.map(ftile).join('')}</div>
+  <div class="vsw">${[['card','A · Card'],['lista','B · Lista'],['universo','C · Universo'],['mac','Cartelle (prima)']].map(([k,l])=>`<button data-bv="${k}" class="${k===brainV?'on':''}">${l}</button>`).join('')}</div>
+  ${brainV==='card'?`<div class="pgrid">${shown.map(fcardA).join('')}</div>`:brainV==='lista'?flistB(shown):brainV==='universo'?funiverseC(shown):`<div class="fgrid">${shown.map(ftile).join('')}</div>`}
   <section class="fsec"><div class="hm-sech"><h2>La tua azienda</h2></div>
     <a class="azcard" href="#/azienda"><span class="azlogo">K</span><span class="bt2"><b>${AZ_NAME}</b><small>Cosa sa Orbita di voi · cosa potete cambiare · come lavorano gli agenti</small></span><span class="sgo">›</span></a></section>
   </div>`,
-  after(){$$('[data-bf]').forEach(a=>a.onclick=()=>{brainF=a.dataset.bf;render()});
+  after(){$$('[data-bf]').forEach(a=>a.onclick=()=>{brainF=a.dataset.bf;render()});$$('[data-bv]').forEach(b=>b.onclick=()=>{brainV=b.dataset.bv;render()});
     $('#bq').oninput=e=>{const q=e.target.value.toLowerCase().trim();$('#bgrid').style.display=q?'none':'';
     if(!q){$('#bres').innerHTML='';return}
     const fs=S.folders.filter(f=>f.name.toLowerCase().includes(q));

@@ -966,7 +966,6 @@ body.at-home #searchBtn{display:none}
 .hm-net .bi{width:36px;height:36px;flex:none}
 .hm-net .sgo{color:var(--faint);font-size:20px}
 @media (max-width:640px){
-  .hm-acts{grid-template-columns:1fr}
   .hm-act{min-height:48px}
   .hm-neo{padding:18px 16px 16px;margin-bottom:32px}
   .hm-lead{font-size:16px}

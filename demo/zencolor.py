@@ -1,386 +1,190 @@
-"""Zen Color: cosa cambia rispetto all'Orbita di Kore.
-Ogni regola è (testo dell'app base, testo per Zen Color). demo/build.py le applica a
-index.html e chat.js della radice e scrive zencolor/. Se una regola non trova più il suo
-testo (perché l'app base è cambiata), la build si ferma e dice quale: si aggiorna qui.
+"""Zen Color: l'Orbita di un distributore di vernici. demo/build.py sostituisce questi blocchi in index.html.
+Dal sito (zencolor.it, letto il 2026-12-02): Napoli, dal 1990, distributore Cromax/Axalta e Lechler in Campania;
+carrozzerie, industria e nautica; consulenza e formazione; portale ordini; risposta entro 24 ore.
+Tutto il resto (persone, clienti, numeri, file) è inventato per la demo.
 """
-
 SLUG = 'zencolor'
 TITLE = 'Zen Color · Orbita — demo di ReThink'
-ACCENT = ('#0f527a', '#e6f0f5')   # colore principale e sfondo tenue
+NEVER = ['Kore', 'Cortile', 'Giulia', 'Domenico', 'Luca Gallo']
 
-HTML = [
-    ('ente di Kore · metod',
-     'ente di Zen Color · metod'),
-    ("Domenico'},L:{n:'Luca",
-     "Giuseppe'},L:{n:'Anna"),
-    ("SETTORI={Ristorazione:'orange',Retail:'purple',Fitness:'red',Food:'brown',Salute:'blue',Turismo:'green',Vino",
-     "SETTORI={Automotive:'blue',Marine:'green',Industry:'brown',Concessionaria"),
-    ("Agenzia','🏢'],['riunioni','Riunioni",
-     "Azienda','🏢'],['riunioni','Riunioni e visite"),
-    ("Trattoria Il Cortile',settore:'Ristorazione',stato:'attivo',ref:'D',contatto:'Giulia Rinaldi',piano:'Social + shooting mensile',da:'2025-03',emoji:'🍝",
-     "Carrozzeria Russo',settore:'Automotive',stato:'attivo',ref:'D',contatto:'Ciro Russo',piano:'Cromax · ordine ogni lunedì',da:'2019-03',emoji:'🚗"),
-    ("Ottica Marini',settore:'Retail',stato:'attivo',ref:'L',contatto:'Paolo Marini',piano:'Social base',da:'2025-09',emoji:'👓",
-     "Autocarrozzeria Del Golfo',settore:'Automotive',stato:'attivo',ref:'L',contatto:'Paolo Marino',piano:'Passaggio al ciclo acqua',da:'2022-09',emoji:'🚙"),
-    ("Palestra Kinetic',settore:'Fitness',stato:'trattativa',ref:'D',contatto:'Sara Conti',piano:'Proposta: pacchetto annuale',da:'—',emoji:'🏋️",
-     "Cantiere Nautico Capo Miseno',settore:'Marine',stato:'trattativa',ref:'D',contatto:'Sara Conte',piano:'Proposta: fornitura per la stagione 2027',da:'—',emoji:'⛵"),
-    ("Forno Bellucci',settore:'Food',stato:'attivo',ref:'L',contatto:'Mario Bellucci',piano:'Reel + Instagram',da:'2026-01',emoji:'🥖",
-     "Carrozzeria Esposito',settore:'Automotive',stato:'attivo',ref:'L',contatto:'Gennaro Esposito',piano:'Cromax + corso di colorimetria',da:'2016-01',emoji:'🎨"),
-    ("Studio Dentistico Ferraro',settore:'Salute',stato:'trattativa',ref:'D',contatto:'Dott.ssa Ferraro',piano:'Proposta: sito + Google',da:'—',emoji:'🦷",
-     "Officine Ferraro',settore:'Industry',stato:'trattativa',ref:'D',contatto:'Ing. Ferraro',piano:'Proposta: vernici per carpenteria',da:'—',emoji:'🏭"),
-    ("Agriturismo Le Querce',settore:'Turismo',stato:'pausa',ref:'L',contatto:'Anna Bassi',piano:'Stagionale (riprende a marzo)',da:'2024-05',emoji:'🌳",
-     "Rimessaggio Le Querce',settore:'Marine',stato:'pausa',ref:'L',contatto:'Anna Bassi',piano:'Stagionale (riprende a marzo)',da:'2021-05',emoji:'⚓"),
-    ("Bar Centrale',settore:'Ristorazione',stato:'attivo',ref:'L',contatto:'Enzo Russo',piano:'Social base',da:'2026-06',emoji:'☕",
-     "Vesuvio Auto',settore:'Concessionaria',stato:'attivo',ref:'L',contatto:'Enzo Amato',piano:'Carrozzeria interna · fatturazione centralizzata',da:'2023-06',emoji:'🏁"),
-    ("Cantina Vigna Alta',settore:'Vino',stato:'nuovo',ref:'D',contatto:'Fabio Neri',piano:'Primo incontro da fissare',da:'—',emoji:'🍷",
-     "Carrozzeria Nuova Partenope',settore:'Automotive',stato:'nuovo',ref:'D',contatto:'Fabio Neri',piano:'Prima visita da fissare',da:'—',emoji:'🔧"),
-    ('Montaggio video palestra',
-     'Campioni antivegetativa'),
-    ('Inviare piano editoriale di dicembre',
-     "Confermare l\\'ordine Cromax del lunedì"),
-    ("campagna di Natale',c:'centrale",
-     "kit ciclo acqua',c:'marini"),
-    ('Shooting menù invernale',
-     'Prova colore con lo spettrofotometro'),
-    ("piano social',c:'marini",
-     "accordo di fornitura',c:'centrale"),
-    ('Call di aggiornamento',
-     'Visita in cantiere'),
-    ('Consegna reel "il forno alle 5"',
-     'Corso di colorimetria digitale'),
-    ("Fissare primo incontro',c:'vig",
-     "Fissare la prima visita',c:'vig"),
-    ('Report risultati',
-     'Riepilogo ordini'),
-    ("Call Giulia (Cortile)',k:'blue'},{d:'2026-12-04',t:'Shooting Il Cortile",
-     "Visita Ciro (Russo)',k:'blue'},{d:'2026-12-04',t:'Consegna Carrozzeria Russo"),
-    ("Montaggi settimana',k:'purple'},{d:'2026-12-09',t:'Call Kinetic",
-     "Consegne della settimana',k:'orange'},{d:'2026-12-09',t:'Visita Capo Miseno"),
-    ("Shooting Forno Bellucci',k:'orange'},{d:'2026-12-14',t:'Incontro Vigna Alta',k:'green",
-     "Consegna Esposito',k:'orange'},{d:'2026-12-11',t:'Corso colorimetria',k:'purple"),
-    ("2026-12-16',t:'Shooting Bar Centrale',k:'orange'},{d:'2026-12-18',t:'Riunione team",
-     "2026-12-14',t:'Incontro Nuova Partenope',k:'green'},{d:'2026-12-18',t:'Riunione commerciale"),
-    ('Uscita campagna Natale',
-     'Inventario di fine anno'),
-    ('forno alle 5 di mattina',
-     'tintometro che prepara il colore'),
-    ("Carosello menù invernale',c:'cortile",
-     "Carosello: verniciare ad acqua, cosa cambia',c:'marini"),
-    ('della cucina',
-     'del magazzino'),
-    ("Promo occhiali da sole in inverno',c:'marini',ch:'Facebook",
-     "Post: la stagione nautica si prepara d\\'inverno',c:'kinetic',ch:'LinkedIn"),
-    ("Aperitivo di Natale',c:'centrale',ch:'Instagram",
-     "Auguri di Natale alle carrozzerie',c:'centrale',ch:'Facebook"),
-    ("TikTok: allenamento di 10 minuti',c:'kinetic',ch:'TikTok",
-     "Video: lucidatura in 60 secondi',c:'bellucci',ch:'Instagram"),
-    ("Panettone artigianale: come nasce',c:'bellucci',ch:'Instagram",
-     "Corsi di gennaio: le date',c:'bellucci',ch:'LinkedIn"),
-    ('Il nuovo pergolato',
-     'Prima e dopo: un parafango'),
-    ("Montature nuove arrivate',c:'marini',ch:'Instagram",
-     "Nuovi arrivi in magazzino',c:'marini',ch:'Facebook"),
-    ('promo con lo sconto: raccontiamo la cucina e chi ci lavora.',
-     'sconto sul singolo ordine: a Ciro proponiamo un accordo annuale con consegna fissa il martedì.'),
-    ('Giulia decide su tutto, ma vuole vedere le foto prima che escano.',
-     'Ciro decide su tutto, ma vuole provare il colore in carrozzeria prima di cambiare formula.'),
-    ("I post con lo chef in cucina hanno il doppio dei salvataggi rispetto ai piatti da soli.',o:'ded',who:'C',d:'2026-11-30',from:'Dedotto dai risultati di 14 post tra settembre e novembre",
-     "Le prove colore fatte in carrozzeria chiudono l\\'ordine molto più spesso delle schede tecniche mandate per mail.',o:'ded',who:'C',d:'2026-11-30',from:'Dedotto dalle visite di settembre-novembre"),
-    ("I reel girati all\\'alba fanno circa 3 volte le visualizzazioni degli altri.',o:'ded',who:'C',d:'2026-11-29',from:'Dedotto da 6 reel pubblicati",
-     "Dopo il corso di colorimetria, Esposito ha ridotto i ritocchi e ordina più spesso le stesse formule.',o:'ded',who:'C',d:'2026-11-29',from:'Dedotto dagli ordini degli ultimi 3 mesi"),
-    ('Proponiamo il pacchetto annuale invece del mensile: chiedono stabilità.',
-     'Al cantiere proponiamo la fornitura per tutta la stagione, non ordini sparsi: chiedono prezzi stabili.'),
-    ("mato da Luca'},",
-     "mato da Anna'},"),
-    ("rinnova solo se gli mostriamo i clienti arrivati dai social.',o:'ded',who:'C',d:'2026-11-26',from:'Dedotto dalla call",
-     "passa al ciclo acqua solo se gli facciamo vedere i tempi di asciugatura in cabina.',o:'ded',who:'C',d:'2026-11-26',from:'Dedotto dalla visita"),
-    ('Non facciamo pubblicità sui prezzi: in ambito sanitario ci sono regole precise.',
-     "Per l\\'industria mandiamo sempre la scheda di sicurezza insieme al preventivo."),
-    ("Le storie del venerdì sera portano più gente all\\'aperitivo.",
-     "La fatturazione centralizzata è l\\'argomento che ha convinto la concessionaria."),
-    ('uno shooting: lista dei prodotti 3 giorni prima, luce naturale, ok del cliente entro 48 ore.',
-     'un corso: iscritti confermati 7 giorni prima, cabina prenotata, materiale pronto il giorno prima.'),
-    ('call con Il Cortile; scritta la pagina della call, creata la scadenza dello shooting',
-     'visita alla Carrozzeria Russo; scritta la pagina, creata la scadenza della prova colore'),
-    ('Riletti i risultati di nove',
-     'Riletti gli ordini di nove'),
-    ('piano editoriale di Forno Bellucci fino a Natale.',
-     'calendario dei corsi di gennaio.'),
-    ("call con Ottica Marini; aggiunta l\\'ipotesi sul rinnovo.",
-     "visita all\\'Autocarrozzeria Del Golfo; aggiunta l\\'ipotesi sul ciclo acqua."),
-    ('team: basta promo con lo sconto per Il Cortile; revisione del piano',
-     'commerciale: accordo annuale per la Carrozzeria Russo; giro ordini'),
-    ("Il metodo di Kore in tre momenti: cliente nuovo, shooting, approvazione. Regola fissa: nessun post esce senza l\\'ok del cliente. Neo ha notato un legame tra piano consegnato presto e rinnovi",
-     'Tre momenti: carrozzeria nuova, ordini e consegne, formazione. Regola fissa: nessuna formula nuova senza prova colore. Neo ha notato un legame tra corsi fatti e ordini ripetuti'),
-    ('lavora Kore, dal primo incontro al post pubblicato. Chi entra in squadra parte da qui.',
-     "lavoriamo, dalla prima visita all\\'ordine che si ripete. Chi entra in squadra parte da qui. (Esempio inventato per la demo.)"),
-    ("un cliente nuovo','D'),B('li','Primo incontro di persona, mai solo in call.','D'),B('li','Entro una settimana: proposta con 3 idee di contenuto, non un listino.','D'),B('li','Si apre la pagina del cliente qui dentro, con referente e piano.",
-     "una carrozzeria nuova','D'),B('li','Prima visita di persona, in cabina, mai solo al telefono.','D'),B('li','Entro una settimana: prova colore e proposta, non un listino.','D'),B('li','Si apre la pagina del cliente qui dentro, con referente e prodotti."),
-    ("Shooting','L'),B('li','Lista dei prodotti 3 giorni prima.','L'),B('li','Luce naturale quando si può.','L'),B('li','Il cliente approva le foto entro 48 ore.",
-     "Ordini e consegne','L'),B('li','Gli ordini arrivano dal portale o al telefono.','L'),B('li','Consegna nei giorni concordati con ogni cliente.','L'),B('li','Ogni venerdì si guarda chi non ordina da un mese."),
-    (" fissa: nessun post esce senza l\\'ok del cliente.','D'),",
-     " fissa: nessuna formula nuova senza prova colore.','D'),"),
-    ('I clienti che ricevono il piano del mese entro il 25 rinnovano più spesso di quelli che lo ricevono dopo.',
-     'Le carrozzerie che hanno fatto un corso ordinano più spesso le stesse linee di prodotto.'),
-    (",title:'Pacchetti',update",
-     ",title:'Servizi',update"),
-    ('pacchetti: Social base, Social + shooting, Campagna. I prezzi non sono ancora',
-     'servizi oltre alla fornitura: assistenza colore, formazione, passaggio al ciclo acqua. I prezzi non sono'),
-    ('I pacchetti che proponiamo.',
-     'Quello che proponiamo oltre ai prodotti.'),
-    ("Social base','D'),B('li','2 post a settimana + storie.",
-     "Assistenza colore','D'),B('li','Formule, prove con lo spettrofotometro, supporto al telefono."),
-    ("Social + shooting','D'),B('li','Come il base, più uno shooting al mese.",
-     "Formazione','D'),B('li','Corsi su colorimetria, sfumatura, lucidatura, in sede o in carrozzeria."),
-    ("Campagna','D'),B('li','Un periodo preciso (Natale, apertura, estate) con contenuti e pubblicità.",
-     "Passaggio al ciclo acqua','D'),B('li','Prove in cabina, tempi di asciugatura, formazione del personale."),
-    ("ecklist cliente nuovo',update",
-     "ecklist carrozzeria nuova',update"),
-    ('un cliente, dagli accessi ai social alla call',
-     "una carrozzeria, dall\\'accesso al portale ordini al controllo"),
-    ("Accessi ai profili social','L','ut',{checked:false}),B('todo','Logo e colori del cliente",
-     "Accesso al portale ordini','L','ut',{checked:false}),B('todo','Formule colore più usate"),
-    ("Primo shooting in calendario','L','ut',{checked:false}),B('todo','Primo piano editoriale inviato','L','ut',{checked:false}),B('todo','Call",
-     "Prima prova colore in calendario','L','ut',{checked:false}),B('todo','Giorni di consegna concordati','L','ut',{checked:false}),B('todo','Visita"),
-    ('iunione team · 24 no',
-     'iunione commerciale · 24 no'),
-    ('basta promo con lo sconto per Il Cortile, e ogni venerdì 30 minuti per rivedere il piano della settimana dopo. Aperto: chi segue Vigna Alta.',
-     'accordo annuale per la Carrozzeria Russo, e ogni venerdì il giro di chi non ordina da un mese. Aperto: chi segue la Nuova Partenope.'),
-    ('Domenico, Luca.',
-     'Giuseppe, Anna.'),
-    ("Il Cortile','D'),B('p','Le promo con lo sconto portano gente una volta sola. Giulia vuole clienti che tornano.",
-     "Carrozzeria Russo','D'),B('p','Lo sconto sul singolo ordine porta un ordine solo. Ciro vuole sapere quando arriva la merce."),
-    ('promo con lo sconto per Il Cortile, raccontiamo la cucina.',
-     "sconto sul singolo ordine per la Carrozzeria Russo, proponiamo l\\'accordo annuale."),
-    ("venerdì 30 minuti per rivedere il piano della settimana dopo.','L'),",
-     "venerdì il giro di chi non ordina da un mese.','L'),"),
-    ("i segue Cantina Vigna Alta.','L'),",
-     "i segue la Carrozzeria Nuova Partenope.','L'),"),
-    ("Domenico: dirlo a Giulia nella prossima call','D','ut',{checked:true}),B('todo','Luca",
-     "Giuseppe: dirlo a Ciro nella prossima visita','D','ut',{checked:true}),B('todo','Anna"),
-    ("Cantina Vigna Alta entro venerdì','Controllare a fine dicembre se Il Cortile ha più clienti che tornano",
-     "la Nuova Partenope entro venerdì','Controllare a fine dicembre se la Russo ha ordinato con l\\'accordo"),
-    ('Call Il Cortile',
-     'Visita Carrozzeria Russo'),
-    ('Call di 20 minuti con Giulia.',
-     'Visita di 30 minuti con Ciro, in cabina.'),
-    ('Lo shooting',
-     'La prova colore'),
-    ('più foto dello chef al lavoro, meno piatti da soli.',
-     'proviamo la formula nuova sul grigio metallizzato prima di cambiarla a tutti.'),
-    ("Giulia vuole provare un menù degustazione a gennaio: chiede un\\'idea per lanciarlo.",
-     'Ciro vuole mandare due ragazzi a un corso di sfumatura a gennaio.'),
-    ('Giulia sembra più interessata a far tornare chi è già venuto che a trovare clienti nuovi.',
-     'Ciro sembra più interessato a consegne puntuali che al prezzo.'),
-    ("Preparare 3 idee per lanciare il menù degustazione a gennaio','Mandare a Giulia la lista dei piatti per lo shooting entro mercoledì",
-     "Mandare a Ciro le date dei corsi di gennaio','Preparare i campioni per la prova di giovedì"),
-    ("🍝',title:'Trattoria Il Cortile",
-     "🚗',title:'Carrozzeria Russo"),
-    ('Trattoria di famiglia, cliente dal 2025. Vuole clienti che tornano, non promo. Decide Giulia, che vuole vedere le foto prima. Prossimo passo: shooting',
-     'Carrozzeria di famiglia, cliente dal 2019. Vuole consegne puntuali più che sconti. Decide Ciro, che vuole provare il colore prima. Prossimo passo: prova colore'),
-    ('Trattoria di famiglia in centro, 40 coperti. Giulia gestisce la sala e decide su comunicazione e spese.',
-     'Carrozzeria di famiglia, 6 persone, una cabina a forno. Ciro decide su acquisti e formazione.'),
-    ("Clienti che tornano, non il pienone di una sera.','D'),B('li','Un\\'immagine più calda: la cucina, le persone.",
-     "Consegne puntuali, il giorno concordato.','D'),B('li','Meno ritocchi: colore giusto al primo colpo."),
-    ("foto si mandano a Giulia prima di pubblicarle.','D'),B('li','Meglio le call il lunedì mattina, a locale chiuso.",
-     "formule nuove si provano in carrozzeria prima di ordinarle.','D'),B('li','Meglio passare il lunedì mattina, prima che entrino le auto."),
-    ('il piano a Giulia',
-     'le date dei corsi a Ciro'),
-    ('Shooting, call e appuntamenti',
-     'Consegne, visite e corsi'),
-    ('agenzia: come lavorate, riunioni',
-     'azienda: come lavorate, riunioni e visite'),
-    ('nte, la Cantina Vigna Alta, refere',
-     'nte, la Carrozzeria Nuova Partenope, refere'),
-    ("utta l\\'agenzia</span>'",
-     "utta l\\'azienda</span>'"),
-    ("value||'Kore';$('#br",
-     "value||'Zen Color';$('#br"),
-    ('sui reel: Forno Bellucci lo conferma già nei Ricordi, e Il Cortile non ha ancora video nel piano.',
-     "sul ciclo acqua: l\\'Autocarrozzeria Del Golfo ce l\\'ha già nel piano, e nei Ricordi c\\'è che Paolo vuole vedere i tempi in cabina."),
-    ('="cyou">Kore</span>\'',
-     '="cyou">Zen Color</span>\''),
-    ('Kore…',
-     'Zen Color…'),
-    ('Kore.',
-     'Zen Color.'),
-    ('ll>Bacheca</small><b>${esc(cp(COST[0].who).n)} cerca un fotografo a Parma</b><span>Neo pensa che vi interessi →</span></span></a>',
-     'll>Bacheca</small><b>${esc(cp(COST[0].who).n)} cerca un corso sul ciclo acqua</b><span>Neo pensa che vi interessi →</span></span></a>'),
-    ('suo, e chi ne segue più di una li trova tutti qui.',
-     'suo.'),
-    ('Shooting</span><span class="pill c-blue">Call</span><span class="pill c-purple">Montaggi',
-     'Consegne</span><span class="pill c-blue">Visite</span><span class="pill c-purple">Corsi'),
-    ("o che l'agenzia ha impa",
-     "o che l'azienda ha impa"),
-    ('Giulia preferisce le call',
-     'Ciro preferisce le visite'),
-    ('Domenico</option><option value="L" ${S.me===\'L\'?\'selected\':\'\'}>Luca',
-     'Giuseppe</option><option value="L" ${S.me===\'L\'?\'selected\':\'\'}>Anna'),
-    # v40 — Brain a cartelle: esempi, cartelle interne, regole per gli agenti
-    ("const AZ_NAME='Kore';",
-     "const AZ_NAME='Zen Color';"),
-    ('<img src="assets/kore-logo.png" alt="">',
-     '<b>Z</b>'),
-    ("name:'Menù degustazione di gennaio',emoji:'🍽️'",
-     "name:'Corso di colorimetria a gennaio',emoji:'🎨'"),
-    ('Tre idee per il lancio entro il 10 dicembre',
-     'Date e programma entro il 10 dicembre'),
-    ("name:'Sito e scheda Google'",
-     "name:'Campioni per la carpenteria'"),
-    ('Aspettiamo il sì sul preventivo da 3.200 €',
-     'Aspettiamo il sì sui campioni'),
-    ('Kinetic in trattativa, Vigna Alta da incontrare',
-     'Capo Miseno in trattativa, Nuova Partenope da visitare'),
-    ("Il metodo dell\\'agenzia, dal primo incontro al post",
-     'Il metodo di Zen Color, dalla prima visita alla consegna'),
-    ("title:'Idee per il lancio'",
-     "title:'Programma del corso'"),
-    ("Giulia vuole lanciare il menù degustazione a gennaio. Le serve un\\'idea, non una campagna.",
-     'Ciro vuole formare i due ragazzi nuovi sul ciclo acqua. Gli serve un corso pratico, non teoria.'),
-    ('Una sera su invito per i clienti che tornano più spesso.',
-     'Due mattine in carrozzeria, con la cabina ferma.'),
-    ('Il racconto dello chef, piatto per piatto, nelle storie.',
-     'Le tinte più difficili dei suoi clienti, come esercizio.'),
-    ('Un invito ai clienti abituali funziona meglio di un post: è quello che Giulia chiede da mesi.',
-     'Un corso in carrozzeria vale più di uno in sede: è quello che Ciro chiede da mesi.'),
-    ("title:'Struttura del sito'",
-     "title:'Campioni da preparare'"),
-    ("B('h2','Pagine','L'),B('li','Lo studio e la dottoressa','L'),B('li','Le cure','L'),B('li','Come prenotare','L'),B('callout','Niente prezzi sul sito: in ambito sanitario ci sono regole precise.','D')",
-     "B('h2','Campioni','L'),B('li','Fondo epossidico','L'),B('li','Smalto poliuretanico RAL 7035','L'),B('li','Scheda tecnica e tempi di essiccazione','L'),B('callout','Prima i campioni, poi il listino.','D')"),
-    ("B('p','Con tre clienti nuovi copriamo l\\'assunzione di primavera.','D'),B('li','Kinetic: pacchetto annuale, decisione a dicembre.','D'),B('li','Vigna Alta: primo incontro dopo la vendemmia.','D')",
-     "B('p','Con tre clienti nuovi copriamo il secondo furgone.','D'),B('li','Capo Miseno: fornitura per la stagione, decisione a dicembre.','D'),B('li','Nuova Partenope: prima visita da fissare.','D')"),
-    ('Tre idee per lanciare il menù degustazione',
-     'Fissare le date del corso'),
-    ('Bozza della struttura del sito',
-     'Preparare i campioni'),
-    ('Preparare la proposta annuale per Kinetic',
-     'Preparare la proposta per Capo Miseno'),
-    ('Aggiornare i pacchetti con i prezzi',
-     'Aggiornare il listino Cromax'),
-    ('Es. Call con Giulia',
-     'Es. Visita da Ciro'),
-]
-
-JS = [
-    ('/^Kore',
-     '/^Zen Color'),
-    ("Mario del Forno Bellucci. Il reel all\\'alba lo giriamo giovedì alle 6. Abbiamo deciso di puntare tutto sul panettone fino a Natale. Ricordami di mandargli le domande per l\\'intervista",
-     'Gennaro della Carrozzeria Esposito. Il corso per i due ragazzi lo fanno giovedì alle 9. Abbiamo deciso di passare alla formula nuova per i grigi metallizzati. Ricordami di mandargli le schede tecniche'),
-    ("del Cortile?',c?`Cosa so di ${c.name}?`:'Cosa so del Cortile?",
-     "della Russo?',c?`Cosa so di ${c.name}?`:'Cosa so della Carrozzeria Russo?"),
-    ("Mario sembra più sciolto davanti alla camera quando racconta il suo lavoro che quando presenta i prodotti: conviene un\\'intervista, non uno spot.",
-     'Gennaro sembra disposto a cambiare prodotto quando vede il risultato in cabina, non quando legge la scheda: conviene una prova, non un listino.'),
-    ('Giulia ragiona a lungo termine: le proposte che parlano di clienti che tornano la convincono più di quelle sui numeri di una sera.',
-     'Ciro ragiona sulla puntualità: le proposte che parlano di consegne certe lo convincono più di quelle sul prezzo.'),
-    ('Cosa so del Cortile?".\',refr',
-     'Cosa so della Carrozzeria Russo?".\',refr'),
-    ('Kore.',
-     'Zen Color.'),
-    ('Food',
-     'Automotive'),
-    ('Domenico direbbe dopo aver sentito Mario del Forno Bellucci.',
-     'Giuseppe direbbe dopo aver sentito Gennaro della Carrozzeria Esposito.'),
-    ('role di Domenico, messe ',
-     'role di Giuseppe, messe '),
-    ('allo shooting.',
-     'al corso.'),
-    ("due luci in più: all\\'alba nel forno è buio.",
-     'i campioni del grigio metallizzato.'),
-]
-
-# parole dell'app base che nella demo non devono restare (la build si ferma se le trova)
-NEVER = [r'\bKore\b', 'Domenico', r'\bLuca\b', 'Trattoria', 'Il Cortile', 'Forno Bellucci', 'Kinetic', 'Ottica',
-         'Vigna Alta', 'Bar Centrale', 'Dentistico', 'Giulia', r'\bMario\b', 'shooting', 'Shooting',
-         'fotograf', 'Parma', 'panettone', 'palestra', 'Palestra', r"(?<!')\bagenzia\b(?!')", 'Montaggi']
-
-# ---------------------------------------------------------------------------
-# Dati interi di Zen Color: ognuno sostituisce la dichiarazione con lo stesso nome nell'app base.
-# OSS, PERTE e COST vengono dalla demo v23 (OSS_FROM_V23), gli altri sono scritti qui.
 BLOCKS = {
-'CRMX': r"""const CRMX={
- cortile:{val:38000,rete:'gr',persone:[['Ciro Russo','Titolare'],['Salvatore','Verniciatore, per le prove colore']]},
- marini:{val:22000,persone:[['Paolo Marino','Titolare']]},
- kinetic:{val:45000,persone:[['Sara Conte','Acquisti'],['Matteo Conte','Titolare']]},
- bellucci:{val:30000,rete:'mb',persone:[['Gennaro Esposito','Titolare'],['Lucia Esposito','Ufficio e ordini']]},
- ferraro:{val:18000,persone:[['Ing. Ferraro','Direttore tecnico'],['Sonia','Ufficio acquisti']]},
- querce:{val:9000,persone:[['Anna Bassi','Titolare']]},
- centrale:{val:26000,persone:[['Enzo Amato','Responsabile carrozzeria']]},
- vigna:{val:0,persone:[['Fabio Neri','Titolare']]}};""",
-'STORIA': r"""const STORIA=[
- ['cortile','2026-11-27','call','D','Ciro vuole anticipare l\'ordine di gennaio: chiusura per ferie dal 24.'],
- ['cortile','2026-11-20','incontro','D','Prova colore in cabina sul grigio metallizzato: tinta approvata al primo colpo.'],
- ['cortile','2026-11-03','mail','D','Mandato il riepilogo ordini di ottobre, nessuna contestazione.'],
- ['marini','2026-11-25','whatsapp','L','Paolo chiede i tempi di asciugatura del ciclo acqua in inverno.'],
- ['marini','2026-10-30','call','L','Confermata la prova del kit ciclo acqua per dicembre.'],
- ['kinetic','2026-11-28','preventivo','D','Mandato il preventivo per la stagione 2027: antivegetativa e smalti, 45.000 €.'],
- ['kinetic','2026-11-21','incontro','D','Visita in cantiere con Sara: vogliono un solo fornitore per tutta la stagione.'],
- ['kinetic','2026-11-14','call','D','Sara ci ha trovati grazie a Paolo dell\'Autocarrozzeria Del Golfo.'],
- ['bellucci','2026-11-29','call','L','Gennaro iscrive due ragazzi al corso di colorimetria dell\'11 dicembre.'],
- ['bellucci','2026-11-18','mail','L','Mandate le schede tecniche dei trasparenti nuovi.'],
- ['ferraro','2026-11-26','call','D','L\'ingegnere chiede i tempi di consegna: gli servono le vernici per febbraio.'],
- ['ferraro','2026-11-19','preventivo','D','Preventivo vernici per carpenteria: 18.000 € l\'anno.'],
- ['querce','2026-10-15','mail','L','Fine stagione: si riparte a marzo con le antivegetative.'],
- ['centrale','2026-11-24','incontro','L','Enzo ha chiesto la fatturazione unica per le tre sedi.'],
- ['vigna','2026-11-10','call','D','Fabio ci richiama dopo l\'apertura per fissare la prima visita.']];""",
-'CPEOPLE': r"""const CPEOPLE={
- ch:{sat:1,n:'Chiara Fontana',b:'Pasticceria Fontana',c:'Salerno',col:'#c06c84'},
- gi:{n:'Giorgio Gatti',b:'Ferramenta Gatti',c:'Caserta',col:'#6c8ebf'},
- el:{n:'Elena Ricci',b:'Carrozzeria Ricci',c:'Pozzuoli',col:'#5aa58a'},
- an:{sat:1,n:'Andrea Costa',b:'Bar del Teatro',c:'Napoli',col:'#d08b3e'},
- ma:{n:'Martina Serra',b:'Libreria Il Segnalibro',c:'Avellino',col:'#8a6cc0'},
- pa:{n:'Paolo De Santis',b:'Officina De Santis',c:'Nola',col:'#4f8a9c'},
- ro:{sat:1,n:'Roberta Villa',b:'Casale Ca\' Nova',c:'Cilento',col:'#7f9b4a'},
- mb:{sat:1,n:'Gennaro Esposito',b:'Carrozzeria Esposito',c:'Napoli',col:'#b07a3e'},
- gr:{n:'Ciro Russo',b:'Carrozzeria Russo',c:'Napoli',col:'#c25b4a'},
- D:{n:'Giuseppe',b:'Zen Color',c:'Napoli',col:'#0f527a',me:1},L:{n:'Anna',b:'Zen Color',c:'Napoli',col:'#3f9c8f',me:1}};""",
-'PROFILI': r"""const PROFILI={
- me:{rete:52,bio:'Distributore di vernici a Napoli per carrozzerie, nautica e industria. Prodotti, prove colore in cabina e formazione.',
-  servizi:[['Vernici','Carrozzeria, nautica e industria, consegna in 24 ore'],['Assistenza colore','Prove in cabina e spettrofotometro'],['Formazione','Corsi di colorimetria e ciclo acqua'],['Ciclo acqua','Passaggio guidato, dalla prova al primo lavoro']],
-  come:'Ogni cliente ha un referente fisso. Consegniamo in 24 ore e andiamo in cabina quando serve una prova colore.'},
- el:'Carrozzeria con due cabine, auto e furgoni.',ch:'Pasticceria artigianale, torte su ordinazione.',gi:'Ferramenta di quartiere dal 1979.',
- an:'Bar e aperitivi accanto al teatro.',ma:'Libreria indipendente, presentazioni ogni giovedì.',pa:'Officina meccanica, auto e furgoni.',
- ro:'Casale con camere e ristorante, in rete con altri quattro della zona.',mb:'Carrozzeria di famiglia dal 1984. Tre cabine, auto storiche e moderne.',gr:'Carrozzeria e soccorso stradale, convenzionata con le assicurazioni.'};""",
-'CONSIGLI': r"""const CONSIGLI={
- 'ai-risponde-ai-clienti':{v:'Vi conviene da proporre alle carrozzerie: una prima stima veloce porta l\'ordine da voi.',tool:['Le risposte rapide di WhatsApp Business','Una scheda con i prezzi indicativi per tipo di danno']},
- 'reel-battono-foto':{v:'Vi conviene: il ciclo acqua si vende facendolo vedere in cabina.',tool:['Il telefono per le riprese','Sottotitoli automatici']},
- 'tre-modi-assistente-agenzia':{v:'Vi conviene la strada C: un assistente che legge schede tecniche e ordini.',tool:['Un assistente collegato ai file','Un account di squadra per i costi']},
- 'impresa-su-assistente-5-passi':{v:'Vi conviene come servizio in più per le carrozzerie che servite.',tool:['Un assistente AI con le 15 domande dei clienti','Una pagina «Chi siamo» di dieci righe']}};""",
-'OSSOB': r"""const OSSOB={'ai-risponde-ai-clienti':'Risparmiare tempo con l\'AI','reel-battono-foto':'Farvi conoscere online',
- 'tre-modi-assistente-agenzia':'Organizzare il lavoro','impresa-su-assistente-5-passi':'Trovare clienti nuovi'};""",
-'ADS': r"""const ADS=[
- {who:'Gestionale Officina',t:'Preventivi, ordini e magazzino della carrozzeria in un solo posto, anche dal telefono.',cta:'Scopri di più'},
- {who:'Trasporti Rapidi Sud',t:'Consegne in giornata in Campania per ricambi e materiali, con ritiro in magazzino.',cta:'Chiedi un preventivo'}];""",
-'EVK': r"""const EVK={orange:'Consegne',blue:'Visite',purple:'Corsi',green:'Incontro',gray:'Interno'};""",
-'BRIEF': r"""let BRIEF={settore:['Artigiano o produttore'],persone:['6-20'],obiettivi:['Trovare clienti nuovi','Organizzare il lavoro'],cerca:['Clienti','Collaborazioni'],tool:['WhatsApp Business','Excel o fogli','Un gestionale'],d:'2026-11-03'};""",
+'KEY': "const KEY='zencolor-demo-v41';",
+'SPACE': "const SPACE={name:'Zen Color',color:'#0f527a',me:'D'};",
+'PEOPLE': "const PEOPLE={D:{n:'Giuseppe Iorio',admin:true},L:{n:'Anna Ferrara'}};",
+'LOGIN': "const LOGIN={email:'giuseppe@zencolor.it'};",
+'SHORTCUTS': "const SHORTCUTS=[['#/brain/russo','Carrozzeria Russo'],['#/brain/prova-colore','Come facciamo una prova colore']];",
+'MANIFEST': r"""const MANIFEST=`Zen Color distribuisce vernici e prodotti complementari in Campania dal 1990: Cromax (Axalta) e Lechler. Clienti: carrozzerie, industria e nautica.
+
+## Cosa facciamo
+- Vernici e complementari, ordini dal portale o al telefono.
+- Prove colore in cabina con lo spettrofotometro.
+- Formazione: colorimetria, sfumatura, lucidatura, passaggio al ciclo acqua.
+
+## Come lavoriamo
+- Ogni cliente ha un referente fisso: Giuseppe o Anna.
+- Rispondiamo entro 24 ore.
+- Una visita o una prova colore diventa un file, con la data nel titolo.
+
+## Per gli agenti
+- Scrivete in italiano, frasi brevi. Quello che deducete lo segnate «da confermare».
+- Mai un prezzo o uno sconto a un cliente senza l'ok di Giuseppe.
+- «Fatto» lo propone l'agente, lo conferma una persona.`;""",
+'SATS': r"""const SATS=[
+ {id:'russo',kind:'cliente',name:'Carrozzeria Russo',parent:null,fase:'attivo',owner:'D',valore:38000,contatto:'Ciro Russo, titolare',upd:H(3),fields:[['Telefono','081 000 0000'],['Ordine','ogni lunedì, dal portale']],
+  body:`Carrozzeria e soccorso stradale, convenzionata con le assicurazioni. Due cabine. Cliente dal 2019, Cromax.
+
+- **Chi decide:** Ciro Russo, il titolare. Per le prove colore c'è Salvatore, il verniciatore.
+- **Cosa vuole:** consegna in giornata e una prova in cabina quando il colore è difficile.
+- **Cosa non si fa:** cambiare prodotto senza una prova in cabina (deciso il ${GM(-14)}).
+- **Da sapere:** vuole passare al ciclo acqua. Il trasparente consumato è cresciuto di circa un quinto _(da confermare)_.`},
+ {id:'prove-russo',kind:'altro',name:'Prove colore',parent:'russo',fase:'attivo',upd:H(30),fields:[],body:''},
+ {id:'golfo',kind:'cliente',name:'Autocarrozzeria Del Golfo',parent:null,fase:'attivo',owner:'L',valore:22000,contatto:'Paolo Marino',upd:H(50),fields:[],
+  body:`Carrozzeria a Pozzuoli, una cabina.\n\n- **Chi decide:** Paolo Marino.\n- **Cosa vuole:** passare al ciclo acqua entro la primavera.`},
+ {id:'capo-miseno',kind:'cliente',name:'Cantiere Nautico Capo Miseno',parent:null,fase:'trattativa',owner:'D',valore:45000,contatto:'Sara Conte, acquisti',upd:H(26),fields:[],
+  body:`Cantiere con rimessaggio, 80 barche l'inverno.\n\n- **Chi decide:** Sara Conte, con il titolare.\n- **Cosa vuole:** un solo fornitore per tutta la stagione: antivegetative e smalti.\n- **A che punto siamo:** preventivo mandato, aspettiamo la risposta.`},
+ {id:'esposito',kind:'cliente',name:'Carrozzeria Esposito',parent:null,fase:'attivo',owner:'L',valore:30000,contatto:'Gennaro Esposito',upd:H(75),fields:[],
+  body:`Carrozzeria di famiglia dal 1984, tre cabine, auto storiche e moderne.\n\n- **Chi decide:** Gennaro Esposito.\n- **Da sapere:** manda due ragazzi al corso di colorimetria.`},
+ {id:'ferraro',kind:'cliente',name:'Officine Ferraro',parent:null,fase:'proposta',owner:'D',valore:18000,contatto:'Ing. Ferraro, direttore tecnico',upd:H(98),fields:[],
+  body:`Carpenteria metallica. Proposta: vernici per carpenteria, fornitura annuale.\n\n- **Chi decide:** l'ingegnere Ferraro.\n- **Da sapere:** le vernici gli servono per febbraio.`},
+ {id:'querce',kind:'cliente',name:'Rimessaggio Le Querce',parent:null,fase:'pausa',owner:'L',valore:9000,contatto:'Anna Bassi',upd:H(400),fields:[],
+  body:`Rimessaggio stagionale. Si riparte a marzo con le antivegetative.`},
+ {id:'vesuvio',kind:'cliente',name:'Vesuvio Auto',parent:null,fase:'attivo',owner:'L',valore:26000,contatto:'Enzo Amato, responsabile carrozzeria',upd:H(120),fields:[],
+  body:`Concessionaria con carrozzeria interna, tre sedi. Vuole la fatturazione unica.`},
+ {id:'partenope',kind:'cliente',name:'Carrozzeria Nuova Partenope',parent:null,fase:'nuovo',owner:'D',valore:null,contatto:'Fabio Neri',upd:H(150),fields:[],
+  body:`Carrozzeria appena aperta. Ci richiama per fissare la prima visita.`},
+ {id:'ciclo-acqua',kind:'progetto',name:'Passaggio al ciclo acqua',parent:null,fase:'attivo',owner:'D',upd:H(28),fields:[['Scadenza','primavera']],
+  body:`Accompagnare le carrozzerie dal solvente all'acqua: prova in cabina, corso, primo lavoro. Oggi: Russo e Del Golfo.`},
+ {id:'prova-colore',kind:'processo',name:'Come facciamo una prova colore',parent:null,fase:'attivo',owner:'D',upd:H(300),fields:[],
+  body:`Dalla lettura con lo spettrofotometro al pannello approvato dal cliente.`},
+ {id:'formazione',kind:'progetto',name:'Corsi di formazione',parent:null,fase:'attivo',owner:'L',upd:H(60),fields:[],
+  body:`Colorimetria, sfumatura, lucidatura, ciclo acqua. Un corso al mese in sede.`},
+ {id:'riunioni',kind:'altro',name:'Riunioni del lunedì',parent:null,fase:'attivo',owner:'D',upd:H(20),fields:[],
+  body:`Il lunedì mattina, mezz'ora: ordini, visite, corsi.`},
+ {id:'rete',kind:'altro',name:'Salvati dalla Rete',parent:null,fase:'attivo',owner:null,icon:'telescopio',upd:H(500),fields:[],
+  body:`Le notizie utili salvate dalla Rete. Una per file.`},
+];""",
+'NOTES': r"""const NOTES=[
+ {id:'ordini',sat:'russo',title:'Ordini di '+MESE(0),by:'D',upd:H(3),
+  body:`Gli ordini del mese di Carrozzeria Russo, dal portale.
+
+| Settimana | Cosa | Stato |
+|---|---|---|
+| 1 | Base opaca e trasparente | Consegnato |
+| 2 | Fondo e diluente | Consegnato |
+| 3 | Trasparente, carta abrasiva | Da confermare |
+| 4 | Ordine anticipato, chiusura per ferie | Da fare |
+
+- [x] Prezzi del listino aggiornati
+- [ ] Ok di Ciro all'ordine della settimana 3`},
+ {id:'visita',sat:'russo',title:'Visita in carrozzeria, '+GM(-14),by:'D',upd:H(14*24),
+  body:`In carrozzeria con Ciro e Salvatore.
+
+## Decisioni
+- **Niente cambi di prodotto senza una prova in cabina.**
+- Il passaggio al ciclo acqua parte con una prova sul grigio metallizzato.
+
+## Da fare
+- Portare il kit di prova ciclo acqua.`},
+ {id:'consumi',sat:'russo',title:'Consumi del trimestre',by:'D',agent:'D',upd:H(20),
+  body:`Scritto dall'agente di Giuseppe dagli ordini del portale.
+
+- 38 ordini negli ultimi tre mesi.
+- Il trasparente è cresciuto di **circa un quinto** rispetto al trimestre prima _(da confermare)_.
+- Il diluente è stabile.`},
+ {id:'grigio',sat:'prove-russo',title:'Grigio metallizzato, prova in cabina',by:'D',upd:H(30),
+  body:`Lettura con lo spettrofotometro, tre pannelli.\n\n1. Formula dal database: troppo scura\n2. Correzione: più alluminio fine\n3. Approvata da Salvatore al terzo pannello`},
+ {id:'schede',sat:'prove-russo',title:'Schede tecniche usate',by:'L',upd:H(200),body:`Base opaca, trasparente rapido, fondo grigio. Le schede stanno sul portale.`},
+ {id:'preventivo-miseno',sat:'capo-miseno',title:'Preventivo stagione nautica',by:'D',upd:H(26),
+  body:`Antivegetative, smalti e primer per tutta la stagione.\n\n- **€ 45.000** l'anno\n- Risposta attesa per ${GM(1)}`},
+ {id:'kit-golfo',sat:'golfo',title:'Kit di prova ciclo acqua',by:'L',upd:H(75),body:`Base all'acqua, additivi, pistola dedicata. Da lasciare due settimane.`},
+ {id:'calendario-corsi',sat:'formazione',title:'Calendario dei corsi',by:'L',upd:H(60),
+  body:`| Corso | Quando |\n|---|---|\n| Colorimetria digitale | ${GM(6)} |\n| Ciclo acqua | ${GM(20)} |\n| Lucidatura | ${GM(34)} |`},
+ {id:'passi-prova',sat:'prova-colore',title:'La prova colore, passo per passo',by:'D',upd:H(300),
+  body:`1. Lettura con lo spettrofotometro sul pezzo vero\n2. Formula dal database, poi correzione\n3. Pannelli in cabina, uno alla volta\n4. Il cliente approva il pannello: la formula si salva nel suo file`},
+ {id:'lunedi',sat:'riunioni',title:'Riunione di lunedì '+GM(-((new Date().getDay()+6)%7)),by:'D',upd:H(20),
+  body:`- Capo Miseno: aspettiamo la risposta sul preventivo.\n- Corsi: Anna segue le iscrizioni.\n- Nuova Partenope: fissare la prima visita.`},
+];""",
+'TASKS': r"""const TASKS=[
+ {id:'t1',sat:'russo',title:'Confermare a Ciro l\'ordine della settimana',who:'D',due:D(0),done:false},
+ {id:'t2',sat:'ferraro',title:'Richiamare l\'ingegnere per i tempi di consegna',who:'D',due:D(-1),done:false},
+ {id:'t3',sat:'golfo',title:'Ritirare il kit ciclo acqua da Del Golfo',who:'L',due:D(2),done:false},
+ {id:'t4',sat:'russo',title:'Prova ciclo acqua in cabina',who:'D',due:D(3),done:false},
+ {id:'t5',sat:'vesuvio',title:'Rinnovo accordo di fornitura',who:'L',due:D(4),done:false},
+ {id:'t6',sat:'capo-miseno',title:'Visita in cantiere con Sara',who:'D',due:D(1),done:false},
+ {id:'t7',sat:'formazione',title:'Corso di colorimetria: confermare gli iscritti',who:'L',due:D(6),done:false},
+ {id:'t8',sat:'partenope',title:'Fissare la prima visita',who:'D',due:D(9),done:false},
+ {id:'t9',sat:'russo',title:'Riepilogo consumi del trimestre',who:'D',due:D(1),done:false,prop:'D'},
+ {id:'t10',sat:'capo-miseno',title:'Campioni di antivegetativa',who:'L',due:D(-5),done:true},
+];""",
+'EVENTS': r"""const EVENTS=[
+ {id:'e1',sat:'russo',kind:'mail',body:'Mandato il riepilogo ordini del mese scorso',at:D(-3),by:'D'},
+ {id:'e2',sat:'russo',kind:'incontro',body:'Visita in carrozzeria: niente cambi senza prova in cabina',at:D(-14),by:'D'},
+ {id:'e3',sat:'russo',kind:'call',body:'Ciro chiede i tempi del passaggio al ciclo acqua',at:D(-30),by:'D'},
+ {id:'e4',sat:'capo-miseno',kind:'preventivo',body:'Mandato il preventivo per la stagione nautica',at:D(-2),by:'D'},
+ {id:'e5',sat:'capo-miseno',kind:'incontro',body:'Visita in cantiere: vogliono un solo fornitore',at:D(-12),by:'D'},
+ {id:'e6',sat:'ferraro',kind:'call',body:'L\'ingegnere vuole i tempi di consegna, richiamare',at:D(-8),by:'D'},
+ {id:'e7',sat:'esposito',kind:'whatsapp',body:'Gennaro iscrive due ragazzi al corso di colorimetria',at:D(-4),by:'L'},
+];""",
+'NEO_IDEE': "const NEO_IDEE=['Cosa devo sapere prima della call con Ciro?','Cosa c\\'è in ritardo?','Cosa ho da fare questa settimana?','A che punto sono i clienti?'];",
+'NEO_QA': r"""const NEO_QA=[
+ {k:/ciro|russo|call|visita/i,a:()=>`Prima della call con **Ciro Russo** ([Carrozzeria Russo](#/brain/russo)):
+
+- **Decide lui**. Per le prove colore c'è Salvatore, il verniciatore.
+- Il ${GM(-14)} avete deciso **niente cambi di prodotto senza una prova in cabina** ([Visita in carrozzeria](#/brain/russo/f/visita)).
+- Da confermargli **oggi**: l'ordine della settimana ([Ordini di ${MESE(0)}](#/brain/russo/f/ordini)).
+- La prova ciclo acqua in cabina è ${when(D(3))}.
+
+Una cosa aspetta te: il riepilogo dei consumi l'ha scritto il tuo agente e va confermato in [Agenda](#/agenda).`},
+ {k:/consum|trasparente|ordin|quanto/i,a:()=>`Dal file [Consumi del trimestre](#/brain/russo/f/consumi): il **trasparente** di Carrozzeria Russo è cresciuto di **circa un quinto** rispetto al trimestre prima, su 38 ordini.
+
+Attenzione: è una deduzione dell'agente, segnata **da confermare**. Controlla gli ordini prima di parlarne con Ciro.`},
+];""",
+'AGENTE': r"""const AGENTE={nome:'Claude',
+ chiede:'Ho sentito Ciro della Carrozzeria Russo. Chiude per ferie a fine mese e vuole anticipare l\'ordine a venerdì. Per il ciclo acqua vuole fare la prova con Salvatore. Salvalo in Orbita e ricordami di preparargli l\'ordine.',
+ passi:[['orbita_chi_sono','Legge le regole di Zen Color'],['orbita_satellite','Legge «Carrozzeria Russo»: manifest, file, da fare'],['orbita_nota','Scrive il file «Call con Ciro»'],['orbita_registra','Aggiunge allo storico: Call'],['orbita_nuovo_task','Crea «Preparare l\'ordine anticipato di Ciro»']],
+ fa(){
+  if(S.notes.some(n=>n.id==='call-oggi'))return;
+  S.notes.push({id:'call-oggi',sat:'russo',title:'Call con Ciro, '+GM(0),by:'D',agent:'D',upd:nowIso(),body:`Call con Ciro Russo, ${GM(0)}.
+
+- Chiude per **ferie a fine mese**.
+- Vuole **anticipare l'ordine a venerdì**.
+- Per il ciclo acqua vuole fare la prova in cabina con **Salvatore**.
+- L'ordine anticipato è simile a quello del mese scorso _(da confermare)_.`});
+  S.events.push({id:'e-oggi',sat:'russo',kind:'call',body:'Ferie a fine mese: ordine anticipato a venerdì',at:D(0),by:'D',agent:true});
+  S.tasks.push({id:'t-oggi',sat:'russo',title:'Preparare l\'ordine anticipato di Ciro',who:'D',due:D(VEN()),done:false});
+  sat('russo').upd=nowIso();},
+ risponde:()=>`Fatto. In **Carrozzeria Russo** ho scritto il file «Call con Ciro, ${GM(0)}», ho registrato la call nello storico e ti ho messo in Agenda «Preparare l'ordine anticipato di Ciro» per ${when(D(VEN()))}.
+
+Una riga l'ho dedotta io: «l'ordine anticipato è simile a quello del mese scorso». Nel file è segnata **da confermare**.`,
+ apri:()=>'#/brain/russo/f/call-oggi'};""",
+'ARRIVO': r"""const ARRIVO={cartellaNotizie:'rete',
+ notizie:[
+  {fonte:'La Rete di ReThink',d:D(-1),titolo:'Le carrozzerie usano l\'AI per stimare i danni dalle foto',breve:'Il cliente manda le foto dell\'auto, un assistente propone una prima stima. Il carrozziere la controlla e risponde in minuti invece che in giorni.',perVoi:'Le carrozzerie che servite: chi stima prima, ordina prima. Un argomento per le visite.'},
+  {fonte:'La Rete di ReThink',d:D(-3),titolo:'Ciclo acqua: il collo di bottiglia è la formazione',breve:'Chi passa all\'acqua si ferma meno sul prodotto che sulle abitudini in cabina: tempi, temperatura, pistola.',perVoi:'Va nella direzione dei vostri corsi: il passaggio si vende con la prova e il corso insieme.'},
+ ],
+ bacheca:[
+  {chi:'Elena · carrozzeria a Pozzuoli',cosa:'cerco',d:D(0),t:'Cerco un corso pratico sulla verniciatura ad acqua per due ragazzi, in cabina. Chi mi consigliate?',utile:6,risposte:1},
+  {chi:'Paolo · officina a Nola',cosa:'idea',d:D(-2),t:'Mandiamo al cliente su WhatsApp la foto del lavoro finito prima della consegna. Le recensioni sono raddoppiate.',utile:18,risposte:4},
+ ],
+ piano:[
+  {t:'Video: la prova colore in cabina',c:'russo',ch:'Instagram',d:D(1),s:'prog'},
+  {t:'Corso di colorimetria: iscrizioni aperte',c:'formazione',ch:'Facebook',d:D(2),s:'approva'},
+  {t:'Ciclo acqua, prima e dopo',c:'golfo',ch:'Reel',d:D(6),s:'lavoro'},
+  {t:'La stagione nautica riparte',c:'capo-miseno',ch:'Instagram',d:D(20),s:'idea'},
+  {t:'Trent\'anni di colore',c:null,ch:'Instagram',d:D(-4),s:'pub'},
+ ]};""",
+'GIRO': r"""const GIRO=[
+ {r:'#/accesso',t:'Il primo accesso',x:'Si entra con mail e password. Il logo animato si vede solo la prima volta.'},
+ {r:'#/',t:'La Home',x:'Il punto di Neo dice cosa è in ritardo. Sotto: le tue cose della settimana, la squadra e le ultime modifiche nel Brain.',prima(){S.entered=true;save();splash()}},
+ {r:'#/brain',t:'Il Brain',x:'Tutto quello che Zen Color sa. Prima l\'azienda, poi le cartelle: clienti, progetti, processi.'},
+ {r:'#/brain/russo',t:'Una cartella: Carrozzeria Russo',x:'In cima il manifest: chi è e cosa conta sapere. Lo leggono anche gli agenti. Sotto i file, le prove colore e lo storico. La «i» tiene le proprietà.'},
+ {r:'#/brain/russo/f/visita',t:'Un file',x:'La decisione sulle prove in cabina, scritta a blocchi. Si clicca e si scrive, come in Notion.'},
+ {r:'#/clienti/russo',t:'La scheda del cliente',x:'Contatti, prossimo passo, cronologia. Il razzo dice dove va il cliente: si cambia con un clic.'},
+ {r:'#/clienti?vista=pipeline',t:'La pipeline',x:'Trascina <b>Cantiere Nautico Capo Miseno</b> da Trattativa a Cliente. Ogni colonna dice quanti sono e quanto valgono.'},
+ {r:'#/agenda',t:'L\'Agenda',x:'In cima, <b>Da confermare</b>: l\'agente dice che il riepilogo dei consumi è fatto. Aprilo e conferma: «fatto» lo decide una persona.'},
+ {r:'#/neo',t:'Neo',x:'Chiedi: <b>«Cosa devo sapere prima della call con Ciro?»</b> Neo risponde con quello che c\'è scritto, e porta ai file.'},
+ {r:'#/impostazioni',t:'Collega il tuo agente',x:'In <b>Agenti</b>: Claude, Codex, Gemini, Cursor. Il tuo agente lavora in Orbita come te, e non cancella mai.',prima(){setTimeout(()=>document.getElementById('agenti')?.scrollIntoView({behavior:'smooth'}),300)}},
+ {r:'#/agente',t:'L\'agente al lavoro',x:'Manda la richiesta: l\'agente salva la call con Ciro nel Brain, la registra nello storico e ti mette la cosa da fare in Agenda.'},
+ {r:'#/brain/russo',t:'Il giro si chiude',x:'Il file nuovo è in Carrozzeria Russo, segnato ✦ agente. Lo ritrovi in Home fra le ultime modifiche, e Neo lo sa già.'},
+];""",
 }
-
-# testi dell'app base aggiunti dopo la v23
-HTML += [
-    ("cerca un fotografo a Parma. È il vostro mestiere.",
-     "cerca un corso sul ciclo acqua a Pozzuoli. Fate formazione: è il vostro lavoro."),
-    ("cerca un fotografo a Parma", "cerca un corso sul ciclo acqua"),
-    (r"cerca un fotografo: 10 foto per sito e Google, niente di patinato, budget piccolo.\n\nÈ il vostro mestiere: nello Space il pacchetto «Social + shooting mensile» è quello di Trattoria Il Cortile. Le scriverei offrendo un solo shooting, senza abbonamento.",
-     r"cerca un corso sulla verniciatura ad acqua per due ragazzi, pratico, in cabina.\n\nÈ il vostro lavoro: nei Servizi c\'è «Passaggio al ciclo acqua», con prove in cabina e formazione. Le scriverei proponendo una giornata di prova."),
-    ("Space di Kore", "Space di Zen Color"),
-    ('<img class="blogo" src="assets/kore-logo.png" alt="Kore Studio" width="284" height="96"><span id="brandName" hidden>Kore</span>',
-     '<span class="mark">Z</span><span class="bn"><b id="brandName">Zen Color</b></span>'),
-    ('aria-label="Kore Studio, vai alla Home"', 'aria-label="Zen Color, vai alla Home"'),
-]
-
-# dalla demo v23
-BLOCKS.update({
-    'OSS': "const OSS=[\n {id:'ai-risponde-ai-clienti',tipo:'notizia',d:'2026-11-30',titolo:'Le carrozzerie iniziano a usare l\\'AI per stimare i danni dalle foto',\n  breve:'Il cliente manda le foto dell\\'auto, un assistente AI propone una prima stima. Il carrozziere la controlla e risponde in minuti invece che in giorni.',\n  quadro:'Fino a poco tempo fa la stima voleva dire far venire il cliente in carrozzeria. Oggi diversi strumenti leggono le foto e propongono pezzi, ore di lavoro e vernice. Non sostituiscono il perito, ma fanno arrivare prima il preventivo, e chi risponde prima prende il lavoro.',\n  appro:['Cosa cambia: il primo contatto si chiude dal telefono, in carrozzeria arriva chi ha già accettato.','Cosa resta umano: il colore. La stima della vernice dalle foto è ancora approssimativa.','Per un distributore: le carrozzerie che stimano prima ordinano prima, e vogliono sapere subito se il prodotto è in magazzino.'],\n  numeri:[['1 su 4','carrozzerie del campione che prova una stima dalle foto'],['−70%','tempo medio per il primo preventivo'],['3 su 10','stime ancora corrette a mano sul colore']],\n  punto:'La stima dalle foto rende più veloce la carrozzeria. Il colore giusto al primo colpo resta il lavoro di chi conosce le formule.',\n  neo:[['Cosa vuol dire per i nostri clienti?','Guardando il vostro Space: la Carrozzeria Russo e la Esposito sono quelle con più lavoro, ed è lì che una stima più veloce porta più ordini. Nei Ricordi c\\'è che Ciro vuole provare il colore prima: la stima dalle foto non glielo toglie.'],['Spiegamelo in due righe','Il cliente manda le foto, l\\'AI fa una prima stima, il carrozziere controlla. Il colore resta il punto debole: lì servite voi.']]},\n {id:'reel-battono-foto',tipo:'notizia',d:'2026-11-28',titolo:'Verniciare ad acqua: cosa cambia davvero per una carrozzeria piccola',\n  breve:'Meno solventi, aria più pulita in cabina, regole che spingono in quella direzione. Il passaggio chiede prove e un po\\' di formazione, non una cabina nuova.',\n  quadro:'Molte carrozzerie piccole rimandano il ciclo acqua perché temono tempi di asciugatura più lunghi. Con la cabina giusta e qualche accorgimento la differenza si riduce, e i vantaggi su salute e regole restano. Chi lo fa per primo lo racconta ai clienti come scelta di qualità.',\n  appro:['Cosa serve: prove in cabina, regolare flusso d\\'aria e temperatura, formare chi vernicia.','Cosa non serve: rifare l\\'impianto da zero, nella maggior parte dei casi.','Il rischio: passare senza prove e trovarsi con tempi più lunghi nel periodo di lavoro pieno.'],\n  numeri:[['−80%','solventi nell\\'aria, nei cicli ad acqua dell\\'esempio'],['2 giorni','di prove in cabina prima del passaggio'],['1 corso','basta di solito per chi vernicia']],\n  punto:'Il ciclo acqua si vende con le prove in cabina, non con la scheda tecnica.',\n  neo:[['Quali clienti sono pronti per il ciclo acqua?','L\\'Autocarrozzeria Del Golfo: nel piano c\\'è già «Passaggio al ciclo acqua», e nei Ricordi c\\'è l\\'ipotesi che Paolo passi solo se vede i tempi in cabina. La Esposito ha già fatto il corso di colorimetria: è la seconda candidata.'],['Spiegamelo in due righe','Ad acqua si respira meglio e si rispettano le regole. Si passa con due giorni di prove e un corso, senza rifare la cabina.']]},\n {id:'tre-modi-assistente-agenzia',tipo:'confronto',d:'2026-11-25',titolo:'Tre modi di usare un assistente AI in un\\'azienda di distribuzione',\n  breve:'Abbonamenti sparsi, un account di squadra, o un assistente collegato ai file dell\\'azienda. Il terzo costa poco di più e ricorda tutto.',\n  quadro:'Molti commerciali usano già l\\'AI, ognuno col suo account: le conversazioni restano nel telefono di chi le ha fatte. Un account di squadra mette ordine nei costi, non nella memoria. Collegare l\\'assistente ai file dell\\'azienda vuol dire che quello che sa uno lo trovano tutti.',\n  appro:['Abbonamenti sparsi: costo basso, nessuna memoria comune.','Account di squadra: costi chiari, ma ogni conversazione riparte da zero.','Assistente sui file dell\\'azienda: legge clienti, ordini, visite; risponde con quello che sapete voi.'],\n  numeri:[['A','abbonamenti sparsi · memoria: nessuna'],['B','account di squadra · memoria: per conversazione'],['C','collegato ai file · memoria: di tutta l\\'azienda']],\n  punto:'È il motivo per cui esiste Orbita: il punto non è avere l\\'AI, è che l\\'AI ricordi quello che l\\'azienda sa.',\n  neo:[['E per noi?','Siete in due a seguire 8 clienti, e quello che sa Giuseppe di Ciro non lo sa Anna. Con il satellite, la visita di Giuseppe la ritrova Anna quando prepara il corso.'],['Spiegamelo in due righe','L\\'AI di ognuno dimentica. L\\'AI collegata ai vostri file ricorda per tutti.']]},\n {id:'impresa-su-assistente-5-passi',tipo:'strumento',d:'2026-11-18',titolo:'Gli ordini dal telefono in 5 passi, senza perdere il cliente abituale',\n  breve:'Un portale ordini funziona se il cliente ci arriva in due tocchi e trova le formule di sempre. Ecco come farlo usare davvero.',\n  quadro:'Il portale c\\'è, ma molte carrozzerie continuano a telefonare. Non è pigrizia: al telefono qualcuno si ricorda cosa ordinano di solito. Il portale deve fare la stessa cosa.',\n  appro:['1. Le formule e i prodotti abituali del cliente in cima.','2. Ripeti l\\'ultimo ordine con un tocco.','3. Data di consegna chiara prima di confermare.','4. Un messaggio quando parte la merce.','5. Al telefono si risponde lo stesso: il portale è una comodità, non un muro.'],\n  numeri:[['2 tocchi','per ripetere un ordine'],['5 passi','per farlo usare'],['0','telefonate tolte a chi preferisce chiamare']],\n  punto:'Il portale vince quando ricorda come il telefono. È lo stesso principio del satellite.',\n  neo:[['Chi dei nostri clienti lo userebbe?','La Carrozzeria Russo ordina ogni lunedì le stesse cose: è il caso perfetto per «ripeti l\\'ultimo ordine». La concessionaria Vesuvio Auto ha la fatturazione centralizzata, quindi ordina già in modo ordinato.'],['Spiegamelo in due righe','Il cliente ritrova i suoi prodotti, ripete l\\'ordine con un tocco, sa quando arriva. E chi vuole telefonare telefona.']]},\n];",
-    'PERTE': "const PERTE={\n 'ai-risponde-ai-clienti':'Le carrozzerie che servite: chi stima prima, ordina prima.',\n 'reel-battono-foto':'L\\'Autocarrozzeria Del Golfo ha già in piano il passaggio al ciclo acqua.',\n 'tre-modi-assistente-agenzia':'Siete in due a seguire 8 clienti: è il vostro caso.',\n 'impresa-su-assistente-5-passi':'Avete un portale ordini: qui c\\'è come farlo usare di più.'};",
-    'COST': "let COST=[\n {id:'p1',who:'el',tipo:'contatto',d:'2026-12-01',ora:'9:40',t:'Cerco qualcuno che faccia un corso sulla verniciatura ad acqua per due ragazzi della carrozzeria, zona Pozzuoli. Meglio se pratico, in cabina. Chi mi consigliate?',utile:6,comm:[{who:'pa',t:'Io l\\'ho fatto l\\'anno scorso con il distributore, ti mando il contatto in privato.'}]},\n {id:'p2',who:'ch',tipo:'idea',d:'2026-11-30',ora:'18:12',t:'Abbiamo messo un QR sul sacchetto del pane che porta alla ricetta del mese. In tre settimane 120 persone si sono iscritte alla newsletter. Costo: zero, solo la stampa dell\\'adesivo.',utile:24,comm:[{who:'an',t:'Lo copio domani sui sottobicchieri 😄'},{who:'ma',t:'E cosa gli mandate dopo? Io la newsletter la apro e non so mai cosa scriverci.'},{who:'ch',t:'Una ricetta, una foto del laboratorio e basta. Due minuti a settimana.'}]},\n {id:'p3',who:'an',tipo:'notizia',d:'2026-11-30',ora:'11:05',oss:'ai-risponde-ai-clienti',t:'Avete visto il pezzo della Rete sulle risposte scritte dall\\'AI? Io le sto provando su Google: le rileggo tutte, ma la sera non devo più stare al telefono.',utile:11,comm:[{who:'gi',t:'Io ho paura che si capisca. I miei clienti mi conoscono da trent\\'anni.'},{who:'an',t:'Si capisce se non le tocchi. Io cambio sempre la prima riga.'}]},\n {id:'p4',who:'gi',tipo:'opinione',d:'2026-11-29',ora:'20:47',t:'Secondo me le recensioni su Google contano più del sito. Il mio sito non lo aggiorno da due anni e nessuno se n\\'è accorto, le recensioni invece me le chiedono tutti. Sbaglio?',utile:17,comm:[{who:'ma',t:'Per me no. Però le recensioni ti portano in negozio, il sito ti fa trovare gli orari giusti.'},{who:'D',t:'Non sbagli, ma vanno insieme: le recensioni convincono, il sito risponde alle domande. Se il sito dice orari vecchi, le recensioni ne risentono.'}]},\n {id:'p5',who:'pa',tipo:'contatto',d:'2026-11-28',ora:'15:30',t:'Offro: un pomeriggio al mese per spiegare ad altri commercianti come usare WhatsApp Business (catalogo, risposte rapide, etichette). Gratis, in cambio di un caffè e di una cosa che sapete fare voi.',utile:31,comm:[{who:'ro',t:'Ci sono! Io in cambio insegno a fare le prenotazioni di gruppo senza impazzire.'}]},\n {id:'p6',who:'ma',tipo:'opinione',d:'2026-11-27',ora:'10:02',t:'Gli eventi in negozio battono i post 10 a 1. Ogni presentazione porta 30 persone vere, il post sull\\'evento prende 4 like. Il post serve solo a ricordarlo a chi c\\'era già.',utile:19,comm:[]},\n {id:'p7',who:'ro',tipo:'idea',d:'2026-11-26',ora:'08:15',t:'Con altri quattro casali della zona abbiamo messo in comune un calendario: se uno è pieno, gira la richiesta agli altri. Nessuno perde il cliente, e ai gruppi grandi possiamo dire di sì.',utile:22,comm:[{who:'ch',t:'Questa è bellissima. Si potrebbe fare anche tra pasticcerie per le torte delle feste.'}]},\n {id:'p8',who:'mb',tipo:'idea',d:'2026-11-30',ora:'07:10',t:'Da gennaio mandiamo al cliente la foto del lavoro finito su WhatsApp, prima che venga a ritirare l\\'auto. Due clienti su tre ci hanno lasciato una recensione. Qualcuno lo fa già?',utile:9,comm:[{who:'el',t:'Noi anche il prima e dopo: convince più di cento parole.'}]},\n {id:'p9',who:'D',tipo:'idea',d:'2026-11-25',ora:'17:30',t:'Un consiglio che diamo a tutte le carrozzerie: segnate la formula del colore nella scheda del cliente. Al prossimo ritocco la tinta è pronta in cinque minuti, e il cliente se ne accorge.',utile:14,comm:[{who:'gi',t:'Lo scrivo su un quaderno da anni 😅'},{who:'D',t:'Va benissimo anche il quaderno. L\\'importante è non ripartire da zero.'}]},\n];",
-})
-HTML += [
-    ('<a href="#/cliente/bellucci">Forno Bellucci</a>, vostro cliente, chiede in Bacheca come lanciare le colazioni di Natale.',
-     '<a href="#/cliente/bellucci">Carrozzeria Esposito</a>, vostra cliente, racconta in Bacheca le foto del lavoro finito mandate su WhatsApp.'),
-]
-
-BLOCKS['BRAND'] = r"""const BRAND={n:'Zen Color',tipo:'Vernici per carrozzeria, nautica e industria',handle:'zencolor',logo:''};"""
-HTML += [
-    ("La memoria dell\\'agenzia: pagine", "La memoria dell\\'azienda: pagine"),
-]
-HTML += [
-    ("Neo: è il vostro mestiere, potrebbe interessarvi", "Neo: fate formazione, potrebbe interessarvi"),
-]

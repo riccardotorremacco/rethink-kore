@@ -1,0 +1,85 @@
+/* Solo quello che il mockup aggiunge all'app vera: l'editor finto, il giro guidato, l'agente, le pagine «in arrivo».
+   Il resto del disegno è app.css, copiato da ~/orbita. */
+:root{--font-inter:"Inter"}
+[hidden]{display:none!important}
+.ob-root.bare{display:none}
+#bare:empty{display:none}
+
+/* l'editor a blocchi, finto: stesso corpo e stessi titoli di BlockNote nell'app */
+.ed.mk{min-height:0}
+.mk-in{outline:none;font-size:16px;line-height:1.65;min-height:1.65em;color:#111}
+.mk-in:empty::before{content:attr(data-ph);color:var(--faint)}
+.mk-in h1,.mk-in h2,.mk-in h3{font-weight:650;letter-spacing:-.01em;margin:1.1em 0 .35em}
+.mk-in h1{font-size:24px}.mk-in h2{font-size:20px}.mk-in h3{font-size:17px}
+.mk-in>:first-child{margin-top:0}
+.mk-in p{margin:0 0 .55em}
+.mk-in ul.chk{list-style:none;padding-left:.2em}
+.mk-in a{color:#111;text-decoration-color:rgba(212,105,74,.6)}
+.rf-man .mk-in{min-height:28px}
+.rf-man{margin:6px 0 18px}
+.ed-st{top:-22px}
+.rf-t h1[contenteditable]{outline:none;border-radius:8px}
+.rf-t h1[contenteditable]:focus{box-shadow:0 0 0 3px var(--accent-soft)}
+.rf-t h1.ph:empty::before{content:attr(data-ph);color:var(--faint)}
+.fagent{font-size:11px;font-weight:600;color:var(--claude);background:var(--claude-soft);border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:2px}
+.fby{font-size:13.5px;color:#7a3a22;background:var(--claude-soft);border-radius:12px;padding:9px 13px;margin:-4px 0 18px}
+
+/* il giro guidato: un riquadro scuro in basso a sinistra, sopra la barra sul telefono */
+#giro{position:fixed;left:20px;bottom:20px;z-index:120;width:min(370px,calc(100vw - 24px));background:#111;color:#f4f2ee;border-radius:18px;padding:14px 16px 14px;
+  box-shadow:0 18px 48px -12px rgba(0,0,0,.45);font-size:14.5px;line-height:1.5;animation:neopop .22s cubic-bezier(.2,.8,.2,1)}
+#giro .giro-top{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#a9a49b;margin-bottom:4px}
+#giro .giro-top button{color:#a9a49b;width:26px;height:26px;display:grid;place-items:center;border-radius:8px}
+#giro .giro-top button:hover{background:#2a2a2a;color:#fff}
+#giro b{display:block;font-size:16px;margin-bottom:2px;color:#fff}
+#giro p{margin:0 0 12px;color:#dedad3}
+#giro .giro-acts{display:flex;gap:8px;justify-content:flex-end}
+#giro .btn{background:#2a2a2a;color:#fff;border-color:#2a2a2a}
+#giro .btn.primary{background:#d4694a;border-color:#d4694a}
+@media (max-width:1023px){#giro{left:12px;right:12px;width:auto;bottom:calc(92px + env(safe-area-inset-bottom))}.ob-root.neo-on~#giro{bottom:calc(84px + env(safe-area-inset-bottom))}}
+
+/* il tuo agente: una finestra che non è Orbita */
+.agw{max-width:760px;margin:0 auto}
+.ag-note{font-size:14px;color:var(--muted);margin:0 0 14px}
+.ag-win{border:1px solid var(--line);border-radius:18px;background:#fafaf8;overflow:hidden;box-shadow:0 18px 40px -24px rgba(40,30,15,.3)}
+.ag-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);background:#f1f0ec;font-size:12.5px;color:var(--muted)}
+.ag-bar i{width:10px;height:10px;border-radius:50%;background:#d9d6cf}
+.ag-bar span{margin-left:8px}
+.ag-log{min-height:300px;max-height:60vh;overflow:auto;padding:18px;display:grid;gap:12px;align-content:start}
+.ag-log:empty::before{content:"Il tuo agente aspetta una richiesta.";color:var(--faint);font-size:14px}
+.ag-u{justify-self:end;max-width:85%;background:#ecebe7;border-radius:16px 16px 4px 16px;padding:10px 14px;font-size:15px}
+.ag-steps{display:grid;gap:6px}
+.ag-step{display:flex;align-items:center;gap:10px;font-size:13.5px;color:#3d3a35;background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 11px}
+.ag-step.wait{border-style:dashed}
+.ag-tool{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:#7a3a22;background:var(--claude-soft);border-radius:6px;padding:1px 6px}
+.ag-ok{margin-left:auto;color:#2f6a45;font-weight:700}
+.ag-a{font-size:15px;line-height:1.6}
+.ag-a p{margin:0 0 8px}
+.ag-in{display:flex;gap:8px;align-items:flex-end;padding:12px;border-top:1px solid var(--line);background:#fff}
+.ag-in textarea{flex:1;border:1px solid var(--line);border-radius:14px;padding:10px 14px;resize:none;font-size:15px;outline:none}
+.aglab{font-size:13px;color:var(--muted);margin:12px 0 4px}
+
+/* in arrivo */
+.scut.arr .snv{position:relative}
+.arr-dot{margin-left:auto;font-size:10.5px;font-weight:600;color:var(--muted);background:#ecebe7;border-radius:999px;padding:1px 7px;white-space:nowrap}
+@media (min-width:1024px){.ob-root.rail.mini .scut.arr .ssh,.ob-root.rail.mini .arr-dot{display:none}.ob-root.rail.mini .scut.arr{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.ob-root.rail.mini .scut.arr .snv{padding:0}}
+.arr-pill{font-size:12px;font-weight:600;color:var(--muted);background:#ecebe7;border-radius:999px;padding:3px 10px;vertical-align:6px;letter-spacing:0}
+.arr-news{display:grid;gap:12px;margin-top:8px}
+.arr-card{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:#fff}
+.arr-card small{color:var(--muted);font-size:12.5px}
+.arr-card h3{margin:4px 0 6px;font-size:17px;letter-spacing:-.01em}
+.arr-card p{margin:0 0 10px}
+.arr-why{font-size:14px;color:#3d3a35}
+.arr-mese{font-size:17px;margin:8px 0 10px;text-transform:capitalize}
+.arr-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.arr-cal>b{font-size:12px;color:var(--muted);font-weight:600;text-align:center;padding:4px 0}
+.arr-cal>div{min-height:84px;border:1px solid var(--line);border-radius:10px;padding:4px 6px;display:flex;flex-direction:column;gap:2px;overflow:hidden}
+.arr-cal>div.vuoto{border:0}
+.arr-cal>div.oggi{border-color:#111}
+.arr-cal span{font-size:12px;font-weight:600}
+.arr-cal em{font-style:normal;font-size:11px;line-height:1.3;background:#f1f0ec;border-radius:5px;padding:1px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.arr-cal em.late{background:var(--red);color:var(--red-t)}
+@media (max-width:640px){.arr-cal>div{min-height:54px}.arr-cal em{font-size:0;height:5px;padding:0}}
+.colpick{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--muted)}
+.colpick .mark{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;color:#fff;font-weight:700}
+body.boot .ob-root,body.boot .ob-root *{transition:none!important}
+.ag-log a.btn{text-decoration:none}

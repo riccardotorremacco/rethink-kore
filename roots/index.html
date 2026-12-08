@@ -15,8 +15,8 @@
 <link rel="apple-touch-icon" href="../assets/app-orbita-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=41">
-<link rel="stylesheet" href="mock.css?v=41">
+<link rel="stylesheet" href="app.css?v=42">
+<link rel="stylesheet" href="mock.css?v=42">
 </head>
 <body>
 <div id="root" class="ob-root rail">
@@ -237,22 +237,9 @@ const ARRIVO={cartellaNotizie:'rete',
  ]};
 
 
-const GIRO=[
- {r:'#/accesso',t:'Il primo accesso',x:'Si entra con mail e password. Il logo animato si vede solo la prima volta.'},
- {r:'#/',t:'La Home',x:'Il punto di Neo dice cosa è in ritardo. Sotto: le tue cose della settimana, voi due e le ultime modifiche nel Brain.',prima(){S.entered=true;save();splash()}},
- {r:'#/brain',t:'Il Brain',x:'Tutto quello che ROOTS sa. Prima il marchio, poi le cartelle: fornitori, rivenditori, stampa, la campagna, la bottega.'},
- {r:'#/brain/northbox',t:'Una cartella: Northbox Packaging',x:'In cima il manifest: chi è e cosa conta sapere. Lo leggono anche gli agenti. Sotto i file, le prove di stampa e lo storico. La «i» tiene le proprietà.'},
- {r:'#/brain/northbox/f/incontro',t:'Un file',x:'La decisione sulle prove di stampa, scritta a blocchi. Si clicca e si scrive, come in Notion.'},
- {r:'#/clienti/northbox',t:'La scheda del contatto',x:'Prossimo passo, ultima volta, cronologia. Il razzo dice a che punto è il rapporto: si cambia con un clic.'},
- {r:'#/clienti?vista=pipeline',t:'Contatti per stato',x:'Trascina <b>The Grooming Room</b> da In trattativa ad Attivo. Gli stati li avete chiamati voi, in Impostazioni.'},
- {r:'#/agenda',t:'L\'Agenda',x:'In cima, <b>Da confermare</b>: l\'agente dice che il controllo su scatole e vendite è fatto. Aprilo e conferma: «fatto» lo decide una persona.'},
- {r:'#/neo',t:'Neo',x:'Chiedi: <b>«Cosa devo sapere prima della call con Tom?»</b> Neo risponde con quello che c\'è scritto, e porta ai file.'},
- {r:'#/impostazioni',t:'Collega il tuo agente',x:'In <b>Agenti</b>: Claude, Codex, Gemini, Cursor. Il tuo agente lavora in Orbita come te, e non cancella mai.',prima(){setTimeout(()=>document.getElementById('agenti')?.scrollIntoView({behavior:'smooth'}),300)}},
- {r:'#/agente',t:'L\'agente al lavoro',x:'Manda la richiesta: l\'agente salva la call con Tom nel Brain, la registra nello storico e ti mette la cosa da fare in Agenda.'},
- {r:'#/brain/northbox',t:'Il giro si chiude',x:'Il file nuovo è in Northbox, segnato ✦ agente. Lo ritrovi in Home fra le ultime modifiche, e Neo lo sa già.'},
-];
+const GIRO={cartella:'northbox',file:'incontro',trascina:'grooming',fase:'attivo',conferma:'t9'};
 
 </script>
-<script src="app.js?v=41"></script>
+<script src="app.js?v=42"></script>
 </body>
 </html>

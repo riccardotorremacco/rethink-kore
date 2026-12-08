@@ -15,8 +15,8 @@
 <link rel="apple-touch-icon" href="assets/app-orbita-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=41">
-<link rel="stylesheet" href="mock.css?v=41">
+<link rel="stylesheet" href="app.css?v=42">
+<link rel="stylesheet" href="mock.css?v=42">
 </head>
 <body>
 <div id="root" class="ob-root rail">
@@ -220,21 +220,8 @@ const ARRIVO={cartellaNotizie:'rete',
   {t:'Montature nuove',c:'marini',ch:'Instagram',d:D(-4),s:'pub'},
  ]};
 
-const GIRO=[
- {r:'#/accesso',t:'Il primo accesso',x:'Si entra con mail e password. Il logo animato si vede solo la prima volta.'},
- {r:'#/',t:'La Home',x:'Il punto di Neo dice cosa è in ritardo. Sotto: le tue cose della settimana, la squadra e le ultime modifiche nel Brain.',prima(){S.entered=true;save();splash()}},
- {r:'#/brain',t:'Il Brain',x:'Tutto quello che l\'azienda sa. Prima l\'azienda, poi le cartelle: clienti, progetti, processi.'},
- {r:'#/brain/cortile',t:'Una cartella: Trattoria Il Cortile',x:'In cima il manifest: chi è e cosa conta sapere. Lo leggono anche gli agenti. Sotto i file e lo storico. La «i» spiega il manifest e tiene le proprietà.'},
- {r:'#/brain/cortile/f/riunione',t:'Un file',x:'La decisione sugli sconti, scritta a blocchi. Si clicca e si scrive, come in Notion.'},
- {r:'#/clienti/cortile',t:'La scheda del cliente',x:'Contatti, prossimo passo, cronologia. Il razzo dice dove va il cliente: si cambia con un clic.'},
- {r:'#/clienti?vista=pipeline',t:'La pipeline',x:'Trascina <b>Palestra Kinetic</b> da Trattativa a Cliente. Ogni colonna dice quanti sono e quanto valgono.'},
- {r:'#/agenda',t:'L\'Agenda',x:'In cima, <b>Da confermare</b>: l\'agente dice che il report è fatto. Aprilo e conferma: «fatto» lo decide una persona.'},
- {r:'#/neo',t:'Neo',x:'Chiedi: <b>«Cosa devo sapere prima della call con Giulia?»</b> Neo risponde con quello che c\'è scritto, e porta ai file.'},
- {r:'#/impostazioni',t:'Collega il tuo agente',x:'In <b>Agenti</b>: Claude, Codex, Gemini, Cursor. Il tuo agente lavora in Orbita come te, e non cancella mai.',prima(){setTimeout(()=>document.getElementById('agenti')?.scrollIntoView({behavior:'smooth'}),300)}},
- {r:'#/agente',t:'L\'agente al lavoro',x:'Manda la richiesta: l\'agente salva la call con Giulia nel Brain, la registra nello storico e ti mette la cosa da fare in Agenda.'},
- {r:'#/brain/cortile',t:'Il giro si chiude',x:'Il file nuovo è nel Cortile, segnato ✦ agente. Lo ritrovi in Home fra le ultime modifiche, e Neo lo sa già.'},
-];
+const GIRO={cartella:'cortile',file:'riunione',trascina:'kinetic',fase:'attivo',conferma:'t9'};
 </script>
-<script src="app.js?v=41"></script>
+<script src="app.js?v=42"></script>
 </body>
 </html>

@@ -201,7 +201,7 @@ V.accesso = () => ({ bare: true, html: `<div class="ob-login">${universe()}<form
   <div class="ob-field"><label for="email">Email</label><input class="ob-in" id="email" type="email" value="${esc(LOGIN.email)}" autocomplete="off"></div>
   <div class="ob-field"><label for="password">Password</label><input class="ob-in" id="password" type="password" value="demo-orbita" autocomplete="off"></div>
   <button class="btn primary">Entra in Orbita</button>
-  <p style="text-align:center;margin-bottom:0"><button type="button" class="ob-switch" data-giro="0">Guarda la demo guidata</button></p>
+  <p style="text-align:center;margin-bottom:0"><button type="button" class="ob-switch" data-girostart>Guarda la demo guidata</button></p>
   <div class="ob-pow"><span>Orbita è un prodotto di</span><img src="../assets/rethink-logo-senza-sfondo.svg" alt="ReThink"></div>
 </form></div>` });
 
@@ -441,7 +441,7 @@ V.impostazioni = () => {
   <section id="agenti" class="set-sec"><div class="set-h"><h2>Agenti</h2><p>Il tuo agente (Claude, Codex, Gemini, Cursor o un altro che parla MCP) lavora in ${esc(SPACE.name)} come te. Non cancella mai; «fatto» lo propone e lo confermi tu.</p></div>
     ${S.keys.length ? `<div class="set-list">${S.keys.map((k) => `<div class="set-row"><span class="set-who"><b>${esc(k.name)}</b><small>orb_${k.id.slice(1, 5)}… · creata oggi · ${S.agentDone ? 'usata oggi' : 'mai usata'}</small></span></div>`).join('')}</div>` : ''}
     <div class="ob-row"><button class="btn primary" data-agentkey>Collega un agente</button>${S.keys.length ? '<a class="btn" href="#/agente">Guarda il tuo agente al lavoro</a>' : ''}</div></section>
-  <section id="altro" class="set-sec"><div class="set-h"><h2>Altro</h2><p>Questa è una demo: quello che cambi resta solo in questo browser.</p></div><div class="ob-row"><button class="btn" data-giro="0">Rifai il giro guidato</button><button class="btn ob-danger" data-reset>Ricomincia la demo da zero</button></div></section></div>` };
+  <section id="altro" class="set-sec"><div class="set-h"><h2>Altro</h2><p>Questa è una demo: quello che cambi resta solo in questo browser.</p></div><div class="ob-row"><button class="btn" data-girostart>Rifai la demo guidata</button><button class="btn ob-danger" data-reset>Ricomincia la demo da zero</button></div></section></div>` };
 };
 function agentModal(step = 1, agent = AGENTE.nome) {
   const AG = ['Claude', 'Claude Code', 'Codex', 'Gemini CLI', 'Un altro'];
@@ -495,22 +495,89 @@ V.arrivo = (k) => {
 };
 V.nonc = () => ({ section: '', html: '<div class="empty">Questa pagina non c\'è. <a href="#/">Torna alla Home</a></div>' });
 
-/* ---------- il giro guidato: il copione della demo, passo per passo ---------- */
-let giro = null;
-function drawGiro() {
-  let box = $('#giro');
-  if (giro == null) { box?.remove(); return; }
-  const p = GIRO[giro];
-  if (!box) { box = document.createElement('div'); box.id = 'giro'; document.body.append(box); }
-  box.innerHTML = `<div class="giro-top"><span>Demo · ${giro + 1} di ${GIRO.length}</span><button type="button" data-giroesc aria-label="Chiudi il giro">${Ic.x()}</button></div><b>${esc(p.t)}</b><p>${p.x}</p>
-  <div class="giro-acts">${giro > 0 ? '<button type="button" class="btn sm" data-giroprev>Indietro</button>' : ''}<button type="button" class="btn sm primary" data-gironext>${giro === GIRO.length - 1 ? 'Fine' : 'Avanti'}</button></div>`;
+/* ---------- il giro guidato: ti dice cosa toccare e aspetta che lo fai ---------- */
+const vis = (el) => el && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden' ? el : null;
+const pick = (...sels) => { for (const x of sels) { for (const el of $$(x)) if (vis(el)) return el; } return null; };
+const here = () => location.hash.split('?')[0];
+const navTo = (r, dock) => pick(`.oside .snv[data-r="${r}"]`, `#dock a[href="${dock}"]`);
+function giroPassi() {
+  const g = GIRO, c = sat(g.cartella), f = S.notes.find((n) => n.id === g.file), tr = sat(g.trascina), cf = S.tasks.find((t) => t.id === g.conferma);
+  const go = (h) => () => { location.hash = h; };
+  return [
+    { t: 'Il punto di Neo', x: `Appena entri, Neo ti dice cosa è in ritardo e cosa conta oggi. Sotto, le tue cose della settimana e le ultime modifiche.`, r: '#/', el: () => $('#neo') },
+    { t: 'Il Brain', x: `Tutto quello che ${esc(SPACE.name)} sa sta nel Brain. <b>Aprilo.</b>`, el: () => navTo('brain', '#/brain'), ok: () => here() === '#/brain', fai: go('#/brain') },
+    { t: 'Una cartella per ogni cosa', x: `${esc(CLIENTI())}, progetti, processi: ognuno ha la sua cartella. <b>Apri ${esc(c.name)}.</b>`, el: () => pick(`a.bcard[href="#/brain/${c.id}"]`), ok: () => here() === `#/brain/${c.id}`, fai: go(`#/brain/${c.id}`) },
+    { t: 'Il manifest', x: `In cima alla cartella, chi è e cosa conta sapere. Lo leggono anche gli agenti, prima di scrivere.`, el: () => $('.rf-man') },
+    { t: 'I file', x: `Sotto, i file: uno per argomento. <b>Apri «${esc(f.title)}».</b>`, el: () => pick(`a.frow[href="#/brain/${c.id}/f/${f.id}"]`), ok: () => here() === `#/brain/${c.id}/f/${f.id}`, fai: go(`#/brain/${c.id}/f/${f.id}`) },
+    { t: 'Si scrive a blocchi', x: `Clicca e scrivi, come in Notion: titoli, liste, tabelle. Salva da solo.`, el: () => $('.mk-in') },
+    { t: esc(CLIENTI()), x: `Le stesse cartelle, viste come ${esc(CLIENTI().toLowerCase())}. <b>Apri ${esc(CLIENTI())}.</b>`, el: () => navTo('clienti', '#/clienti'), ok: () => here() === '#/clienti', fai: go('#/clienti') },
+    { t: 'La pipeline', x: `<b>Passa alla Pipeline:</b> una colonna per stato.`, el: () => pick('.ctabs a[href$="pipeline"]'), ok: () => location.hash.includes('vista=pipeline'), fai: go('#/clienti?vista=pipeline') },
+    { t: 'Trascina', x: `Trascina <b>${esc(tr.name)}</b> in <b>${esc(nomeFase(g.fase))}</b>. Ogni colonna dice quanti sono e quanto valgono.`, el: () => pick(`[data-card="${tr.id}"]`), ok: () => tr.fase === g.fase, sotto: true, fai: () => { tr.fase = g.fase; touch(tr.id); save(); render(); toast(`${tr.name} → ${nomeFase(g.fase)}`); } },
+    { t: "L'Agenda", x: `<b>Apri l'Agenda.</b> Il numero rosso sono le cose in ritardo.`, el: () => navTo('agenda', '#/agenda'), ok: () => here() === '#/agenda', fai: go('#/agenda') },
+    { t: 'Da confermare', x: `L'agente dice che «${esc(cf.title)}» è fatta. «Fatto» lo decide una persona: <b>aprila e conferma.</b>`, el: () => $$('.agh').find((h) => h.textContent === 'Da confermare')?.parentElement, ok: () => cf.done, fai: () => { cf.done = true; cf.prop = null; save(); render(); toast('Confermata: è fatta'); } },
+    { t: 'Neo', x: `Neo risponde con quello che c'è scritto nel Brain. <b>Aprilo.</b>`, el: () => pick('#dock .dneo', '.neo-btn'), ok: () => here() === '#/neo', fai: go('#/neo') },
+    { t: 'Chiedi a Neo', x: `Chiedi: <b>«${esc(NEO_IDEE[0])}»</b>. La risposta porta ai file da cui viene.`, el: () => $('.nc-in'), ok: () => S.neo.length > 1 && !!S.neo[S.neo.length - 1].t, fai: () => neoAsk(NEO_IDEE[0]), dopo: 2600 },
+    { t: 'Collega il tuo agente', x: `Claude, Codex, Gemini, Cursor: il tuo agente lavora in ${esc(SPACE.name)} come te, e non cancella mai. <b>Tocca «Collega un agente».</b>`, r: '#/impostazioni', el: () => $('#agenti'), ok: () => here() === '#/agente', fai: go('#/agente') },
+    { t: "L'agente al lavoro", x: `La richiesta è già scritta: <b>mandala.</b> L'agente salva la call nel Brain, la registra nello storico e ti mette la cosa da fare in Agenda.`, el: () => $('.ag-in'), ok: () => S.agentDone, fai: () => runAgent(), dopo: 1800 },
+    { t: 'Fatto', x: `Il file nuovo è nel Brain, segnato ✦ agente. Lo ritrovi in Home fra le ultime modifiche, e Neo lo sa già.<br><br>Ora è tutto tuo. La demo si rifà da Impostazioni.`, r: AGENTE.apri(), el: () => $('.fby'), fine: true },
+  ];
+}
+let giro = null, giroOk = false, giroT = null;
+function startGiro() {
+  closeLayer(); resetDemo('#/'); S.entered = true; save(); localStorage.setItem(KEY + '-splash', '1'); goGiro(0);
 }
 function goGiro(i) {
-  if (i < 0 || i >= GIRO.length) { giro = null; drawGiro(); return; }
-  giro = i; const p = GIRO[i];
-  if (p.prima) p.prima();
-  if (location.hash !== p.r) location.hash = p.r; else render();
-  drawGiro();
+  const P = giroPassi();
+  if (i < 0 || i >= P.length) { giro = null; drawGiro(); return; }
+  giro = i; giroOk = false; const p = P[i];
+  if (p.r && location.hash !== p.r) location.hash = p.r; else drawGiro();
+  setTimeout(() => { const el = p.el?.(); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); drawGiro(); }, 120);
+}
+function placeGiro() {
+  const spot = $('#giro-spot'), box = $('#giro'); if (!spot || !box || giro == null) return;
+  const el = $('#layer').innerHTML ? null : vis(giroPassi()[giro].el?.());
+  const r = el?.getBoundingClientRect(), pad = 6, mob = innerWidth < 1024;
+  if (!r) { spot.style.opacity = 0; } else Object.assign(spot.style, { opacity: 1, left: r.left - pad + 'px', top: r.top - pad + 'px', width: r.width + pad * 2 + 'px', height: r.height + pad * 2 + 'px' });
+  const bw = box.offsetWidth, bh = box.offsetHeight;
+  const P0 = giroPassi()[giro];
+  if (!mob && r && P0.sotto) { Object.assign(box.style, { left: Math.max(16, (innerWidth + 270) / 2 - bw / 2) + 'px', top: innerHeight - bh - 20 + 'px', right: 'auto', bottom: 'auto' }); return; }
+  if (mob || !r) { const up = r && r.top + r.height / 2 > innerHeight * 0.55; box.style.left = mob ? '12px' : '20px'; box.style.right = mob ? '12px' : 'auto'; box.style.top = up ? 'calc(64px + env(safe-area-inset-top))' : 'auto'; box.style.bottom = up ? 'auto' : mob ? 'calc(92px + env(safe-area-inset-bottom))' : '20px'; return; }
+  let top = r.bottom + 14; if (top + bh > innerHeight - 12) top = r.top - bh - 14; if (top < 12) top = Math.min(innerHeight - bh - 12, r.top + 12);
+  let left = r.left; if (r.width > 520 || left + bw > innerWidth - 12) left = Math.min(innerWidth - bw - 16, Math.max(16, r.left + r.width / 2 - bw / 2));
+  if (r.left < 280 && r.width < 280) { left = r.right + 16; top = Math.max(12, Math.min(innerHeight - bh - 12, r.top - 10)); }
+  Object.assign(box.style, { left: left + 'px', top: top + 'px', right: 'auto', bottom: 'auto' });
+}
+function drawGiro() {
+  let box = $('#giro'), spot = $('#giro-spot');
+  if (giro == null) { box?.remove(); spot?.remove(); clearInterval(giroT); giroT = null; document.body.classList.remove('giro-on'); return; }
+  const P = giroPassi(), p = P[giro], wait = p.ok && !giroOk;
+  if (!spot) { spot = document.createElement('div'); spot.id = 'giro-spot'; document.body.append(spot); }
+  if (!box) { box = document.createElement('div'); box.id = 'giro'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Demo guidata'); document.body.append(box); }
+  document.body.classList.add('giro-on');
+  box.innerHTML = `<div class="giro-bar"><i style="width:${((giro + 1) / P.length) * 100}%"></i></div>
+  <div class="giro-top"><span>${giro + 1} di ${P.length}</span><button type="button" data-giroesc aria-label="Esci dalla demo" title="Esci dalla demo">${Ic.x()}</button></div>
+  <b>${p.t}</b><p>${p.x}</p>
+  <div class="giro-acts">${giro > 0 && !p.fine ? '<button type="button" class="btn sm ghost" data-giroprev>Indietro</button>' : ''}<span class="sp"></span>
+  ${p.fine ? '<button type="button" class="btn sm" data-girostart>Rifai la demo</button><button type="button" class="btn sm primary" data-giroesc>Esplora da solo</button>'
+    : wait ? `<button type="button" class="btn sm" data-girofai>Fallo per me</button>` : `<button type="button" class="btn sm primary" data-gironext>${giroOk ? 'Avanti ✓' : 'Avanti'}</button>`}</div>`;
+  placeGiro();
+  if (!giroT) giroT = setInterval(() => {
+    if (giro == null) return; const p = giroPassi()[giro];
+    if (p.ok && !giroOk && p.ok()) { giroOk = true; const at = giro; setTimeout(() => { if (giro === at) goGiro(at + 1); }, p.dopo ?? 500); drawGiro(); }
+    placeGiro();
+  }, 250);
+}
+addEventListener('resize', placeGiro); addEventListener('scroll', placeGiro, { passive: true });
+
+/* ---------- il benvenuto: dopo l'accesso, la demo o niente ---------- */
+function welcome() {
+  openLayer(`<div class="scrim on" data-close><div class="modal wel" role="dialog" aria-modal="true" aria-labelledby="wel-h"><div class="inner">
+  <div class="wel-hero">${universe()}<img src="../assets/app-orbita-180.png" alt="" width="72" height="72"></div>
+  <h2 id="wel-h">Benvenuto in Orbita</h2>
+  <p>Questo è lo Space di <b>${esc(SPACE.name)}</b>: il Brain con tutto quello che sapete, ${esc(CLIENTI().toLowerCase())}, l'Agenda e Neo, che risponde leggendo i vostri file.</p>
+  <ol class="wel-steps"><li>Una cartella e i suoi file</li><li>${esc(CLIENTI())} e pipeline</li><li>Neo e il tuo agente al lavoro</li></ol>
+  <div class="wel-acts"><button type="button" class="btn primary" data-girostart autofocus>Fai la demo · 2 minuti</button><button type="button" class="btn ghost" data-close>Salta, esploro da solo</button></div>
+  <small>La demo si rifà quando vuoi da Impostazioni.</small></div></div></div>`);
 }
 
 /* ---------- lo scheletro dell'app (components/Shell.tsx) e il router ---------- */
@@ -611,7 +678,8 @@ document.addEventListener('click', (e) => {
   if (d.savenews) { const i = +d.savenews, n = ARRIVO.notizie[i]; S.saved.push(i); S.notes.push({ id: newId('n'), sat: ARRIVO.cartellaNotizie, title: n.titolo, body: `${n.breve}\n\n**Per voi:** ${n.perVoi}\n\nFonte: ${n.fonte}, salvata il ${day(today())}.`, by: SPACE.me, upd: nowIso() }); touch(ARRIVO.cartellaNotizie); save(); render(); toast(`Salvata in ${sat(ARRIVO.cartellaNotizie)?.name}`); return; }
   if (d.toast) { toast(d.toast); return; }
   if (d.reset !== undefined) { if (confirm('Ricominciare la demo? Tutto quello che hai cambiato si perde.')) { giro = null; drawGiro(); resetDemo(); } return; }
-  if (d.giro !== undefined) { e.preventDefault(); if (+d.giro === 0) { resetDemo('#/accesso'); } goGiro(+d.giro); return; }
+  if (d.giro !== undefined || d.girostart !== undefined) { e.preventDefault(); startGiro(); return; }
+  if (d.girofai !== undefined) { giroPassi()[giro].fai?.(); return; }
   if (d.gironext !== undefined) { goGiro(giro + 1); return; }
   if (d.giroprev !== undefined) { goGiro(giro - 1); return; }
   if (d.giroesc !== undefined) { goGiro(-1); return; }
@@ -620,7 +688,7 @@ document.addEventListener('click', (e) => {
 document.addEventListener('focusin', (e) => { const f = e.target.closest('.ob-new'); if (f) f.querySelector('.ob-row').hidden = false; });
 document.addEventListener('submit', (e) => {
   const f = e.target; e.preventDefault(); const d = f.dataset, v = (n) => f.elements[n]?.value ?? '';
-  if (d.login !== undefined) { S.entered = true; save(); splash(); location.hash = '#/'; return; }
+  if (d.login !== undefined) { const first = !localStorage.getItem(KEY + '-splash'); S.entered = true; save(); splash(); location.hash = '#/'; setTimeout(welcome, first ? 1950 : 350); return; }
   if (d.newtask !== undefined) { const title = v('title').trim(); if (!title) return; S.tasks.push({ id: newId('t'), sat: d.newtask || v('sat') || null, title, who: v('who') || SPACE.me, due: v('due') || null, done: false }); save(); render(); toast('Aggiunta in Agenda'); return; }
   if (d.taskform) { const x = S.tasks.find((y) => y.id === d.taskform); Object.assign(x, { title: v('title'), who: v('who') || null, due: v('due') || null, sat: v('sat') || null, notes: v('notes') }); save(); render(); return; }
   if (d.event) { S.events.push({ id: newId('e'), sat: d.event, kind: v('kind'), body: v('body'), at: today(), by: SPACE.me }); touch(d.event); save(); render(); toast('Registrato'); return; }

@@ -25,17 +25,42 @@
 .fby{font-size:13.5px;color:#7a3a22;background:var(--claude-soft);border-radius:12px;padding:9px 13px;margin:-4px 0 18px}
 
 /* il giro guidato: un riquadro scuro in basso a sinistra, sopra la barra sul telefono */
-#giro{position:fixed;left:20px;bottom:20px;z-index:120;width:min(370px,calc(100vw - 24px));background:#111;color:#f4f2ee;border-radius:18px;padding:14px 16px 14px;
-  box-shadow:0 18px 48px -12px rgba(0,0,0,.45);font-size:14.5px;line-height:1.5;animation:neopop .22s cubic-bezier(.2,.8,.2,1)}
-#giro .giro-top{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#a9a49b;margin-bottom:4px}
-#giro .giro-top button{color:#a9a49b;width:26px;height:26px;display:grid;place-items:center;border-radius:8px}
+#giro{position:fixed;left:20px;bottom:20px;z-index:120;width:min(360px,calc(100vw - 24px));background:#111;color:#f4f2ee;border-radius:18px;padding:0 16px 14px;overflow:hidden;
+  box-shadow:0 18px 48px -12px rgba(0,0,0,.45);font-size:14.5px;line-height:1.5;animation:neopop .22s cubic-bezier(.2,.8,.2,1);transition:left .3s cubic-bezier(.2,.8,.2,1),top .3s cubic-bezier(.2,.8,.2,1)}
+#giro .giro-bar{height:3px;background:#2a2a2a;margin:0 -16px 10px}
+#giro .giro-bar i{display:block;height:100%;background:#d4694a;transition:width .4s ease}
+#giro .giro-top{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#a9a49b;margin-bottom:2px}
+#giro .giro-top button{color:#a9a49b;width:28px;height:28px;display:grid;place-items:center;border-radius:8px;margin-right:-6px}
 #giro .giro-top button:hover{background:#2a2a2a;color:#fff}
-#giro b{display:block;font-size:16px;margin-bottom:2px;color:#fff}
+#giro b{color:#fff}
+#giro>b{display:block;font-size:16px;margin-bottom:2px}
 #giro p{margin:0 0 12px;color:#dedad3}
-#giro .giro-acts{display:flex;gap:8px;justify-content:flex-end}
+#giro .giro-acts{display:flex;gap:8px;align-items:center}
+#giro .giro-acts .sp{flex:1}
 #giro .btn{background:#2a2a2a;color:#fff;border-color:#2a2a2a}
+#giro .btn.ghost{background:transparent;border-color:transparent;color:#a9a49b;padding-left:4px}
 #giro .btn.primary{background:#d4694a;border-color:#d4694a}
-@media (max-width:1023px){#giro{left:12px;right:12px;width:auto;bottom:calc(92px + env(safe-area-inset-bottom))}.ob-root.neo-on~#giro{bottom:calc(84px + env(safe-area-inset-bottom))}}
+#giro-spot{position:fixed;z-index:119;border-radius:14px;pointer-events:none;box-shadow:0 0 0 2px #d4694a,0 0 0 9999px rgba(20,16,10,.38);
+  transition:left .3s cubic-bezier(.2,.8,.2,1),top .3s cubic-bezier(.2,.8,.2,1),width .3s,height .3s,opacity .2s}
+#giro-spot::after{content:"";position:absolute;inset:-2px;border-radius:16px;box-shadow:0 0 0 0 rgba(212,105,74,.6);animation:giroping 1.6s ease-out infinite}
+@keyframes giroping{to{box-shadow:0 0 0 12px rgba(212,105,74,0)}}
+@media (max-width:1023px){#giro{transition:none}}
+@media (prefers-reduced-motion:reduce){#giro,#giro-spot{transition:none}#giro-spot::after{animation:none}}
+
+/* il benvenuto dopo l'accesso */
+.modal.wel{width:min(460px,100%);text-align:center}
+.wel .inner{padding:0 32px 26px}
+.wel-hero{position:relative;height:150px;margin:0 -32px 6px;display:grid;place-items:center;overflow:hidden;background:#fbfaf7}
+.wel-hero>svg,.wel-hero>div{position:absolute;inset:0;width:100%;height:100%;opacity:.8}
+.wel-hero img{position:relative;border-radius:20px;box-shadow:0 12px 30px -12px rgba(40,30,15,.35)}
+.wel h2{font-size:26px;letter-spacing:-.02em;margin:10px 0 8px}
+.wel p{color:#4a463f;margin:0 0 14px;line-height:1.55}
+.wel-steps{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:6px;text-align:left;counter-reset:w}
+.wel-steps li{counter-increment:w;display:flex;align-items:center;gap:10px;font-size:14.5px;font-weight:550;background:#f6f5f1;border-radius:12px;padding:9px 12px}
+.wel-steps li::before{content:counter(w);width:22px;height:22px;border-radius:50%;background:#111;color:#fff;font-size:12px;display:grid;place-items:center;flex:none}
+.wel-acts{display:grid;gap:8px}
+.wel-acts .btn{min-height:46px;justify-content:center}
+.wel small{display:block;margin-top:12px;color:var(--muted);font-size:12.5px}
 
 /* il tuo agente: una finestra che non è Orbita */
 .agw{max-width:760px;margin:0 auto}

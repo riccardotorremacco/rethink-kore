@@ -186,7 +186,7 @@ Attenzione: è una deduzione dell'agente, segnata **da confermare**. Guardala pr
 
 const AGENTE={nome:'Claude',
  chiede:'Ho appena sentito Giulia del Cortile. Il piano va bene, ma vuole un post sul dolce nuovo, il tortino di castagne. Le foto dello shooting le vuole vedere entro venerdì. Salvalo in Orbita e ricordami di mandargliele.',
- passi:[['orbita_chi_sono','Legge le regole di Kore Studio'],['orbita_satellite','Legge «Trattoria Il Cortile»: manifest, file, da fare'],['orbita_nota','Scrive il file «Call con Giulia»'],['orbita_registra','Aggiunge allo storico: Call'],['orbita_nuovo_task','Crea «Mandare a Giulia le foto da approvare»']],
+ passi:[['orbita_whoami','Legge le regole di Kore Studio'],['orbita_folder','Legge «Trattoria Il Cortile»: manifest, file, da fare'],['orbita_create_file','Scrive il file «Call con Giulia»'],['orbita_log_event','Aggiunge allo storico: Call'],['orbita_create_task','Crea «Mandare a Giulia le foto da approvare»']],
  fa(){
   if(S.notes.some(n=>n.id==='call-oggi'))return;
   S.notes.push({id:'call-oggi',sat:'cortile',title:'Call con Giulia, '+GM(0),by:'D',agent:'D',upd:nowIso(),body:`Call con Giulia Rinaldi, ${GM(0)}.

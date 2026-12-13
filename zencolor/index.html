@@ -202,7 +202,7 @@ Attenzione: è una deduzione dell'agente, segnata **da confermare**. Controlla g
 
 const AGENTE={nome:'Claude',
  chiede:'Ho sentito Ciro della Carrozzeria Russo. Chiude per ferie a fine mese e vuole anticipare l\'ordine a venerdì. Per il ciclo acqua vuole fare la prova con Salvatore. Salvalo in Orbita e ricordami di preparargli l\'ordine.',
- passi:[['orbita_chi_sono','Legge le regole di Zen Color'],['orbita_satellite','Legge «Carrozzeria Russo»: manifest, file, da fare'],['orbita_nota','Scrive il file «Call con Ciro»'],['orbita_registra','Aggiunge allo storico: Call'],['orbita_nuovo_task','Crea «Preparare l\'ordine anticipato di Ciro»']],
+ passi:[['orbita_whoami','Legge le regole di Zen Color'],['orbita_folder','Legge «Carrozzeria Russo»: manifest, file, da fare'],['orbita_create_file','Scrive il file «Call con Ciro»'],['orbita_log_event','Aggiunge allo storico: Call'],['orbita_create_task','Crea «Preparare l\'ordine anticipato di Ciro»']],
  fa(){
   if(S.notes.some(n=>n.id==='call-oggi'))return;
   S.notes.push({id:'call-oggi',sat:'russo',title:'Call con Ciro, '+GM(0),by:'D',agent:'D',upd:nowIso(),body:`Call con Ciro Russo, ${GM(0)}.

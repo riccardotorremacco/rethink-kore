@@ -154,7 +154,7 @@ Attenzione: il ritardo è una deduzione dell'agente, segnata **da confermare**. 
 ];""",
 'AGENTE': r"""const AGENTE={nome:'Claude',
  chiede:'Ho sentito Tom di Northbox. Le scatole regalo grandi arrivano giovedì, ma sono 250 e non 300: le altre la settimana dopo. Salvalo in Orbita e ricordami di dire a Gennaro di tenerne 30 da parte per la bottega.',
- passi:[['orbita_chi_sono','Legge le regole di ROOTS'],['orbita_satellite','Legge «Northbox Packaging»: manifest, file, da fare'],['orbita_nota','Scrive il file «Call con Tom»'],['orbita_registra','Aggiunge allo storico: Call'],['orbita_nuovo_task','Crea «Dire a Gennaro: 30 scatole per la bottega»']],
+ passi:[['orbita_whoami','Legge le regole di ROOTS'],['orbita_folder','Legge «Northbox Packaging»: manifest, file, da fare'],['orbita_create_file','Scrive il file «Call con Tom»'],['orbita_log_event','Aggiunge allo storico: Call'],['orbita_create_task','Crea «Dire a Gennaro: 30 scatole per la bottega»']],
  fa(){
   if(S.notes.some(n=>n.id==='call-oggi'))return;
   S.notes.push({id:'call-oggi',sat:'northbox',title:'Call con Tom, '+GM(0),by:'A',agent:'A',upd:nowIso(),body:`Call con Tom Hale, ${GM(0)}.
